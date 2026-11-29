@@ -4403,7 +4403,23 @@ y.onclick=async()=>{y.disabled=true;st.textContent="Siliniyor…";try{const r=aw
 const olAdm=()=>!!(OL.prof&&OL.prof.is_admin);
 function olCol(){return olAdm()?"#ffd400":(S.cos.col||"")}
 const ttId_ol=ttId;ttId=function(){if(!OL.on)return ttId_ol();const d=S.dev;S.dev=false;let r;try{r=ttId_ol()}finally{S.dev=d}return olAdm()?"dv":r};
-const chBub_ol=chBub;chBub=function(b,tg,m,last){if(OL.on&&m.me&&!olAdm())return chBub_ol(b,tg,Object.assign({},m,{me:false}),last);if(OL.on&&!m.me&&tg&&tg.id=="dv"){chBub_ol(b,tg,Object.assign({},m,{me:true}),last);try{Object.defineProperty(b.style,"boxShadow",{set(){},get(){return""},configurable:true})}catch(e){}return}return chBub_ol(b,tg,m,last)};
+const olCrown='<svg viewBox="0 0 24 24" width="22" height="22" style="vertical-align:-5px;margin-right:4px;filter:drop-shadow(0 0 4px #ffb800) drop-shadow(0 0 9px #ff9a00)"><defs><linearGradient id="olcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6b0"/><stop offset=".55" stop-color="#ffc400"/><stop offset="1" stop-color="#e07b00"/></linearGradient></defs><path d="M3 18.5 2 7l5.2 4.6L12 4l4.8 7.6L22 7l-1 11.5z" fill="url(#olcg)" stroke="#fff0a0" stroke-width=".8" stroke-linejoin="round"/><circle cx="12" cy="3.6" r="1.6" fill="#fff6b0"/><circle cx="2" cy="6.6" r="1.4" fill="#fff6b0"/><circle cx="22" cy="6.6" r="1.4" fill="#fff6b0"/><rect x="3.4" y="19.4" width="17.2" height="2.2" rx="1" fill="#ffb300"/></svg>';
+(function(){const st=document.createElement("style");st.textContent=`
+.chb.olA{--bc:#ffd400!important;position:relative;overflow:visible!important;border:2.5px solid transparent!important;color:#fff7d6!important;
+background:linear-gradient(160deg,#2b2006 0%,#150f03 55%,#2a1d05 100%) padding-box,linear-gradient(120deg,#fff6b0,#ffc400 25%,#ff8c00 50%,#ffd400 75%,#fff6b0) border-box!important;
+box-shadow:0 0 12px #ffc400cc,0 0 30px #ff9a0088,0 0 64px #ff8c0044,inset 0 0 18px #ffc40033!important;animation:olGlowA 7.3s ease-in-out infinite,olGlowB 11.1s ease-in-out infinite}
+.chb.olA::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 35%,#fff6b055 48%,#ffffff88 50%,#fff6b055 52%,transparent 65%);background-size:260% 100%;animation:olSweep 9.7s cubic-bezier(.4,0,.2,1) infinite;mix-blend-mode:screen}
+.chb.olA .cht2{text-shadow:0 0 8px #ffc40088}
+.chb.olA .chn span:nth-child(2){background:linear-gradient(90deg,#fff6b0,#ffc400,#fff6b0);-webkit-background-clip:text;background-clip:text;color:transparent!important;font-weight:800}
+.olS{position:absolute;width:10px;height:10px;pointer-events:none;opacity:0;background:radial-gradient(circle,#fff 0 18%,#fff6b0 30%,transparent 62%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:olTw var(--d) ease-in-out var(--l) infinite}
+@keyframes olGlowA{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
+@keyframes olGlowB{0%,100%{transform:scale(1)}37%{transform:scale(1.008)}71%{transform:scale(1)}}
+@keyframes olSweep{0%,62%{background-position:130% 0}100%{background-position:-130% 0}}
+@keyframes olTw{0%,100%{opacity:0;transform:scale(.2) rotate(0)}12%{opacity:1;transform:scale(1.15) rotate(25deg)}30%{opacity:0;transform:scale(.4) rotate(60deg)}}`;document.head.appendChild(st)})();
+function olDecor(b){if(b.classList.contains("olA"))return;b.classList.add("olA");for(let i=0;i<7;i++){const e=document.createElement("i");e.className="olS";e.style.cssText="left:"+(Math.random()*100)+"%;top:"+(Math.random()*120-10)+"%;--d:"+(2.1+Math.random()*4.4).toFixed(2)+"s;--l:"+(Math.random()*8).toFixed(2)+"s;width:"+(7+Math.random()*9|0)+"px;height:"+(7+Math.random()*9|0)+"px";b.appendChild(e)}}
+const chBub_ol=chBub;chBub=function(b,tg,m,last){if(OL.on&&m.me&&!olAdm())return chBub_ol(b,tg,Object.assign({},m,{me:false}),last);if(OL.on&&tg&&tg.id=="dv"&&!m.sys){chBub_ol(b,tg,Object.assign({},m,{me:true}),last);olDecor(b);try{Object.defineProperty(b.style,"boxShadow",{set(){},get(){return""},configurable:true})}catch(e){}return}return chBub_ol(b,tg,m,last)};
+
+const chatOne_ol=chatOne;chatOne=function(m){chatOne_ol(m);if(!OL.on||m.sys)return;const L=R.cl;if(!L)return;const row=L.lastElementChild;if(!row)return;const b=row.querySelector(".chb.olA");if(!b)return;const nd=b.querySelector(".chn");if(nd&&!nd.querySelector(".olCr")){const f=nd.firstElementChild;if(f&&f.querySelector("svg")){f.className="olCr";f.innerHTML=olCrown}else{const w=document.createElement("span");w.className="olCr";w.innerHTML=olCrown;nd.insertBefore(w,nd.firstChild)}}};
 
 addEventListener("pagehide",save);document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});
 ilInit();tkInit();seedChat();render();catchUp();loop();render();
