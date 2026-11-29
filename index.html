@@ -4403,7 +4403,7 @@ y.onclick=async()=>{y.disabled=true;st.textContent="Siliniyor…";try{const r=aw
 const olAdm=()=>!!(OL.prof&&OL.prof.is_admin);
 function olCol(){return olAdm()?"#ffd400":(S.cos.col||"")}
 const ttId_ol=ttId;ttId=function(){if(!OL.on)return ttId_ol();const d=S.dev;S.dev=false;let r;try{r=ttId_ol()}finally{S.dev=d}return olAdm()?"dv":r};
-const chBub_ol=chBub;chBub=function(b,tg,m,last){if(OL.on&&m.me&&!olAdm())return chBub_ol(b,tg,Object.assign({},m,{me:false}),last);return chBub_ol(b,tg,m,last)};
+const chBub_ol=chBub;chBub=function(b,tg,m,last){if(OL.on&&m.me&&!olAdm())return chBub_ol(b,tg,Object.assign({},m,{me:false}),last);if(OL.on&&!m.me&&tg&&tg.id=="dv"){chBub_ol(b,tg,Object.assign({},m,{me:true}),last);try{Object.defineProperty(b.style,"boxShadow",{set(){},get(){return""},configurable:true})}catch(e){}return}return chBub_ol(b,tg,m,last)};
 
 addEventListener("pagehide",save);document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});
 ilInit();tkInit();seedChat();render();catchUp();loop();render();
