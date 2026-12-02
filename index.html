@@ -6365,6 +6365,22 @@ else if(d.k=="buff"){const k=BUFS[d.b%BUFS.length];setBuff(k.id,k.min);t=k.n+" �
 else{const x=Math.round(Math.max(big?1e7:1.5e6,w*(big?.08:.02))/1e4)*1e4;gain(x);t="JACKPOT +"+F(x)+" nakit";it={ic:"👑",n:x,f:rbxN,s:"nakit",r:2};jp=true}
 S.box={t:t,n:b.n};try{save()}catch(e){}rbxOpen({box:big?"chest":"crate",title:b.n,tag:"Şans kutusu",items:[it],jp:jp})};
 
+/* ---- Nakit cüzdanı (Aşama 1): bakiye sunucuda onaylanır. Telefon ekranda anında hesaplar, sunucu doğrular; reddederse sunucudaki bakiyeye dönülür ---- */
+let cwLast=null,cwBusy=false,cwT=0,cwWarn=0,cwOk=false;
+const cwMsg=()=>kzL("Bakiye sunucuyla eşitlendi|Balance synced with the server|Guthaben mit dem Server abgeglichen|Saldo sincronizado con el servidor|Баланс синхронизирован с сервером|Баланс синхронізовано із сервером");
+async function cwSync(force){if(!OL.on||!OL.sb||cwBusy)return false;const cash=+S.cash;if(!isFinite(cash))return false;const first=cwLast==null,delta=first?0:cash-cwLast;
+if(!force&&!first&&Math.abs(delta)<1)return true;cwBusy=true;cwT=Date.now();let ok=false;
+try{const r=await olNet(OL.sb.rpc("cash_sync",{p_delta:delta,p_client:first?Math.max(0,cash):null}),12000);const d=r&&!r.error?r.data:null;
+if(d&&typeof d.bal==="number"&&isFinite(d.bal)){const moved=(+S.cash)-cash,before=+S.cash;S.cash=Math.max(0,d.bal+moved);cwLast=d.bal;S.cw=d.bal;cwOk=true;ok=true;
+if(!d.ok||d.imp&&Math.abs(before-S.cash)>1){if(Date.now()-cwWarn>30000){cwWarn=Date.now();toast(cwMsg())}try{const a=document.activeElement;if(!document.hidden&&!(a&&/INPUT|TEXTAREA/.test(a.tagName)))render()}catch(e){}}}}
+catch(e){}cwBusy=false;return ok}
+function cwBoot(){cwLast=typeof S.cw==="number"&&isFinite(S.cw)?S.cw:null;cwSync(true);
+setInterval(()=>{if(document.hidden)return;const big=cwLast!=null&&Math.abs((+S.cash)-cwLast)>Math.max(1e6,.1*Math.max(cwLast,1)),age=Date.now()-cwT;if(age>25000||(big&&age>8000))cwSync(false)},2000);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)cwSync(false);else if(Date.now()-cwT>8000)cwSync(false)});
+window.addEventListener("pagehide",()=>{try{cwSync(false)}catch(e){}})}
+{const _gb=gemBoot;gemBoot=function(){_gb.apply(this,arguments);try{cwBoot()}catch(e){}}}
+window.CWD=()=>({last:cwLast,ok:cwOk});
+
 
 addEventListener("pagehide",save);document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});
 ilInit();tkInit();seedChat();render();catchUp();loop();render();
