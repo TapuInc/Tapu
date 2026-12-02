@@ -1868,7 +1868,7 @@ function cmix(a,b,t){return mixc(a,b,clamp(t,0,1))}
 function ilColor(i){const o=IL[i],x=S.il[i];if(mapMode=="b")return S.pr.some(p=>p.il==i)?"#2fe0a0":"#1b2433";
 if(mapMode=="t")return x.h<1?cmix("#1b2433","#c0504d",(1-x.h)/.25):cmix("#1b2433","#2fe0a0",(x.h-1)/.25);
 return cmix("#1d3b36","#e8b04a",Math.log(o.m*x.h/.5)/Math.log(6))}
-function mapVB(s){const w=MAPW/mapZ,h=MAPH/mapZ;mapX=clamp(mapX,0,MAPW-w);mapY=clamp(mapY,0,MAPH-h);s.setAttribute("viewBox",mapX+" "+mapY+" "+w+" "+h)}
+function mapVB(s){s.style.touchAction=mapZ>1?"none":"pan-y";const w=MAPW/mapZ,h=MAPH/mapZ;mapX=clamp(mapX,0,MAPW-w);mapY=clamp(mapY,0,MAPH-h);s.setAttribute("viewBox",mapX+" "+mapY+" "+w+" "+h)}
 function mapSvg(v){const NS="http://www.w3.org/2000/svg",w=el("div",null,null,v);w.style.cssText="position:relative;border:1px solid var(--bd);border-radius:14px;overflow:hidden;background:#0a0f16";
 const s=document.createElementNS(NS,"svg");s.style.cssText="width:100%;display:block;touch-action:none;aspect-ratio:"+MAPW+"/"+MAPH;w.appendChild(s);mapVB(s);
 const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);s.appendChild(e);return e};
@@ -1880,7 +1880,7 @@ let dn=null,mv=false;
 s.onpointerdown=e=>{dn={x:e.clientX,y:e.clientY,mx:mapX,my:mapY};mv=false};
 s.onpointermove=e=>{if(!dn)return;const r=s.getBoundingClientRect(),dx=e.clientX-dn.x,dy=e.clientY-dn.y;if(Math.abs(dx)+Math.abs(dy)>6)mv=true;if(mv&&mapZ>1){mapX=dn.mx-dx*(MAPW/mapZ)/r.width;mapY=dn.my-dy*(MAPW/mapZ)/r.width;mapVB(s)}};
 s.onpointerup=e=>{if(dn&&!mv){const t=document.elementFromPoint(e.clientX,e.clientY),i=t&&t.getAttribute&&t.getAttribute("data-i");if(i!=null&&i!==""){mapSel=+i;render()}}dn=null};
-s.onpointerleave=()=>{dn=null};
+s.onpointerleave=()=>{dn=null};s.onpointercancel=()=>{dn=null};
 const bt=el("div",null,null,w);bt.style.cssText="position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px";
 [["+",()=>1.4],["−",()=>1/1.4],["⌂",null]].forEach(a=>{const b=el("button","sm",a[0],bt);b.style.cssText="width:34px;height:34px;padding:0";b.onclick=()=>{if(a[1]){const c0=[mapX+MAPW/mapZ/2,mapY+MAPH/mapZ/2];mapZ=clamp(mapZ*a[1](),1,6);mapX=c0[0]-MAPW/mapZ/2;mapY=c0[1]-MAPH/mapZ/2}else{mapZ=1;mapX=0;mapY=0}mapVB(s)}});
 return w}
@@ -3645,7 +3645,7 @@ const R=dzRes({st:cur.sk,fc:cur.fc,co:cur.co,rf:cur.rf,ex:[k]}),v=VB.split(" ").
 return W(VB,`<rect x="${v[0]-3}" y="${v[1]-3}" width="${v[2]+6}" height="${v[3]+6}" fill="url(#${id})"/><ellipse cx="${v[0]+v[2]*.78}" cy="${v[1]+v[3]*.18}" rx="${v[2]*.2}" ry="${v[3]*.08}" fill="#fff" opacity=".7"/><rect x="${v[0]-3}" y="74" width="${v[2]+6}" height="20" fill="#86c777"/><rect x="${v[0]-3}" y="74" width="${v[2]+6}" height="1.4" fill="#6fb162"/>`+dzSite(R,13,106,13,106,74))}
 
 /* ===== V106: ilçe seçici ===== */
-let dsF=0,dsS=0,dsQ="";
+let dsF=0,dsS=0,dsQ="",dsAll=0;
 const DSC=["#8a97a6","#6fb1ff","#f2c14e","#c58cff"];
 function dsPick(c,ds){c.style.padding="12px";const il=mapSel,n=ds.length;
 const inf=ds.map((nm,i)=>({i,nm,pf:dprof(il,i),dx:dpf(il,i)})),cnt=[n,0,0,0,0];inf.forEach(o=>cnt[o.pf+1]++);
@@ -3655,16 +3655,16 @@ const ch2=()=>{top.innerHTML="";["Hepsi",...PFN].forEach((t,k)=>ch(t,k,cnt[k]))}
 const q=el("input",null,null,c);q.placeholder="İlçe ara…";q.value=dsQ;q.style.cssText="margin:10px 0 0";
 const sr=el("div",null,null,c);sr.style.cssText="display:flex;gap:6px;margin-top:8px";
 const sb=[["A–Z sırası",0],["En pahalı önce",1]].map(x=>{const b=el("button",dsS==x[1]?"go sm":"sm",x[0],sr);b.style.cssText="min-height:30px;padding:3px 11px;font-size:12px;border-radius:14px";b.onclick=()=>{dsS=x[1];sb.forEach((y,j)=>y.className=dsS==j?"go sm":"sm");draw()};return b});
-const gd=el("div",null,null,c);gd.style.cssText="display:grid;grid-template-columns:1fr 1fr;gap:7px;max-height:320px;overflow-y:auto;margin-top:10px;padding:1px 2px 2px 1px;overscroll-behavior:contain";
+const gd=el("div",null,null,c);gd.style.cssText="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px;padding:1px 2px 2px 1px";
 function draw(){gd.innerHTML="";const t=(dsQ=q.value).toLocaleLowerCase("tr");let L=inf.filter(o=>(!dsF||o.pf==dsF-1)&&(!t||o.nm.toLocaleLowerCase("tr").includes(t)));L=L.slice().sort(dsS==1?(a,b)=>b.dx-a.dx:(a,b)=>a.nm.localeCompare(b.nm,"tr"));
 if(!L.length){const e=el("div","mu","Eşleşen ilçe yok",gd);e.style.cssText="grid-column:1/-1;text-align:center;padding:16px 0;font-size:13px";return}
-L.forEach(o=>{const sel=o.i==mapD,b=el("button",null,null,gd);b.style.cssText="display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;min-height:56px;padding:8px 10px;border-radius:12px;border:1.5px solid "+(sel?"var(--gr)":"var(--bd)")+";background:"+(sel?"rgba(47,224,160,.12)":"transparent")+";min-width:0";
+const tot=L.length,cl=!dsAll&&!t&&!dsF&&tot>10;if(cl){const k=L.findIndex(o=>o.i==mapD);L=L.slice(0,8);if(k>=8)L[7]=inf[mapD]}L.forEach(o=>{const sel=o.i==mapD,b=el("button",null,null,gd);b.style.cssText="display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;min-height:56px;padding:8px 10px;border-radius:12px;border:1.5px solid "+(sel?"var(--gr)":"var(--bd)")+";background:"+(sel?"rgba(47,224,160,.12)":"transparent")+";min-width:0";
 const a=el("b",null,o.nm,b);a.dataset.nt="1";a.style.cssText="font-size:13.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:"+(sel?"var(--gr)":"inherit");
 const r=el("div",null,null,b);r.style.cssText="display:flex;justify-content:space-between;align-items:center;width:100%;gap:6px";
 const l=el("span","mu",null,r);l.style.cssText="font-size:11px;display:flex;align-items:center;gap:5px;min-width:0";const d=el("span",null,null,l);d.style.cssText="flex:none;width:7px;height:7px;border-radius:50%;background:"+DSC[o.pf];el("span",null,PFN[o.pf],l);
 const x=el("span","num","×"+o.dx.toFixed(2),r);x.dataset.nt="1";x.style.cssText="font-size:12px;font-weight:700;color:"+(o.dx>=1.05?"var(--go)":o.dx>=.9?"inherit":"var(--mu)");
 b.onclick=()=>{mapD=o.i;render()}});
-if(!t&&!dsF){const s=gd.querySelectorAll("button")[L.findIndex(o=>o.i==mapD)];if(s)setTimeout(()=>{gd.scrollTop=Math.max(0,s.offsetTop-gd.offsetTop-8)},0)}}
+if(cl||dsAll&&!t&&!dsF&&tot>10){const m=el("button","sm",cl?kzL("Tüm ilçeler|All districts|Alle Bezirke|Todos los distritos|Все районы|Усі райони")+" ("+tot+") ▾":kzL("Daralt|Collapse|Einklappen|Contraer|Свернуть|Згорнути")+" ▴",gd);m.dataset.nt="1";m.style.cssText="grid-column:1/-1;min-height:40px";m.onclick=()=>{dsAll=cl?1:0;draw()}}}
 q.oninput=draw;ch2();draw()}
 
 
@@ -6503,6 +6503,97 @@ const n=Date.now();list(n).filter(x=>x.e>n).slice(0,4).forEach(x=>{const c=el("d
 const _va=vAuc;vAuc=function(v){if(auv!="t"){_va.apply(this,arguments);try{const tb=v.querySelector(".tabs2");if(tb){const b=el("button",null,"📅",tb);b.dataset.nt="1";b.onclick=()=>{auv="t";render()}}if(auv=="l")banner(v)}catch(e){}return}
 R.pr=null;R.aw=null;const tb=el("div","tabs2",null,v);[["l","Canlı"],["c","Koleksiyonum ("+S.au.own.length+")"],["k","Katalog"]].forEach(a=>{const b=el("button",null,a[1],tb);b.onclick=()=>{auv=a[0];render()}});const t=el("button","sel","📅",tb);t.dataset.nt="1";cal(v)};
 window.AEV={cur:cur,nxt:nxt,list:list,match:match}})();
+
+/* ---- Ortak Proje (konsorsiyum): hisseli büyük projeler. Para, hisse ve durum sunucuda ---- */
+(function(){
+const T=a=>kzL(a);
+const TP=[{n:"Mahalle Sitesi|Neighborhood Estate|Wohnsiedlung|Urbanización|Жилой комплекс|Житловий комплекс",b:40e6,s:8,h:12,e:"🏘️"},{n:"Rezidans Kulesi|Residence Tower|Wohnturm|Torre residencial|Жилая башня|Житлова вежа",b:220e6,s:10,h:24,e:"🏢"},{n:"Mega Şehir Projesi|Mega City Project|Mega-Stadtprojekt|Proyecto Mega Ciudad|Мегагород|Мегамісто",b:900e6,s:12,h:36,e:"🌆"},{n:"Gökdelen Kompleksi|Skyscraper Complex|Wolkenkratzer-Komplex|Complejo de rascacielos|Комплекс небоскрёбов|Комплекс хмарочосів",b:3e9,s:15,h:48,e:"🏙️"}];
+const O={list:[],t:0,busy:false,err:false};let av="h";
+function on(){return typeof OL!="undefined"&&OL.on&&OL.sb}
+async function rpc(n,a){const r=await olNet(OL.sb.rpc(n,a||{}),12000);if(r&&r.error)throw r.error;return r?r.data:null}
+function em(x){const m=String((x&&x.message)||x||"");
+if(/yetersiz/.test(m))return T("Yeterli nakit yok|Not enough cash|Nicht genug Geld|Efectivo insuficiente|Не хватает денег|Не вистачає грошей");
+if(/esitlenmedi/.test(m))return T("Bakiye eşitleniyor, birazdan tekrar dene|Balance syncing, try again soon|Guthaben wird abgeglichen|Saldo sincronizando|Баланс синхронизируется|Баланс синхронізується");
+if(/proje siniri/.test(m))return T("En fazla 2 açık projen olabilir|You can have at most 2 active projects|Maximal 2 aktive Projekte|Máximo 2 proyectos activos|Не больше 2 активных проектов|Не більше 2 активних проектів");
+if(/hisse siniri/.test(m))return T("Bir projede en fazla %50 hisse alabilirsin|Max 50% of a project|Max. 50% pro Projekt|Máx. 50% por proyecto|Не больше 50% проекта|Не більше 50% проєкту");
+if(/ortaklik/.test(m))return T("En fazla 6 projede ortak olabilirsin|Max 6 partnerships|Max. 6 Partnerschaften|Máx. 6 sociedades|Не больше 6 партнёрств|Не більше 6 партнерств");
+if(/acik degil|kalmadi/.test(m))return T("Proje artık açık değil|Project is no longer open|Projekt nicht mehr offen|El proyecto ya no está abierto|Проект уже закрыт|Проєкт уже закрито");
+return T("İşlem yapılamadı|Could not complete|Nicht möglich|No se pudo|Не удалось|Не вдалося")}
+function ilN(i){return IL[i]?IL[i].n:"—"}
+function tm(s){s=Math.max(0,s|0);const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d>0?d+T("g|d|T|d|д|д")+" "+h+T("s|h|Std|h|ч|г"):h>0?h+T("s|h|Std|h|ч|г")+" "+m+T("dk|m|Min|min|мин|хв"):m+T("dk|m|Min|min|мин|хв")}
+async function load(){if(!on()||O.busy)return;O.busy=true;try{O.list=await rpc("kz_co_list")||[];try{S.cos=S.cos||{};O.list.forEach(p=>{if(p.status=="done"&&p.my_pay&&!S.cos[p.id]){S.cos[p.id]=1;const t=TP[p.tpl]||TP[0];toast("🏗️ "+T(t.n)+": "+T("tamamlandı|completed|abgeschlossen|completado|завершён|завершено")+" ×"+(+p.mult).toFixed(2)+" · "+F(p.my_pay));save()}})}catch(e){}O.err=false;O.t=Date.now();if(window.CWX)CWX.sync(true)}catch(e){O.err=true}O.busy=false}
+async function spend(fn){if(!(window.CWX&&await CWX.sync(true)))throw{message:"esitlenmedi"};return await fn()}
+function charge(c){c=+c||0;S.cash=Math.max(0,S.cash-c);CWX.sub(c);save()}
+/* ---- proje aç penceresi ---- */
+function openNew(done){kzCss();const[o,b]=kzModal();const h=el("div","kzn",T("Ortak proje aç|Start a joint project|Gemeinschaftsprojekt starten|Abrir proyecto conjunto|Открыть совместный проект|Відкрити спільний проєкт"),b);h.dataset.nt="1";
+let tp=1,n=0,il=typeof mapSel=="number"?mapSel:0;
+const tb=el("div",null,null,b);tb.style.cssText="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0";
+const sel=el("select",null,null,b);sel.style.cssText="width:100%;margin:4px 0";IL.map((x,i)=>[x.n,i]).sort((a,c)=>a[0].localeCompare(c[0],"tr")).forEach(a=>{const op=document.createElement("option");op.value=a[1];op.textContent=a[0];op.dataset.nt="1";if(a[1]==il)op.selected=true;sel.appendChild(op)});sel.onchange=()=>{il=+sel.value};
+const st=el("div","cd",null,b);st.style.margin="8px 0";const info=el("div",null,null,st);info.dataset.nt="1";
+const rw=el("div","row",null,st);rw.style.cssText="margin-top:8px;align-items:center";const ml=el("span",null,T("Senin hissen|Your shares|Deine Anteile|Tus acciones|Твои доли|Твої частки"),rw);ml.dataset.nt="1";const cc=el("div",null,null,rw);cc.style.cssText="display:flex;gap:10px;align-items:center";const mi=el("button","sm","−",cc),nv=el("b","num","",cc),pl=el("button","sm","+",cc);
+const go2=el("button","go",null,b);go2.style.cssText="width:100%;margin-top:8px";go2.dataset.nt="1";
+const rg=t=>[Math.ceil(TP[t].s*.3),Math.floor(TP[t].s*.5)];
+function paint(){const t=TP[tp],r=rg(tp),pr=t.b/t.s;n=Math.max(r[0],Math.min(r[1],n||r[0]));nv.textContent=n+" / "+t.s;info.textContent=T("Bütçe|Budget|Budget|Presupuesto|Бюджет|Бюджет")+" "+F(t.b)+" · "+t.s+" "+T("hisse|shares|Anteile|acciones|долей|часток")+" · 1 "+T("hisse|share|Anteil|acción|доля|частка")+" "+F(pr)+" · "+T("inşaat|build|Bau|obra|стройка|будівництво")+" "+t.h+T("s|h|Std|h|ч|г");go2.textContent=T("Aç ve öde|Open and pay|Eröffnen und zahlen|Abrir y pagar|Открыть и оплатить|Відкрити та сплатити")+" · "+F(pr*n);
+[...tb.children].forEach((c,i)=>{c.style.borderColor=i==tp?"var(--gr)":"";c.style.background=i==tp?"rgba(47,224,160,.12)":""})}
+TP.forEach((t,i)=>{const c=el("button",null,null,tb);c.style.cssText="text-align:left;padding:10px;border-radius:12px;display:flex;flex-direction:column;gap:3px";const a=el("b",null,t.e+" "+T(t.n),c);a.dataset.nt="1";const m=el("span","mu",F(t.b),c);m.dataset.nt="1";c.onclick=()=>{tp=i;n=0;paint()}});
+mi.onclick=()=>{n=Math.max(rg(tp)[0],n-1);paint()};pl.onclick=()=>{n=Math.min(rg(tp)[1],n+1);paint()};
+let busy=false;go2.onclick=async()=>{if(busy)return;const t=TP[tp],cost=t.b/t.s*n;if(S.cash<cost){toast(em("yetersiz"));return}busy=true;go2.style.opacity=".5";
+try{await spend(async()=>{await rpc("kz_co_create",{p_tpl:tp,p_il:il,p_n:n})});charge(cost);o.remove();toast("✔ "+T("Ortak proje açıldı|Joint project opened|Gemeinschaftsprojekt eröffnet|Proyecto conjunto abierto|Проект открыт|Проєкт відкрито"));await load();done&&done()}catch(e){toast(em(e));busy=false;go2.style.opacity="1"}};
+paint();const bt=el("div","kzbt",null,b);const cl=el("button","sm",T("Kapat|Close|Schließen|Cerrar|Закрыть|Закрити"),bt);cl.dataset.nt="1";cl.onclick=()=>o.remove()}
+/* ---- liste ---- */
+function card(p,box,again){const t=TP[p.tpl]||TP[0],c=el("div","cd",null,box);c.style.cssText="margin:8px 0;padding:12px";
+const r=el("div","row",null,c),l=el("div",null,null,r);const a=el("b",null,t.e+" "+T(t.n),l);a.dataset.nt="1";a.style.fontSize="15.5px";const s2=el("div","mu",null,l);s2.dataset.nt="1";s2.textContent=ilN(p.il)+" · "+T("lider|leader|Leiter|líder|лидер|лідер")+" "+p.leader;
+const rt=el("div",null,null,r);rt.style.textAlign="right";const pr=el("b","num",F(p.price),rt);pr.dataset.nt="1";const pu=el("div","mu",T("/ hisse|/ share|/ Anteil|/ acción|/ доля|/ частка"),rt);pu.dataset.nt="1";pu.style.fontSize="11px";
+const bar=el("div",null,null,c);bar.style.cssText="display:flex;gap:3px;margin:10px 0 6px";
+for(let i=0;i<p.shares;i++){const d=el("i",null,null,bar);d.style.cssText="flex:1;height:10px;border-radius:3px;background:"+(i<p.taken?"#4d8dff":"transparent")+";border:1px solid "+(i<p.taken?"#4d8dff":"var(--bd)")}
+let k=0;p.holders.forEach(h=>{for(let i=0;i<h.k;i++){const d=bar.children[k++];if(!d)continue;if(h.b)d.style.background=d.style.borderColor="#7d8794";else if(p.my_n>0&&h.n==(S.name||"Sen"))d.style.background=d.style.borderColor="#2fe0a0";}});
+const hs=el("div","mu",null,c);hs.dataset.nt="1";hs.style.fontSize="12px";hs.textContent=p.holders.map(h=>(h.b?"🏢 ":"")+h.n+" ×"+h.k).join(" · ")||"—";
+const st=el("div","row",null,c);st.style.marginTop="8px";const q=el("span","mu",null,st);q.dataset.nt="1";
+if(p.status=="open")q.textContent=p.taken+"/"+p.shares+" "+T("hisse|shares|Anteile|acciones|долей|часток")+" · "+T("kalan|left|übrig|quedan|осталось|залишилось")+" "+tm(p.left_open);else if(p.status=="done"){q.textContent="✔ "+T("Tamamlandı|Completed|Abgeschlossen|Completado|Завершён|Завершено")+" · ×"+(+p.mult).toFixed(2);if(p.my_pay){const g=el("b","num","+"+F(p.my_pay-(p.price*p.my_n)),st);g.dataset.nt="1";g.style.color=p.my_pay>=p.price*p.my_n?"var(--gr)":"var(--rd)"}return}
+else q.textContent="🔨 "+T("İnşaat sürüyor|Under construction|Im Bau|En obra|Идёт стройка|Триває будівництво")+" · "+tm(p.left_build||0);
+if(p.my_n>0){const m=el("b",null,T("Hissen|Your shares|Deine Anteile|Tus acciones|Твои доли|Твої частки")+": "+p.my_n,st);m.dataset.nt="1";m.style.color="var(--gr)"}
+if(p.status!="open")return;
+const rem=p.shares-p.taken,lim=Math.floor(p.shares*.5)-p.my_n,mx=Math.max(0,Math.min(rem,lim)),bt=el("div",null,null,c);bt.style.cssText="display:flex;gap:6px;margin-top:8px";
+if(mx>0){let n=1;const g=el("button","go sm",null,bt);g.style.flex="1";g.dataset.nt="1";const mi=el("button","sm","−",bt),pl=el("button","sm","+",bt);const pt=()=>{g.textContent=T("Hisse al|Buy shares|Anteile kaufen|Comprar|Купить доли|Купити частки")+" ×"+n+" · "+F(p.price*n)};pt();mi.onclick=()=>{n=Math.max(1,n-1);pt()};pl.onclick=()=>{n=Math.min(mx,n+1);pt()};
+let busy=false;g.onclick=async()=>{if(busy)return;const cost=p.price*n;if(S.cash<cost){toast(em("yetersiz"));return}busy=true;g.style.opacity=".5";try{const d=await spend(()=>rpc("kz_co_join",{p_id:p.id,p_n:n}));charge(+d.cost||cost);toast("✔ "+T("Hisse alındı|Shares bought|Anteile gekauft|Acciones compradas|Доли куплены|Частки куплено")+(d.status=="building"?" · "+T("proje doldu, inşaat başladı|project full, construction started|Projekt voll, Bau beginnt|proyecto completo, comienza la obra|проект заполнен, стройка началась|проєкт заповнено, будівництво почалось"):""));await again()}catch(e){toast(em(e));busy=false;g.style.opacity="1";if(/acik degil|kalmadi/.test(String(e&&e.message)))again()}}}
+if(p.mine_lead){const x=el("button","sm",T("İptal et|Cancel|Abbrechen|Cancelar|Отменить|Скасувати"),bt);x.dataset.nt="1";x.onclick=async()=>{x.disabled=true;try{await rpc("kz_co_cancel",{p_id:p.id});if(window.CWX)await CWX.sync(true);toast(T("Proje iptal edildi, paran iade edildi|Cancelled, you were refunded|Abgebrochen, Betrag erstattet|Cancelado, reembolsado|Отменено, деньги возвращены|Скасовано, кошти повернуто"));await again()}catch(e){toast(em(e));x.disabled=false}}}
+else if(p.my_n>0){const x=el("button","sm",T("Ayrıl|Leave|Verlassen|Salir|Выйти|Вийти"),bt);x.dataset.nt="1";x.onclick=async()=>{x.disabled=true;try{await rpc("kz_co_leave",{p_id:p.id});if(window.CWX)await CWX.sync(true);toast(T("Ayrıldın, paran iade edildi|You left, refunded|Verlassen, erstattet|Saliste, reembolsado|Вы вышли, деньги возвращены|Ви вийшли, кошти повернуто"));await again()}catch(e){toast(em(e));x.disabled=false}}}}
+function view(v){const h=el("div","cd cp",null,v);const r0=el("div","row",null,h);const lb=el("b",null,"🤝 "+T("Ortak projeler|Joint projects|Gemeinschaftsprojekte|Proyectos conjuntos|Совместные проекты|Спільні проєкти"),r0);lb.dataset.nt="1";
+const ex=el("div","mu",T("Büyük bir projeyi hisselere bölüp ortaklarla yap. Paran sunucuda bloke olur, proje 48 saatte dolmazsa iade edilir. 🏢 işaretliler oyunun müteahhit firmalarıdır.|Split a big project into shares and build it with partners. Your money is held on the server and refunded if the project doesn't fill in 48h. 🏢 marks game-run firms.|Teile ein Großprojekt in Anteile. Dein Geld wird serverseitig gehalten und nach 48h erstattet, falls das Projekt nicht voll wird. 🏢 = Spielfirmen.|Divide un gran proyecto en acciones. Tu dinero queda retenido y se reembolsa si no se llena en 48h. 🏢 = empresas del juego.|Раздели большой проект на доли. Деньги держатся на сервере и вернутся, если проект не наберётся за 48 ч. 🏢 — игровые фирмы.|Поділи великий проєкт на частки. Кошти тримаються на сервері й повернуться, якщо проєкт не набереться за 48 год. 🏢 — ігрові фірми."),h);ex.dataset.nt="1";ex.style.cssText="font-size:12.5px;margin-top:4px";
+const nb=el("button","go",null,h);nb.style.cssText="width:100%;margin-top:10px";nb.dataset.nt="1";nb.textContent="＋ "+T("Ortak proje aç|Start a joint project|Gemeinschaftsprojekt starten|Abrir proyecto conjunto|Открыть совместный проект|Відкрити спільний проєкт");
+const box=el("div",null,null,v);const paint=()=>{box.textContent="";if(!on()){el("div","mu",T("Çevrimiçi olman gerekiyor|You need to be online|Online-Verbindung nötig|Necesitas conexión|Нужен интернет|Потрібен інтернет"),box).dataset.nt="1";return}
+if(O.err){el("div","mu",T("Yüklenemedi, tekrar dene|Could not load, try again|Laden fehlgeschlagen|No se pudo cargar|Не удалось загрузить|Не вдалося завантажити"),box).dataset.nt="1";return}
+if(!O.t){el("div","mu","…",box);return}
+const op=O.list.filter(p=>p.status=="open"),bd=O.list.filter(p=>p.status=="building");
+if(!O.list.length){const e=el("div","mu",T("Henüz ortak proje yok. İlkini sen aç!|No joint projects yet. Start the first one!|Noch keine Projekte. Starte das erste!|Aún no hay proyectos. ¡Abre el primero!|Пока нет проектов. Открой первый!|Ще немає проєктів. Відкрий перший!"),box);e.dataset.nt="1";e.style.margin="12px 2px";return}
+const again=async()=>{await load();paint()};
+if(op.length){const t=el("h2",null,T("Ortak aranıyor|Looking for partners|Partner gesucht|Buscan socios|Ищут партнёров|Шукають партнерів")+" · "+op.length,box);t.dataset.nt="1";op.forEach(p=>card(p,box,again))}
+const dn=O.list.filter(p=>p.status=="done");
+if(bd.length){const t=el("h2",null,T("İnşaatta|Under construction|Im Bau|En obra|В стройке|У будівництві")+" · "+bd.length,box);t.dataset.nt="1";bd.forEach(p=>card(p,box,again))}
+if(dn.length){const t=el("h2",null,T("Tamamlananlar|Completed|Abgeschlossen|Completados|Завершённые|Завершені")+" · "+dn.length,box);t.dataset.nt="1";dn.forEach(p=>card(p,box,again))}};
+nb.onclick=()=>openNew(()=>paint());paint();
+load().then(()=>{if(box.isConnected)paint()});
+const iv=setInterval(()=>{if(!box.isConnected||tab!="p"||av!="o"){clearInterval(iv);return}if(document.hidden)return;load().then(()=>{if(box.isConnected&&!document.querySelector(".kzm"))paint()})},15000)}
+const RN=[["Standart|Standard|Standard|Estándar|Обычный|Звичайний","#8a94a6"],["Nadir|Rare|Selten|Raro|Редкий|Рідкісний","#4d8dff"],["Seçkin|Select|Auserlesen|Selecto|Отборный|Відбірний","#a78bfa"],["Efsanevî|Legendary|Legendär|Legendario|Легендарный|Легендарний","#ffb02e"],["Eşsiz|Unique|Einzigartig|Único|Уникальный|Унікальний","#ff5c8a"]];
+const K={list:[],t:0,err:false};
+async function kload(){if(!on())return;try{K.list=await rpc("kz_tk_list")||[];K.err=false;K.t=Date.now()}catch(e){K.err=true}}
+function tview(v){const h=el("div","cd cp",null,v);const lb=el("b",null,"🏛️ "+T("Tapularım|My deeds|Meine Urkunden|Mis escrituras|Мои акты|Мої акти"),h);lb.dataset.nt="1";
+const ex=el("div","mu",T("Tamamlanan ortak projelerden gelen seri numaralı tapu kartların. Her kart küçük bir günlük gelir üretir, en fazla 3 günlük birikir.|Numbered deed cards from finished joint projects. Each earns small daily income, up to 3 days accrue.|Nummerierte Urkunden aus abgeschlossenen Projekten. Jede bringt kleines Tageseinkommen, max. 3 Tage sammeln sich an.|Escrituras numeradas de proyectos terminados. Cada una da un pequeño ingreso diario, hasta 3 días acumulados.|Нумерованные акты завершённых проектов. Каждый даёт небольшой дневной доход, копится до 3 дней.|Нумеровані акти завершених проєктів. Кожен дає невеликий денний дохід, накопичується до 3 днів."),h);ex.dataset.nt="1";ex.style.cssText="font-size:12.5px;margin-top:4px";
+const sm=el("div","row",null,h);sm.style.cssText="margin-top:10px;align-items:center";const sl=el("div",null,null,sm);sl.dataset.nt="1";const cb=el("button","go sm",null,sm);cb.dataset.nt="1";
+const box=el("div",null,null,v);
+const paint=()=>{box.textContent="";const L=K.list;if(K.err){el("div","mu",T("Yüklenemedi|Could not load|Laden fehlgeschlagen|No se pudo cargar|Не удалось загрузить|Не вдалося завантажити"),box).dataset.nt="1";return}
+if(!K.t){el("div","mu","…",box);return}
+const pd=L.reduce((a,c)=>a+(+c.per_day||0),0),pn=L.reduce((a,c)=>a+(+c.pending||0),0);sl.textContent=L.length+" "+T("kart|cards|Karten|tarjetas|карт|карт")+" · "+F(pd)+" / "+T("gün|day|Tag|día|день|день");cb.textContent=T("Topla|Collect|Einsammeln|Cobrar|Собрать|Зібрати")+" · "+F(pn);cb.disabled=pn<1;
+if(!L.length){const e=el("div","mu",T("Henüz tapu kartın yok. Bir ortak proje tamamlanınca kartın buraya gelir.|No deeds yet. They arrive here when a joint project finishes.|Noch keine Urkunden. Sie erscheinen, wenn ein Projekt endet.|Aún no tienes escrituras. Llegan al terminar un proyecto.|Пока нет актов. Они появятся после завершения проекта.|Поки немає актів. З’являться після завершення проєкту."),box);e.dataset.nt="1";e.style.margin="12px 2px";return}
+L.forEach(c=>{const t=TP[c.tpl]||TP[0],rn=RN[c.rarity]||RN[0],d=el("div","cd",null,box);d.style.cssText="margin:8px 0;padding:12px;border-color:"+rn[1]+"99;background:linear-gradient(135deg,"+rn[1]+"1a,transparent 60%)";
+const r=el("div","row",null,d),l=el("div",null,null,r);const a=el("b",null,t.e+" "+T(t.n),l);a.dataset.nt="1";a.style.fontSize="15.5px";const s2=el("div","mu",c.serial+" · "+ilN(c.il),l);s2.dataset.nt="1";const ch=el("span","chip",T(rn[0]),r);ch.dataset.nt="1";ch.style.cssText="color:"+rn[1]+";border-color:"+rn[1];
+const g=el("div",null,null,d);g.style.cssText="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px";[[T("Hisse|Share|Anteil|Parte|Доля|Частка"),c.n+"/"+c.shares],[T("Yatırım|Stake|Einsatz|Inversión|Вклад|Внесок"),F(c.stake)],[T("Günlük gelir|Daily|Täglich|Diario|В день|На день"),"+"+F(c.per_day)]].forEach(x=>{const w=el("div",null,null,g);const m=el("span","mu",x[0],w);m.dataset.nt="1";m.style.fontSize="11px";const b=el("b","num",x[1],w);b.dataset.nt="1";b.style.cssText="display:block;font-size:13.5px"})});
+};
+cb.onclick=async()=>{cb.disabled=true;try{const d=await rpc("kz_tk_claim");if(window.CWX)await CWX.sync(true);toast("💰 +"+F(+d.amt||0));await kload();paint()}catch(e){toast(em(e));cb.disabled=false}};
+paint();kload().then(()=>{if(box.isConnected)paint()});const iv=setInterval(()=>{if(!box.isConnected||tab!="p"||av!="k"){clearInterval(iv);return}if(document.hidden)return;kload().then(()=>{if(box.isConnected)paint()})},30000)}
+const _va=vArsa;vArsa=function(v){const tb=el("div","tabs2",null,v);[["h",T("Harita|Map|Karte|Mapa|Карта|Мапа")],["o","🤝 "+T("Ortak projeler|Joint projects|Gemeinschaftsprojekte|Proyectos conjuntos|Совместные проекты|Спільні проєкти")],["k","🏛️ "+T("Tapularım|My deeds|Meine Urkunden|Mis escrituras|Мои акты|Мої акти")]].forEach(a=>{const b=el("button",av==a[0]?"sel":"",a[1],tb);b.dataset.nt="1";b.onclick=()=>{av=a[0];render()}});
+if(av=="o"&&on())return view(v);if(av=="k"&&on())return tview(v);if(av!="h")av="h";return _va.apply(this,arguments)};
+window.CORD={list:()=>O.list,load:load,TP:TP}})();
 
 
 addEventListener("pagehide",save);document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});
