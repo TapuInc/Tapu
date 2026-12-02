@@ -6273,25 +6273,25 @@ const T=a=>kzL(a);
 function on(){return typeof OL!="undefined"&&OL.on&&OL.sb}
 async function rpc(n,a){const r=await olNet(OL.sb.rpc(n,a||{}),10000);if(r&&r.error)throw r.error;return r?r.data:null}
 const WN=k=>k=="c"?T("çimento|cement|Zement|cemento|цемент|цемент"):T("demir|iron|Eisen|hierro|железо|залізо");
-function errT(x){const m=String((x&&x.message)||x||"");if(/ilan bulunamadi|satildi/.test(m))return T("İlan artık yok|Listing is gone|Angebot nicht mehr da|La oferta ya no existe|Объявления больше нет|Оголошення вже немає");if(/kendi/.test(m))return T("Kendi ilanını alamazsın|You cannot buy your own listing|Eigenes Angebot nicht kaufbar|No puedes comprar tu propia oferta|Нельзя купить своё объявление|Не можна купити своє оголошення");if(/en fazla/.test(m))return T("En fazla 6 ilan açabilirsin|You can have at most 6 listings|Maximal 6 Angebote|Máximo 6 ofertas|Максимум 6 объявлений|Максимум 6 оголошень");return T("Şu an olmadı, tekrar dene|Not now, try again|Gerade nicht möglich|Ahora no, inténtalo de nuevo|Сейчас не вышло, попробуй ещё раз|Зараз не вийшло, спробуй ще раз")}
+function errT(x){const m=String((x&&x.message)||x||"");if(/ilan bulunamadi|satildi/.test(m))return T("İlan artık yok|Listing is gone|Angebot nicht mehr da|La oferta ya no existe|Объявления больше нет|Оголошення вже немає");if(/stok/.test(m))return T("Stok yetersiz veya eşitleniyor|Not enough stock or syncing|Bestand fehlt oder wird abgeglichen|Stock insuficiente o sincronizando|Не хватает запаса или идёт синхронизация|Не вистачає запасу або йде синхронізація");if(/kendi/.test(m))return T("Kendi ilanını alamazsın|You cannot buy your own listing|Eigenes Angebot nicht kaufbar|No puedes comprar tu propia oferta|Нельзя купить своё объявление|Не можна купити своє оголошення");if(/en fazla/.test(m))return T("En fazla 6 ilan açabilirsin|You can have at most 6 listings|Maximal 6 Angebote|Máximo 6 ofertas|Максимум 6 объявлений|Максимум 6 оголошень");return T("Şu an olmadı, tekrar dene|Not now, try again|Gerade nicht möglich|Ahora no, inténtalo de nuevo|Сейчас не вышло, попробуй ещё раз|Зараз не вийшло, спробуй ще раз")}
 async function sync(force){if(!on()||PZ.busy)return;const now=Date.now();if(!force&&now-PZ.t<9000)return;PZ.busy=1;PZ.t=now;
 try{
 if(!PZ.mig){PZ.mig=1;if(S.tm&&S.tm.length){S.tm.forEach(m=>{S.mat[m.w].q+=m.q});S.tm=[];save()}}
 const a=await rpc("kz_pz_list"),b=await rpc("kz_pz_mine");PZ.off=(a||[]).map(x=>Object.assign(x,{end:Date.now()+x.left*1000}));PZ.mine=(b||[]).map(x=>Object.assign(x,{end:Date.now()+x.left*1000}));
 for(const m of PZ.mine){if((m.st=="sold"||m.st=="back")&&!PZ.pend[m.id]){PZ.pend[m.id]=1;try{const r=await rpc("kz_pz_collect",{p_id:m.id});
 if(r.kind=="sold"){const g=r.price*.98;gain(g);news("◆ Pazar: "+r.q+" parti "+WN(r.w)+" "+F(r.price)+" fiyatla satıldı","x");toast(T("İlanın satıldı|Your listing sold|Dein Angebot wurde verkauft|Tu oferta se vendió|Твоё объявление продано|Твоє оголошення продано")+": "+F(g))}
-else{S.mat[r.w].q+=r.q;toast(T("İlan süresi doldu, mal iade edildi|Listing expired, goods returned|Angebot abgelaufen, Ware zurück|Oferta caducada, mercancía devuelta|Срок истёк, товар возвращён|Термін вийшов, товар повернуто"))}
+else{S.mat[r.w].q+=r.q;window.MWD&&MWD.adj(r.w,r.q);toast(T("İlan süresi doldu, mal iade edildi|Listing expired, goods returned|Angebot abgelaufen, Ware zurück|Oferta caducada, mercancía devuelta|Срок истёк, товар возвращён|Термін вийшов, товар повернуто"))}
 save();PZ.mine=PZ.mine.filter(x=>x.id!=m.id)}catch(e){delete PZ.pend[m.id]}}}
 }catch(e){}
 PZ.busy=0;if(typeof tab!="undefined"&&tab=="t"&&chv=="p")render()}
 const _ts=tcStep;tcStep=function(){const now=Date.now();TRO=TRO.filter(o=>o.exp>now);
 if(on()){sync();if(TRO.length<3&&Math.random()<.05){tcGen();if(tab=="t"&&chv=="p")render()}return}return _ts.apply(this,arguments)};
 async function buy(o,btn){const p=o.pr;if(S.cash<p)return toast("Kasa yetersiz");if(PZ.pend["b"+o.id])return;PZ.pend["b"+o.id]=1;S.cash-=p;if(btn)btn.disabled=true;
-try{const r=await rpc("kz_pz_buy",{p_id:o.id});S.mat[r.w].q+=r.q;bump("buy");PZ.off=PZ.off.filter(x=>x.id!=o.id);save();toast(r.q+" "+T("parti satın alındı|lots bought|Posten gekauft|lotes comprados|партий куплено|партій куплено"))}
+try{window.MWD&&await MWD.sync(true);const r=await rpc("kz_pz_buy",{p_id:o.id});S.mat[r.w].q+=r.q;window.MWD&&MWD.adj(r.w,r.q);bump("buy");PZ.off=PZ.off.filter(x=>x.id!=o.id);save();toast(r.q+" "+T("parti satın alındı|lots bought|Posten gekauft|lotes comprados|партий куплено|партій куплено"))}
 catch(e){S.cash+=p;PZ.off=PZ.off.filter(x=>x.id!=o.id);toast(errT(e))}delete PZ.pend["b"+o.id];render()}
-async function put(){const k=tpw;if(S.mat[k].q<1)return toast("Stokun yok");if(PZ.pend.put)return;PZ.pend.put=1;const pr=nice(tcFair(k,1)*(1+TPM[tpi]));S.mat[k].q--;
-try{await rpc("kz_pz_put",{p_w:k,p_q:1,p_price:pr});toast("İlan yayınlandı");PZ.t=0}catch(e){S.mat[k].q++;toast(errT(e))}save();delete PZ.pend.put;await sync(true);render()}
-async function cancel(m){if(PZ.pend["c"+m.id])return;PZ.pend["c"+m.id]=1;try{const r=await rpc("kz_pz_cancel",{p_id:m.id});S.mat[r.w].q+=r.q;PZ.mine=PZ.mine.filter(x=>x.id!=m.id);save()}catch(e){toast(errT(e));PZ.t=0}delete PZ.pend["c"+m.id];await sync(true);render()}
+async function put(){const k=tpw;if(S.mat[k].q<1)return toast("Stokun yok");if(PZ.pend.put)return;PZ.pend.put=1;const pr=nice(tcFair(k,1)*(1+TPM[tpi]));window.MWD&&await MWD.sync(true);if(S.mat[k].q<1){delete PZ.pend.put;return toast("Stokun yok")}S.mat[k].q--;
+try{await rpc("kz_pz_put",{p_w:k,p_q:1,p_price:pr});window.MWD&&MWD.adj(k,-1);toast("İlan yayınlandı");PZ.t=0}catch(e){S.mat[k].q++;toast(errT(e))}save();delete PZ.pend.put;await sync(true);render()}
+async function cancel(m){if(PZ.pend["c"+m.id])return;PZ.pend["c"+m.id]=1;try{const r=await rpc("kz_pz_cancel",{p_id:m.id});S.mat[r.w].q+=r.q;window.MWD&&MWD.adj(r.w,r.q);PZ.mine=PZ.mine.filter(x=>x.id!=m.id);save()}catch(e){toast(errT(e));PZ.t=0}delete PZ.pend["c"+m.id];await sync(true);render()}
 const _tc=tcAccept;tcAccept=function(id){const o=TRO.find(x=>x.id==id);if(o)return _tc.apply(this,arguments)};
 const _vm=vMarket;vMarket=function(v){if(!on())return _vm.apply(this,arguments);R.cl=null;sync();const c=card("cp");el("b",null,"Oyuncu pazarı",c);
 el("div","mu",T("Gerçek oyuncuların ilanları. Alıcıdan %2 komisyon kesilir, ilan 5 dakika sürer.|Listings by real players. 2% commission is taken, listings last 5 minutes.|Angebote echter Spieler. 2% Provision, Angebote laufen 5 Minuten.|Ofertas de jugadores reales. Comisión del 2%, duran 5 minutos.|Объявления реальных игроков. Комиссия 2%, срок 5 минут.|Оголошення реальних гравців. Комісія 2%, термін 5 хвилин."),c);
@@ -6380,6 +6380,129 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)cwSync(fals
 window.addEventListener("pagehide",()=>{try{cwSync(false)}catch(e){}})}
 {const _gb=gemBoot;gemBoot=function(){_gb.apply(this,arguments);try{cwBoot()}catch(e){}}}
 window.CWD=()=>({last:cwLast,ok:cwOk});
+window.CWX={sync:cwSync,sub:function(c){if(cwLast!=null){cwLast-=c;S.cw=cwLast}}};
+
+/* ---- Malzeme stoğu (çimento/demir) sunucuda: cash_sync ile aynı mantık ---- */
+(function(){
+let last=null,busy=null,T0=0,warn=0;
+const K=["c","s"];
+const msg=()=>kzL("Stok sunucuyla eşitlendi|Stock synced with the server|Bestand mit dem Server abgeglichen|Stock sincronizado con el servidor|Запас синхронизирован с сервером|Запас синхронізовано із сервером");
+async function run(force){if(!OL.on||!OL.sb)return false;const q=K.map(k=>Math.max(0,Math.floor(+S.mat[k].q||0)));const first=last==null,d=first?[0,0]:[q[0]-last.c,q[1]-last.s];
+if(!force&&!first&&!d[0]&&!d[1])return true;T0=Date.now();let ok=false;
+try{const r=await olNet(OL.sb.rpc("mat_sync",{p_dc:d[0],p_ds:d[1],p_cc:first?q[0]:null,p_cs:first?q[1]:null}),12000);const x=r&&!r.error?r.data:null;
+if(x&&typeof x.c==="number"&&typeof x.s==="number"){const nq=K.map(k=>Math.max(0,Math.floor(+S.mat[k].q||0))),mv=[nq[0]-q[0],nq[1]-q[1]],before=nq.slice();S.mat.c.q=Math.max(0,x.c+mv[0]);S.mat.s.q=Math.max(0,x.s+mv[1]);last={c:x.c,s:x.s};S.mw={c:x.c,s:x.s};ok=true;
+if(!x.ok||x.imp&&(before[0]!=S.mat.c.q||before[1]!=S.mat.s.q)){if(Date.now()-warn>30000){warn=Date.now();toast(msg())}try{const a=document.activeElement;if(!document.hidden&&!(a&&/INPUT|TEXTAREA/.test(a.tagName)))render()}catch(e){}}}}
+catch(e){}return ok}
+function sync(force){if(busy)return busy.then(()=>run(force));busy=run(force).finally(()=>{busy=null});return busy}
+function adj(k,dq){if(last)last[k]+=dq;if(S.mw)S.mw[k]=last?last[k]:S.mw[k]}
+const _cb=cwBoot;cwBoot=function(){_cb.apply(this,arguments);try{last=S.mw&&typeof S.mw.c==="number"&&typeof S.mw.s==="number"?{c:S.mw.c,s:S.mw.s}:null;sync(true);
+setInterval(()=>{if(!document.hidden&&Date.now()-T0>25000)sync(false)},3000);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)sync(false)})}catch(e){}};
+window.MWD={sync:sync,adj:adj,last:()=>last};
+})();
+
+/* ===== İlk 10 dakika: karakter oluşturma ekranı + "İlk adımlar" görev kartı ===== */
+(function(){
+const T=a=>kzL(a);
+function ftS(){if(!S.ft)S.ft={cl:{}};if(!S.ft.cl)S.ft.cl={};return S.ft}
+/* ---- karakter oluşturma ---- */
+function ccOpen(done){const g=grS();if(document.getElementById("ccv"))return;
+const o=document.createElement("div");o.id="ccv";o.style.cssText="position:fixed;inset:0;z-index:9000;background:linear-gradient(180deg,#0b1018,#162033);display:flex;flex-direction:column;align-items:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));overflow:auto";document.body.appendChild(o);
+const draw=()=>{o.textContent="";const h=el("div",null,T("Karakterini oluştur|Create your character|Erstelle deinen Charakter|Crea tu personaje|Создай персонажа|Створи персонажа"),o);h.dataset.nt="1";h.style.cssText="font-size:20px;font-weight:800;margin:8px 0 2px";const s=el("div","mu",T("Bunu sonra Gardırop'tan değiştirebilirsin.|You can change this later in the Wardrobe.|Du kannst das später im Kleiderschrank ändern.|Puedes cambiarlo luego en el Armario.|Позже можно изменить в Гардеробе.|Пізніше можна змінити в Гардеробі."),o);s.dataset.nt="1";s.style.marginBottom="6px";
+const pv=el("div",null,null,o);pv.style.cssText="width:170px;height:250px;margin:6px 0;border-radius:18px;background:radial-gradient(circle at 50% 40%,#2a3a58,#0e1420);display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #ffffff22";pv.innerHTML=grChar([],g,236);
+const rowT=(t)=>{const r=el("div","kzs",t,o);r.dataset.nt="1";r.style.cssText="margin:10px 0 4px;align-self:flex-start;width:100%;max-width:340px"};
+const chips=(arr,cur,fn)=>{const w=el("div",null,null,o);w.style.cssText="display:flex;flex-wrap:wrap;gap:8px;width:100%;max-width:340px";arr.forEach((a,i)=>{const b=el("button",cur==i?"on sm":"sm",a.l||"",w);b.dataset.nt="1";if(!a.c&&cur==i){b.style.cssText="border:2px solid #2fe0a0;background:#2fe0a033;color:#fff"}if(a.c){b.textContent="";b.style.cssText="width:36px;height:36px;border-radius:50%;padding:0;background:"+a.c+";border:3px solid "+(cur==i?"#fff":"#ffffff33")}b.onclick=()=>{fn(i);save();draw()}})};
+rowT(T("Cinsiyet|Gender|Geschlecht|Género|Пол|Стать"));chips([{l:T("Erkek|Male|Männlich|Hombre|Мужской|Чоловіча")},{l:T("Kadın|Female|Weiblich|Mujer|Женский|Жіноча")}],g.sx|0,i=>{if((g.sx|0)!=i){g.sx=i;g.hs=0;g.bd=0}});
+rowT(T("Ten|Skin|Haut|Piel|Кожа|Шкіра"));chips(GR_SKIN.map(c=>({c:c})),g.sk|0,i=>{g.sk=i});
+rowT(T("Saç rengi|Hair color|Haarfarbe|Color de pelo|Цвет волос|Колір волосся"));chips(GR_HAIR.map(c=>({c:c})),g.hr|0,i=>{g.hr=i});
+rowT(T("Saç|Hair|Haar|Pelo|Волосы|Волосся"));chips((g.sx?GR_HSF:GR_HS).map(c=>({l:T(c)})),g.hs|0,i=>{g.hs=i});
+if(!g.sx){rowT(T("Sakal|Beard|Bart|Barba|Борода|Борода"));chips(GR_BD.map(c=>({l:T(c)})),g.bd|0,i=>{g.bd=i})}
+const go2=el("button","go",T("Başla|Start|Los geht's|Empezar|Начать|Почати"),o);go2.dataset.nt="1";go2.style.cssText="margin-top:16px;width:100%;max-width:340px;padding:14px";go2.onclick=()=>{g.cc=1;save();try{if(typeof olUp=="function")olUp(true)}catch(e){}o.remove();try{render()}catch(e){}if(done)done()}};
+draw()}
+const _gs=gdStart;gdStart=function(ch){if(ch=="tour"&&!grS().cc&&!(S.pr&&S.pr.length)&&S.day<=3){const a=arguments,t=this;return ccOpen(()=>setTimeout(()=>_gs.apply(t,a),400))}return _gs.apply(this,arguments)};
+/* ---- İlk adımlar ---- */
+const Q=[
+{id:"p1",t:"İlk projeni başlat|Start your first project|Starte dein erstes Projekt|Inicia tu primer proyecto|Начни первый проект|Почни перший проєкт",ok:()=>S.pr.length>0,c:3e5},
+{id:"p2",t:"İlk projeni bitir|Finish your first project|Schließe dein erstes Projekt ab|Termina tu primer proyecto|Заверши первый проект|Заверши перший проєкт",ok:()=>S.pr.some(p=>p.prog>=p.L),c:5e5,g:1},
+{id:"p3",t:"İlk kazancını elde et (sat veya kirala)|Earn your first profit (sell or rent)|Erziele deinen ersten Gewinn|Gana tu primer beneficio|Получи первую прибыль|Отримай перший прибуток",ok:()=>S.pr.some(p=>(p.earn||0)>0||(p.rinc||0)>0),c:1e6,big:1},
+{id:"p4",t:"Müzayedede bir teklif ver|Place a bid at the auction|Gib ein Gebot ab|Haz una puja en la subasta|Сделай ставку на аукционе|Зроби ставку на аукціоні",ok:()=>!!ftS().bid,c:5e5},
+{id:"p5",t:"Gardırobu aç, karakterini giydir|Open the Wardrobe|Öffne den Kleiderschrank|Abre el Armario|Открой Гардероб|Відкрий Гардероб",ok:()=>!!ftS().gr,g:1},
+{id:"p6",t:"Profilini aç, vitrinini gör|Open your profile|Öffne dein Profil|Abre tu perfil|Открой свой профиль|Відкрий свій профіль",ok:()=>!!ftS().pf,c:5e5,g:2}];
+const FIN={g:5,c:2e6};
+function done(){return Q.every(q=>ftS().cl[q.id])&&ftS().cl.fin}
+function claim(q){const f=ftS();if(f.cl[q.id]||!q.ok())return;f.cl[q.id]=1;if(q.c)gain(q.c);if(q.g)gemGain(q.g,"task");save();if(q.big)celebrate(T("İlk kazancın!|Your first profit!|Dein erster Gewinn!|¡Tu primer beneficio!|Первая прибыль!|Перший прибуток!"),"+"+F(q.c),[80,40,80,40,120]);else toast("+"+F(q.c||0)+(q.g?" · +"+q.g+" 💎":""));
+if(Q.every(x=>f.cl[x.id])&&!f.cl.fin){f.cl.fin=1;gain(FIN.c);gemGain(FIN.g,"task");save();celebrate(T("İlk adımlar tamam!|First steps complete!|Erste Schritte geschafft!|¡Primeros pasos completos!|Первые шаги пройдены!|Перші кроки пройдено!"),"+"+F(FIN.c)+" · +"+FIN.g+" 💎",[100,50,100,50,160])}render()}
+function card(v){if(done())return;const f=ftS(),n=Q.filter(q=>f.cl[q.id]).length;const c=document.createElement("div");c.className="cd cp";c.style.cssText="border:1.5px solid #ffc40066;background:linear-gradient(180deg,#2b200622,transparent)";
+const h=el("div","row",null,c);const t=el("b",null,"✦ "+T("İlk adımlar|First steps|Erste Schritte|Primeros pasos|Первые шаги|Перші кроки"),h);t.dataset.nt="1";const cn=el("span","mu",n+"/"+Q.length,h);cn.dataset.nt="1";
+const bar=el("div","bar",null,c);bar.style.cssText="margin:6px 0 8px;height:4px";el("i",null,null,bar).style.width=(n/Q.length*100)+"%";
+Q.forEach(q=>{const cl=f.cl[q.id],ok=q.ok(),r=el("div","row",null,c);r.style.cssText="padding:5px 0;align-items:center;gap:8px";const l=el("span",null,(cl?"✅ ":ok?"🎁 ":"⬜ ")+T(q.t),r);l.dataset.nt="1";l.style.cssText="flex:1;min-width:0;font-size:12.5px;"+(cl?"opacity:.5;text-decoration:line-through":"");
+if(!cl&&ok){const b=el("button","go sm","+"+F(q.c||0)+(q.g?" +"+q.g+"💎":""),r);b.dataset.nt="1";b.style.flex="none";b.onclick=()=>claim(q)}else if(!cl){const m=el("span","mu","+"+F(q.c||0)+(q.g?" +"+q.g+"💎":""),r);m.dataset.nt="1";m.style.cssText="flex:none;font-size:11px"}});
+const fm=el("div","mu",T("Hepsini bitirince bonus: |Bonus for finishing all: |Bonus für alle: |Bono por completar todo: |Бонус за все: |Бонус за все: ")+"+"+F(FIN.c)+" +"+FIN.g+"💎",c);fm.dataset.nt="1";fm.style.cssText="font-size:11.5px;margin-top:6px";return c}
+const _vh=vHome;vHome=function(v){_vh.apply(this,arguments);try{if(!S.pr||S.day>800)return;const c=card();if(!c)return;const a=v.querySelector(".cp.row.ha");if(a&&a.nextSibling)v.insertBefore(c,a.nextSibling);else v.appendChild(c)}catch(e){}};
+const _bm=bidMe;bidMe=function(){const r=_bm.apply(this,arguments);try{if(S.au&&S.au.lot&&S.au.lot.leader==-2)ftS().bid=1}catch(e){}return r};
+const _vg=vGr;vGr=function(){try{ftS().gr=1}catch(e){}return _vg.apply(this,arguments)};
+const _op=openProf;openProf=function(n,me){try{if(me)ftS().pf=1}catch(e){}return _op.apply(this,arguments)};
+window.FTD={Q:Q,claim:claim,ccOpen:ccOpen};
+})();
+
+/* ---- Sosyal: profil beğenme + hediye + popülerlik (sunucuda sayılır) ---- */
+(function(){
+const T=a=>kzL(a);
+const G=[{e:"🌸",pop:3,base:25000,pct:.0005,n:"Çiçek|Flower|Blume|Flor|Цветок|Квітка"},{e:"🍰",pop:12,base:1e5,pct:.002,n:"Pasta|Cake|Kuchen|Tarta|Торт|Торт"},{e:"🏆",pop:50,base:5e5,pct:.008,n:"Altın Kupa|Gold Trophy|Goldpokal|Copa de oro|Золотой кубок|Золотий кубок"},{e:"💎",pop:200,base:2e6,pct:.03,n:"Elmas Taç|Diamond Crown|Diamantkrone|Corona de diamantes|Алмазная корона|Діамантова корона"}];
+function cost(g){const w=Math.max(0,+(typeof worth=="function"?worth():0)||0);return Math.round(Math.max(g.base,w*g.pct)/1e4)*1e4}
+async function rpc(n,a){const r=await olNet(OL.sb.rpc(n,a||{}),10000);if(r&&r.error)throw r.error;return r?r.data:null}
+function em(x){const m=String((x&&x.message)||x||"");
+if(/zaten/.test(m))return T("Bugün bu oyuncuyu zaten beğendin|You already liked this player today|Heute schon geliked|Ya le diste me gusta hoy|Ты уже лайкал сегодня|Ти вже лайкав сьогодні");
+if(/yetersiz/.test(m))return T("Yeterli nakit yok|Not enough cash|Nicht genug Geld|Efectivo insuficiente|Не хватает денег|Не вистачає грошей");
+if(/siniri/.test(m))return T("Bugünlük sınıra ulaştın|Daily limit reached|Tageslimit erreicht|Límite diario alcanzado|Дневной лимит|Денний ліміт");
+if(/esitlenmedi/.test(m))return T("Bakiye eşitleniyor, birazdan tekrar dene|Balance syncing, try again soon|Guthaben wird abgeglichen, gleich nochmal|Saldo sincronizando, intenta pronto|Баланс синхронизируется, попробуй позже|Баланс синхронізується, спробуй згодом");
+return T("İşlem yapılamadı|Could not complete|Nicht möglich|No se pudo|Не удалось|Не вдалося")}
+function pf(t,p){const e=document.createElement("span");e.dataset.nt="1";e.textContent=t;if(p)p.appendChild(e);return e}
+function gifts(nm,upd){kzCss();const[o,b]=kzModal();const h=el("div","kzn",T("Hediye gönder|Send a gift|Geschenk senden|Enviar regalo|Отправить подарок|Надіслати подарунок"),b);h.dataset.nt="1";
+const sub=el("div","mu",nm,b);sub.dataset.nt="1";let busy=false;
+G.forEach((g,i)=>{const c=el("div","cd row",null,b);c.style.cssText="cursor:pointer;margin:6px 0;align-items:center";const l=el("span",null,null,c);l.dataset.nt="1";l.textContent=g.e+"  "+T(g.n)+"  ·  +"+g.pop+" ❤";const r=el("b","num",F(cost(g)),c);r.dataset.nt="1";
+c.onclick=async()=>{if(busy)return;const k=cost(g);if(S.cash<k){toast(em("yetersiz"));return}busy=true;c.style.opacity=".5";
+try{if(!(window.CWX&&await CWX.sync(true)))throw{message:"esitlenmedi"};if(S.cash<k)throw{message:"yetersiz"};const d=await rpc("pf_gift",{p_name:nm,p_gift:i});const real=+d.cost||k;S.cash=Math.max(0,S.cash-real);CWX.sub(real);save();o.remove();toast(g.e+" "+T("Hediye gönderildi|Gift sent|Geschenk gesendet|Regalo enviado|Подарок отправлен|Подарунок надіслано")+" (+"+d.gain+" ❤)");if(upd)upd({pop:d.pop});if(tab)try{render()}catch(e){}}
+catch(e){toast(em(e));busy=false;c.style.opacity="1"}}});
+const bt=el("div","kzbt",null,b);const cl=el("button","sm",T("Kapat|Close|Schließen|Cerrar|Закрыть|Закрити"),bt);cl.dataset.nt="1";cl.onclick=()=>o.remove()}
+async function top(){kzCss();const[o,b]=kzModal();const h=el("div","kzn","🏅 "+T("En popüler oyuncular|Most popular players|Beliebteste Spieler|Jugadores más populares|Самые популярные|Найпопулярніші"),b);h.dataset.nt="1";const bx=el("div",null,null,b);el("div","mu","…",bx);
+try{const a=await rpc("pf_top");bx.textContent="";(a||[]).forEach((x,i)=>{const c=el("div","cd row",null,bx);const l=el("span",null,(i+1)+". "+x.n,c);l.dataset.nt="1";const r=el("b","num","❤ "+x.pop,c);r.dataset.nt="1"});if(!(a||[]).length)el("div","mu",T("Henüz kimse yok|Nobody yet|Noch niemand|Nadie aún|Пока никого|Поки нікого"),bx)}catch(e){bx.textContent=em(e)}
+const bt=el("div","kzbt",null,b);const cl=el("button","sm",T("Kapat|Close|Schließen|Cerrar|Закрыть|Закрити"),bt);cl.dataset.nt="1";cl.onclick=()=>o.remove()}
+function block(sh,nm,me){if(sh.querySelector(".pfSoc"))return;const anc=sh.firstElementChild;if(!anc)return;const d=document.createElement("div");d.className="cd pfSoc";d.style.cssText="margin:8px 0;display:flex;flex-direction:column;gap:8px";anc.after(d);
+const r1=el("div","row",null,d);const lb=el("span",null,T("Popülerlik|Popularity|Beliebtheit|Popularidad|Популярность|Популярність"),r1);lb.dataset.nt="1";const pv=el("b","num","❤ …",r1);pv.dataset.nt="1";
+const st={pop:0,liked:false};const upd=x=>{if(x.pop!=null)st.pop=x.pop;pv.textContent="❤ "+st.pop;if(x.liked!=null)st.liked=x.liked;if(lk){lk.disabled=st.liked;lk.textContent=st.liked?"❤ "+T("Beğendin|Liked|Geliked|Te gusta|Нравится|Подобається"):"🤍 "+T("Beğen|Like|Liken|Me gusta|Нравится|Подобається")}};
+let lk=null;
+if(!me){const r2=el("div","row",null,d);r2.style.gap="8px";lk=el("button","sm",null,r2);lk.dataset.nt="1";lk.style.flex="1";const gb=el("button","sm","🎁 "+T("Hediye gönder|Send a gift|Geschenk senden|Enviar regalo|Отправить подарок|Надіслати подарунок"),r2);gb.dataset.nt="1";gb.style.flex="1";
+lk.onclick=async()=>{lk.disabled=true;try{const x=await rpc("pf_like",{p_name:nm});upd({pop:x.pop,liked:true})}catch(e){const m=String(e&&e.message||"");if(/zaten/.test(m))upd({liked:true});else{lk.disabled=false;toast(em(e))}}};gb.onclick=()=>gifts(nm,upd)}
+else{const tb=el("button","sm","🏅 "+T("En popülerler|Most popular|Beliebteste|Más populares|Топ популярных|Найпопулярніші"),d);tb.dataset.nt="1";tb.onclick=top}
+upd({});
+rpc("pf_info",{p_name:nm}).then(x=>upd({pop:x.pop,liked:!!x.liked})).catch(()=>{});
+if(me)rpc("pf_inbox").then(a=>{if(!a||!a.length)return;const bx=el("div","mu",null,d);bx.dataset.nt="1";bx.textContent=T("Son hediyeler|Recent gifts|Letzte Geschenke|Regalos recientes|Последние подарки|Останні подарунки")+": "+a.slice(0,5).map(x=>(G[x.g]?G[x.g].e:"🎁")+" "+x.n).join(" · ")}).catch(()=>{})}
+const _op=openProf;openProf=function(n,me){_op.apply(this,arguments);try{if(typeof OL=="undefined"||!OL.on||!OL.sb)return;const nm=me?(S.name||"Sen"):n;let k=0;const iv=setInterval(()=>{if(++k>40){clearInterval(iv);return}const sh=document.querySelector(".pfs");if(!sh||!sh.firstElementChild)return;clearInterval(iv);block(sh,nm,me)},150)}catch(e){}};
+window.SOCD={G:G,cost:cost}})();
+
+/* ---- Müzayede takvimi: haftada 2 saatlik etkinlik (UTC'ye göre herkes için aynı saat). Etkinlikte tema lotları, kısa ara, itibar bonusu ---- */
+(function(){
+const T=a=>kzL(a),H=36e5,D=864e5;
+const EV=[{d:5,h:18,len:60,n:"Cuma Gecesi|Friday Night|Freitagnacht|Noche de viernes|Пятничный вечер|П’ятничний вечір"},{d:0,h:12,len:60,n:"Pazar Koleksiyonu|Sunday Collection|Sonntagssammlung|Colección dominical|Воскресная коллекция|Недільна колекція"}];
+const TH=[{cats:["car"],n:"Araçlar|Cars|Autos|Coches|Автомобили|Автомобілі"},{cats:["plane","yacht"],n:"Uçak ve yat|Planes & yachts|Flugzeuge & Yachten|Aviones y yates|Самолёты и яхты|Літаки та яхти"},{cats:["watch"],gear:1,n:"Saat ve seçkin lotlar|Watches & prime lots|Uhren & Top-Lose|Relojes y lotes élite|Часы и особые лоты|Годинники та особливі лоти"}];
+function list(now){const out=[],b=Math.floor(now/D)*D-D;for(let i=0;i<10;i++){const dd=b+i*D,wd=new Date(dd).getUTCDay();EV.forEach((e,ei)=>{if(e.d!=wd)return;const s=dd+e.h*H;out.push({s:s,e:s+e.len*60000,n:e.n,th:TH[(Math.floor((s/D+3)/7)+ei)%3]})})}return out.sort((a,b)=>a.s-b.s)}
+function cur(now){now=now||Date.now();return list(now).find(x=>now>=x.s&&now<x.e)||null}
+function nxt(now){now=now||Date.now();return list(now).find(x=>x.s>now)||null}
+function match(L,th){if(!L)return false;if(L.seller!="b")return true;if(L.sx)return !!th.gear;const it=itemById(L.id);return !!it&&th.cats.indexOf(it.cat)>=0}
+const _nl=newLot;newLot=function(){_nl.apply(this,arguments);try{const ev=cur();if(!ev)return;const A=S.au;let n=0;while(n++<40&&A.lot&&!match(A.lot,ev.th)){const sx=A.lot.sx;if(sx&&window.AXD)window.AXD.used[sx.id]=0;A.lot=null;_nl.apply(this,arguments)}}catch(e){}};
+const _ae=aucEnd;aucEnd=function(){const A=S.au,L=A.lot,ev=cur(),won=!!(ev&&L&&!L.sx&&L.seller=="b"&&L.leader==-2);_ae.apply(this,arguments);try{if(!ev)return;if(S.au.next)S.au.next=Math.min(S.au.next,Date.now()+7000);if(won){const e=S.au.evr=S.au.evr||{},k=ev.s;if((e[k]||0)<3){e[k]=(e[k]||0)+1;S.rep++;save()}}}catch(x){}};
+function two(n){return(n<10?"0":"")+n}
+function left(ms){ms=Math.max(0,ms);const s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d>0?d+T("g|d|T|d|д|д")+" "+h+T("s|h|Std|h|ч|г"):h>0?h+T("s|h|Std|h|ч|г")+" "+m+T("dk|m|Min|min|мин|хв"):two(m)+":"+two(s%60)}
+function banner(v){const b=document.createElement("div");b.className="evb";b.dataset.nt="1";b.style.cssText="margin:0 0 8px;padding:10px 12px;background:var(--cd);border:1px solid var(--bd);border-radius:14px";const tb=v.querySelector(".tabs2");if(tb)tb.after(b);else v.prepend(b);
+const paint=()=>{if(!b.isConnected)return false;const n=Date.now(),ev=cur(n);if(ev){const e=(S.au.evr||{})[ev.s]||0;b.style.borderColor="#ffb02e";b.innerHTML="";const a=document.createElement("b");a.textContent="🔥 "+T(ev.n)+" · "+T(ev.th.n);b.appendChild(a);const c=document.createElement("div");c.className="mu";c.textContent=T("Bitmesine|Ends in|Endet in|Termina en|До конца|До кінця")+" "+left(ev.e-n)+" · "+T("hızlı lotlar, kazanınca +1 itibar|fast lots, +1 rep per win|schnelle Lose, +1 Ruf pro Sieg|lotes rápidos, +1 rep por victoria|быстрые лоты, +1 репутации за победу|швидкі лоти, +1 репутація за перемогу")+" ("+e+"/3)";b.appendChild(c)}else{const x=nxt(n);b.style.borderColor="";b.innerHTML="";if(x){const a=document.createElement("span");a.className="mu";a.textContent="📅 "+T("Sonraki etkinlik|Next event|Nächstes Event|Próximo evento|Следующее событие|Наступна подія")+": "+T(x.n)+" · "+left(x.s-n);b.appendChild(a)}}return true};
+paint();const iv=setInterval(()=>{if(!paint())clearInterval(iv)},1000)}
+function dt(ms){const d=new Date(ms);return d.toLocaleDateString(undefined,{weekday:"long"})+" "+two(d.getHours())+":"+two(d.getMinutes())}
+function cal(v){el("h2",null,"📅 "+T("Müzayede takvimi|Auction calendar|Auktionskalender|Calendario de subastas|Календарь аукционов|Календар аукціонів"),v).dataset.nt="1";const m=el("div","mu",T("Haftada iki kez özel etkinlik. Herkes için aynı anda başlar, saatler senin yerel saatine göre gösterilir. Etkinlikte haftanın teması olan lotlar çıkar, aralar kısalır, kazandıkça itibar kazanırsın.|Two special events a week, same moment for everyone, times shown in your local time. Themed lots, shorter gaps and reputation for wins.|Zwei Events pro Woche, für alle gleichzeitig, Zeiten in deiner Ortszeit. Themenlose, kurze Pausen, Ruf für Siege.|Dos eventos por semana, al mismo tiempo para todos, hora local. Lotes temáticos, pausas cortas y reputación por ganar.|Два события в неделю, для всех одновременно, время местное. Тематические лоты, короткие паузы, репутация за победы.|Дві події на тиждень, для всіх одночасно, час місцевий. Тематичні лоти, короткі паузи, репутація за перемоги."),v);m.dataset.nt="1";m.style.marginBottom="8px";
+const n=Date.now();list(n).filter(x=>x.e>n).slice(0,4).forEach(x=>{const c=el("div","cd",null,v),on=n>=x.s;c.style.cssText="margin:6px 0;padding:10px 12px"+(on?";border-color:#ffb02e":"");const r=el("div","row",null,c);const l=el("b",null,(on?"🔥 ":"📅 ")+T(x.n),r);l.dataset.nt="1";const q=el("span","mu",on?T("Şimdi|Now|Jetzt|Ahora|Сейчас|Зараз"):left(x.s-n),r);q.dataset.nt="1";const s=el("div","mu",dt(x.s)+" · "+T(x.th.n),c);s.dataset.nt="1"})}
+const _va=vAuc;vAuc=function(v){if(auv!="t"){_va.apply(this,arguments);try{const tb=v.querySelector(".tabs2");if(tb){const b=el("button",null,"📅",tb);b.dataset.nt="1";b.onclick=()=>{auv="t";render()}}if(auv=="l")banner(v)}catch(e){}return}
+R.pr=null;R.aw=null;const tb=el("div","tabs2",null,v);[["l","Canlı"],["c","Koleksiyonum ("+S.au.own.length+")"],["k","Katalog"]].forEach(a=>{const b=el("button",null,a[1],tb);b.onclick=()=>{auv=a[0];render()}});const t=el("button","sel","📅",tb);t.dataset.nt="1";cal(v)};
+window.AEV={cur:cur,nxt:nxt,list:list,match:match}})();
 
 
 addEventListener("pagehide",save);document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});
