@@ -3342,7 +3342,7 @@ function numAn(e,v,f){const o=e._v==null?v:e._v;e._v=v;const tk=(e._a=(e._a||0)+
 /* en iyi hamle */
 function bestMove(){try{const B=ibS();let o=B.v.find(x=>x.st==2);if(o)return{t:"🏆 VIP ödülün hazır",d:"Teslim edilen siparişin ödülü seni bekliyor.",b:"Topla",fn:()=>ibVipClaim(o)};
 const ri=S.pr.findIndex(p=>p.rw&&!p.dm&&p.done);if(ri>=0)return{t:"🏚️ Riskli bina",d:pname(S.pr[ri])+" yıkım listesinde. Güçlendirmek ister misin?",b:"Bak",fn:()=>{pdi=ri;go("pd")}};
-o=B.v.find(x=>x.st==0);if(o)return{t:"⭐ Yeni VIP sipariş",d:YCE[o.cl][0]+" "+P[o.i][0]+" istiyor. Ödül "+F(o.rw.c)+".",b:"İncele",fn:()=>{tkv="t";go("o")}};
+o=B.v.find(x=>x.st==0);if(o)return{t:"⭐ Yeni VIP sipariş",d:kzL("{n}: {p} istiyor. Ödül {r}.|{n} wants: {p}. Reward {r}.|{n} möchte: {p}. Belohnung {r}.|{n} quiere: {p}. Premio {r}.|{n} хочет: {p}. Награда {r}.|{n} хоче: {p}. Нагорода {r}.").replace("{n}",YCE[o.cl][0]).replace("{p}",LNG=="tr"?P[o.i][0]:trT(P[o.i][0])).replace("{r}",F(o.rw.c)),b:"İncele",fn:()=>{tkv="t";go("o")}};
 const ofn=(ofS().l||[]).length;if(ofn>0)return{t:"💼 "+ofn+" teklif bekliyor",d:"İşletmelerine gelen tekliflerin süresi sınırlı.",b:"Aç",fn:()=>go("tf")};
 const dn=(S.dn||[]).find(e=>S.day>=e.day&&S.day<e.exp);if(dn)return{t:"🚧 Dönüşüm arsaları satışta",d:IL[dn.il].n+" · "+dsts(dn.il)[dn.d]+" bölgesinde indirimli büyük arsalar var.",b:"Git",fn:()=>{mapSel=dn.il;mapDi=dn.il;mapD=dn.d;go("p")}};
 if(S.bk&&S.bk.length&&actN()<slotMax()){const b=S.bk[0];return{t:"🏞️ Arsa bankanda arsa var",d:IL[b.il].n+" · "+dsts(b.il)[b.d]+" arsasını projeye çevirebilirsin.",b:"Arsalar",fn:()=>go("p")}}
@@ -8403,6 +8403,8 @@ function dayK(d){d=+d||0;if(d<1000)return String(d);let s=d<100000?(Math.floor(d
  ["Ayarlar|Settings|Einstellungen|Ajustes|Настройки|Налаштування","Dil, ses, hesap|Language, sound, account|Sprache, Ton, Konto|Idioma, sonido, cuenta|Язык, звук, аккаунт|Мова, звук, акаунт"]];
  const add=v=>{v.querySelectorAll(".mt").forEach(t=>{const b=t.querySelector("b");if(!b||t.querySelector(".mtd")||t.children.length>2)return;const x=(b.dataset.k0||b.textContent).trim();const r=N.find(a=>a[0].split("|").indexOf(x)>=0);if(!r)return;const s=document.createElement("div");s.className="mu mtd";s.dataset.nt="1";s.style.cssText="font-size:10.5px;margin-top:1px;line-height:1.2";s.textContent=kzL(r[1]);b.after(s)})};
  const _m=vMore;vMore=function(v){_m.apply(this,arguments);try{add(v);setTimeout(()=>{try{if(tab=="m")add(v)}catch(e){}},60)}catch(e){}}})();
+/* Denge (geniş bot testi): sadece kiraya veren oyuncu 2. unvana ~712. günde ulaşıyordu (satan: ~92). Kira %20 artırıldı → ~300. gün; karma oyun hafif güçlendi. */
+(function(){const _r=rentK;rentK=function(p){return _r.apply(this,arguments)*1.2}})();
 
 /* Uygulama (Android) içinde gerçek AdMob reklamları. Sitede eski test reklamı kalır. */
 const SITE_URL="https://tapuinc.github.io/Tapu/";
@@ -8435,7 +8437,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261208110107";
+const WEBVER="20261208123944";
 if(APP){(async()=>{const U=Capacitor.Plugins.CapacitorUpdater;if(!U)return;const t0=Date.now();try{await U.notifyAppReady()}catch(e){}
  try{const r=await fetch(SITE_URL+"app/surum.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json();const v=String(j&&j.v||"");
   if(!/^\d{14}$/.test(v)||!j.url||v<=WEBVER)return;
@@ -8520,8 +8522,11 @@ function build(){TC=new Map();TD=LNG=="tr"?null:(I18N[LNG]||null);RX=null;if(!TD
  RX=new RegExp(ks.map(esc).join("|"),"g")}
 const isL=c=>c&&/[\p{L}\d]/u.test(c);
 function post(s){return s.replace(/%(\d+(?:[.,]\d+)?)/g,"$1%")}
-function rep(core){
+let PNRX=null;function pnRx(){if(PNRX)return PNRX;try{if(typeof STK=="undefined")return null;const esc=x=>String(x).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");const L=[];STK.forEach(x=>L.push(x.n));if(typeof BKS!="undefined")BKS.forEach(x=>L.push(x.n));if(typeof CN!="undefined")CN.forEach(x=>L.push(x[1]));if(typeof YCE!="undefined")YCE.forEach(x=>L.push(x[0]));L.sort((a,b)=>b.length-a.length);const F=[].concat(typeof WFN!="undefined"?WFN:[],typeof YFN!="undefined"?YFN:[]).filter((x,i,a)=>a.indexOf(x)==i);PNRX=new RegExp("("+L.map(esc).join("|")+")|(?<![\\p{L}])(?:"+F.map(esc).join("|")+")\\s\\p{Lu}[\\p{L}.]+|(?<![\\p{L}])(?:\\p{Lu}\\p{Ll}+\\s){1,2}(?:İnşaat|Ticaret|Yapı|Konut|Holding|Grup|Grubu|Emlak|Koleksiyon|Çatı|Danışmanlık|Aracılık|Varlık Yönetimi|A\\.Ş\\.)(?![\\p{L}])","gu")}catch(e){PNRX=null}return PNRX}
+function rep(core){const PR=pnRx();if(PR){const keep=[];const c2=core.replace(PR,m=>{keep.push(m);return ""+(keep.length-1)+""});if(keep.length)return rep0(c2).replace(/(\d+)/g,(_,k)=>keep[+k])}return rep0(core)}
+function rep0(core){
  let out="",i=0;const n=core.length;
+
  while(i<n){
   RX.lastIndex=i;const m=RX.exec(core);
   if(!m){out+=core.slice(i);break}
