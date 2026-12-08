@@ -8432,6 +8432,29 @@ async function payRecover(){if(!APP||!OL.on)return;try{const r=await olNet(OL.sb
 if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwned&&iapOwned(x))return toast(kzL("Bu paket zaten sende|You already own this|Bereits gekauft|Ya lo tienes|Уже куплено|Вже придбано"));payBuy(x)}})();
  setTimeout(function w(){if(typeof OL!="undefined"&&OL.on){payPrices();payRecover()}else setTimeout(w,2000)},3000)}
 
+/* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
+   Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
+const WEBVER="20261208104112";
+if(APP){(async()=>{const U=Capacitor.Plugins.CapacitorUpdater;if(!U)return;const t0=Date.now();try{await U.notifyAppReady()}catch(e){}
+ try{const r=await fetch(SITE_URL+"app/surum.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json();const v=String(j&&j.v||"");
+  if(!/^\d{14}$/.test(v)||!j.url||v<=WEBVER)return;
+  try{const l=await U.list();if((l.bundles||[]).some(b=>b.version==v&&b.status=="error"))return}catch(e){}
+  const b=await U.download({url:j.url,version:v});
+  if(Date.now()-t0<20000&&!(typeof OL!="undefined"&&OL.on&&S&&S.day>1&&Date.now()-t0>8000)){
+   const o=document.createElement("div");o.dataset.nt="1";o.style.cssText="position:fixed;inset:0;z-index:99999;background:#0b1018;color:#e8f2ff;display:flex;align-items:center;justify-content:center;font:600 16px system-ui";o.textContent="🔄 "+(typeof kzL=="function"?kzL("Güncelleniyor…|Updating…|Wird aktualisiert…|Actualizando…|Обновление…|Оновлення…"):"Güncelleniyor…");document.body.appendChild(o);
+   try{if(typeof save=="function")save()}catch(e){}await U.set({id:b.id})}
+  else{await U.next({id:b.id});try{toast(kzL("Yeni sürüm hazır, oyunu yeniden açınca yüklenecek|New version ready, it loads next time you open the game|Neue Version bereit, lädt beim nächsten Start|Nueva versión lista, se cargará al reabrir|Новая версия готова, загрузится при следующем запуске|Нова версія готова, завантажиться при наступному запуску"))}catch(e){}}
+ }catch(e){}})()}
+
+/* Gerçek ses dosyaları (Kenney CC0 efektler + TAPU'ya özel lo-fi müzik). Yüklenemezse eski sentez sesler çalar. */
+const SB={},SFILE={tap:"tap.mp3",coin:"coin.mp3",build:"build.mp3",win:"win.mp3",warn:"warn.mp3"},SVOL={tap:.45,coin:.6,build:.65,win:.6,warn:.5};let SBL=false,MUSB=null,MUSL=false;
+async function sbGet(f){const r=await fetch("ses/"+f);if(!r.ok)throw 0;const a=await r.arrayBuffer();return await new Promise((ok,no)=>{try{const p=SX.ac.decodeAudioData(a,ok,no);if(p&&p.then)p.then(ok,no)}catch(e){no(e)}})}
+function sbLoad(){if(SBL||!SX.ac)return;SBL=true;for(const k in SFILE)sbGet(SFILE[k]).then(b=>{SB[k]=b}).catch(()=>{})}
+function musLoad(){if(MUSL||!SX.ac)return;MUSL=true;sbGet("muzik.ogg").catch(()=>sbGet("muzik.mp3")).then(b=>{MUSB=b;try{musSync()}catch(e){}}).catch(()=>{})}
+(function(){const _s=sfx;sfx=function(n){try{if(!bulk&&sxOn()){const x=sxAc();if(x){sbLoad();const b=SB[n];if(b){if(x.state=="suspended")x.resume();if(n=="tap"){const now=performance.now();if(now-SX.t<70)return;SX.t=now}const s=x.createBufferSource(),g=x.createGain();s.buffer=b;g.gain.value=SVOL[n]||.5;s.connect(g);g.connect(x.destination);s.start();return}}}}catch(e){}return _s.apply(this,arguments)}})();
+(function(){const _b=musBeat;musBeat=function(){if(MUSB)return;return _b.apply(this,arguments)};
+ const _m=musSync;musSync=function(){_m.apply(this,arguments);try{const x=SX.ac;if(musOn()&&!document.hidden&&SX.mus&&x){musLoad();if(MUSB&&!SX.src){const s=x.createBufferSource(),g=x.createGain();s.buffer=MUSB;s.loop=true;g.gain.setValueAtTime(0,x.currentTime);g.gain.linearRampToValueAtTime(.5,x.currentTime+2.5);s.connect(g);g.connect(SX.mus);s.start();SX.src=s}}else if(SX.src){const s=SX.src;SX.src=null;try{s.stop((x?x.currentTime:0)+2.6)}catch(e){}}}catch(e){}}})();
+
 
 addEventListener("pagehide",save);document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});
 ilInit();tkInit();seedChat();render();loop();render();
