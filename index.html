@@ -8410,8 +8410,10 @@ function dayK(d){d=+d||0;if(d<1000)return String(d);let s=d<100000?(Math.floor(d
 const SITE_URL="https://tapuinc.github.io/Tapu/";
 function siteURL(){return /^(localhost|127\.)/.test(location.hostname)||location.protocol=="capacitor:"?SITE_URL:location.origin+location.pathname}
 const APP=(()=>{try{return typeof Capacitor!="undefined"&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()}catch(e){return false}})();
-/* Gerçek kimlikler AdMob hesabı açılınca buraya yazılacak. Şimdilik Google'ın test reklamları. */
-const ADID={i:"ca-app-pub-3940256099942544/1033173712",r:"ca-app-pub-3940256099942544/5224354917"};
+const ADID_REAL={i:"ca-app-pub-7086433917420913/5274079106",r:"ca-app-pub-7086433917420913/8531952782"},ADID_TEST={i:"ca-app-pub-3940256099942544/1033173712",r:"ca-app-pub-3940256099942544/5224354917"};
+/* admin hesabında hep test reklamı: kendi reklamına tıklamak AdMob'da yasak */
+const ADID={get i(){return adTest()?ADID_TEST.i:ADID_REAL.i},get r(){return adTest()?ADID_TEST.r:ADID_REAL.r}};
+function adTest(){try{return !!(typeof OL!="undefined"&&OL.prof&&OL.prof.is_admin)}catch(e){return true}}
 if(APP){const A=()=>Capacitor.Plugins.AdMob;let ready=null;
  const init=()=>ready||(ready=(async()=>{try{await A().initialize({});try{const c=await A().requestConsentInfo();if(c&&c.isConsentFormAvailable&&c.status=="REQUIRED")await A().showConsentForm()}catch(e){}return true}catch(e){ready=null;return false}})());
  setTimeout(init,1500);
