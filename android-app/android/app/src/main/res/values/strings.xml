@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">TAPU</string>
+    <string name="title_activity_main">TAPU</string>
+    <string name="package_name">com.tapuinc.tapu</string>
+    <string name="custom_url_scheme">com.tapuinc.tapu</string>
+</resources>

@@ -1,0 +1,41 @@
+name: TAPU Android
+on:
+  workflow_dispatch:
+  push:
+    branches: [android]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: npx cap sync android
+      - name: Derle
+        env:
+          KS_B64: ${{ secrets.KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.KEYSTORE_PASS }}
+        run: |
+          cd android && chmod +x gradlew
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > app/tapu-upload.jks
+            ./gradlew --no-daemon bundleRelease assembleRelease \
+              -Pandroid.injected.signing.store.file=$PWD/app/tapu-upload.jks \
+              -Pandroid.injected.signing.store.password="$KS_PASS" \
+              -Pandroid.injected.signing.key.alias=tapu \
+              -Pandroid.injected.signing.key.password="$KS_PASS"
+          else
+            echo "Anahtar yok: sadece deneme APK'si"; ./gradlew --no-daemon assembleDebug
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TAPU-cikti
+          path: |
+            android-app/android/app/build/outputs/bundle/release/*.aab
+            android-app/android/app/build/outputs/apk/*/*.apk

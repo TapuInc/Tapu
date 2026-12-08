@@ -1,0 +1,15 @@
+{
+  "appId": "com.tapuinc.tapu",
+  "appName": "TAPU",
+  "webDir": "www",
+  "server": {
+    "url": "https://tapuinc.github.io/Tapu/",
+    "errorPath": "offline.html",
+    "androidScheme": "https"
+  },
+  "android": { "backgroundColor": "#0b1018", "allowMixedContent": false },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 1200, "backgroundColor": "#0b1018", "showSpinner": false },
+    "StatusBar": { "style": "DARK", "backgroundColor": "#0b1018", "overlaysWebView": false }
+  }
+}
