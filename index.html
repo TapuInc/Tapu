@@ -8453,17 +8453,29 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261208141100";
-if(APP){(async()=>{const U=Capacitor.Plugins.CapacitorUpdater;if(!U)return;const t0=Date.now();try{await U.notifyAppReady()}catch(e){}
- try{const r=await fetch(SITE_URL+"app/surum.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json();const v=String(j&&j.v||"");
-  if(!/^\d{14}$/.test(v)||!j.url||v<=WEBVER)return;
-  try{const l=await U.list();if((l.bundles||[]).some(b=>b.version==v&&b.status=="error"))return}catch(e){}
-  const b=await U.download({url:j.url,version:v});
-  if(Date.now()-t0<20000&&!(typeof OL!="undefined"&&OL.on&&S&&S.day>1&&Date.now()-t0>8000)){
-   const o=document.createElement("div");o.dataset.nt="1";o.style.cssText="position:fixed;inset:0;z-index:99999;background:#0b1018;color:#e8f2ff;display:flex;align-items:center;justify-content:center;font:600 16px system-ui";o.textContent="🔄 "+(typeof kzL=="function"?kzL("Güncelleniyor…|Updating…|Wird aktualisiert…|Actualizando…|Обновление…|Оновлення…"):"Güncelleniyor…");document.body.appendChild(o);
-   try{if(typeof save=="function")save()}catch(e){}await U.set({id:b.id})}
-  else{await U.next({id:b.id});try{toast(kzL("Yeni sürüm hazır, oyunu yeniden açınca yüklenecek|New version ready, it loads next time you open the game|Neue Version bereit, lädt beim nächsten Start|Nueva versión lista, se cargará al reabrir|Новая версия готова, загрузится при следующем запуске|Нова версія готова, завантажиться при наступному запуску"))}catch(e){}}
- }catch(e){}})()}
+const WEBVER="20261208141800";let UPD={st:"",v:""};
+function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
+async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
+ const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
+ const t0=Date.now();
+ try{const r=await fetch(SITE_URL+"app/surum.json?t="+Date.now(),{cache:"no-store"});if(!r.ok){updLog("surum.json "+r.status);return}const j=await r.json();const v=String(j&&j.v||"");UPD.v=v;
+  if(!/^\d{14}$/.test(v)||!j.url){updLog("gecersiz surum");return}
+  if(v<=WEBVER){updLog("guncel "+WEBVER);if(manual)toast(kzL("Oyun güncel ✓|The game is up to date ✓|Spiel ist aktuell ✓|El juego está al día ✓|Игра обновлена ✓|Гра оновлена ✓"));return}
+  try{const l=await U.list();if((l.bundles||[]).some(b=>b.version==v&&b.status=="error")){updLog("onceki deneme hatali "+v);return}}catch(e){}
+  updLog("indiriliyor "+v);if(manual)toast(kzL("Yeni sürüm indiriliyor…|Downloading the new version…|Neue Version wird geladen…|Descargando la nueva versión…|Загрузка новой версии…|Завантаження нової версії…"));
+  const b=await U.download({url:j.url,version:v});updLog("indirildi "+v);
+  if(manual||(Date.now()-t0<20000&&!(typeof OL!="undefined"&&OL.on&&S&&S.day>1&&Date.now()-t0>8000))){
+   const o=document.createElement("div");o.dataset.nt="1";o.style.cssText="position:fixed;inset:0;z-index:2147483600;background:#0b1018;color:#e8f2ff;display:flex;align-items:center;justify-content:center;font:600 16px system-ui";o.textContent="🔄 "+kzL("Güncelleniyor…|Updating…|Wird aktualisiert…|Actualizando…|Обновление…|Оновлення…");document.body.appendChild(o);
+   try{if(typeof save=="function")save()}catch(e){}updLog("geciliyor "+v);await U.set({id:b.id})}
+  else{await U.next({id:b.id});updLog("sonraki acilista "+v);try{toast(kzL("Yeni sürüm hazır, oyunu yeniden açınca yüklenecek|New version ready, it loads next time you open the game|Neue Version bereit, lädt beim nächsten Start|Nueva versión lista, se cargará al reabrir|Новая версия готова, загрузится при следующем запуске|Нова версія готова, завантажиться при наступному запуску"))}catch(e){}}
+ }catch(e){const m=String((e&&e.message)||e).slice(0,160);updLog("hata: "+m);try{errSend("upd: "+m,"")}catch(x){}if(manual)toast("⚠️ "+m)}}
+if(APP){(async()=>{const U=Capacitor.Plugins.CapacitorUpdater;if(U){try{await U.notifyAppReady()}catch(e){}}updCheck(false)})();
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden){const l=+(window.__updT||0);if(Date.now()-l>10*60000){window.__updT=Date.now();updCheck(false)}}})}
+/* Ayarlar: sürüm bilgisi ve elle güncelleme */
+(function(){if(typeof vSet!="function")return;const _v=vSet;vSet=function(v){_v.apply(this,arguments);try{const c=card();const h=el("b",null,kzL("Sürüm|Version|Version|Versión|Версия|Версія"),c);h.dataset.nt="1";
+ let ls="";try{ls=localStorage.getItem("tapu_upd_log")||""}catch(e){}
+ const d=el("div","mu",WEBVER.replace(/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d).*/,"$3.$2.$1 $4:$5")+(APP?" · Android":" · web")+(ls?" · "+ls:""),c);d.dataset.nt="1";d.style.cssText="font-size:11.5px;margin:4px 0 8px;word-break:break-word";
+ const b=el("button",null,kzL("Güncellemeleri denetle|Check for updates|Nach Updates suchen|Buscar actualizaciones|Проверить обновления|Перевірити оновлення"),c);b.dataset.nt="1";b.style.width="100%";b.onclick=()=>updCheck(true)}catch(e){}}})();
 
 /* Gerçek ses dosyaları (Kenney CC0 efektler + TAPU'ya özel lo-fi müzik). Yüklenemezse eski sentez sesler çalar. */
 const SB={},SFILE={tap:"tap.mp3",coin:"coin.mp3",build:"build.mp3",win:"win.mp3",warn:"warn.mp3"},SVOL={tap:.45,coin:.6,build:.65,win:.6,warn:.5};let SBL=false,MUSB=null,MUSL=false;
