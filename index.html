@@ -8457,7 +8457,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261208144211";let UPD={st:"",v:""};
+const WEBVER="20261208151021";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -8467,7 +8467,7 @@ async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman e
   if(v<=WEBVER){updLog("guncel "+WEBVER);if(manual)toast(kzL("Oyun güncel ✓|The game is up to date ✓|Spiel ist aktuell ✓|El juego está al día ✓|Игра обновлена ✓|Гра оновлена ✓"));return}
   try{const l=await U.list();if((l.bundles||[]).some(b=>b.version==v&&b.status=="error")){updLog("onceki deneme hatali "+v);return}}catch(e){}
   updLog("indiriliyor "+v);if(manual)toast(kzL("Yeni sürüm indiriliyor…|Downloading the new version…|Neue Version wird geladen…|Descargando la nueva versión…|Загрузка новой версии…|Завантаження нової версії…"));
-  const b=await U.download({url:j.url,version:v});updLog("indirildi "+v);
+  if(!j.sha){updLog("sha yok");return}const b=await U.download({url:j.url,version:v,checksum:String(j.sha).toLowerCase()});updLog("indirildi "+v);
   if(manual||(Date.now()-t0<20000&&!(typeof OL!="undefined"&&OL.on&&S&&S.day>1&&Date.now()-t0>8000))){
    const o=document.createElement("div");o.dataset.nt="1";o.style.cssText="position:fixed;inset:0;z-index:2147483600;background:#0b1018;color:#e8f2ff;display:flex;align-items:center;justify-content:center;font:600 16px system-ui";o.textContent="🔄 "+kzL("Güncelleniyor…|Updating…|Wird aktualisiert…|Actualizando…|Обновление…|Оновлення…");document.body.appendChild(o);
    try{if(typeof save=="function")save()}catch(e){}updLog("geciliyor "+v);await U.set({id:b.id})}
