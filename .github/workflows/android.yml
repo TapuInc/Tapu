@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { ref: main, path: android-app/site }
       - name: Oyunu uygulamanın içine koy
-        run: cp site/index.html site/privacy.html site/terms.html www/ && rm -rf site
+        run: cp site/index.html site/privacy.html site/terms.html www/ && (cp -r site/ses www/ || true) && rm -rf site
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - uses: actions/setup-java@v5
