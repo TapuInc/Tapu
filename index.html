@@ -8406,11 +8406,11 @@ function dayK(d){d=+d||0;if(d<1000)return String(d);let s=d<100000?(Math.floor(d
 /* Denge (geniş bot testi): sadece kiraya veren oyuncu 2. unvana ~712. günde ulaşıyordu (satan: ~92). Kira %20 artırıldı → ~300. gün; karma oyun hafif güçlendi. */
 (function(){const _r=rentK;rentK=function(p){return _r.apply(this,arguments)*1.2}})();
 /* Yatırım ekranı: ana sekmeler simgeli ve sabit (kaydırmasız), alt filtreler tek satır (açılır menü + Elimdekiler) */
-(function(){const IC={o:"🏦",h:"🧱",b:"📈",g:"🪙",f:"💱",k:"💳"},K=["o","h","b","g","f","k"];
- const st=document.createElement("style");st.textContent=".invtab{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;padding:3px;background:var(--cd);border:1px solid var(--bd);border-radius:14px;overflow:visible!important;margin:2px 0 10px!important}.invtab button{min-height:0!important;padding:6px 0!important;border:0!important;background:none!important;border-radius:10px!important;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9.5px!important;letter-spacing:-.4px;color:var(--mu,#9aa6b4);min-width:0}.invtab button .ii{font-size:19px;line-height:1.1}.invtab button .il{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.invtab button.sel{background:#2fe0a01f!important;color:var(--gr)!important;font-weight:600}.invflt{display:flex;gap:8px;margin:0 0 10px;align-items:stretch}.invflt select{flex:1;min-width:0;min-height:40px;border-radius:12px;padding:0 10px;background:var(--cd);color:inherit;border:1px solid var(--bd);font:inherit;font-size:13.5px}.invflt button{white-space:nowrap;min-height:40px;font-size:13px}.invflt button.on{background:#2fe0a01f;border-color:var(--gr);color:var(--gr)}";document.head.appendChild(st);
+(function(){const SV=d=>'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+"</svg>",IC={o:SV('<path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/>'),h:SV('<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/>'),b:SV('<path d="M4 19h16M4 15l4-4 4 3 7-7"/><path d="M15 7h4v4"/>'),g:SV('<circle cx="12" cy="12" r="9"/><path d="M14.8 9a2 2 0 0 0-1.8-1h-2a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-2a2 2 0 0 1-1.8-1M12 6.5V8M12 16v1.5"/>'),f:SV('<path d="M7 10h13l-4-4M17 14H4l4 4"/>'),k:SV('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h.01M11 15h2"/>')},K=["o","h","b","g","f","k"];
+ const st=document.createElement("style");st.textContent=".invtab{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;padding:3px;background:var(--cd);border:1px solid var(--bd);border-radius:14px;overflow:visible!important;margin:2px 0 10px!important}.invtab button{min-height:0!important;padding:6px 0!important;border:0!important;background:none!important;border-radius:10px!important;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9.5px!important;letter-spacing:-.4px;color:var(--mu,#9aa6b4);min-width:0}.invtab button .ii{display:flex;height:24px;align-items:center}.invtab button .ii svg{display:block}.invtab button .il{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.invtab button.sel{background:#2fe0a01f!important;color:var(--gr)!important;font-weight:600}.invflt{display:flex;gap:8px;margin:0 0 10px;align-items:stretch}.invflt select{flex:1;min-width:0;min-height:40px;border-radius:12px;padding:0 10px;background:var(--cd);color:inherit;border:1px solid var(--bd);font:inherit;font-size:13.5px}.invflt button{white-space:nowrap;min-height:40px;font-size:13px}.invflt button.on{background:#2fe0a01f;border-color:var(--gr);color:var(--gr)}";document.head.appendChild(st);
  const ELD=["Elinde","Holding","In Besitz","En cartera","В портфеле","У портфелі"],HEP=["Hepsi","All","Alle","Todos","Все","Усі"];
  const _i=vInv;vInv=function(v){_i.apply(this,arguments);try{const tbs=[...v.children].filter(e=>e.classList&&e.classList.contains("tabs2"));if(!tbs.length)return;const m=tbs[0];m.classList.add("invtab");
-  [...m.children].forEach((b,ix)=>{const k=K[ix];if(!k)return;let t=b.textContent.trim();if(k=="f")t=kzL("Döviz|FX|Devisen|Divisas|Валюта|Валюта");b.textContent="";b.dataset.nt="1";const a=el("span","ii",IC[k],b),l=el("span","il",t,b)});
+  [...m.children].forEach((b,ix)=>{const k=K[ix];if(!k)return;let t=b.textContent.trim();if(k=="f")t=kzL("Döviz|FX|Devisen|Divisas|Валюта|Валюта");b.textContent="";b.dataset.nt="1";const a=el("span","ii",null,b);a.innerHTML=IC[k];const l=el("span","il",t,b)});
   const f=tbs[1];if(!f)return;const bs=[...f.children];const ih=bs.findIndex(b=>HEP.includes(b.textContent.trim())||b.textContent.trim()=="Hepsi"),ie=bs.findIndex(b=>ELD.includes(b.textContent.trim())||b.textContent.trim()=="Elinde");
   f.style.display="none";const row=document.createElement("div");row.className="invflt";f.after(row);const sel=document.createElement("select");row.appendChild(sel);
   const pre=kzL("Kategori|Category|Kategorie|Categoría|Категория|Категорія")+": ";
@@ -8421,6 +8421,10 @@ function dayK(d){d=+d||0;if(d<1000)return String(d);let s=d<100000?(Math.floor(d
  }catch(e){}}})();
 /* Android: durum çubuğunun (saat, pil) altına kayan içeriği gizleyen opak şerit */
 (function(){const st=document.createElement("style");st.textContent="body::before{content:'';position:fixed;left:0;right:0;top:0;height:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));background:#0b1018;z-index:2147483000;pointer-events:none}";document.head.appendChild(st)})();
+
+/* Sohbet yazı alanı: ekran geçiş animasyonu sırasında ortada kalmasın diye doğrudan sayfaya taşınır */
+(function(){const fixCin=()=>{try{const vv=document.getElementById("v");const inV=vv&&vv.querySelector(".cin");document.querySelectorAll("body > .cin").forEach(e=>{if(e!==inV)e.remove()});if(inV)document.body.appendChild(inV)}catch(e){}};
+ const _r=render;render=function(){const r=_r.apply(this,arguments);fixCin();return r};})();
 
 /* Uygulama (Android) içinde gerçek AdMob reklamları. Sitede eski test reklamı kalır. */
 const SITE_URL="https://tapuinc.github.io/Tapu/";
@@ -8453,7 +8457,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261208141800";let UPD={st:"",v:""};
+const WEBVER="20261208144211";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -8503,7 +8507,7 @@ async function ntfPlan(){const N=NTP();if(!N)return;try{await N.cancel({notifica
  if(S.pr.length)L.push({id:3,at:(S.last||now)+12*36e5+60000,t:"cap"});
  const g=new Date(now);g.setDate(g.getDate()+1);g.setHours(19,0,0,0);L.push({id:4,at:+g,t:"gift"});
  L.push({id:5,at:now+72*36e5,t:"back"});
- try{await N.schedule({notifications:L.map(x=>({id:x.id,title:"TAPU",body:kzL(NTX[x.t]),schedule:{at:new Date(x.at),allowWhileIdle:true},smallIcon:"ic_stat_tapu",iconColor:"#22C995"}))})}catch(e){}}
+ try{await N.schedule({notifications:L.map(x=>({id:x.id,title:"TAPU",body:kzL(NTX[x.t]),schedule:{at:new Date(x.at),allowWhileIdle:true},isExactNotification:false,smallIcon:"ic_stat_tapu",iconColor:"#22C995"}))})}catch(e){}}
 if(APP){document.addEventListener("visibilitychange",()=>{const N=NTP();if(!N)return;if(document.hidden)ntfPlan();else N.cancel({notifications:[1,2,3,4,5].map(id=>({id}))}).catch(()=>{})});
  /* izni ilk projeden sonra iste (bağlamı anlaşılır olsun) */
  (function(){const _m=mkProj;mkProj=function(){const r=_m.apply(this,arguments);try{if(r!==false&&!(S.set&&S.set.ntfAsk)){S.set=S.set||{};S.set.ntfAsk=1;save();setTimeout(()=>{const N=NTP();if(N)N.requestPermissions().catch(()=>{})},1500)}}catch(e){}return r}})()}
