@@ -23,6 +23,10 @@
       "channelUrl": "",
       "appReadyTimeout": 15000,
       "resetWhenUpdate": true
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_tapu",
+      "iconColor": "#22C995"
     }
   },
   "server": {
