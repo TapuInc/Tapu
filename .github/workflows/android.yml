@@ -31,7 +31,7 @@ jobs:
           cd android && chmod +x gradlew
           if [ -n "$KS_B64" ]; then
             echo "$KS_B64" | base64 -d > app/tapu-upload.jks
-            ./gradlew --no-daemon bundleRelease assembleRelease -Pvc=$((GITHUB_RUN_NUMBER+10)) \
+            ./gradlew --no-daemon bundleRelease assembleDebug -Pvc=$((GITHUB_RUN_NUMBER+10)) \
               -Pandroid.injected.signing.store.file=$PWD/app/tapu-upload.jks \
               -Pandroid.injected.signing.store.password="$KS_PASS" \
               -Pandroid.injected.signing.key.alias=tapu \
@@ -49,6 +49,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          F=$(ls android/app/build/outputs/apk/*/*.apk | head -1); cp "$F" TAPU.apk
+          F=$(ls android/app/build/outputs/apk/debug/*.apk | head -1); cp "$F" TAPU.apk
+          A=$(ls android/app/build/outputs/bundle/release/*.aab 2>/dev/null | head -1); [ -n "$A" ] && cp "$A" TAPU.aab
           gh release delete deneme -y --cleanup-tag || true
-          gh release create deneme TAPU.apk --prerelease --target android --title "TAPU deneme sürümü" --notes "Telefona kurup denemek için."
+          gh release create deneme TAPU.apk $( [ -f TAPU.aab ] && echo TAPU.aab ) --prerelease --target android --title "TAPU deneme sürümü" --notes "Telefona kurup denemek için."
