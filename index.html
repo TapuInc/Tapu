@@ -2224,8 +2224,8 @@ async function cosUse(x){const C=S.cos;if(!C.own[x.id]&&!S.dev){if(!await gemPay
 const key=x.k=="tt"?"tt":"col",val=x.k=="tt"?x.n:x.v;C[key]=C[key]===val?"":val;save();render()}
 async function buyRap(){if(!await gemPay(10,"rap"))return;ilInit();const o=IL.map((x,i)=>({i:i,n:x.n,h:S.il[i].h,m:x.m})).filter(x=>x.m>=.7).sort((a,b)=>a.h-b.h);S.rap={day:S.day,f:o.slice(0,3).map(x=>x.i),r:o.slice(-3).reverse().map(x=>x.i)};toast("Rapor hazır");render()}
 const IAP=[{id:"g3",n:"1200 Elmas",p:"₺299,99",pv:299.99,g:1200,gr:"e",d:"En avantajlı elmas paketi"},{id:"g2",n:"550 Elmas",p:"₺149,99",pv:149.99,g:550,gr:"e",d:"En çok tercih edilen"},{id:"g1",n:"100 Elmas",p:"₺34,99",pv:34.99,g:100,gr:"e",d:"Başlangıç elmas paketi"},
-{id:"nad",n:"Reklamsız oyun",p:"₺269,99",pv:269.99,gr:"s",d:"Zorunlu reklamlar kalkar. Ödüllü reklamlar isteğe bağlı kalır."},{id:"st",n:"Başlangıç paketi",p:"₺49,99",pv:49.99,gr:"s",d:"150 elmas ve 5 M ₺ nakit, tek seferlik"},
-{id:"n3",n:"Büyük nakit paketi",p:"₺149,99",pv:149.99,gr:"n",pc:.08,mn:25e6},{id:"n2",n:"Orta nakit paketi",p:"₺69,99",pv:69.99,gr:"n",pc:.035,mn:10e6},{id:"n1",n:"Küçük nakit paketi",p:"₺29,99",pv:29.99,gr:"n",pc:.012,mn:3e6}];
+{id:"nad",n:"Reklamsız oyun",p:"₺199,99",pv:199.99,gr:"s",d:"Zorunlu reklamlar kalkar. Ödüllü reklamlar isteğe bağlı kalır."},{id:"st",n:"Başlangıç paketi",p:"₺49,99",pv:49.99,gr:"s",d:"150 elmas ve 5 M ₺ nakit, tek seferlik"},
+{id:"n3",n:"Büyük nakit paketi",p:"₺299,99",pv:299.99,gr:"n",pc:.08,mn:25e6},{id:"n2",n:"Orta nakit paketi",p:"₺149,99",pv:149.99,gr:"n",pc:.035,mn:10e6},{id:"n1",n:"Küçük nakit paketi",p:"₺69,99",pv:69.99,gr:"n",pc:.012,mn:3e6}];
 function iapCash(x){return Math.round(Math.max(x.mn,worth()*x.pc)/1e4)*1e4}
 const BOX=[{n:"Büyük şans kutusu",c:80},{n:"Küçük şans kutusu",c:20}];
 const BUFS=[{id:"sat",n:"Satış rüzgârı",d:"Daire satış geliri +%3",c:15,min:30,v:.03},{id:"mal",n:"Ucuz inşaat",d:"Yeni proje maliyeti -%3",c:15,min:30,v:.03},{id:"bz",n:"Verimli işletme",d:"İşletme geliri +%5",c:15,min:30,v:.05},{id:"ihl",n:"Şanslı ihale",d:"İhale kazanma şansı +5 puan",c:20,min:30,v:.05}];
@@ -8355,6 +8355,9 @@ setInterval(()=>{if(typeof OL!="undefined"&&OL.on&&!document.hidden)clkSync(fals
 function iapAdmin(){try{return typeof OL!="undefined"&&OL.prof&&OL.prof.is_admin}catch(e){return false}}
 (function(){const _d=iapDone;iapDone=function(x){if(!iapAdmin()){iapSel=null;toast(kzL("Paketler mağaza sürümünde açılacak|Packs open in the store version|Pakete kommen mit der Store-Version|Los packs llegan con la versión de tienda|Наборы появятся в версии из магазина|Набори з’являться у версії з магазину"));render();return}return _d.apply(this,arguments)}})();
 (function(){if(typeof spShow!="function")return;const _s=spShow;spShow=function(){if(!iapAdmin())return;return _s.apply(this,arguments)}})();
+/* Nakit paketleri: her biri haftada en fazla 1 kez (gerçek zaman) */
+function iapWk(x){try{const t=(S.iapW||{})[x.id];return t&&Date.now()-t<7*864e5?Math.ceil((7*864e5-(Date.now()-t))/864e5):0}catch(e){return 0}}
+(function(){const _d=iapDone;iapDone=function(x){if(x&&x.gr=="n"){const k=iapWk(x);if(k){toast(kzL("Bu paket haftada bir alınabilir · |This pack can be bought once a week · |Dieses Paket einmal pro Woche · |Este pack una vez por semana · |Этот набор раз в неделю · |Цей набір раз на тиждень · ")+k+" "+kzL("gün|d|T.|d|дн.|дн."));return}}const r=_d.apply(this,arguments);try{if(x&&x.gr=="n"&&iapAdmin()){S.iapW=S.iapW||{};S.iapW[x.id]=Date.now();save()}}catch(e){}return r}})();
 
 /* --- Hata bildirimi: oyuncu bildirir, admin onaylarsa elmas ödülü --- */
 const BUGE=[];addEventListener("error",e=>{try{BUGE.push(String(e.message||"").slice(0,120));if(BUGE.length>5)BUGE.shift()}catch(x){}});
@@ -8379,6 +8382,28 @@ setTimeout(()=>{bugLoad();setInterval(()=>{if(!document.hidden)bugLoad()},300000
 /* giriş noktaları: Diğer menüsü ve Ayarlar */
 (function(){const _m=vMore;vMore=function(v){_m.apply(this,arguments);try{const c=card();c.dataset.nt="1";c.style.cssText+=";display:flex;align-items:center;gap:12px;cursor:pointer;background:linear-gradient(135deg,#ff6fa822,transparent 70%);border-color:#ff6fa855";c.innerHTML='<div style="font-size:26px">🐞</div>';const t=document.createElement("div");t.style.flex="1";const b=document.createElement("b");b.textContent=kzL("Hata bul, elmas kazan|Find bugs, earn gems|Fehler finden, Edelsteine verdienen|Encuentra errores, gana gemas|Найди ошибку — получи кристаллы|Знайди помилку — отримай кристали");const s=document.createElement("div");s.className="mu";s.style.fontSize="12px";s.textContent=kzL("Onaylanan her bildirime 10–100 💎|10–100 💎 for every approved report|10–100 💎 je bestätigter Meldung|10–100 💎 por reporte aprobado|10–100 💎 за подтверждённое сообщение|10–100 💎 за підтверджене повідомлення");t.append(b,s);c.appendChild(t);const a=document.createElement("span");a.textContent="›";a.style.fontSize="22px";c.appendChild(a);c.onclick=bugOpen}catch(e){}}})();
 (function(){if(typeof vSet!="function")return;const _v=vSet;vSet=function(v){_v.apply(this,arguments);try{const b=el("button","sm","🐞 "+kzL("Hata bildir|Report a bug|Fehler melden|Reportar error|Сообщить об ошибке|Повідомити про помилку"),v);b.dataset.nt="1";b.style.cssText="width:100%;margin-top:10px";b.onclick=bugOpen}catch(e){}}})();
+
+/* Gün sayısı: 1000+ olunca K ile kısalt */
+function dayK(d){d=+d||0;if(d<1000)return String(d);let s=d<100000?(Math.floor(d/100)/10).toFixed(1).replace(/\.0$/,""):String(Math.floor(d/1000));if(LNG!="en")s=s.replace(".",",");return s+"K"}
+(function(){const fx=e=>{if(!e)return;const t=e.textContent,n=t.replace(/(\d{4,})/,(m)=>dayK(m));if(n!=t)e.textContent=n};
+ const ob=new MutationObserver(()=>{fx(document.getElementById("dn"));document.querySelectorAll(".ov .ch").forEach(fx)});
+ const st=()=>{ob.observe(document.body,{childList:true,subtree:true,characterData:true});fx(document.getElementById("dn"))};if(document.body)st();else addEventListener("DOMContentLoaded",st)})();
+/* Eşyalarım > Kıyafet: kıyafetleri listede göster */
+(function(){const _e=vEv;vEv=function(v){_e.apply(this,arguments);if(evTab!="g")return;try{kzCss();grCss();const g=grS(),L=g.inv.slice().sort((a,b)=>b.r-a.r||(b.l|0)-(a.l|0)||a.st-b.st);if(!L.length){const m=el("div","mu",kzL("Henüz kıyafetin yok. Sandık açarak ya da Pazar'dan alarak kazanırsın.|No clothes yet. Get them from chests or the Market.|Noch keine Kleidung. Aus Truhen oder vom Markt.|Aún no tienes ropa. Consíguela en cofres o en el Mercado.|Одежды пока нет. Её дают сундуки и Рынок.|Одягу поки немає. Його дають скрині та Ринок."),v);m.dataset.nt="1";m.style.cssText="margin-top:14px;text-align:center";return}
+ const gd=el("div","grg",null,v);gd.style.marginTop="12px";let n=30;const draw=()=>{gd.textContent="";L.slice(0,n).forEach(e=>grTile(e,gd));if(L.length>n){const m=el("button","sm",kzL("Daha fazla|More|Mehr|Más|Ещё|Ще"),gd);m.dataset.nt="1";m.style.gridColumn="1/-1";m.onclick=()=>{n+=30;draw()}}};draw()}catch(e){}}})();
+/* Diğer: açıklaması olmayan kutulara kısa açıklama */
+(function(){const N=[["İşletmeler|Businesses|Unternehmen|Negocios|Бизнесы|Бізнеси","Dükkân aç, gelir topla|Open shops, earn income|Läden eröffnen, verdienen|Abre negocios, gana|Открывай бизнес, получай доход|Відкривай бізнес, отримуй дохід"],
+ ["Ekip|Team|Team|Equipo|Команда|Команда","Ofis ve çalışanlar|Office and staff|Büro und Personal|Oficina y personal|Офис и сотрудники|Офіс і працівники"],
+ ["Şehrim|My city|Meine Stadt|Mi ciudad|Мой город|Моє місто","Binaların şehirde|Your buildings in town|Deine Gebäude|Tus edificios|Ваши здания в городе|Твої будівлі в місті"],
+ ["Ar-Ge|R&D|F&E|I+D|НИОКР|НДДКР","Kalıcı güçlendirmeler|Permanent upgrades|Dauerhafte Boni|Mejoras permanentes|Постоянные улучшения|Постійні покращення"],
+ ["Hedefler|Goals|Ziele|Metas|Цели|Цілі","Ödüllü başarımlar|Rewarded achievements|Erfolge mit Belohnung|Logros con premio|Достижения с наградой|Досягнення з нагородою"],
+ ["Mini oyunlar|Mini games|Minispiele|Minijuegos|Мини-игры|Міні-ігри","Kısa oyun, ödül kazan|Quick games, win rewards|Kurze Spiele, Belohnungen|Juegos rápidos, premios|Быстрые игры, награды|Швидкі ігри, нагороди"],
+ ["Haberler|News|Nachrichten|Noticias|Новости|Новини","Piyasa ve olaylar|Market and events|Markt und Ereignisse|Mercado y eventos|Рынок и события|Ринок і події"],
+ ["Sıralama|Ranking|Rangliste|Clasificación|Рейтинг|Рейтинг","Oyuncular arası liste|Player leaderboard|Spielerbestenliste|Tabla de jugadores|Таблица игроков|Таблиця гравців"],
+ ["Oyun rehberi|Game guide|Spielanleitung|Guía del juego|Руководство по игре|Посібник з гри","Nasıl oynanır|How to play|So wird gespielt|Cómo se juega|Как играть|Як грати"],
+ ["Ayarlar|Settings|Einstellungen|Ajustes|Настройки|Налаштування","Dil, ses, hesap|Language, sound, account|Sprache, Ton, Konto|Idioma, sonido, cuenta|Язык, звук, аккаунт|Мова, звук, акаунт"]];
+ const add=v=>{v.querySelectorAll(".mt").forEach(t=>{const b=t.querySelector("b");if(!b||t.querySelector(".mtd")||t.children.length>2)return;const x=(b.dataset.k0||b.textContent).trim();const r=N.find(a=>a[0].split("|").indexOf(x)>=0);if(!r)return;const s=document.createElement("div");s.className="mu mtd";s.dataset.nt="1";s.style.cssText="font-size:10.5px;margin-top:1px;line-height:1.2";s.textContent=kzL(r[1]);b.after(s)})};
+ const _m=vMore;vMore=function(v){_m.apply(this,arguments);try{add(v);setTimeout(()=>{try{if(tab=="m")add(v)}catch(e){}},60)}catch(e){}}})();
 
 
 addEventListener("pagehide",save);document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});
