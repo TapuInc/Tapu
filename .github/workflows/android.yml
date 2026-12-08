@@ -13,6 +13,10 @@ jobs:
         working-directory: android-app
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: main, path: android-app/site }
+      - name: Oyunu uygulamanın içine koy
+        run: cp site/index.html site/privacy.html site/terms.html www/ && rm -rf site
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - uses: actions/setup-java@v5
