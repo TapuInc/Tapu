@@ -3670,7 +3670,7 @@ const r=el("div",null,null,b);r.style.cssText="display:flex;justify-content:spac
 const l=el("span","mu",null,r);l.style.cssText="font-size:11px;display:flex;align-items:center;gap:5px;min-width:0";const d=el("span",null,null,l);d.style.cssText="flex:none;width:7px;height:7px;border-radius:50%;background:"+DSC[o.pf];el("span",null,PFN[o.pf],l);
 const x=el("span","num","×"+o.dx.toFixed(2),r);x.dataset.nt="1";x.style.cssText="font-size:12px;font-weight:700;color:"+(o.dx>=1.05?"var(--go)":o.dx>=.9?"inherit":"var(--mu)");
 b.onclick=()=>{mapD=o.i;render()}});
-if(cl||dsAll&&!t&&!dsF&&tot>10){const m=el("button","sm",cl?kzL("Tüm ilçeler|All districts|Alle Bezirke|Todos los distritos|Все районы|Усі райони")+" ("+tot+") ▾":kzL("Daralt|Collapse|Einklappen|Contraer|Свернуть|Згорнути")+" ▴",gd);m.dataset.nt="1";m.style.cssText="grid-column:1/-1;min-height:40px";m.onclick=()=>{dsAll=cl?1:0;draw()}}}
+if(cl||dsAll&&!t&&!dsF&&tot>10){const m=el("button","sm",cl?kzL("Tüm ilçeler|All districts|Alle Bezirke|Todos los distritos|Все районы|Усі райони")+" ("+tot+") ▾":kzL("Gizle|Hide|Ausblenden|Ocultar|Скрыть|Сховати")+" ▴",gd);m.dataset.nt="1";m.style.cssText="grid-column:1/-1;min-height:40px";m.onclick=()=>{dsAll=cl?1:0;draw()}}}
 q.oninput=draw;ch2();draw()}
 
 
@@ -4471,7 +4471,7 @@ async function bugs(st){st=st||"yeni";mark("Hatalar");box.textContent="";const s
   const nt=H("input","width:100%;box-sizing:border-box;margin-top:8px;padding:8px;border-radius:8px;border:1px solid #2a3340;background:#0e131a;color:#e8eef5;font-size:13px",null,c);nt.placeholder="Oyuncuya not (isteğe bağlı)";const row=H("div","display:flex;gap:6px;flex-wrap:wrap;margin-top:6px",null,c);
   const dec=async(s2,rw)=>{row.querySelectorAll("button").forEach(x=>x.disabled=true);const q=await olNet(OL.sb.rpc("admin_bug_decide",{p_id:b.id,p_status:s2,p_reward:rw,p_note:nt.value||null}),12000).catch(e=>({error:e}));if(q&&!q.error){toast(s2=="onay"?"Onaylandı · +"+rw+" 💎":"Kaydedildi");c.remove()}else{toast("Olmadı");row.querySelectorAll("button").forEach(x=>x.disabled=false)}};
   [["Küçük +10",()=>dec("onay",10)],["Orta +30",()=>dec("onay",30)],["Büyük +100",()=>dec("onay",100)],["Kopya",()=>dec("kopya",0)],["Hata değil",()=>dec("red",0)]].forEach(([n,f])=>{const x=H("button",BT+";margin:0;padding:7px 9px;font-size:12.5px",n,row);x.onclick=f})})}
-async function scr(){mark("Ekranlar");box.textContent="";H("div","opacity:.7;font-size:12px;margin-bottom:8px","Oyuncuların hangi ekranı kaç kez açtığı (son 500 aktif oyuncu). Az açılan ekranlar sadeleştirme adayıdır.",box);const r=await olNet(OL.sb.from("profiles").select("snap").order("updated_at",{ascending:false}).limit(500),12000).catch(e=>({error:e}));if(!r||r.error){H("div",null,"Yüklenemedi",box);return}const tot={},pl={};let n=0;(r.data||[]).forEach(x=>{const tv=x.snap&&x.snap.tv;if(!tv||typeof tv!="object")return;n++;for(const k in tv){const v=+tv[k]||0;tot[k]=(tot[k]||0)+v;if(v>0)pl[k]=(pl[k]||0)+1}});H("div","font-size:13px;margin-bottom:6px","Veri gönderen oyuncu: "+n,box);const SN={a:"Ana ekran",j:"Projeler",p:"Arsalar",ps:"Proje kurulumu",pd:"Proje detayı",i:"Yatırım",o:"Görevler",t:"Sohbet",m:"Diğer",kz:"Kazı Alanı",gr:"Gardırop",mk:"Market",q:"Müzayede",k:"Dükkan",sh:"Dükkan",gl:"Hedefler",ev:"Eşyalarım",mg:"Mini oyunlar",n:"Haberler",l:"Sıralama",s:"Ayarlar",h:"Ofis",wk:"Ekip",bz:"İşletmeler",cy:"Şehrim",rs:"Ar-Ge",hd:"Holding",yk:"Yankı",tf:"Teklifler",bk:"Banka",au:"Müzayede",gd:"Rehber"};const nm=k=>(SN[k]||((typeof ULN!="undefined"&&ULN[k])||k))+" ("+k+")";const ks=Object.keys(tot).sort((a,b)=>(pl[b]||0)-(pl[a]||0));const mx=Math.max(1,...ks.map(k=>pl[k]||0));ks.forEach(k=>{const row=H("div","display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #2a3340;font-size:13px",null,box);H("span","flex:1;min-width:0",nm(k),row);const bw=H("div","width:90px;height:6px;border-radius:3px;background:#2a3340",null,row);H("div","height:100%;border-radius:3px;background:#2ee6a6;width:"+Math.round((pl[k]||0)/mx*100)+"%",null,bw);H("span","width:110px;text-align:right;opacity:.8",(pl[k]||0)+" kişi · "+tot[k]+" kez",row)});if(!ks.length)H("div","opacity:.6","Henüz veri yok. Yeni sürüm yayıldıkça dolacak.",box)}
+async function scr(){mark("Ekranlar");box.textContent="";H("div","opacity:.7;font-size:12px;margin-bottom:8px","Oyuncuların hangi ekranı kaç kez açtığı (son 500 aktif oyuncu). Az açılan ekranlar sadeleştirme adayıdır.",box);const r=await olNet(OL.sb.from("profiles").select("snap").order("updated_at",{ascending:false}).limit(500),12000).catch(e=>({error:e}));if(!r||r.error){H("div",null,"Yüklenemedi",box);return}const tot={},pl={};let n=0;(r.data||[]).forEach(x=>{const tv=x.snap&&x.snap.tv;if(!tv||typeof tv!="object")return;n++;for(const k in tv){const v=+tv[k]||0;tot[k]=(tot[k]||0)+v;if(v>0)pl[k]=(pl[k]||0)+1}});H("div","font-size:13px;margin-bottom:6px","Veri gönderen oyuncu: "+n,box);{const P=(r.data||[]).map(x=>x.snap&&x.snap.pf).filter(Boolean);if(P.length){const av=Math.round(P.reduce((s,x)=>s+(+x.f||0),0)/P.length),lo=P.filter(x=>(+x.f||0)<40).length,li=P.filter(x=>x.lite).length;const c=H("div","border:1px solid #2a3340;border-radius:12px;padding:10px;margin-bottom:10px;background:#10161d;font-size:13px",null,box);H("b",null,"Akıcılık (FPS)",c);H("div","margin-top:4px","Ortalama: "+av+" FPS · 40 altı: "+lo+"/"+P.length+" oyuncu · az animasyon modunda: "+li,c);H("div","opacity:.6;font-size:11.5px;margin-top:4px","60 = çok akıcı, 40 altı = kasma hissedilir.",c)}}const SN={a:"Ana ekran",j:"Projeler",p:"Arsalar",ps:"Proje kurulumu",pd:"Proje detayı",i:"Yatırım",o:"Görevler",t:"Sohbet",m:"Diğer",kz:"Kazı Alanı",gr:"Gardırop",mk:"Market",q:"Müzayede",k:"Dükkan",sh:"Dükkan",gl:"Hedefler",ev:"Eşyalarım",mg:"Mini oyunlar",n:"Haberler",l:"Sıralama",s:"Ayarlar",h:"Ofis",wk:"Ekip",bz:"İşletmeler",cy:"Şehrim",rs:"Ar-Ge",hd:"Holding",yk:"Yankı",tf:"Teklifler",bk:"Banka",au:"Müzayede",gd:"Rehber"};const nm=k=>(SN[k]||((typeof ULN!="undefined"&&ULN[k])||k))+" ("+k+")";const ks=Object.keys(tot).sort((a,b)=>(pl[b]||0)-(pl[a]||0));const mx=Math.max(1,...ks.map(k=>pl[k]||0));ks.forEach(k=>{const row=H("div","display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #2a3340;font-size:13px",null,box);H("span","flex:1;min-width:0",nm(k),row);const bw=H("div","width:90px;height:6px;border-radius:3px;background:#2a3340",null,row);H("div","height:100%;border-radius:3px;background:#2ee6a6;width:"+Math.round((pl[k]||0)/mx*100)+"%",null,bw);H("span","width:110px;text-align:right;opacity:.8",(pl[k]||0)+" kişi · "+tot[k]+" kez",row)});if(!ks.length)H("div","opacity:.6","Henüz veri yok. Yeni sürüm yayıldıkça dolacak.",box)}
 const mark=n=>Object.keys(tb).forEach(k=>tb[k].style.borderColor=k==n?"#2ee6a6":"#2a3340");
 const act=async(fn,btn,done)=>{btn.disabled=true;try{const r=await olNet(fn(),10000);if(r&&r.error)throw r.error;done()}catch(e){btn.disabled=false;btn.textContent="Hata";setTimeout(()=>{btn.textContent=btn._t},1500)}};
 const B=(p,t,fn,done)=>{const b=H("button",BT,t,p);b._t=t;b.onclick=()=>act(fn,b,done);return b};
@@ -8457,7 +8457,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261209061740";let UPD={st:"",v:""};
+const WEBVER="20261211160301";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -8542,6 +8542,43 @@ addEventListener("unhandledrejection",e=>{const r=e.reason;errSend("Promise: "+(
   paint();document.body.appendChild(o);
  }
  if(document.body)show();else document.addEventListener("DOMContentLoaded",show);
+})();
+
+/* 11.12 düzeltmeleri: tasarım çevirisi, yatırım seçicisinin kapanması, mağaza fiyat birimi, performans ölçümü */
+(function(){
+/* 1) Yatırımlar: kategori seçicisi açıkken / kaydırırken 5 sn'lik yenileme ekranı yeniden çizmesin */
+try{const bump=()=>{try{lastTouch=Date.now()}catch(e){}};
+ document.addEventListener("scroll",bump,{passive:true,capture:true});document.addEventListener("touchmove",bump,{passive:true,capture:true});
+ let msk=0;const _ms=microStep;microStep=function(){try{const a=document.activeElement;if(a&&/^(SELECT|INPUT|TEXTAREA)$/.test(a.tagName))lastTouch=Date.now();else if(tab=="i"&&(++msk%2))lastTouch=Date.now()}catch(e){}return _ms.apply(this,arguments)}}catch(e){}
+
+/* 1b) Günlük tik: kullanıcı bir seçiciyle/yazı kutusuyla uğraşırken ekranı baştan çizme (seçici kapanmasın, yazı silinmesin) */
+try{let inT=0;const _t=tick;tick=function(){inT++;try{return _t.apply(this,arguments)}finally{inT--}};
+ const _rn=render;render=function(){if(inT&&!bulk){const a=document.activeElement,v=document.getElementById("v");if(a&&v&&v.contains(a)&&/^(SELECT|INPUT|TEXTAREA)$/.test(a.tagName)){try{patch()}catch(e){}return}}return _rn.apply(this,arguments)}}catch(e){}
+
+/* 2) Tasarım atölyesi: data-nt yüzünden çevrilmeyen metinler */
+if(typeof LNG!="undefined"&&LNG!="tr"){
+ const tt=x=>typeof x=="string"&&x?TT(x):x,G=kzL("gün|days|Tage|días|дн.|дн.");
+ try{const _l=dzLbl;dzLbl=function(){return tt(_l.apply(this,arguments))}}catch(e){}
+ try{const _b=dzBdg;dzBdg=function(par,t,col){if(typeof t=="string"){const m=t.match(/^\+(\d+) gün$/);t=m?"+"+m[1]+" "+G:tt(t)}return _b.call(this,par,t,col)}}catch(e){}
+ try{const _n=dzNote;dzNote=function(par,fit,txt){return _n.call(this,par,fit,tt(txt))}}catch(e){}
+ try{const _r=dzRow;dzRow=function(par,th,t,info,sel,fn){return _r.call(this,par,th,tt(t),tt(info),sel,fn)}}catch(e){}
+ try{const _s=dzSec;dzSec=function(par,idx,title,sum){return _s.call(this,par,idx,tt(title),tt(sum))}}catch(e){}
+ try{const _c=dzCard;dzCard=function(v){const r=_c.apply(this,arguments);try{
+  const L={Fiyat:1,Maliyet:1,"Süre":1,Puan:1};
+  v.querySelectorAll("[data-nt]").forEach(n=>{if(n.children.length)return;const t=n.textContent;let m;
+   if(L[t]||t=="Bu bölgede önerilenler"||t=="Diğer stiller (bu bölgede özel bir geleneği yok)")n.textContent=TT(t);
+   else if(m=t.match(/^Diğer stilleri göster \((\d+)\)$/))n.textContent=kzL("Diğer stilleri göster|Show other styles|Andere Stile zeigen|Mostrar otros estilos|Показать другие стили|Показати інші стилі")+" ("+m[1]+")";
+   else if(m=t.match(/^\+(\d+) gün$/))n.textContent="+"+m[1]+" "+G;
+   else if(m=t.match(/^Bölge uyumu: (.+) · tasarım puanı (\d+)\/100$/))n.textContent=kzL("Bölge uyumu|Regional fit|Regionale Passung|Encaje regional|Соответствие региону|Відповідність регіону")+": "+m[1]+" · "+kzL("tasarım puanı|design score|Designwert|puntuación de diseño|оценка дизайна|оцінка дизайну")+" "+m[2]+"/100"})}catch(e){}return r}}catch(e){}
+}
+
+/* 3) Mağaza: Google Play fiyatı gelene kadar yabancı dillerde dolar göster (Play kendi yerel fiyatını yazınca o geçer) */
+try{if(typeof LNG!="undefined"&&LNG!="tr"&&typeof IAP!="undefined"){const U={g1:"$0.99",st:"$1.49",n1:"$1.99",g2:"$3.99",n2:"$3.99",nad:"$4.99",g3:"$7.99",n3:"$7.99"};IAP.forEach(x=>{if(U[x.id]&&/^₺/.test(x.p))x.p=U[x.id]})}}catch(e){}
+
+/* 4) Performans ölçümü: ortalama FPS ve cihaz bilgisi profile yazılır (yönetici paneli · Ekranlar) */
+try{const PF={n:0,s:0,lo:0};const probe=()=>{if(document.hidden)return;let n=0;const t0=performance.now();const f=t=>{n++;if(t-t0<2000)requestAnimationFrame(f);else{const fps=Math.round(n/((t-t0)/1000));PF.n++;PF.s+=fps;if(fps<40)PF.lo++}};requestAnimationFrame(f)};
+ setTimeout(probe,15000);setInterval(probe,90000);
+ if(typeof olSnap=="function"){const _o=olSnap;olSnap=function(){const r=_o.apply(this,arguments);try{if(PF.n)r.pf={f:Math.round(PF.s/PF.n),lo:Math.round(PF.lo*100/PF.n),c:navigator.hardwareConcurrency||0,m:navigator.deviceMemory||0,lite:LITE.on?1:0,app:(typeof APP!="undefined"&&APP)?1:0}}catch(e){}return r}}}catch(e){}
 })();
 
 
