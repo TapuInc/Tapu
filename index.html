@@ -4352,7 +4352,7 @@ function pnBoot(n){try{if(bulk||S.pv===APPV)return;if(S.day<=3&&!S.pr.length&&!S
 setTimeout(()=>pnBoot(0),2500);
 const vSet_pn=vSet;vSet=function(v){vSet_pn(v);const c=card(),b=el("button","sm",PX("pnH")+" · "+APPV,c);b.dataset.nt="1";b.style.width="100%";b.onclick=()=>pnShow(true)};
 /* ===== TAPU ONLINE (V111) ===== */
-const OLU="https://ufhwzejjxkthnfwdbstr.supabase.co",OLK="sb_publishable_R8DAOb3J6QRUjdws5_tlnQ_JiKF6J7G";
+const OLU="https://juryjwdlmrvdtymnycjc.supabase.co",OLK="sb_publishable_eV5bTleJgkEQJ3rm1J5KPw_JQEwJNG4";
 window.OLON=true;const OL={on:false,sb:null,uid:null,prof:null,pz:{},ids:{},snap:{},seen:new Set(),last:0};
 const olBad=t=>{const s=String(t).toLowerCase().replace(/[0-9@$!]/g,c=>({"0":"o","1":"i","3":"e","4":"a","5":"s","@":"a","$":"s","!":"i"}[c]||c));return /(\b(amk|aq|mk|amq)\b|(^|\s)(piç|göt)(\s|$)|\bpic\b|amına|amina|orospu|orosbu|orospi|siktir|sikik|sikeyim|sikerim|sikiş|\bsikim\b|yarra[gk]|götveren|ibne|pezevenk|kahpe|kaltak|sürtük|gavat|fuck|shit|bitch|\bcunt|nigg|fagg|porn|\bwhore|\bslut|asshole|retard|хуй|хуе|хуё|пизд|ебат|ебан|ёба|заеб|уеб|(^|\s)бля|(^|\s)сука|мудак|гандон|пидор|пидар|шлюх|залуп|\bfick|scheiß|scheiss|\bhure|fotze|wichser|schlampe|arschloch|\bputa|\bputo\b|mierda|joder|coño|pendejo|cabrón|cabron|maricón)/.test(s)};
 const olNet=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error("timeout")),ms||12000))]);
@@ -8457,7 +8457,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261211170247";let UPD={st:"",v:""};
+const WEBVER="20261211170823";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
