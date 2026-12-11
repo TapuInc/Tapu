@@ -8457,7 +8457,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261211171528";let UPD={st:"",v:""};
+const WEBVER="20261211173519";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -8586,7 +8586,7 @@ try{const PF={n:0,s:0,lo:0};const probe=()=>{if(document.hidden)return;let n=0;c
 (function(){const K="tapu_bc";
  try{const old=localStorage.getItem(K);if(old){localStorage.removeItem(K);setTimeout(()=>{try{errSend("Donma: "+old.slice(0,280),"")}catch(e){}},12000)}}catch(e){}
  const ST=[];let last="",pend=0;
- const wr=()=>{try{localStorage.setItem(K,(ST.length?ST.join(" > "):"-")+(last?" | son biten: "+last:"")+" · "+new Date().toISOString().slice(11,19))}catch(e){}};
+ const wr=()=>{try{if(document.hidden){localStorage.removeItem(K);return}localStorage.setItem(K,(ST.length?ST.join(" > "):"-")+(last?" | son biten: "+last:"")+" · "+new Date().toISOString().slice(11,19))}catch(e){}};
  const clear=()=>{pend=0;if(ST.length)return;last="";try{localStorage.removeItem(K)}catch(e){}};
  const wrap=(n,lbl)=>{try{const f=window[n];if(typeof f!="function"||f.__dz)return;const g=function(){ST.push(lbl?lbl(arguments):n);wr();try{return f.apply(this,arguments)}finally{last=ST.pop()||n;wr();if(!ST.length&&!pend){pend=1;setTimeout(clear,0)}}};g.__dz=1;window[n]=g}catch(e){}};
  wrap("render",()=>"render("+(typeof tab!="undefined"?tab:"?")+(typeof OH!="undefined"&&tab=="hd"?"/"+OH.sub:"")+")");
