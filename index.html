@@ -1841,7 +1841,7 @@ const nb=el("button","go","+ Yeni proje",v);nb.style.cssText="width:100%;margin-
 function vDetail(v){const p=S.pr[pdi];if(!p){go("j");return}const d=P[p.i];
 const bk=el("button","sm","‹ Geri",v);bk.onclick=()=>go("j");const hd=el("div","row",null,v);hd.style.margin="10px 0 6px";const hl=el("div",null,null,hd);el("b",null,pname(p),hl).style.fontSize="20px";if(p.pid)el("div","mu","Parsel "+p.pid,hl);const hr=el("div",null,null,hd);el("span","chip n",QL[p.q].n,hr);hr.appendChild(document.createTextNode(" "));el("span","chip n",MX[p.mx].n,hr);{const ad=el("div","lda",null,v);ad.innerHTML=pArtP(p);const dd=p.d!=null?el("div","mu",null,v):null;if(dd){dd.setAttribute("data-nt","1");dd.textContent=dnm(p)+", "+IL[p.il].n+(p.kk?" · kat karşılığı":"")+(p.pk?" · "+fAr(p.pk.ar):"");dd.style.marginBottom="6px"}}
 let c=card();const sg=p.prog<p.L?stgOf(p):4,st=el("div","stg",null,c);STG.forEach((n,i)=>{const e=el("div",i<=sg||p.prog>=p.L?"on":"",null,st);el("i",null,null,e);e.appendChild(document.createTextNode(n))});
-const br=el("div","bar",null,c);el("i",null,null,br).style.width=pprog(p)*100+"%";const sx=el("div","mu",stx(p),c);sx.style.marginTop="8px";if(p.prog<p.L){const fin=p.L-p.prog<=5,bb=el("button","go sm",null,c);bb.style.cssText="width:100%;margin-top:10px";el("span",null,fin?"Hemen tamamla":"Hızlandır (+5 gün)",bb);bb.appendChild(document.createTextNode(" · "));nlI(bb,1,14);bb.disabled=(S.nl||0)<1;bb.onclick=()=>boost(p)}
+const br=el("div","bar",null,c);el("i",null,null,br).style.width=pprog(p)*100+"%";const sx=el("div","mu",stx(p),c);sx.style.marginTop="8px";if(p.prog<p.L){const fin=p.L-p.prog<=5*Math.max(1,spd()),bb=el("button","go sm",null,c);bb.style.cssText="width:100%;margin-top:10px";el("span",null,fin?"Hemen tamamla":"Hızlandır (+5 gün)",bb);bb.appendChild(document.createTextNode(" · "));nlI(bb,1,14);bb.disabled=(S.nl||0)<1;bb.onclick=()=>boost(p)}
 const g=el("div","g2",null,v);let a=el("div","cd",null,g);el("div","mu","İlerleme",a);el("b","num","%"+Math.round(pprog(p)*100),a).style.fontSize="18px";
 a=el("div","cd",null,g);el("div","mu",p.prog<p.L?"Kalan süre":"Satılan",a);el("b","num",p.prog<p.L?"~"+remDays(p)+" gün":(sum(p.n)-sum(p.rn)-leftT(p))+"/"+(sum(p.n)-sum(p.rn)),a).style.fontSize="18px";
 try{dzDet(v,p)}catch(e){}el("h2",null,"Daire tipleri",v);c=card();for(let t=0;t<3;t++){const r=el("div","row",null,c);r.style.cssText+="margin-bottom:"+(t<2?"10px":"0");const l=el("div",null,null,r);el("b",null,TY[t].n+" · "+p.n[t]+" daire",l);el("div","mu","Satışta "+p.left[t]+(p.rn[t]?" · kirada "+p.rn[t]:""),l);if(p.prog>=p.L&&p.rn[t]>0&&!p.dm){const sb=el("button","sm","🏷️ "+kzL("1 daireyi satışa çıkar|Put 1 flat up for sale|1 Wohnung zum Verkauf|Poner 1 piso a la venta|Выставить 1 квартиру на продажу|Виставити 1 квартиру на продаж"),l);sb.dataset.nt="1";sb.style.cssText="margin-top:6px;padding:5px 10px;font-size:12px";sb.onclick=()=>{if(!(p.rn[t]>0))return;p.rn[t]--;p.left[t]++;p.done=false;p.log.unshift(trT("Gün")+" "+S.day+": "+kzL("Kiradaki 1 daire satışa çıkarıldı|1 rented flat put up for sale|1 vermietete Wohnung zum Verkauf gestellt|1 piso alquilado puesto a la venta|1 сданная квартира выставлена на продажу|1 здана квартира виставлена на продаж"));save();render()}}const rr=el("div",null,null,r);rr.style.textAlign="right";el("b","num",F(uprice(p,t)),rr);const dm=S.dem[t];el("div","mu","Talep "+(dm>1.08?"▲ güçlü":dm<.92?"▼ zayıf":"▬ normal"),rr).style.color=dm>1.08?"var(--gr)":dm<.92?"var(--rd)":""}
@@ -6407,6 +6407,31 @@ window.addEventListener("pagehide",()=>{try{cwSync(false)}catch(e){}})}
 window.CWD=()=>({last:cwLast,ok:cwOk});
 window.CWX={sync:cwSync,sub:function(c){if(cwLast!=null){cwLast-=c;S.cw=cwLast}}};
 
+/* ===== Nakit eşitleme: çift düşme / kaybolan para düzeltmesi =====
+   Sorun: para yatırınca (mevduat vb.) kasa düşer, sunucuya -X gönderilir. Uygulama sunucu cevabından
+   sonra ama yerel kayıttan önce kapanırsa, açılışta aynı -X tekrar gönderiliyordu (para iki kez düşüyordu).
+   Çözüm: göndermeden önce "bekleyen eşitleme" (S.cwp) yerele yazılır; cevap gelince silinir.
+   Açılışta S.cwp duruyorsa önce sunucu bakiyesi okunur, işlem uygulanmışsa tekrar gönderilmez. */
+(function(){
+async function cwPend(){const P=S.cwp;if(!P||typeof P.b!=="number"||typeof P.d!=="number"){S.cwp=null;return true}
+ try{const r=await olNet(OL.sb.rpc("cash_sync",{p_delta:0,p_client:null}),12000);const b=r&&!r.error&&r.data?r.data.bal:null;
+  if(typeof b!=="number"||!isFinite(b))return false;
+  const applied=Math.abs(b-(P.b+P.d))<=Math.abs(b-P.b);
+  /* uygulandıysa taban sunucu bakiyesi; uygulanmadıysa kasadaki fark bir sonraki eşitlemede gönderilir */
+  cwLast=b;if(!applied){S.cash=(+S.cash)+(b-P.b)}S.cw=cwLast;S.cwp=null;try{save()}catch(e){}return true}catch(e){return false}}
+cwSync=async function(force){if(!OL.on||!OL.sb||cwBusy)return false;
+ if(S.cwp&&cwLast!=null){cwBusy=true;let ok=false;try{ok=await cwPend()}finally{cwBusy=false}if(!ok)return false}
+ const cash=+S.cash;if(!isFinite(cash))return false;const first=cwLast==null,delta=first?0:cash-cwLast;
+ if(!force&&!first&&Math.abs(delta)<1)return true;cwBusy=true;cwT=Date.now();let ok=false;
+ if(!first&&Math.abs(delta)>=1){S.cwp={b:cwLast,d:delta,t:Date.now()};try{save()}catch(e){}}
+ try{const r=await olNet(OL.sb.rpc("cash_sync",{p_delta:delta,p_client:first?Math.max(0,cash):null}),12000);const d=r&&!r.error?r.data:null;
+  if(d&&typeof d.bal==="number"&&isFinite(d.bal)){const moved=(+S.cash)-cash,before=+S.cash;S.cash=Math.max(0,d.bal+moved);cwLast=d.bal;S.cw=d.bal;cwOk=true;ok=true;S.cwp=null;try{save()}catch(e){}
+   if(!d.ok||d.imp&&Math.abs(before-S.cash)>1){if(Date.now()-cwWarn>30000){cwWarn=Date.now();toast(cwMsg())}try{const a=document.activeElement;if(!document.hidden&&!(a&&/INPUT|TEXTAREA/.test(a.tagName)))render()}catch(e){}}}}
+ catch(e){}cwBusy=false;return ok};
+/* mevduat yatır/çek ve uygulama arka plana geçerken kaydı hemen yaz */
+document.addEventListener("visibilitychange",()=>{if(document.hidden)try{save()}catch(e){}},true);
+})();
+
 /* ---- Malzeme stoğu (çimento/demir) sunucuda: cash_sync ile aynı mantık ---- */
 (function(){
 let last=null,busy=null,T0=0,warn=0;
@@ -8457,7 +8482,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261211173519";let UPD={st:"",v:""};
+const WEBVER="20261211234403";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -8581,12 +8606,50 @@ try{const PF={n:0,s:0,lo:0};const probe=()=>{if(document.hidden)return;let n=0;c
  if(typeof olSnap=="function"){const _o=olSnap;olSnap=function(){const r=_o.apply(this,arguments);try{if(PF.n)r.pf={f:Math.round(PF.s/PF.n),lo:Math.round(PF.lo*100/PF.n),c:navigator.hardwareConcurrency||0,m:navigator.deviceMemory||0,lite:LITE.on?1:0,app:(typeof APP!="undefined"&&APP)?1:0}}catch(e){}return r}}}catch(e){}
 })();
 
+/* ===== 12.12 düzeltmeleri ===== */
+/* 1) Hızlandırma: "+5 gün" gerçekten 5 gün kısaltsın. İlerleme birimi gün değil; günde spd() birim ilerleniyor. */
+boost=function(p){if(!p||p.prog>=p.L)return;if((S.nl||0)<1)return toast("Çivi yetersiz");const sp=Math.max(1,spd()),left=p.L-p.prog;S.nl--;bump("spd");
+ if(left<=5*sp){p.prog=p.L;finish(p);toast("Proje tamamlandı")}else{p.prog=Math.min(p.L-.5,p.prog+5*sp);toast("Hızlandırıldı: +5 gün")}save();render()};
+
+/* 2) Kıyafet dolabı: "Pazara koy" tanımsız fonksiyon hatası (grSellDlg) */
+if(typeof window.grSellDlg!="function")window.grSellDlg=function(e){try{return kzSellDlg(Object.assign({g:1},e))}catch(x){toast(kzL("Şu an pazara konulamıyor|Can't list right now|Gerade nicht möglich|No se puede ahora|Сейчас нельзя|Зараз не можна"))}};
+
+/* 3) Proje ekranında Türkçe kalan yazılar (yabancı dillerde) */
+(function(){if(typeof LNG=="undefined")return;
+ const FN=()=>kzL("Hemen tamamla|Finish now|Jetzt fertigstellen|Terminar ahora|Завершить сейчас|Завершити зараз"),
+  SH=()=>kzL("Bina bitince paylaşılır|Can be shared when the building is finished|Teilbar, sobald das Gebäude fertig ist|Se puede compartir al terminar el edificio|Можно поделиться после завершения|Можна поділитися після завершення"),
+  SA=()=>kzL(" sonra paylaşılır|Share in |Teilen in |Compartir en |Поделиться через |Поділитися через "),
+  U=t=>LNG=="tr"?t:t.replace(/(\d+) sa\b/,"$1 "+kzL("sa|h|Std|h|ч|год")).replace(/(\d+) dk\b/,"$1 "+kzL("dk|min|Min|min|мин|хв"));
+ const fixV=()=>{if(LNG=="tr"||tab!="pd")return;const v=document.getElementById("v");if(!v)return;
+  const w=document.createTreeWalker(v,NodeFilter.SHOW_TEXT);let n,m;while(n=w.nextNode()){const t=n.nodeValue;
+   if(t=="Hemen tamamla")n.nodeValue=FN();else if(t=="Bina bitince paylaşılır")n.nodeValue=SH();
+   else if(m=t.match(/^(.+) sonra paylaşılır$/))n.nodeValue=LNG=="tr"?t:SA()+U(m[1])}};
+ try{const _r=render;render=function(){const r=_r.apply(this,arguments);try{fixV()}catch(e){}return r}}catch(e){}
+})();
+
+/* 4) Yatırımlar: canlı fiyat yenilemesi açık kategori/paneli kapatmasın.
+   Son dokunuştan sonra 45 sn boyunca ekran baştan çizilmez (rakamlar yine mkPatch ile güncellenir). */
+try{let myT=0;const t=()=>{myT=Date.now()};document.addEventListener("pointerdown",t,true);document.addEventListener("touchstart",t,{passive:true,capture:true});
+ const _ms=microStep;microStep=function(){try{if(tab=="i"&&Date.now()-myT<45000)lastTouch=Date.now()}catch(e){}return _ms.apply(this,arguments)}}catch(e){}
+
+/* 5) Pil: 3B şehir sahnesi ve mevsim parçacıkları her karede çiziliyordu (60 kare/sn).
+   Şehir en fazla 20 kare/sn, ekranda görünmüyorsa 2 kare/sn; parçacıklar 15 kare/sn.
+   Pil %30'un altındaysa ve şarjda değilse hafif mod (otomatik ayardaysa). */
+try{let lt=0;const _t3=t3loop;t3loop=function(ts){try{const cv=T3&&T3.cv;let gap=48;if(cv&&cv.isConnected){const r=cv.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)gap=500}
+  if(ts-lt<gap){T3.raf=requestAnimationFrame(t3loop);return}lt=ts}catch(e){}return _t3.apply(this,arguments)}}catch(e){}
+try{let ls=0;const _se=seLoop;seLoop=function(t){if(t-ls<66){requestAnimationFrame(seLoop);return}ls=t;try{seSk=1}catch(e){}return _se.apply(this,arguments)}}catch(e){}
+try{if(navigator.getBattery)navigator.getBattery().then(b=>{const chk=()=>{try{if(animMode()!="auto")return;if(!b.charging&&b.level<=.3)liteSet(true)}catch(e){}};chk();b.addEventListener("levelchange",chk);b.addEventListener("chargingchange",chk)}).catch(()=>{})}catch(e){}
+
+/* 6) Holding ekranı: Android'de donma şüphesi taşıyan iki öğeyi sadeleştir (yerel arama kutusu, SVG gölge filtresi) */
+try{const _sb=ohSearchBar;ohSearchBar=function(){const i=_sb.apply(this,arguments);try{i.type="text";i.setAttribute("enterkeyhint","search");i.setAttribute("inputmode","search")}catch(e){}return i}}catch(e){}
+try{const st=document.createElement("style");st.textContent=".ohE{filter:none!important}";document.head.appendChild(st)}catch(e){}
+
 /* ===== Donma izi v2: ekran çizilirken uygulama donarsa bir sonraki açılışta Çökmeler'e yazılır =====
    Çalışan fonksiyonların yığını ve en son biten fonksiyon kaydedilir; donma anında hangi adımda kalındığı görünür. */
 (function(){const K="tapu_bc";
  try{const old=localStorage.getItem(K);if(old){localStorage.removeItem(K);setTimeout(()=>{try{errSend("Donma: "+old.slice(0,280),"")}catch(e){}},12000)}}catch(e){}
  const ST=[];let last="",pend=0;
- const wr=()=>{try{if(document.hidden){localStorage.removeItem(K);return}localStorage.setItem(K,(ST.length?ST.join(" > "):"-")+(last?" | son biten: "+last:"")+" · "+new Date().toISOString().slice(11,19))}catch(e){}};
+ const wr=()=>{try{if(document.hidden){localStorage.removeItem(K);return}const _v=(ST.length?ST.join(" > "):"-")+(last?" | son biten: "+last:"");localStorage.setItem(K,_v+" · "+new Date().toISOString().slice(11,19));if(window.__dzCrumb)window.__dzCrumb(_v)}catch(e){}};
  const clear=()=>{pend=0;if(ST.length)return;last="";try{localStorage.removeItem(K)}catch(e){}};
  const wrap=(n,lbl)=>{try{const f=window[n];if(typeof f!="function"||f.__dz)return;const g=function(){ST.push(lbl?lbl(arguments):n);wr();try{return f.apply(this,arguments)}finally{last=ST.pop()||n;wr();if(!ST.length&&!pend){pend=1;setTimeout(clear,0)}}};g.__dz=1;window[n]=g}catch(e){}};
  wrap("render",()=>"render("+(typeof tab!="undefined"?tab:"?")+(typeof OH!="undefined"&&tab=="hd"?"/"+OH.sub:"")+")");
@@ -8597,6 +8660,23 @@ try{const PF={n:0,s:0,lo:0};const probe=()=>{if(document.hidden)return;let n=0;c
  document.addEventListener("visibilitychange",()=>{if(document.hidden&&!ST.length){last="";try{localStorage.removeItem(K)}catch(e){}}});
  try{const _s=window.scrollTo;window.scrollTo=function(){ST.push("scrollTo");wr();try{return _s.apply(this,arguments)}finally{last=ST.pop();wr()}}}catch(e){}
 })();
+/* ===== Canlı donma bekçisi: ayrı bir iş parçacığı (Worker) ana ekranın her saniye "yaşıyorum" demesini bekler.
+   4 sn ses gelmezse (reklam/arka plan değilse) son izlerle birlikte Çökmeler'e kendisi yazar. Oyuncunun tekrar açmasına gerek kalmaz. */
+(function(){try{if(typeof Worker=="undefined"||typeof OLU=="undefined")return;
+ const src="let last=Date.now(),tick=Date.now(),cfg=null,cr=[],paused=false,sent=false;onmessage=e=>{const d=e.data;if(d.t=='hb'){last=Date.now();paused=!!d.p}else if(d.t=='cfg'){cfg=d}else if(d.t=='c'){cr.push(d.s);if(cr.length>25)cr.shift()}};"+
+  "setInterval(()=>{const n=Date.now();if(n-tick>2500){last=n}tick=n;if(sent||paused||!cfg||!cfg.tok||n-last<4000)return;sent=true;"+
+  "fetch(cfg.u+'/rest/v1/rpc/err_log',{method:'POST',headers:{apikey:cfg.k,Authorization:'Bearer '+cfg.tok,'Content-Type':'application/json'},body:JSON.stringify({p_msg:('Donma (canlı): '+(cr[cr.length-1]||'-')).slice(0,300),p_stack:cr.join('\\n').slice(-1500),p_ver:cfg.v,p_ctx:cfg.c})}).catch(()=>{})},1000);";
+ const W=new Worker(URL.createObjectURL(new Blob([src],{type:"text/javascript"})));window.__DZW=W;
+ const ctx=()=>"ekran="+(typeof tab!="undefined"?tab:"")+" gün="+(typeof S!="undefined"&&S?S.day:"")+" dil="+(typeof LNG!="undefined"?LNG:"")+" "+navigator.userAgent.replace(/^Mozilla\/5\.0 \(|\) AppleWebKit.*$/g,"").slice(0,120);
+ const cfg=()=>{try{if(typeof OL=="undefined"||!OL.sb)return;OL.sb.auth.getSession().then(r=>{const t=r&&r.data&&r.data.session&&r.data.session.access_token;if(t)W.postMessage({t:"cfg",u:OLU,k:OLK,tok:t,v:(typeof WEBVER!="undefined"?WEBVER:"")+(typeof APP!="undefined"&&APP?"·app":"·web")+"·canlı",c:ctx()})}).catch(()=>{})}catch(e){}};
+ setTimeout(cfg,8000);setInterval(cfg,240000);
+ setInterval(()=>{try{W.postMessage({t:"hb",p:document.hidden||(typeof adOn!="undefined"&&adOn)})}catch(e){}},1000);
+ document.addEventListener("visibilitychange",()=>{try{W.postMessage({t:"hb",p:document.hidden})}catch(e){}});
+ /* izleri (çalışan fonksiyon yığını) bekçiye de gönder */
+ let lastS="";window.__dzCrumb=s=>{if(s!==lastS){lastS=s;try{W.postMessage({t:"c",s:s+" ["+(typeof tab!="undefined"?tab:"")+"]"})}catch(e){}}};
+ /* uzun kareleri (2 sn üstü) kaynağıyla birlikte kaydet */
+ try{new PerformanceObserver(l=>{l.getEntries().forEach(e=>{if(e.duration<2000)return;const sc=(e.scripts||[]).slice(0,3).map(s=>(s.invoker||"")+" "+(s.sourceFunctionName||"")+"@"+(s.sourceCharPosition|0)+" "+Math.round(s.duration)+"ms").join(" | ");try{errSend("Uzun kare "+Math.round(e.duration)+"ms ["+(typeof tab!="undefined"?tab:"")+"]: "+(sc||"betik yok (çizim/yerleşim)"),"")}catch(x){}})}).observe({type:"long-animation-frame",buffered:true})}catch(e){}
+}catch(e){}})();
 
 
 addEventListener("pagehide",save);document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});
