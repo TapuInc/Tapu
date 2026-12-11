@@ -8457,7 +8457,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261211163021";let UPD={st:"",v:""};
+const WEBVER="20261211165508";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -8581,14 +8581,19 @@ try{const PF={n:0,s:0,lo:0};const probe=()=>{if(document.hidden)return;let n=0;c
  if(typeof olSnap=="function"){const _o=olSnap;olSnap=function(){const r=_o.apply(this,arguments);try{if(PF.n)r.pf={f:Math.round(PF.s/PF.n),lo:Math.round(PF.lo*100/PF.n),c:navigator.hardwareConcurrency||0,m:navigator.deviceMemory||0,lite:LITE.on?1:0,app:(typeof APP!="undefined"&&APP)?1:0}}catch(e){}return r}}}catch(e){}
 })();
 
-/* ===== Donma izi: ekran çizilirken uygulama donarsa bir sonraki açılışta Çökmeler'e yazılır ===== */
+/* ===== Donma izi v2: ekran çizilirken uygulama donarsa bir sonraki açılışta Çökmeler'e yazılır =====
+   Çalışan fonksiyonların yığını ve en son biten fonksiyon kaydedilir; donma anında hangi adımda kalındığı görünür. */
 (function(){const K="tapu_bc";
- try{const old=localStorage.getItem(K);if(old){localStorage.removeItem(K);setTimeout(()=>{try{errSend("Donma: "+old,"")}catch(e){}},12000)}}catch(e){}
- const mark=s=>{try{localStorage.setItem(K,s+" · "+new Date().toISOString().slice(11,19))}catch(e){}};
- const clear=()=>{try{localStorage.removeItem(K)}catch(e){}};
- const wrap=(n,lbl)=>{try{const f=window[n];if(typeof f!="function")return;window[n]=function(){mark(lbl(arguments));try{return f.apply(this,arguments)}finally{setTimeout(clear,0)}}}catch(e){}};
- wrap("render",()=>"ekran="+(typeof tab!="undefined"?tab:"?")+(typeof OH!="undefined"&&tab=="hd"?"/"+OH.sub:""));
- wrap("ohMain",()=>"holding ana");wrap("ohNone",()=>"holding yok ekranı");wrap("ohChestUI",()=>"holding sandık");
+ try{const old=localStorage.getItem(K);if(old){localStorage.removeItem(K);setTimeout(()=>{try{errSend("Donma: "+old.slice(0,280),"")}catch(e){}},12000)}}catch(e){}
+ const ST=[];let last="",pend=0;
+ const wr=()=>{try{localStorage.setItem(K,(ST.length?ST.join(" > "):"-")+(last?" | son biten: "+last:"")+" · "+new Date().toISOString().slice(11,19))}catch(e){}};
+ const clear=()=>{pend=0;if(ST.length)return;last="";try{localStorage.removeItem(K)}catch(e){}};
+ const wrap=(n,lbl)=>{try{const f=window[n];if(typeof f!="function"||f.__dz)return;const g=function(){ST.push(lbl?lbl(arguments):n);wr();try{return f.apply(this,arguments)}finally{last=ST.pop()||n;wr();if(!ST.length&&!pend){pend=1;setTimeout(clear,0)}}};g.__dz=1;window[n]=g}catch(e){}};
+ wrap("render",()=>"render("+(typeof tab!="undefined"?tab:"?")+(typeof OH!="undefined"&&tab=="hd"?"/"+OH.sub:"")+")");
+ ["go","rnav","patch","banner","adMaybe","showAd","toast","save","rbxOpen","confetti","pushN","vHold","vHome","vMore",
+  "ohMain","ohNone","ohLoad","ohClaim","ohChestUI","ohSearchBar","ohRowEl","ohEmb","ohDur","ohLeft","ohBtn","ohHero","ohRank","ohPos","ohListLig","ohNotes","ohInviteBoot","ohRankView","ohCreate","ohChatView",
+  "tlLoad","gemSync","olUp","lvShow","celebrate","hdStats","sceneUp","mkPatch","setCash","numAn"].forEach(n=>wrap(n));
+ try{const _s=window.scrollTo;window.scrollTo=function(){ST.push("scrollTo");wr();try{return _s.apply(this,arguments)}finally{last=ST.pop();wr()}}}catch(e){}
 })();
 
 
