@@ -8620,7 +8620,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261212160629";let UPD={st:"",v:""};
+const WEBVER="20261212164252";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -8892,7 +8892,7 @@ else{const sn=OL.snap&&OL.snap[n];bioBlock(sh,n,false,(sn&&sn.bio)||"")}}else if
 /* Şehir sahnesi animasyonu: yeniden çizimde kaldığı yerden devam + otomatik "az animasyon" geri açılsın */
 (function(){
 /* 1) sahne her yeniden çizildiğinde arabalar/yayalar başa sarmasın: gecikmeye geçen süreyi ekle */
-if(typeof scene=="function"){const _sc=scene;scene=function(){const T=performance.now()/1000;let s=_sc.apply(this,arguments);try{s=s.replace(/animation-delay:-([\d.]+)s/g,(m,a)=>"animation-delay:-"+(+a+T).toFixed(2)+"s").replace(/class="(cl|hk|cr)"/g,(m,c)=>m+' style="animation-delay:-'+T.toFixed(2)+'s"')}catch(e){}return s}}
+if(typeof scene=="function"){const _sc=scene;scene=function(){const T=performance.now()/1000;let s=_sc.apply(this,arguments);try{s=s.replace(/animation-delay:-([\d.]+)s/g,(m,a)=>"animation-delay:-"+(+a+T).toFixed(2)+"s").replace(/class="(cl|hk)"(?![^>]*\sstyle=)/g,(m,c)=>m+' style="animation-delay:-'+T.toFixed(2)+'s"')}catch(e){}return s}}
 /* 2) otomatik mod: anlık yavaşlık yüzünden animasyonlar kalıcı durmasın */
 if(typeof liteProbe=="function"&&typeof LITE!="undefined"){let good=0,bad=0;
 liteProbe=function(){if(animMode()!="auto"||document.hidden)return;let n=0;const t0=performance.now();const f=t=>{n++;if(t-t0<1500)requestAnimationFrame(f);else{const fps=n/((t-t0)/1000);
