@@ -8614,7 +8614,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261212125445";let UPD={st:"",v:""};
+const WEBVER="20261212131020";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -9016,6 +9016,31 @@ const FRD={"\" is chosen":"\" est choisi","(20% of revenue is lost on damage)":"
 /* Fransızca seçili değilken dil seçicide Fransızca'ya tıklanınca */
 (function(){try{if(typeof FR!="undefined"&&FR)return;const go=()=>{if(typeof window.setLang!="function")return;const _s=window.setLang;window.setLang=function(c){if(c=="fr"){try{localStorage.setItem("tapu_lang","fr")}catch(e){}location.reload();return}return _s.apply(this,arguments)}};
  if(document.readyState=="loading")document.addEventListener("DOMContentLoaded",go);else setTimeout(go,0)}catch(e){}})();
+
+/* Para birimi dile göre: TR ₺ · EN $ · DE/ES/FR € · RU ₽ · UK ₴ (sadece simge, tutarlar aynı) */
+(function(){
+const CUR={en:"$",de:"€",es:"€",fr:"€",ru:"₽",uk:"₴"};
+const lang=()=>(typeof FR!="undefined"&&FR)?"fr":LNG;
+const on=()=>!(S.set&&S.set.cur==="tl");
+const sym=()=>on()?(CUR[lang()]||""):"";
+const NUM=/(\d[\d.,  ]*(?:\s?(?:K|M|B|T|bn|k))?)\s?₺/g;
+function cv(t){if(!t||t.indexOf("₺")<0)return t;const s=sym();if(!s)return t;if(s=="$")return t.replace(NUM,(m,n)=>"$"+n).replace(/₺/g,"$");return t.replace(/₺/g,s)}
+window.curCv=cv;
+function walk(n){if(!sym())return;if(n.nodeType==3){const v=n.nodeValue;if(v&&v.indexOf("₺")>=0){const w=cv(v);if(w!==v)n.nodeValue=w}return}if(n.nodeType!=1)return;if(n.tagName=="SCRIPT"||n.tagName=="STYLE"||n.tagName=="TEXTAREA")return;
+["placeholder","title","aria-label"].forEach(a=>{const v=n.getAttribute&&n.getAttribute(a);if(v&&v.indexOf("₺")>=0)n.setAttribute(a,cv(v))});
+if(n.tagName=="INPUT"&&n.type!="text"&&n.value&&n.value.indexOf("₺")>=0)n.value=cv(n.value);
+const it=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let x;const L=[];while((x=it.nextNode()))if(x.nodeValue.indexOf("₺")>=0)L.push(x);L.forEach(t=>{const w=cv(t.nodeValue);if(w!==t.nodeValue)t.nodeValue=w});
+n.querySelectorAll&&n.querySelectorAll("[placeholder*='₺'],[title*='₺'],[aria-label*='₺']").forEach(e=>["placeholder","title","aria-label"].forEach(a=>{const v=e.getAttribute(a);if(v&&v.indexOf("₺")>=0)e.setAttribute(a,cv(v))}))}
+let q=[],sch=0;const flush=()=>{sch=0;const a=q;q=[];a.forEach(n=>{try{if(n.isConnected)walk(n)}catch(e){}})};
+const mo=new MutationObserver(ms=>{if(!sym())return;for(const m of ms){if(m.type=="characterData")q.push(m.target);else if(m.type=="attributes")q.push(m.target);else m.addedNodes.forEach(n=>q.push(n))}if(!sch){sch=1;Promise.resolve().then(flush)}});
+const start=()=>{try{mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["placeholder","title","aria-label"]});walk(document.body)}catch(e){}};
+if(document.body)start();else document.addEventListener("DOMContentLoaded",start);
+/* toast ve kzL çıktıları da */
+try{if(typeof toast=="function"){const _t=toast;toast=function(m){return _t.apply(this,[cv(String(m))].concat([].slice.call(arguments,1)))}}}catch(e){}
+/* Ayarlar: para birimi seçimi */
+if(typeof vSet=="function"){const _v=vSet;vSet=function(v){_v.apply(this,arguments);try{if(LNG=="tr"&&!(typeof FR!="undefined"&&FR))return;const c=card();const h=el("b",null,kzL("Para birimi|Currency|Währung|Moneda|Валюта|Валюта"),c);h.dataset.nt="1";const d=el("div","mu",kzL("Sadece simge değişir, tutarlar aynı kalır.|Only the symbol changes, amounts stay the same.|Nur das Symbol ändert sich, Beträge bleiben gleich.|Solo cambia el símbolo, las cantidades son iguales.|Меняется только значок, суммы те же.|Змінюється лише значок, суми ті самі."),c);d.dataset.nt="1";d.style.cssText="font-size:12px;margin:4px 0 8px";
+const mine=CUR[lang()]||"$";seg(c,[mine,"₺ TL"],on()?0:1,i=>{S.set=S.set||{};S.set.cur=i==0?"":"tl";save();location.reload()})}catch(e){}}}
+})();
 
 /* ===== Donma izi v2: ekran çizilirken uygulama donarsa bir sonraki açılışta Çökmeler'e yazılır =====
    Çalışan fonksiyonların yığını ve en son biten fonksiyon kaydedilir; donma anında hangi adımda kalındığı görünür. */
