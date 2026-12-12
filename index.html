@@ -4921,14 +4921,14 @@ const run=async(ok,b)=>{b.disabled=true;try{const x=await olNet(OL.sb.rpc("hreq_
 const a=ohBtn("Kabul","go",r);a.style.padding="6px 12px";a.onclick=()=>run(true,a);const d=ohBtn("Reddet","sm",r);d.style.padding="6px 12px";d.onclick=()=>run(false,d)})}
 
 /* holding sohbeti */
-function ohChatView(v){window.__ohc=1;const bk=el("button","sm","‹ Geri",v);bk.onclick=()=>{window.__ohc=0;OH.sub="main";render()};el("h2",null,"Holding sohbeti",v);
-if(!OH.mem){OH.sub="main";window.__ohc=0;render();return}
-const lst=el("div","ohChat",null,v);const sn=el("div","ohSnd",null,v);const inp=el("input","ohIn",null,sn);inp.maxLength=140;inp.placeholder="Holding üyelerine yaz…";inp.autocomplete="off";const sb=ohBtn("Gönder","go",sn);
+function ohChatView(v,inC){window.__ohc=1;if(!inC){const bk=el("button","sm","‹ Geri",v);bk.onclick=()=>{window.__ohc=0;OH.sub="main";render()};el("h2",null,"Holding sohbeti",v)}else{const hh=el("h2",null,(OH.me&&OH.me.name?OH.me.name:"Holding sohbeti"),v);if(OH.me&&OH.me.name)hh.dataset.nt="1";hh.style.cssText="margin-top:10px;text-transform:none;letter-spacing:0"}
+if(!OH.mem){if(inC){chv="s";return}OH.sub="main";window.__ohc=0;render();return}
+const lst=el("div","ohChat",null,v);if(inC)lst.style.cssText+=";height:calc(100vh - 380px);min-height:240px;max-height:none";const sn=el("div","ohSnd",null,v);const inp=el("input","ohIn",null,sn);inp.maxLength=140;inp.placeholder="Holding üyelerine yaz…";inp.autocomplete="off";const sb=ohBtn("Gönder","go",sn);
 const info=el("div","mu","Yalnızca holding üyeleri görür. Son 7 günün mesajları saklanır.",v);info.style.cssText="font-size:11px;margin-top:8px;text-align:center";
 let last=0,busy=0;const tf=d=>new Date(d).toLocaleTimeString(LNG,{hour:"2-digit",minute:"2-digit"});
 const draw=rows=>{const near=lst.scrollHeight-lst.scrollTop-lst.clientHeight<80||!last;lst.textContent="";if(!rows.length)el("div","mu","Henüz mesaj yok. İlk mesajı sen yaz!",lst).style.cssText="text-align:center;padding:20px 0";rows.forEach(m=>{const me=m.user_id==OL.uid,b=el("div","ohMsg"+(me?" me":""),null,lst);const h=el("div","h",null,b);const n=el("b",null,(m.role=="o"?"👑 ":m.role=="c"?"⭐ ":"")+m.name,h);n.dataset.nt="1";el("span",null,tf(m.created_at),h).dataset.nt="1";const t=el("div","b",m.body,b);t.dataset.nt="1"});if(near)lst.scrollTop=lst.scrollHeight};
 const load=async()=>{if(busy||!lst.isConnected||!OL.on||!OH.mem)return;busy=1;try{const r=await olNet(OL.sb.from("hmsg").select("id,user_id,name,role,body,created_at").eq("hid",OH.mem.hid).order("id",{ascending:false}).limit(60),10000);if(r&&r.data){const rows=r.data.slice().sort((x,y)=>x.id-y.id),top=rows.length?rows[rows.length-1].id:0;if(top!==last||!last){last=top||1;draw(rows)}}}catch(e){}finally{busy=0}};
-const poll=setInterval(()=>{if(!lst.isConnected||tab!="hd"||OH.sub!="chat"){clearInterval(poll);window.__ohc=0;return}if(!document.hidden)load()},4000);
+const poll=setInterval(()=>{if(!lst.isConnected||!((tab=="hd"&&OH.sub=="chat")||(tab=="t"&&chv=="h"))){clearInterval(poll);window.__ohc=0;return}if(!document.hidden)load()},4000);
 const send=async()=>{const t=inp.value.trim();if(!t)return;if(olBad(t)){toast("Bu mesaj gönderilemez");return}sb.disabled=true;try{const x=await olNet(OL.sb.rpc("hsend",{p_body:t}),10000);if(x.error)throw x.error;inp.value="";last=0;await load()}catch(e){toast(ohErr(e.message))}sb.disabled=false;inp.focus()};
 sb.onclick=send;inp.onkeydown=e=>{if(e.key=="Enter"){e.preventDefault();send()}};load()}
 
@@ -5003,8 +5003,9 @@ if(!DM.th.length){const c=el("div","cd cp mu","Henüz özel mesajın yok. Sohbet
 DM.th.forEach(x=>{const t=el("div","dmT",null,L);const av=el("div","av",(x.name||"?")[0],t);av.style.background="hsl("+hue(x.name||"?")+",38%,32%)";const tx=el("div","tx",null,t);const n=el("div","nm",null,tx);const a=el("b",null,x.name,n);a.dataset.nt="1";el("span",null,tmS(new Date(x.at).getTime()),n).dataset.nt="1";const p=el("div","pv",(x.mine?"Sen: ":"")+x.body,tx);p.dataset.nt="1";if(x.unread>0)el("div","bd",String(x.unread),t).dataset.nt="1";t.onclick=()=>dmOpen(x.peer,x.name)});
 dmThreads()}
 const vChat_dm=vChat;vChat=function(v){if(OL.on&&DM.want&&Date.now()-DM.want<15000&&DM.wp){chv="d";DM.peer=DM.wp.peer;DM.name=DM.wp.name;DM.msgs=[];DM.blk=false}DM.want=0;
-const tb=el("div","tabs2",null,v);[["s","Sohbet"],["p","Pazar"]].concat(OL.on?[["d","Mesajlar"]]:[]).forEach(a=>{const b=el("button",chv==a[0]?"sel":"",a[1],tb);if(a[0]=="d"&&DM.unread>0){const k=el("span",null," · "+DM.unread,b);k.dataset.nt="1"}b.onclick=()=>{if(a[0]=="d"&&chv=="d"&&DM.peer)DM.peer=null;chv=a[0];if(a[0]!="d")DM.peer=null;render();if(chv=="s")scrollTo(0,document.body.scrollHeight)}});
-if(chv=="s")vChatRoom(v);else if(chv=="d"&&OL.on)vDM(v);else{if(chv=="d")chv="s";vMarket(v)}};
+const tb=el("div","tabs2",null,v);if(OL.on&&typeof OH!="undefined"&&!OH.mem&&!window.__ohChL&&typeof ohLoad=="function"){window.__ohChL=1;Promise.resolve(ohLoad(true)).then(()=>{if(tab=="t"&&OH.mem)render()}).catch(()=>{})}
+[["s","Sohbet"],["p","Pazar"]].concat(OL.on?[["d","Mesajlar"]]:[]).concat(OL.on&&typeof OH!="undefined"&&OH.mem?[["h","Holding"]]:[]).forEach(a=>{const b=el("button",chv==a[0]?"sel":"",a[1],tb);if(a[0]=="d"&&DM.unread>0){const k=el("span",null," · "+DM.unread,b);k.dataset.nt="1"}b.onclick=()=>{if(a[0]=="d"&&chv=="d"&&DM.peer)DM.peer=null;chv=a[0];if(a[0]!="d")DM.peer=null;render();if(chv=="s")scrollTo(0,document.body.scrollHeight)}});
+if(chv=="s")vChatRoom(v);else if(chv=="d"&&OL.on)vDM(v);else if(chv=="h"){if(OL.on&&typeof OH!="undefined"&&OH.mem)ohChatView(v,true);else{chv="s";vChatRoom(v)}}else{if(chv=="d")chv="s";vMarket(v)}};
 const openProf_dm=openProf;openProf=function(n,me){openProf_dm(n,me);if(me||!OL.on)return;let k=0;const iv=setInterval(()=>{if(++k>25){clearInterval(iv);return}const sh=document.querySelector(".pfs");if(!sh||sh.querySelector(".dmGo"))return;if(!sh.querySelector(".cd"))return;clearInterval(iv);const b=el("button","sm go dmGo","💬 Özel mesaj",sh);b.style.cssText="width:100%;margin-top:10px";b.onclick=async()=>{b.disabled=true;try{let id=OL.ids[n];if(!id){const r=await olNet(OL.sb.from("profiles").select("id").eq("name",n).maybeSingle(),10000);id=r&&r.data&&r.data.id}if(!id)throw 0;if(id==OL.uid){toast("Kendine yazamazsın");b.disabled=false;return}pfClose();dmOpen(id,n)}catch(e){toast("Oyuncu bulunamadı");b.disabled=false}}},120)};
 setTimeout(()=>{if(OL.on)dmThreads();setInterval(()=>{if(OL.on&&!document.hidden)dmThreads()},15000)},6000);
 
@@ -8613,7 +8614,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261212121215";let UPD={st:"",v:""};
+const WEBVER="20261212122910";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
