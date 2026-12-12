@@ -4351,6 +4351,29 @@ const b=el("button","go",PX("ok"),sh);b.dataset.nt="1";b.style.cssText="width:10
 function pnBoot(n){try{if(bulk||S.pv===APPV)return;if(S.day<=3&&!S.pr.length&&!S.pv){S.pv=APPV;save();return}if(document.getElementById("ld")||getComputedStyle($("aw")).display!="none"||pfEl||(n||0)>40)return(n||0)>40?0:setTimeout(()=>pnBoot((n||0)+1),1500);pnShow(false)}catch(e){}}
 setTimeout(()=>pnBoot(0),2500);
 const vSet_pn=vSet;vSet=function(v){vSet_pn(v);const c=card(),b=el("button","sm",PX("pnH")+" · "+APPV,c);b.dataset.nt="1";b.style.width="100%";b.onclick=()=>pnShow(true)};
+/* ===== Zamanlayıcı kurtarıcı =====
+   Android'de reklam (AdMob) sonrası WebView zamanlayıcıları (setTimeout/setInterval) durabiliyor:
+   ekran kayıyor, kar yağıyor (requestAnimationFrame çalışıyor) ama gün ilerlemiyor, butonların bir kısmı tepki vermiyor.
+   Tüm zamanlayıcılar kayıt altında tutulur; asıl zamanlayıcı 2.5 sn sessiz kalırsa gecikenler her karede elle çalıştırılır. */
+(function(){try{
+ const nST=window.setTimeout.bind(window),nSI=window.setInterval.bind(window),nCT=window.clearTimeout.bind(window),nCI=window.clearInterval.bind(window);
+ const R=new Map();let stall=false,ping=Date.now(),reported=false;window.__TF={get stall(){return stall},R};
+ const run=(id,e)=>{if(e.iv==null)R.delete(id);else e.due=Date.now()+e.iv;try{e.f.apply(window,e.a)}catch(x){setTimeout(()=>{throw x},0)}};
+ window.setTimeout=function(f,ms,...a){if(typeof f!="function")return nST(f,ms,...a);const e={f,a,due:Date.now()+(+ms||0),iv:null};const id=nST(()=>{if(R.get(id)===e)run(id,e)},ms);R.set(id,e);return id};
+ window.setInterval=function(f,ms,...a){if(typeof f!="function")return nSI(f,ms,...a);const iv=Math.max(4,+ms||0),e={f,a,due:Date.now()+iv,iv};const id=nSI(()=>{if(R.get(id)===e)run(id,e)},ms);R.set(id,e);return id};
+ window.clearTimeout=function(id){R.delete(id);return nCT(id)};
+ window.clearInterval=function(id){R.delete(id);return nCI(id)};
+ /* asıl zamanlayıcının nabzı */
+ const beat=()=>{ping=Date.now();if(stall){stall=false}nST(beat,500)};nST(beat,500);
+ const frame=()=>{requestAnimationFrame(frame);if(document.hidden)return;const now=Date.now();
+  if(!stall&&now-ping>2500){stall=true;if(!reported){reported=true;
+    try{Promise.resolve().then(()=>{try{errSend("Zamanlayıcı durdu, kare döngüsüyle devam ediliyor [ekran="+(typeof tab!="undefined"?tab:"")+"] reklam="+(typeof adOn!="undefined"&&adOn),"")}catch(x){}})}catch(x){}}}
+  if(!stall)return;let n=0;for(const [id,e] of R){if(e.due<=now){run(id,e);if(++n>40)break}}};
+ requestAnimationFrame(frame);
+ /* uygulama arka plandan dönünce nabız sayacı sıfırlansın (yanlış alarm olmasın) */
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)ping=Date.now()});
+}catch(e){}})();
+
 /* ===== TAPU ONLINE (V111) ===== */
 const OLU="https://ufhwzejjxkthnfwdbstr.supabase.co",OLK="sb_publishable_R8DAOb3J6QRUjdws5_tlnQ_JiKF6J7G";
 window.OLON=true;const OL={on:false,sb:null,uid:null,prof:null,pz:{},ids:{},snap:{},seen:new Set(),last:0};
@@ -8482,7 +8505,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261211234403";let UPD={st:"",v:""};
+const WEBVER="20261211235910";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
