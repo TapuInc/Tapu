@@ -8509,7 +8509,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261212000919";let UPD={st:"",v:""};
+const WEBVER="20261212002958";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -8670,6 +8670,29 @@ try{if(navigator.getBattery)navigator.getBattery().then(b=>{const chk=()=>{try{i
 /* 6) Holding ekranı: Android'de donma şüphesi taşıyan iki öğeyi sadeleştir (yerel arama kutusu, SVG gölge filtresi) */
 try{const _sb=ohSearchBar;ohSearchBar=function(){const i=_sb.apply(this,arguments);try{i.type="text";i.setAttribute("enterkeyhint","search");i.setAttribute("inputmode","search")}catch(e){}return i}}catch(e){}
 try{const st=document.createElement("style");st.textContent=".ohE{filter:none!important}";document.head.appendChild(st)}catch(e){}
+
+/* ===== Dil testi düzeltmeleri (12.12) ===== */
+(function(){try{
+ /* 1) İşletme tabelaları (TEKSTİL, SOĞUK, OKUL…) çizimin içinde çevrilmeden kalıyordu */
+ const SG={"FIRIN":["BAKERY","BÄCKEREI","PANADERÍA","ПЕКАРНЯ","ПЕКАРНЯ"],"OTO YIKAMA":["CAR WASH","AUTOWÄSCHE","AUTOLAVADO","АВТОМОЙКА","АВТОМИЙКА"],"KARGO":["CARGO","FRACHT","CARGA","КАРГО","КАРГО"],
+  "TEKSTİL":["TEXTILE","TEXTIL","TEXTIL","ТЕКСТИЛЬ","ТЕКСТИЛЬ"],"SİNEMA":["CINEMA","KINO","CINE","КИНО","КІНО"],"SOĞUK":["COLD","KÜHL","FRÍO","ХОЛОД","ХОЛОД"],"OKUL":["SCHOOL","SCHULE","ESCUELA","ШКОЛА","ШКОЛА"]};
+ const LI=()=>["en","de","es","ru","uk"].indexOf(typeof LNG!="undefined"?LNG:"tr");
+ if(typeof bz3Art=="function"){const _a=bz3Art;let done=0;bz3Art=function(t){if(!done){done=1;const i=LI();if(i>=0&&typeof B3S!="undefined")for(const k in B3S){const o=B3S[k];if(o&&SG[o.s])o.s=SG[o.s][i]}}return _a.apply(this,arguments)}}
+ /* 2) Eksik sözlük girdileri (çeviri betiği yüklendikten sonra eklenir) */
+ const ADD={"Aylık net":["Monthly net","Netto/Monat","Neto mensual","Чистыми в месяц","Чистими на місяць"],
+  "Yapımcı modunu kapat":["Turn off creator mode","Erstellermodus ausschalten","Desactivar modo creador","Выключить режим создателя","Вимкнути режим творця"],
+  "Yapımcı modu açıldı":["Creator mode on","Erstellermodus an","Modo creador activado","Режим создателя включён","Режим творця увімкнено"],
+  "Yapımcı modu açık.":["Creator mode is on.","Erstellermodus ist an.","El modo creador está activado.","Режим создателя включён.","Режим творця увімкнено."]};
+ const PH={"Büyüme":["Growth","Wachstum","Crecimiento","Рост","Зростання"],"Durgunluk":["Recession","Rezession","Recesión","Спад","Спад"]};
+ const addDict=()=>{try{if(typeof I18N=="undefined")return;const L=["en","de","es","ru","uk"];L.forEach((l,i)=>{if(!I18N[l])return;for(const k in ADD)I18N[l][k]=ADD[k][i];for(const k in PH)if(!I18N[l][k])I18N[l][k]=PH[k][i]})}catch(e){}};
+ /* 3) Haber ve sohbet satırlarında ekonomi dönemi adı (Büyüme/Durgunluk) Türkçe kalıyordu */
+ const RX=/(^|[^\wğüşıöçĞÜŞİÖÇ])(Büyüme|Durgunluk)(?![\wğüşıöçĞÜŞİÖÇ])/g;
+ const fixNode=root=>{const i=LI();if(i<0||!root)return;try{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const v=n.nodeValue;if(v&&v.indexOf("Büyüme")<0&&v.indexOf("Durgunluk")<0)continue;if(/dönem|ekonomi/i.test(v)&&LNG=="tr")continue;const nv=v.replace(RX,(m,a,b)=>a+PH[b][i]);if(nv!==v)n.nodeValue=nv}}catch(e){}};
+ const start=()=>{addDict();if(LI()<0)return;try{if(typeof render=="function")render()}catch(e){}
+  let q=new Set(),sch=0;const mo=new MutationObserver(ms=>{for(const m of ms){if(m.type=="characterData")q.add(m.target.parentNode);else m.addedNodes.forEach(x=>q.add(x.nodeType==3?x.parentNode:x))}if(!sch){sch=1;requestAnimationFrame(()=>{sch=0;const a=[...q];q.clear();a.forEach(x=>{if(x&&x.isConnected&&/Büyüme|Durgunluk/.test(x.textContent||""))fixNode(x)})})}});
+  mo.observe(document.body,{childList:true,subtree:true,characterData:true});fixNode(document.body)};
+ if(document.readyState=="loading")document.addEventListener("DOMContentLoaded",start);else setTimeout(start,0);
+}catch(e){}})();
 
 /* ===== Donma izi v2: ekran çizilirken uygulama donarsa bir sonraki açılışta Çökmeler'e yazılır =====
    Çalışan fonksiyonların yığını ve en son biten fonksiyon kaydedilir; donma anında hangi adımda kalındığı görünür. */
