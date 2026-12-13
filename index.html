@@ -8620,7 +8620,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261212211154";let UPD={st:"",v:""};
+const WEBVER="20261213051714";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -9858,6 +9858,26 @@ window.ARTFIX=MAP;
  /* uzun kareleri (2 sn üstü) kaynağıyla birlikte kaydet */
  try{new PerformanceObserver(l=>{l.getEntries().forEach(e=>{if(e.duration<2000)return;const sc=(e.scripts||[]).slice(0,3).map(s=>(s.invoker||"")+" "+(s.sourceFunctionName||"")+"@"+(s.sourceCharPosition|0)+" "+Math.round(s.duration)+"ms").join(" | ");try{errSend("Uzun kare "+Math.round(e.duration)+"ms ["+(typeof tab!="undefined"?tab:"")+"]: "+(sc||"betik yok (çizim/yerleşim)"),"")}catch(x){}})}).observe({type:"long-animation-frame",buffered:true})}catch(e){}
 }catch(e){}})();
+
+/* fix1220: prestij kartı animasyonu (render'da kesintisiz + lite'da da) ve prestij ekranına kaydırma + altın "Yeni Şehirde Başla" */
+(function(){
+if(!document.getElementById("pz20css")){const st=document.createElement("style");st.id="pz20css";
+st.textContent=".pzr{animation-delay:var(--gd,0s)!important}.pzr:before{animation-delay:var(--sd,0s)!important}"
++".lite .pzr{animation:pzrGlow 2.2s ease-in-out infinite!important;animation-delay:var(--gd,0s)!important}"
++".lite .pzr:before{animation:pzrShine 2.8s ease-in-out infinite!important;animation-delay:var(--sd,0s)!important}"
++".lite .pzr .st{animation:pzrStar 1.6s ease-in-out infinite!important}"
++"@keyframes pzgGlow{0%,100%{box-shadow:0 0 0 1px #ffd76a99,0 0 14px #ffb84a66}50%{box-shadow:0 0 0 2px #ffe9a8,0 0 28px #ffc65acc}}"
++"@keyframes pzgShine{0%{transform:translateX(-130%) skewX(-20deg)}60%,100%{transform:translateX(330%) skewX(-20deg)}}"
++"button.pzgo{position:relative;overflow:hidden;background:linear-gradient(90deg,#ffd76a,#ffb84a)!important;color:#2a1a00!important;border:0!important;font-weight:800!important;font-size:15px!important;border-radius:14px!important;padding:13px!important;animation:pzgGlow 2.2s ease-in-out infinite;animation-delay:var(--gd,0s)}"
++"button.pzgo:before{content:'';position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(90deg,transparent,#fffbe8aa,transparent);animation:pzgShine 2.6s ease-in-out infinite;animation-delay:var(--sd,0s);pointer-events:none}"
++"button.pzgo.ask{background:linear-gradient(90deg,#ff9a5a,#ff6a3d)!important;color:#fff!important}";
+document.head.appendChild(st)}
+const sync=(e)=>{const t=performance.now()/1000;e.style.setProperty("--gd",-(t%2.2).toFixed(2)+"s");e.style.setProperty("--sd",-(t%2.8).toFixed(2)+"s")};
+if(typeof vHome=="function"){const _h=vHome;vHome=function(v){_h.apply(this,arguments);try{const c=v.querySelector(".pzr");if(!c)return;sync(c);const t=performance.now()/1000;c.querySelectorAll(".st").forEach((s,i)=>{s.style.animationDelay=(-(t%1.6)+[0,.5,1,.8,.3][i%5]).toFixed(2)+"s"});c.onclick=()=>{window.__pzScroll=1;try{go("gl")}catch(e){}}}catch(e){}}}
+if(typeof vPz=="function"){const _p=vPz;vPz=function(v){const n0=v.children.length;_p.apply(this,arguments);try{const go1=PX("go"),sure=PX("sure");let btn=null;for(let i=n0;i<v.children.length;i++){const e=v.children[i];if(e.tagName=="BUTTON"&&(e.textContent==go1||e.textContent==sure))btn=e}
+if(btn){btn.classList.add("pzgo");if(btn.textContent==sure)btn.classList.add("ask");sync(btn)}
+if(window.__pzScroll){window.__pzScroll=0;const tg=btn||v.children[v.children.length-1];const f=()=>{try{tg.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}};setTimeout(f,60);setTimeout(f,450)}}catch(e){}}}
+})();
 
 
 addEventListener("pagehide",save);document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});
