@@ -1601,7 +1601,7 @@ const MSL=[
 function msDone(m){const q=m[5]();return q[0]>=q[1]}
 function msClaim(m){S.ms=S.ms||{};if(S.ms[m[0]]||!msDone(m))return;S.ms[m[0]]=1;nlAdd(m[6]);celebrate(LT("Hedef tamamlandı","Goal complete"),LT(m[1]+" · +"+m[6]+" Altın Çivi",m[2]+" · +"+m[6]+" Golden Nails"));save();render()}
 function msNext(){S.ms=S.ms||{};const L=MSL.filter(m=>!S.ms[m[0]]);return L.find(msDone)||L[0]||null}
-function glCard(v){const m=msNext();if(!m)return;const q=m[5](),ok=q[0]>=q[1],c=card("cp row");c.style.cursor="pointer";c.style.justifyContent="flex-start";const ic=el("div","bx",null,c);ic.style.cssText="width:30px;height:30px;border-radius:9px;display:grid;place-items:center";ic.innerHTML=NLS.replace(/Z/g,20);const b=el("div",null,null,c);b.style.cssText="flex:1;min-width:0";const h=el("div",null,null,b);h.style.fontSize="13px";el("span","mu","Sıradaki hedef · ",h);const n=el("b",null,m[1],h);const d=el("div","mu",m[3],b);d.style.fontSize="11.5px";const br=el("div","bar",null,b);br.style.cssText="margin-top:5px;height:4px";el("i",null,null,br).style.width=Math.min(100,q[0]/q[1]*100)+"%";
+function glCard(v){const m=msNext();if(!m)return;const q=m[5](),ok=q[0]>=q[1],c=card("cp row");c.style.cursor="pointer";c.style.justifyContent="flex-start";const ic=el("div","bx",null,c);ic.style.cssText="width:30px;height:30px;border-radius:9px;display:grid;place-items:center";ic.innerHTML=NLS.replace(/Z/g,20);const b=el("div",null,null,c);b.style.cssText="flex:1;min-width:0";const h=el("div",null,null,b);h.style.fontSize="13px";el("span","mu","Sıradaki hedef · ",h);const n=el("b",null,m[1],h);const d=el("div","mu",msD(m),b);d.style.fontSize="11.5px";const br=el("div","bar",null,b);br.style.cssText="margin-top:5px;height:4px";el("i",null,null,br).style.width=Math.min(100,q[0]/q[1]*100)+"%";
 let r;if(ok)r=el("button","go sm","Ödülü al",c);else{r=el("span",null,null,c);r.style.cssText="display:inline-flex;align-items:center;gap:2px";r.dataset.nt="1";const pl=el("b","num","+",r);pl.dataset.nt="1";nlI(r,m[6],14)}c.onclick=ok?(e=>{e.stopPropagation();msClaim(m)}):(()=>go("gl"))}
 function glSky(z){const s=glStage(),n=5+s*6,P=["#8ff0a0","#6fd6a8","#5bbf9a","#7fe0c8"];let o='<svg viewBox="0 0 300 90" width="100%" style="display:block;border-radius:12px;background:linear-gradient(#10202a,#0c1218)"><circle cx="258" cy="20" r="8" fill="#ffe27a" opacity=".85"/>';for(let i=0;i<n;i++){const h=mkH("sk"+i),w=14+h%12,x=6+i*(288/n),ht=16+(h>>>4)%(26+s*10)+s*6;o+='<rect x="'+x.toFixed(1)+'" y="'+(86-ht)+'" width="'+w+'" height="'+ht+'" rx="2" fill="'+P[h%4]+'" opacity="'+(.45+(h>>>8)%40/100).toFixed(2)+'"/>';for(let k=0;k<Math.floor((ht-6)/9);k++){const wy=(86-ht+5+k*9),on=(h>>>(k+3))&1;o+='<rect x="'+(x+3).toFixed(1)+'" y="'+wy+'" width="3" height="3" fill="#ffe9a8" opacity="'+(on?.8:.3)+'"/>';if(w>=18)o+='<rect x="'+(x+w-6).toFixed(1)+'" y="'+wy+'" width="3" height="3" fill="#ffe9a8" opacity="'+((h>>>(k+9))&1?.8:.3)+'"/>'}}return o+'<rect x="0" y="86" width="300" height="4" fill="#1a2630"/></svg>'}
 function vGl(v){S.ms=S.ms||{};const c=card(),s=glStage(),nx=GST[s+1];el("h2",null,"Hedefler",v).style.display="none";const sk=el("div",null,null,c);sk.innerHTML=glSky();const r=el("div","row",null,c);r.style.marginTop="10px";const l=el("div",null,null,r);el("div","mu","Şehrin",l);el("b",null,GST[s][1],l).style.fontSize="18px";const rr=el("div",null,null,r);rr.style.textAlign="right";el("div","mu","Altın Çivi",rr);const nb=nlI(rr,S.nl||0,22);nb.style.fontSize="18px";
@@ -1609,7 +1609,7 @@ if(nx){const br=el("div","bar",null,c);br.style.margin="8px 0 4px";el("i",null,n
 repLine(c);const tb=el("button","sm","Günlük görevlere git",c);tb.style.marginTop="8px";tb.onclick=()=>go("o");
 el("div","mu","Altın Çivi ile projeleri hızlandırabilirsin. Görevlerden ve kilometre taşlarından kazanılır.",c).style.cssText="margin-top:8px;font-size:11.5px";
 el("h3",null,"Kilometre taşları",v);const L=MSL.slice().sort((a,b)=>{const ca=S.ms[a[0]]?2:msDone(a)?0:1,cb=S.ms[b[0]]?2:msDone(b)?0:1;return ca-cb});
-L.forEach(m=>{const q=m[5](),ok=q[0]>=q[1],cl=S.ms[m[0]],cd=el("div","cd",null,v);cd.style.padding="10px";if(cl)cd.style.opacity=".55";const rw=el("div","row",null,cd);const lf=el("div",null,null,rw);lf.style.minWidth="0";const n=el("b",null,m[1],lf);n.style.display="block";const d=el("div","mu",m[3],lf);d.style.fontSize="12px";
+L.forEach(m=>{const q=m[5](),ok=q[0]>=q[1],cl=S.ms[m[0]],cd=el("div","cd",null,v);cd.style.padding="10px";if(cl)cd.style.opacity=".55";const rw=el("div","row",null,cd);const lf=el("div",null,null,rw);lf.style.minWidth="0";const n=el("b",null,m[1],lf);n.style.display="block";const d=el("div","mu",msD(m),lf);d.style.fontSize="12px";
 const rg=el("div",null,null,rw);rg.style.textAlign="right";if(cl)el("span","chip g","Ödül alındı",rg);else if(ok){const b=el("button","go sm","Ödülü al",rg);b.onclick=()=>msClaim(m)}else{nlI(rg,"+"+m[6],14)}
 if(!cl&&!ok){const br=el("div","bar",null,cd);br.style.cssText="margin-top:6px;height:4px";el("i",null,null,br).style.width=Math.min(100,q[0]/q[1]*100)+"%"}});
 vPz(v)}
@@ -8620,7 +8620,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261213122859";let UPD={st:"",v:""};
+const WEBVER="20261213130350";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -9922,6 +9922,11 @@ catchUp=function(){if(busy)return;let n=Math.min(180,Math.floor((Date.now()-S.la
  setTimeout(step,30)};
 window.__cuBusy=()=>busy;
 })();
+/* kilometre taşı açıklamaları: "Net değerin X olsun" her dilde düzgün */
+window.msD=function(m){try{const t=m[3];if(!/^Net değerin .+ olsun$/.test(t))return t;const x=F(m[5]()[1]);
+ const s="Net değerin "+x+" olsun|Reach "+x+" net worth|Erreiche ein Nettovermögen von "+x+"|Alcanza un patrimonio neto de "+x+"|Достигни капитала "+x+"|Досягни капіталу "+x;
+ return (window.FR?"Atteignez une valeur nette de "+x:kzL(s))}catch(e){return m[3]}};
+try{if(window.FRMT){FRMT.push([/^(.+?) · Tap a business to run its production or leave it to a manager\. Profit reaches your cash every 30 days; orders pay on delivery\. Season, economy and market prices change demand; breakdowns can happen\.$/,"$1 · Touchez une entreprise pour gérer sa production ou la confier à un gérant. Le bénéfice arrive dans votre trésorerie tous les 30 jours ; les commandes sont payées à la livraison. La saison, l'économie et les prix du marché font varier la demande ; des pannes peuvent survenir."])}}catch(e){}
 
 
 addEventListener("pagehide",save);document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});
