@@ -8620,7 +8620,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261213051714";let UPD={st:"",v:""};
+const WEBVER="20261213100101";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -9877,6 +9877,27 @@ if(typeof vHome=="function"){const _h=vHome;vHome=function(v){_h.apply(this,argu
 if(typeof vPz=="function"){const _p=vPz;vPz=function(v){const n0=v.children.length;_p.apply(this,arguments);try{const go1=PX("go"),sure=PX("sure");let btn=null;for(let i=n0;i<v.children.length;i++){const e=v.children[i];if(e.tagName=="BUTTON"&&(e.textContent==go1||e.textContent==sure))btn=e}
 if(btn){btn.classList.add("pzgo");if(btn.textContent==sure)btn.classList.add("ask");sync(btn)}
 if(window.__pzScroll){window.__pzScroll=0;const tg=btn||v.children[v.children.length-1];const f=()=>{try{tg.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}};setTimeout(f,60);setTimeout(f,450)}}catch(e){}}}
+})();
+
+/* fix1221: iflas prestiji silmez; açılışta sunucudaki prestij seviyesi daha yüksekse geri yüklenir; iflasta nakit cüzdanı sıfırlanır */
+(function(){
+const PK="tapu_pzkeep";
+if(typeof wipe=="function"){const _w=wipe;wipe=function(){
+ if(!OL.on||!OL.sb)return _w.apply(this,arguments);
+ const pz=pzN();try{localStorage.setItem(PK,String(pz))}catch(e){}
+ OL.on=false;NOSAVE=true;
+ (async()=>{try{await olNet(OL.sb.from("saves").delete().eq("user_id",OL.uid),10000)}catch(e){}
+  try{await olNet(OL.sb.rpc("cash_bankrupt"),8000)}catch(e){}
+  try{await olNet(OL.sb.rpc("submit_stats",{p_pz:pz,p_worth:0,p_lv:0}),8000)}catch(e){}
+  NOSAVE=false;wipe_ol()})()}}
+async function pzRestore(){try{if(!OL.on||!OL.sb||!OL.uid)return;
+ let keep=0;try{keep=+localStorage.getItem(PK)||0}catch(e){}
+ let sv=0;const r=await olNet(OL.sb.from("profiles").select("pz").eq("id",OL.uid).single(),10000);if(r&&!r.error&&r.data)sv=+r.data.pz||0;
+ const want=sv;
+ if(want>pzN()){S.pz=want;try{save()}catch(e){}try{toast(kzL("Prestij seviyen geri yüklendi: P"+want+"|Prestige level restored: P"+want+"|Prestige-Level wiederhergestellt: P"+want+"|Nivel de prestigio restaurado: P"+want+"|Уровень престижа восстановлен: P"+want+"|Рівень престижу відновлено: P"+want))}catch(e){}try{render()}catch(e){}}
+ if(sv>=keep){try{localStorage.removeItem(PK)}catch(e){}}}catch(e){}}
+if(typeof gemBoot=="function"){const _gb=gemBoot;gemBoot=function(){_gb.apply(this,arguments);setTimeout(pzRestore,3000)}}
+window.__pzRestore=pzRestore;
 })();
 
 
