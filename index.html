@@ -8620,7 +8620,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261213130350";let UPD={st:"",v:""};
+const WEBVER="20261213131925";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -9927,6 +9927,11 @@ window.msD=function(m){try{const t=m[3];if(!/^Net değerin .+ olsun$/.test(t))re
  const s="Net değerin "+x+" olsun|Reach "+x+" net worth|Erreiche ein Nettovermögen von "+x+"|Alcanza un patrimonio neto de "+x+"|Достигни капитала "+x+"|Досягни капіталу "+x;
  return (window.FR?"Atteignez une valeur nette de "+x:kzL(s))}catch(e){return m[3]}};
 try{if(window.FRMT){FRMT.push([/^(.+?) · Tap a business to run its production or leave it to a manager\. Profit reaches your cash every 30 days; orders pay on delivery\. Season, economy and market prices change demand; breakdowns can happen\.$/,"$1 · Touchez une entreprise pour gérer sa production ou la confier à un gérant. Le bénéfice arrive dans votre trésorerie tous les 30 jours ; les commandes sont payées à la livraison. La saison, l'économie et les prix du marché font varier la demande ; des pannes peuvent survenir."])}}catch(e){}
+/* prestij ekranı: ortak proje uyarısı */
+(function(){if(typeof vPz!="function")return;const _p=vPz;vPz=function(v){const n0=v.children.length;_p.apply(this,arguments);try{let b=null;for(let i=n0;i<v.children.length;i++){if(v.children[i].tagName=="BUTTON")b=v.children[i]}if(!b)return;
+ const w=document.createElement("div");w.className="mu";w.style.cssText="font-size:12.5px;line-height:1.45;margin:2px 2px 10px;padding:9px 11px;border-radius:11px;background:#ff9a5a14;border:1px solid #ff9a5a44;color:#ffc9a3";
+ w.textContent=window.FR?"⚠️ Vos parts dans les projets communs en cours ne vous suivent pas dans la nouvelle ville : leur argent et leurs bénéfices sont perdus (les cartes de titre restent).":kzL("⚠️ Devam eden ortak proje payların yeni şehre taşınmaz: parası ve kârı kaybolur (tapu kartları kalır).|⚠️ Shares in ongoing joint projects don't move to the new city: their money and profit are lost (deed cards stay).|⚠️ Anteile an laufenden Gemeinschaftsprojekten ziehen nicht mit um: Geld und Gewinn gehen verloren (Urkundenkarten bleiben).|⚠️ Tus participaciones en proyectos conjuntos en curso no pasan a la nueva ciudad: se pierden su dinero y beneficio (las cartas de escritura se quedan).|⚠️ Доли в текущих совместных проектах не переходят в новый город: их деньги и прибыль теряются (карты титулов остаются).|⚠️ Частки в поточних спільних проєктах не переходять у нове місто: їхні гроші й прибуток втрачаються (картки тапу лишаються).");
+ v.insertBefore(w,b)}catch(e){}}})();
 
 
 addEventListener("pagehide",save);document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});
