@@ -8620,7 +8620,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261213122042";let UPD={st:"",v:""};
+const WEBVER="20261213122859";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -9901,6 +9901,27 @@ window.__pzRestore=pzRestore;
 })();
 /* prestijden sonra sunucu kasası hemen yeni şehrin parasına eşitlensin (eski para geri gelmesin) */
 (function(){if(typeof pzGo!="function")return;const _g=pzGo;pzGo=function(){const r=_g.apply(this,arguments);try{setTimeout(()=>{try{window.CWX&&CWX.sync(true)}catch(e){}},300)}catch(e){}return r}})();
+
+/* fix1222: uzun çevrimdışı hesaplama parçalara bölünür; ekran donmaz, kısa bir ilerleme çubuğu gösterilir */
+(function(){
+if(typeof catchUp!="function")return;
+const _cu=catchUp;let busy=false;
+function ov(){let o=document.getElementById("cuov");if(o)return o;o=document.createElement("div");o.id="cuov";o.dataset.nt="1";
+o.style.cssText="position:fixed;inset:0;z-index:9998;background:rgba(6,10,15,.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center";
+o.innerHTML="<div style='width:78%;max-width:320px;background:#141b24;border:1px solid #2a3442;border-radius:16px;padding:18px;text-align:center;color:#e8edf3'><div style='font-size:28px'>⏳</div><div id='cut' style='font-weight:700;margin:8px 0 12px;font-size:15px'></div><div style='height:8px;border-radius:5px;background:#243040;overflow:hidden'><i id='cub' style='display:block;height:100%;width:0;background:linear-gradient(90deg,#2ee6a6,#4ad3ff);border-radius:5px;transition:width .15s'></i></div><div id='cun' style='font-size:12px;opacity:.65;margin-top:8px'></div></div>";
+document.body.appendChild(o);return o}
+catchUp=function(){if(busy)return;let n=Math.min(180,Math.floor((Date.now()-S.last)/120000));if(n<20||window.__cuSync)return _cu.apply(this,arguments);
+ busy=true;const w0=worth(),c0=S.cash,b0=S.st.built,e0=S.eloan,n0=NN;
+ const o=ov();o.querySelector("#cut").textContent=kzL("Sen yokken geçen günler hesaplanıyor…|Calculating the days you were away…|Die Tage deiner Abwesenheit werden berechnet…|Calculando los días que estuviste fuera…|Считаем дни, пока тебя не было…|Рахуємо дні, поки тебе не було…");
+ let i=0;const step=()=>{const t0=performance.now();try{while(i<n&&performance.now()-t0<28){S.last+=120000;bulk=i<n-1;tick();i++}}catch(e){i=n;try{console.error(e)}catch(x){}}
+  try{o.querySelector("#cub").style.width=Math.round(i/n*100)+"%";o.querySelector("#cun").textContent=kzL("Gün|Day|Tag|Día|День|День")+" "+i+" / "+n}catch(e){}
+  if(i<n){setTimeout(step,0);return}
+  bulk=false;busy=false;try{o.remove()}catch(e){}
+  try{showAway({n:n,dw:worth()-w0,dc:S.cash-c0,db:S.st.built-b0,de:S.eloan-e0,nn:NN-n0})}catch(e){}
+  try{save()}catch(e){}try{render()}catch(e){}};
+ setTimeout(step,30)};
+window.__cuBusy=()=>busy;
+})();
 
 
 addEventListener("pagehide",save);document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});
