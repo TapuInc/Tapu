@@ -8620,7 +8620,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261213152705";let UPD={st:"",v:""};
+const WEBVER="20261213203338";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -9966,6 +9966,74 @@ function decor(v){const rows=[...v.querySelectorAll(".cd.row")].filter(r=>!r.dat
   if(rk<=3){const isMe=r.classList.contains("me");if(!isMe)r.style.border="1.5px solid "+TOP[rk-1];r.style.background="color-mix(in srgb,"+TOP[rk-1]+" 8%,transparent)";if(rk==1)r.classList.add("rk1")}
  });return true}
 if(typeof vRank=="function"){const _r=vRank;vRank=function(v){_r.apply(this,arguments);try{if(!OL.on)return;try{if(RK_SUB!="pl")return}catch(e){}let n=0;const iv=setInterval(()=>{n++;try{decor(v)}catch(e){}if(n>40||!v.isConnected)clearInterval(iv)},250)}catch(e){}}}
+})();
+
+/* fix1224: rehber haritayı kapatmasın · takvim · ekip izin düğmesi · prestij öncesi eşyalar %20 değerle satılır */
+(function(){
+const K=(s,f)=>window.FR&&f?f:kzL(s);
+/* ---------- 1) rehber: bekleme adımlarında karartma yok, kutu altta, dokununca küçülür ---------- */
+if(typeof gdDraw=="function"){const _d=gdDraw;let mini=false,lastSig="";gdDraw=function(){_d.apply(this,arguments);try{const s=gdStep();if(!s||!s.w)return;const h=document.getElementById("gdh"),t=document.getElementById("gdt"),o=document.getElementById("gdo");if(!t)return;
+ if(h)h.style.boxShadow="0 0 0 100vmax rgba(6,11,20,.18),0 0 20px #2fe0a0aa";if(o)o.style.background="transparent";
+ if(t.dataset.sig!==lastSig){lastSig=t.dataset.sig;mini=false}
+ const x=t.querySelector(".gdx");if(x)x.style.display=mini?"none":"";t.style.opacity=mini?".9":"1";
+ if(!t.dataset.mini){t.dataset.mini="1";t.addEventListener("click",e=>{if(e.target.closest("button"))return;mini=!mini;const xx=t.querySelector(".gdx");if(xx)xx.style.display=mini?"none":"";gdDraw(false)})}
+ const nav=document.querySelector("nav,#nav,.nav");const nb=nav?nav.getBoundingClientRect().height:64;
+ const th=t.offsetHeight;t.style.top=Math.max(10,innerHeight-nb-th-10)+"px"}catch(e){}}}
+/* ---------- 2) takvim ---------- */
+const MON=["Mart|March|März|Marzo|Март|Березень","Nisan|April|April|Abril|Апрель|Квітень","Mayıs|May|Mai|Mayo|Май|Травень","Haziran|June|Juni|Junio|Июнь|Червень","Temmuz|July|Juli|Julio|Июль|Липень","Ağustos|August|August|Agosto|Август|Серпень","Eylül|September|September|Septiembre|Сентябрь|Вересень","Ekim|October|Oktober|Octubre|Октябрь|Жовтень","Kasım|November|November|Noviembre|Ноябрь|Листопад","Aralık|December|Dezember|Diciembre|Декабрь|Грудень","Ocak|January|Januar|Enero|Январь|Січень","Şubat|February|Februar|Febrero|Февраль|Лютий"];
+const MONF=["Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre","Janvier","Février"];
+const SEA=[["🌸","İlkbahar|Spring|Frühling|Primavera|Весна|Весна","Printemps","#ff9ec4"],["☀️","Yaz|Summer|Sommer|Verano|Лето|Літо","Été","#ffc94a"],["🍂","Sonbahar|Autumn|Herbst|Otoño|Осень|Осінь","Automne","#e8873a"],["❄️","Kış|Winter|Winter|Invierno|Зима|Зима","Hiver","#8fd3ff"]];
+const mN=i=>window.FR?MONF[i]:kzL(MON[i]),sN=i=>window.FR?SEA[i][2]:kzL(SEA[i][1]);
+function pct(x){const p=Math.round((x-1)*100);return(p>=0?"+":"")+p+"%"}
+window.calOpen=function(){try{kzCss()}catch(e){}const[o,b]=kzModal();b.dataset.nt="1";b.style.maxWidth="380px";
+ const d=S.day,dy=(d-1)%120,yr=Math.floor((d-1)/120)+1,mi=Math.floor(dy/10),md=dy%10+1,ss=Math.floor(dy/30),left=30-dy%30,nx=(ss+1)%4;
+ const H=(t,c,p)=>{const e=document.createElement(t);if(c)e.style.cssText=c;if(p)p.appendChild(e);return e};
+ const top=H("div","display:flex;align-items:center;gap:12px;margin-bottom:12px",null,b);b.appendChild(top);
+ const ic=H("div","font-size:38px;line-height:1",top);ic.textContent=SEA[ss][0];
+ const tt=H("div","",top);const t1=H("b","display:block;font-size:19px",tt);t1.textContent=md+" "+mN(mi);
+ const t2=H("div","font-size:13px;color:#9aa6b5",tt);t2.textContent=K("Yıl "+yr+" · Gün "+d+"|Year "+yr+" · Day "+d+"|Jahr "+yr+" · Tag "+d+"|Año "+yr+" · Día "+d+"|Год "+yr+" · День "+d+"|Рік "+yr+" · День "+d,"Année "+yr+" · Jour "+d);
+ const sb=H("div","border-radius:12px;padding:10px 12px;margin-bottom:12px;background:"+SEA[ss][3]+"1f;border:1px solid "+SEA[ss][3]+"55",b);
+ const s1=H("b","display:block;font-size:14px;color:"+SEA[ss][3],sb);s1.textContent=SEA[ss][0]+" "+sN(ss);
+ const mins=left*2,rt=mins>=60?Math.floor(mins/60)+K(" sa| h| Std.| h| ч| год","h")+" "+(mins%60)+K(" dk| min| Min.| min| мин| хв","min"):mins+K(" dk| min| Min.| min| мин| хв","min");
+ const s2=H("div","font-size:13px;margin-top:4px",sb);s2.textContent=K(SEA[nx][0]+" "+sN(nx)+" "+left+" gün sonra başlıyor (~"+rt+")|"+SEA[nx][0]+" "+sN(nx)+" starts in "+left+" days (~"+rt+")|"+SEA[nx][0]+" "+sN(nx)+" beginnt in "+left+" Tagen (~"+rt+")|"+SEA[nx][0]+" "+sN(nx)+" empieza en "+left+" días (~"+rt+")|"+SEA[nx][0]+" "+sN(nx)+" наступит через "+left+" дн. (~"+rt+")|"+SEA[nx][0]+" "+sN(nx)+" настане через "+left+" дн. (~"+rt+")",SEA[nx][0]+" "+sN(nx)+" commence dans "+left+" jours (~"+rt+")");
+ const bf=(typeof SEBF!="undefined"?SEBF:[1.05,1.1,1,.85])[ss],sf=(typeof SESF!="undefined"?SESF:[1.05,1.12,1,.88])[ss];
+ const s3=H("div","font-size:12.5px;margin-top:6px;color:#c9d2dc",sb);s3.textContent=K("🏗️ İnşaat hızı "+pct(bf)+" · 🏠 Satış hızı "+pct(sf)+"|🏗️ Build speed "+pct(bf)+" · 🏠 Sales speed "+pct(sf)+"|🏗️ Bautempo "+pct(bf)+" · 🏠 Verkaufstempo "+pct(sf)+"|🏗️ Construcción "+pct(bf)+" · 🏠 Ventas "+pct(sf)+"|🏗️ Стройка "+pct(bf)+" · 🏠 Продажи "+pct(sf)+"|🏗️ Будівництво "+pct(bf)+" · 🏠 Продажі "+pct(sf),"🏗️ Construction "+pct(bf)+" · 🏠 Ventes "+pct(sf));
+ const g=H("div","display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px",b);
+ for(let i=0;i<12;i++){const si=Math.floor(i/3),c=SEA[si][3],cur=i==mi,past=i<mi;const m=H("div","border-radius:10px;padding:7px 4px;text-align:center;font-size:11.5px;background:"+c+(cur?"40":"14")+";border:"+(cur?"1.5px solid "+c:"1px solid "+c+"33")+";opacity:"+(past?".55":"1"),g);
+  const a=H("div","font-size:14px",m);a.textContent=SEA[si][0];const n=H("div",cur?"font-weight:700":"",m);n.textContent=mN(i);
+  if(cur){const bar=H("div","height:3px;border-radius:2px;background:#ffffff22;margin-top:4px;overflow:hidden",m);H("div","height:100%;width:"+(md*10)+"%;background:"+c,bar)}}
+ const ev=H("div","font-size:12.5px;line-height:1.6;color:#c9d2dc",b);const lines=[];
+ try{const cur=window.megaCur&&megaCur(),nx2=window.megaNext&&megaNext();const fmt=t=>{const dt=new Date(t);return dt.toLocaleString(undefined,{weekday:"short",hour:"2-digit",minute:"2-digit"})};
+  if(cur)lines.push("👑 "+K("Mega Müzayede şu an açık!|Mega Auction is live now!|Mega-Auktion läuft jetzt!|¡Mega Subasta en vivo!|Мега-аукцион идёт сейчас!|Мега-аукціон триває зараз!","Méga enchère en cours !"));else if(nx2)lines.push("👑 "+K("Sonraki Mega Müzayede: |Next Mega Auction: |Nächste Mega-Auktion: |Próxima Mega Subasta: |Следующий мега-аукцион: |Наступний мега-аукціон: ","Prochaine méga enchère : ")+fmt(nx2.s))}catch(e){}
+ const ny=120-dy;lines.push("🎆 "+K("Yeni yıla "+ny+" gün|"+ny+" days to new year|Noch "+ny+" Tage bis Neujahr|"+ny+" días para año nuevo|До нового года "+ny+" дн.|До нового року "+ny+" дн.",ny+" jours avant le nouvel an"));
+ lines.push("⏱️ "+K("1 oyun günü = 2 dakika|1 game day = 2 minutes|1 Spieltag = 2 Minuten|1 día de juego = 2 minutos|1 игровой день = 2 минуты|1 ігровий день = 2 хвилини","1 jour de jeu = 2 minutes"));
+ lines.forEach(l=>{const r=H("div","",ev);r.textContent=l});
+ const cl=H("button","width:100%;margin-top:12px",b);cl.className="sm";cl.textContent=K("Kapat|Close|Schließen|Cerrar|Закрыть|Закрити","Fermer");cl.onclick=()=>o.remove()};
+function calBind(){["dn","clk"].forEach(id=>{const e=document.getElementById(id);if(e&&!e.dataset.cal){e.dataset.cal="1";e.style.cursor="pointer";e.addEventListener("click",ev=>{ev.stopPropagation();calOpen()})}})}
+calBind();setTimeout(calBind,1500);setTimeout(calBind,5000);
+/* ---------- 3) ekip: izin düğmesi ---------- */
+if(typeof vWorkers=="function"){const _w=vWorkers;vWorkers=function(v){_w.apply(this,arguments);try{
+ WR.forEach(r=>{const h=S.wk.h[r.id];if(!h||S.lv<r.lv)return;const cd=[...v.querySelectorAll(".cd")].find(c=>[...c.querySelectorAll("b")].some(x=>x.textContent==r.n));if(!cd||cd.dataset.lv24)return;cd.dataset.lv24="1";
+  const fb=[...cd.querySelectorAll("button")].find(b=>b.textContent=="İşten çıkar");
+  const tg=[...cd.querySelectorAll("button,span,div")].find(b=>!b.children.length&&(b.textContent=="Açık"||b.textContent=="Kapalı"));
+  if(tg){tg.dataset.nt="1";tg.textContent=h.on?K("🟢 Çalışıyor|🟢 Working|🟢 Arbeitet|🟢 Trabajando|🟢 Работает|🟢 Працює","🟢 Au travail"):K("🏖️ İzinde|🏖️ On leave|🏖️ Im Urlaub|🏖️ De vacaciones|🏖️ В отпуске|🏖️ У відпустці","🏖️ En congé")}
+  if(!fb)return;const row=document.createElement("div");row.style.cssText="display:flex;gap:8px;margin-top:8px";fb.parentNode.insertBefore(row,fb);fb.style.marginTop="0";fb.style.flex="1";fb.style.width="auto";
+  const lb=document.createElement("button");lb.className=h.on?"sm":"go sm";lb.dataset.nt="1";lb.style.flex="1";lb.textContent=h.on?K("🏖️ İzne çıkar|🏖️ Send on leave|🏖️ In Urlaub schicken|🏖️ Dar vacaciones|🏖️ Отправить в отпуск|🏖️ Відправити у відпустку","🏖️ Mettre en congé"):K("▶ İşe döndür|▶ Back to work|▶ Zurück zur Arbeit|▶ Volver al trabajo|▶ Вернуть к работе|▶ Повернути до роботи","▶ Reprendre le travail");
+  lb.onclick=()=>{h.on=!h.on;render()};row.appendChild(lb);row.appendChild(fb);
+  if(!h.on){const n=document.createElement("div");n.className="mu";n.dataset.nt="1";n.style.cssText="margin-top:6px;font-size:12px;color:#8fd3ff";n.textContent=K("İzinde: maaşını alır ama senin yerine hiçbir işlem yapmaz.|On leave: still paid, but does nothing for you.|Im Urlaub: wird bezahlt, handelt aber nicht für dich.|De vacaciones: cobra, pero no actúa por ti.|В отпуске: получает зарплату, но ничего не делает за тебя.|У відпустці: отримує зарплату, але нічого не робить за тебе.","En congé : payé, mais n'agit pas pour vous.");row.parentNode.insertBefore(n,row)}})}catch(e){console.error(e)}}}
+/* ---------- 4) prestij öncesi eşyalar: sisteme satış %20 ---------- */
+const MV=.2,mvT=()=>K("📦 Taşınan eşya: değerinin %20'si|📦 Moved item: 20% of value|📦 Umgezogener Gegenstand: 20 % des Werts|📦 Objeto trasladado: 20 % del valor|📦 Перевезённый предмет: 20% стоимости|📦 Перевезений предмет: 20% вартості","📦 Objet déménagé : 20 % de la valeur");
+if(typeof pzGo=="function"){const _g=pzGo;pzGo=function(){try{(S.au&&S.au.own||[]).forEach(o=>o.mv=1);(S.mk&&S.mk.own||[]).forEach(o=>o.mv=1);(S.kz&&S.kz.inv||[]).forEach(e=>e.mv=1);(S.gr&&S.gr.inv||[]).forEach(e=>e.mv=1)}catch(e){}return _g.apply(this,arguments)}}
+const auMv=id=>(S.au&&S.au.own||[]).some(o=>o.id==id&&o.mv);
+if(typeof sellNow=="function"){const _s=sellNow;sellNow=function(id){if(!auMv(id))return _s.apply(this,arguments);const it=itemById(id),g=itemVal(it)*.88*MV;gain(g);S.au.own=S.au.own.filter(o=>o.id!=id);toast(mvT()+" · "+F(g));render()}}
+if(typeof listAuc=="function"){const _l=listAuc;listAuc=function(id){if(auMv(id))return toast(K("📦 Prestijden önce alınan eşyalar müzayedeye konamaz, sadece hemen satılabilir (%20).|📦 Items from before prestige can't be auctioned, only sold instantly (20%).|📦 Gegenstände von vor dem Prestige können nicht versteigert werden, nur sofort verkauft (20 %).|📦 Los objetos de antes del prestigio no se subastan, solo venta inmediata (20 %).|📦 Предметы до престижа нельзя выставить на аукцион, только мгновенная продажа (20%).|📦 Предмети до престижу не можна виставити на аукціон, лише миттєвий продаж (20%).","📦 Les objets d'avant le prestige ne peuvent pas être mis aux enchères, seulement vendus (20 %)."));return _l.apply(this,arguments)}}
+if(typeof mkSell=="function"){const _m=mkSell;mkSell=function(u){const o=S.mk&&S.mk.own.find(x=>x.u==u);if(!o||!o.mv)return _m.apply(this,arguments);const d=mkDef(o.id),g=(o.fv||mkFair(d))*.5*MV;gain(g);S.mk.own=S.mk.own.filter(x=>x!=o);if(S.ev){S.ev.a=S.ev.a.filter(x=>x!=u)}toast(mvT()+" · "+F(g));save()}}
+if(typeof ykSellItems=="function"){const _y=ykSellItems;ykSellItems=function(){const r=_y.apply(this,arguments);try{r.forEach(x=>{const m=(S.mk&&S.mk.own||[]).find(o=>o.u==x.key&&o.mv)||(S.au&&S.au.own||[]).find(o=>o.id==x.key&&o.mv);if(m){x.fair*=MV;x.nm="📦 "+x.nm}})}catch(e){}return r}}
+if(typeof kzSellV=="function"){const _k=kzSellV;kzSellV=function(e){const v=_k.apply(this,arguments);return e&&e.mv?Math.round(v*MV):v}}
+if(typeof grSellV=="function"){const _r=grSellV;grSellV=function(e){const v=_r.apply(this,arguments);return e&&e.mv?v*MV:v}}
+if(typeof sellSheet=="function"){const _ss=sellSheet;sellSheet=function(id){const r=_ss.apply(this,arguments);try{if(auMv(id)){const ms=document.querySelectorAll(".kzm,[data-sheet],.sheet");const last=document.body.lastElementChild;const n=document.createElement("div");n.dataset.nt="1";n.style.cssText="margin:8px 0;padding:8px 10px;border-radius:10px;background:#ff9a5a18;border:1px solid #ff9a5a55;color:#ffc9a3;font-size:12.5px";n.textContent=mvT();const box=last&&(last.querySelector("div")||last);box&&box.appendChild(n)}}catch(e){}return r}}
+/* prestij ekranı uyarısına eşya notu */
+if(typeof vPz=="function"){const _p=vPz;vPz=function(v){_p.apply(this,arguments);try{const w=[...v.querySelectorAll("div.mu")].find(e=>/⚠️/.test(e.textContent));if(w&&!w.dataset.mv){w.dataset.mv="1";w.textContent+=" "+K("Eşyaların seninle gelir ama yeni şehirde sisteme satılırsa değerinin sadece %20'sini getirir.|Your items come with you, but selling them to the system in the new city gives only 20% of their value.|Deine Gegenstände kommen mit, bringen beim Systemverkauf in der neuen Stadt aber nur 20 % ihres Werts.|Tus objetos vienen contigo, pero venderlos al sistema en la nueva ciudad da solo el 20 % de su valor.|Предметы переезжают с тобой, но продажа системе в новом городе даёт лишь 20% стоимости.|Предмети переїжджають з тобою, але продаж системі в новому місті дає лише 20% вартості.","Vos objets vous suivent, mais les vendre au système dans la nouvelle ville ne rapporte que 20 % de leur valeur.")}}catch(e){}}}
 })();
 
 
