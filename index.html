@@ -8620,7 +8620,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261213131925";let UPD={st:"",v:""};
+const WEBVER="20261213152705";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -9932,6 +9932,41 @@ try{if(window.FRMT){FRMT.push([/^(.+?) · Tap a business to run its production o
  const w=document.createElement("div");w.className="mu";w.style.cssText="font-size:12.5px;line-height:1.45;margin:2px 2px 10px;padding:9px 11px;border-radius:11px;background:#ff9a5a14;border:1px solid #ff9a5a44;color:#ffc9a3";
  w.textContent=window.FR?"⚠️ Vos parts dans les projets communs en cours ne vous suivent pas dans la nouvelle ville : leur argent et leurs bénéfices sont perdus (les cartes de titre restent).":kzL("⚠️ Devam eden ortak proje payların yeni şehre taşınmaz: parası ve kârı kaybolur (tapu kartları kalır).|⚠️ Shares in ongoing joint projects don't move to the new city: their money and profit are lost (deed cards stay).|⚠️ Anteile an laufenden Gemeinschaftsprojekten ziehen nicht mit um: Geld und Gewinn gehen verloren (Urkundenkarten bleiben).|⚠️ Tus participaciones en proyectos conjuntos en curso no pasan a la nueva ciudad: se pierden su dinero y beneficio (las cartas de escritura se quedan).|⚠️ Доли в текущих совместных проектах не переходят в новый город: их деньги и прибыль теряются (карты титулов остаются).|⚠️ Частки в поточних спільних проєктах не переходять у нове місто: їхні гроші й прибуток втрачаються (картки тапу лишаються).");
  v.insertBefore(w,b)}catch(e){}}})();
+
+/* fix1223: sıralamada prestij rozetleri, avatar halkası, grup başlıkları, ilk 3 kenarlık, 1.'ye hafif parlama */
+(function(){
+if(!document.getElementById("rk23css")){const st=document.createElement("style");st.id="rk23css";st.textContent=
+".rkb{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;margin-left:6px;cursor:pointer;white-space:nowrap;vertical-align:middle}"
++".rkh{display:flex;align-items:center;gap:8px;margin:14px 4px 8px;font-size:12px;font-weight:700;letter-spacing:.06em;color:#9aa6b5}.rkh:after{content:'';flex:1;height:1px;background:#2a3442}"
++".rkx{border-radius:12px;padding:9px 12px;margin:-4px 0 10px;font-size:12px;line-height:1.5;color:#c9d2dc;background:#0d131b}"
++"@keyframes rk1g{0%,100%{box-shadow:0 0 0 0 #e8c25a00,0 0 10px #e8c25a22}50%{box-shadow:0 0 0 1px #e8c25a55,0 0 18px #e8c25a44}}"
++".rk1{animation:rk1g 3.2s ease-in-out infinite}"
++"@keyframes rkdm{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}.rkb.dm{animation:rkdm 2.4s ease-in-out infinite}";
+document.head.appendChild(st)}
+const T=p=>p>=7?{c:"#4ad3ff",t:"#9fe6ff",i:"💎",k:"dm"}:p>=4?{c:"#e8c25a",t:"#f3d77e",i:"👑",k:""}:p>=2?{c:"#b9c3cf",t:"#dde4ec",i:"⭐",k:""}:{c:"#d9935a",t:"#f0b98a",i:"⭐",k:""};
+const L6=(s,f)=>window.FR?f:kzL(s);
+const TOP=["#e8c25a","#b9c3cf","#c08457"];
+function decor(v){const rows=[...v.querySelectorAll(".cd.row")].filter(r=>!r.dataset.rk23);if(!rows.length)return false;let last=null;
+ [...v.querySelectorAll(".cd.row")].forEach(r=>{if(r.dataset.rk23)last=+r.dataset.rk23pz});
+ rows.forEach(r=>{const sp=r.firstElementChild;if(!sp)return;let tn=null;for(const n of sp.childNodes)if(n.nodeType==3&&/^\s*\d+\.\s/.test(n.nodeValue))tn=n;if(!tn)return;
+  const m=tn.nodeValue.match(/^\s*(\d+)\.\s+([\s\S]*?)(?:\s+·\s+P(\d+))?\s*$/);if(!m)return;const rk=+m[1],pz=+(m[3]||0);
+  r.dataset.rk23="1";r.dataset.rk23pz=pz;tn.nodeValue=rk+". "+m[2];
+  if(pz!==last){const h=document.createElement("div");h.className="rkh";h.dataset.nt="1";
+   h.textContent=pz>0?(T(pz).i+" "+L6("PRESTİJ "+pz+"|PRESTIGE "+pz+"|PRESTIGE "+pz+"|PRESTIGIO "+pz+"|ПРЕСТИЖ "+pz+"|ПРЕСТИЖ "+pz,"PRESTIGE "+pz)):("🏗️ "+L6("PRESTİJSİZ|NO PRESTIGE|OHNE PRESTIGE|SIN PRESTIGIO|БЕЗ ПРЕСТИЖА|БЕЗ ПРЕСТИЖУ","SANS PRESTIGE"));
+   if(pz>0)h.style.color=T(pz).t;r.parentNode.insertBefore(h,r);last=pz}
+  const av=sp.querySelector("[data-grn]");
+  if(pz>0){const t=T(pz);if(av)av.style.boxShadow="0 0 0 2.5px "+t.c;
+   const b=document.createElement("span");b.className="rkb "+t.k;b.dataset.nt="1";b.style.background=t.c+"26";b.style.color=t.t;b.textContent=t.i+" P"+pz;tn.after(b);
+   b.onclick=e=>{e.stopPropagation();const nx=r.nextElementSibling;if(nx&&nx.classList.contains("rkx")){nx.remove();return}
+    const x=document.createElement("div");x.className="rkx";x.dataset.nt="1";x.style.border="1px solid "+t.c+"55";
+    const lb=document.createElement("b");lb.style.color=t.t;lb.textContent="P"+pz+": ";x.appendChild(lb);
+    x.appendChild(document.createTextNode(L6("Bu oyuncu "+pz+" kez yeni şehre geçti. Kalıcı inşaat hızı ve gelir bonusu var.|This player has moved to a new city "+pz+"×. Permanent build speed and income bonus.|Dieser Spieler ist "+pz+"× in eine neue Stadt gezogen. Dauerhafter Bau- und Einkommensbonus.|Este jugador se mudó a una nueva ciudad "+pz+" vez/veces. Bonus permanente de construcción e ingresos.|Этот игрок переезжал в новый город "+pz+" раз(а). Постоянный бонус к стройке и доходу.|Цей гравець переїжджав у нове місто "+pz+" раз(и). Постійний бонус до будівництва й доходу.","Ce joueur a déménagé "+pz+" fois dans une nouvelle ville. Bonus permanent de construction et de revenus.")));
+    r.after(x)}}
+  else if(av)av.style.boxShadow="0 0 0 1.5px #3a4656";
+  if(rk<=3){const isMe=r.classList.contains("me");if(!isMe)r.style.border="1.5px solid "+TOP[rk-1];r.style.background="color-mix(in srgb,"+TOP[rk-1]+" 8%,transparent)";if(rk==1)r.classList.add("rk1")}
+ });return true}
+if(typeof vRank=="function"){const _r=vRank;vRank=function(v){_r.apply(this,arguments);try{if(!OL.on)return;try{if(RK_SUB!="pl")return}catch(e){}let n=0;const iv=setInterval(()=>{n++;try{decor(v)}catch(e){}if(n>40||!v.isConnected)clearInterval(iv)},250)}catch(e){}}}
+})();
 
 
 addEventListener("pagehide",save);document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});
