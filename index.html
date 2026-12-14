@@ -8620,7 +8620,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261213232512";let UPD={st:"",v:""};
+const WEBVER="20261214055411";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -8635,7 +8635,7 @@ async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman e
    const o=document.createElement("div");o.dataset.nt="1";o.style.cssText="position:fixed;inset:0;z-index:2147483600;background:#0b1018;color:#e8f2ff;display:flex;align-items:center;justify-content:center;font:600 16px system-ui";o.textContent="🔄 "+kzL("Güncelleniyor…|Updating…|Wird aktualisiert…|Actualizando…|Обновление…|Оновлення…");document.body.appendChild(o);
    try{if(typeof save=="function")save()}catch(e){}updLog("geciliyor "+v);await U.set({id:b.id})}
   else{await U.next({id:b.id});updLog("sonraki acilista "+v);try{toast(kzL("Yeni sürüm hazır, oyunu yeniden açınca yüklenecek|New version ready, it loads next time you open the game|Neue Version bereit, lädt beim nächsten Start|Nueva versión lista, se cargará al reabrir|Новая версия готова, загрузится при следующем запуске|Нова версія готова, завантажиться при наступному запуску"))}catch(e){}}
- }catch(e){const m=String((e&&e.message)||e).slice(0,160);updLog("hata: "+m);try{errSend("upd: "+m,"")}catch(x){}if(manual)toast("⚠️ "+m)}}
+ }catch(e){const m=String((e&&e.message)||e).slice(0,160);updLog("hata: "+m);if(/JSON|fetch|network|Failed to fetch/i.test(m)){if(!manual)setTimeout(()=>{try{updCheck(false)}catch(x){}},90000)}else{try{errSend("upd: "+m,"")}catch(x){}}if(manual)toast("⚠️ "+m)}}
 if(APP){(async()=>{const U=Capacitor.Plugins.CapacitorUpdater;if(U){try{await U.notifyAppReady()}catch(e){}}updCheck(false)})();
  document.addEventListener("visibilitychange",()=>{if(!document.hidden){const l=+(window.__updT||0);if(Date.now()-l>10*60000){window.__updT=Date.now();updCheck(false)}}})}
 /* Ayarlar: sürüm bilgisi ve elle güncelleme */
@@ -10083,6 +10083,27 @@ function bulk(){const k=kzS();try{kzCss()}catch(e){}const[o,b]=kzModal();b.datas
  const cl=document.createElement("button");cl.className="sm";cl.style.cssText="width:100%;margin-top:8px";cl.textContent=K("Kapat|Close|Schließen|Cerrar|Закрыть|Закрити","Fermer");cl.onclick=()=>o.remove();b.appendChild(cl);upd()}
 window.kzBulk=bulk;
 if(typeof kzVInv=="function"){const _v=kzVInv;kzVInv=function(v,k){const n0=v.children.length;_v.apply(this,arguments);try{if(!k.inv.some(e=>e.r<3&&!e.k))return;const bt=document.createElement("button");bt.className="sm";bt.dataset.nt="1";bt.style.cssText="width:100%;margin:8px 0";bt.textContent="♻ "+K("Toplu toza çevir|Bulk salvage|Massen-Zerlegen|Desmontaje masivo|Массовая разборка|Масове розбирання","Démontage en masse");bt.onclick=bulk;const ref=v.children[n0];if(ref)v.insertBefore(bt,ref);else v.appendChild(bt)}catch(e){}}}
+})();
+
+/* fix1226: olay ekranı çökmesi (evArt null) · mevduatta istenen tutarı yatır/çek */
+(function(){
+if(typeof evArt=="function"){const _e=evArt;evArt=function(it){if(!it)return "";try{return _e(it)}catch(e){return ""}}}
+const K=(s,f)=>window.FR&&f?f:kzL(s);
+function depUI(g){g.textContent="";g.dataset.nt="1";g.style.cssText="margin-top:10px";
+ const r1=document.createElement("div");r1.style.cssText="display:flex;gap:6px;align-items:center";g.appendChild(r1);
+ const inp=document.createElement("input");inp.type="number";inp.inputMode="decimal";inp.min="0";inp.step="any";inp.placeholder=K("Tutar|Amount|Betrag|Cantidad|Сумма|Сума","Montant");inp.style.cssText="flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid #2a3442;background:#0d131b;color:#e8edf3;font-size:15px";r1.appendChild(inp);
+ const un=document.createElement("select");un.style.cssText="padding:10px 6px;border-radius:12px;border:1px solid #2a3442;background:#0d131b;color:#e8edf3;font-size:14px";[["1e6","M"],["1e9",K("Mr|B|Mrd|MM|млрд|млрд","Md")]].forEach(a=>{const o=document.createElement("option");o.value=a[0];o.textContent=a[1];un.appendChild(o)});r1.appendChild(un);
+ const amt=()=>{const v=parseFloat(String(inp.value).replace(",","."));return isFinite(v)&&v>0?v*(+un.value):0};
+ const setA=x=>{x=Math.max(0,Math.floor(x));if(x>=1e9){un.value="1e9";inp.value=+(x/1e9).toFixed(3)}else{un.value="1e6";inp.value=+(x/1e6).toFixed(2)}};
+ const r2=document.createElement("div");r2.style.cssText="display:flex;gap:6px;margin-top:8px";g.appendChild(r2);
+ [["%25",.25],["%50",.5],[K("Kasanın tümü|All cash|Gesamte Kasse|Todo el efectivo|Вся касса|Уся каса","Toute la trésorerie"),1]].forEach(a=>{const b=document.createElement("button");b.className="sm";b.style.cssText="flex:1;padding:7px 4px;font-size:12.5px";b.textContent=a[0];b.onclick=()=>setA(Math.max(0,S.cash)*a[1]);r2.appendChild(b)});
+ const t=document.createElement("button");t.className="sm";t.style.cssText="flex:1;padding:7px 4px;font-size:12.5px";t.textContent=K("Tüm mevduat|All deposits|Alle Einlagen|Todo el depósito|Весь вклад|Увесь вклад","Tout le dépôt");t.onclick=()=>setA(S.dep);r2.appendChild(t);
+ const r3=document.createElement("div");r3.style.cssText="display:flex;gap:8px;margin-top:8px";g.appendChild(r3);
+ const y=document.createElement("button");y.className="go";y.style.flex="1";y.textContent=K("Yatır|Deposit|Einzahlen|Depositar|Внести|Внести","Déposer");r3.appendChild(y);
+ const c=document.createElement("button");c.style.flex="1";c.textContent=K("Çek|Withdraw|Abheben|Retirar|Снять|Зняти","Retirer");r3.appendChild(c);
+ y.onclick=()=>{let x=amt();if(!x)return toast(K("Tutar gir|Enter an amount|Betrag eingeben|Introduce una cantidad|Введи сумму|Введи суму","Saisissez un montant"));x=Math.min(x,Math.max(0,S.cash));if(x<1)return toast(K("Kasa yetersiz|Not enough cash|Nicht genug Geld|Efectivo insuficiente|Недостаточно денег|Недостатньо грошей","Trésorerie insuffisante"));S.cash-=x;S.dep+=x;try{bump("dep")}catch(e){}toast("🏦 +"+F(x));render()};
+ c.onclick=()=>{let x=amt();if(!x)return toast(K("Tutar gir|Enter an amount|Betrag eingeben|Introduce una cantidad|Введи сумму|Введи суму","Saisissez un montant"));x=Math.min(x,S.dep);if(x<1)return toast(K("Mevduat boş|No deposits|Keine Einlagen|Sin depósitos|Вклад пуст|Вклад порожній","Aucun dépôt"));S.dep-=x;S.cash+=x;toast("💵 +"+F(x));render()}}
+if(typeof vInv=="function"){const _v=vInv;vInv=function(v){_v.apply(this,arguments);try{if(typeof isub!="undefined"&&isub!="o")return;const b=[...v.querySelectorAll("button")].find(x=>/^Yatır 1 M/.test(x.textContent));if(b&&b.parentNode)depUI(b.parentNode)}catch(e){}}}
 })();
 
 
