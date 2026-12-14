@@ -6555,10 +6555,15 @@ async function cwPend(){const P=S.cwp;if(!P||typeof P.b!=="number"||typeof P.d!=
   cwLast=b;if(!applied){S.cash=(+S.cash)+(b-P.b)}S.cw=cwLast;S.cwp=null;try{save()}catch(e){}return true}catch(e){return false}}
 cwSync=async function(force){if(!OL.on||!OL.sb||cwBusy)return false;
  if(S.cwp&&cwLast!=null){cwBusy=true;let ok=false;try{ok=await cwPend()}finally{cwBusy=false}if(!ok)return false}
- const cash=+S.cash;if(!isFinite(cash))return false;const first=cwLast==null,delta=first?0:cash-cwLast;
+ const cash=+S.cash;if(!isFinite(cash))return false;const first=cwLast==null;let delta=first?0:cash-cwLast;
+ /* fix1231: harcamayı kuruş altında aşağı yuvarla; "tüm nakit" sunucu bakiyesini küsuratla aşıp reddedilmesin (mevduat kopyalama hatası) */
+ if(delta<0)delta=Math.ceil(delta*1e4)/1e4;
  if(!force&&!first&&Math.abs(delta)<1)return true;cwBusy=true;cwT=Date.now();let ok=false;
  if(!first&&Math.abs(delta)>=1){S.cwp={b:cwLast,d:delta,t:Date.now()};try{save()}catch(e){}}
- const pb=cwLast; try{const r=await olNet(OL.sb.rpc("cash_sync",{p_delta:delta,p_client:first?Math.max(0,cash):null}),12000);const d=r&&!r.error?r.data:null;
+ const pb=cwLast; try{const r=await olNet(OL.sb.rpc("cash_sync",{p_delta:delta,p_client:first?Math.max(0,cash):null}),12000);let d=r&&!r.error?r.data:null;
+  /* fix1231: harcama küçük farkla reddedildiyse nakdi geri yükleme (para kopyalanır); sunucudaki bakiyenin tamamını harca */
+  if(d&&!d.ok&&d.why==="yetersiz"&&delta<0&&typeof d.bal==="number"&&d.bal>0&&(-delta-d.bal)<Math.max(1,d.bal*1e-6)){const all=-Math.floor(d.bal*1e4)/1e4;
+   try{const r2=await olNet(OL.sb.rpc("cash_sync",{p_delta:all,p_client:null}),12000);const d2=r2&&!r2.error?r2.data:null;if(d2&&d2.ok){d=d2}}catch(e){}}
   if(d&&typeof d.bal==="number"&&isFinite(d.bal)){const moved=(+S.cash)-cash,before=+S.cash;S.cash=Math.max(0,d.bal+moved);cwLast=d.bal;S.cw=d.bal;cwOk=true;ok=true;S.cwp=null;try{save()}catch(e){}
    /* sunucudan gelen ek para (yönetici iadesi, ortak proje payı vb.) */
    try{const ex=d.bal-((pb||0)+delta);if(d.ok&&!first&&pb!=null&&ex>=1000){toast(kzL("Hesabına eklendi|Added to your account|Deinem Konto gutgeschrieben|Añadido a tu cuenta|Зачислено на счёт|Зараховано на рахунок")+": +"+Math.round(ex).toLocaleString()+" ₺");if(!document.hidden)render()}}catch(e){}
@@ -8636,7 +8641,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261214115452";let UPD={st:"",v:""};
+const WEBVER="20261214230924";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
