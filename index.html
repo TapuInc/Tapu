@@ -8620,7 +8620,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261214072916";let UPD={st:"",v:""};
+const WEBVER="20261214085414";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -10317,6 +10317,32 @@ try{if(typeof GR_FR!="undefined"&&!GR_FR.some(f=>f[3])){TT.forEach(id=>{const x=
 if(typeof grFrCss=="function"){const _f=grFrCss;grFrCss=function(i){const f=GR_FR[i];if(!f||!f[3])return _f(i);const k=TT.indexOf(f[3]);const glow=[8,10,12,14,18][k]||10;return"box-shadow:inset 0 0 0 2.5px "+f[1]+",inset 0 0 0 4.5px "+f[2]+",inset 0 0 0 5.5px #ffffff55,0 0 0 1.5px "+f[2]+",0 0 "+glow+"px "+f[1]+"aa"}}
 window.grFrLock=function(i){try{const f=GR_FR[i];if(!f||!f[3])return"";if(S.dev||(S.cos&&S.cos.own&&S.cos.own[f[3]]))return"";const x=COS.find(c=>c.id==f[3]);return kzL("Bu çerçeve unvanla açılır: |This frame unlocks with the title: |Dieser Rahmen kommt mit dem Titel: |Este marco se desbloquea con el título: |Рамка открывается с титулом: |Рамка відкривається з титулом: ")+(x?x.n:"")}catch(e){return""}};
 if(typeof cosUse=="function"){const _c=cosUse;cosUse=async function(x){const r=await _c.apply(this,arguments);try{if(x&&x.k=="tt"&&S.cos.tt==x.n&&window.TTFR[x.id]!=null){const g=grS();g.fr=window.TTFR[x.id];save();try{if(typeof olUp=="function")olUp(true)}catch(e){}try{render()}catch(e){}}}catch(e){}return r}}
+})();
+
+/* fix1230: uzun süre uzak kalınca haksız "şüpheli" işareti (Leez vakası)
+   Sorun: "sen yokken" hesabı parça parça sürerken (fix1222) oyun sunucuya ara değer gönderiyordu.
+   - submit_stats yarım servetle gelince sunucunun saati sıfırlanıyor, hesap bitince gelen asıl servet
+     "çok hızlı arttı" diye reddedilip ceza yazılıyordu.
+   - cash_sync de ilk parçada uzak-kalma payını harcayıp kalan çevrimdışı kazancı saatlik sınıra takıyordu.
+   - Açılışta yerel kayıt eski prestijdeyse, sunucudan geri yüklenmeden önce düşük prestij gönderilip
+     "pz geri gitti" cezası yazılıyordu.
+   Çözüm: hesap bitene kadar sunucuya servet/nakit gönderme; bitince tek seferde gönder.
+   Prestij geride ise önce sunucudan geri yükle, olmuyorsa göndermeyi beklet. Sunucu sınırları değişmedi. */
+(function(){
+const busy=()=>{try{return !!(window.__cuBusy&&window.__cuBusy())}catch(e){return false}};
+let waitT=null;
+function afterCU(){if(waitT)return;waitT=setInterval(()=>{if(busy())return;clearInterval(waitT);waitT=null;
+ try{cwSync(false)}catch(e){}try{olUp(true)}catch(e){}},700)}
+if(typeof olUp=="function"){const _up=olUp;olUp=async function(force){
+ if(busy()){afterCU();return}
+ try{const sp=OL.prof?(OL.prof.pz|0):0;
+  if(OL.on&&sp>pzN()){if(window.__pzRestore)await window.__pzRestore();if(sp>pzN())return}}catch(e){}
+ return _up.apply(this,arguments)}}
+if(typeof cwSync=="function"){const _cs=cwSync;cwSync=async function(force){
+ if(busy()&&cwLast!=null){afterCU();return false}
+ return _cs.apply(this,arguments)};
+ try{if(window.CWX)CWX.sync=function(f){return cwSync(f)}}catch(e){}}
+window.__f1230=1;
 })();
 
 
