@@ -8599,9 +8599,25 @@ const ADID={get i(){return adTest()?ADID_TEST.i:ADID_REAL.i},get r(){return adTe
 function adTest(){try{return !!(typeof OL!="undefined"&&OL.prof&&OL.prof.is_admin)}catch(e){return true}}
 if(APP){const A=()=>Capacitor.Plugins.AdMob;let ready=null;
  const init=()=>ready||(ready=(async()=>{try{await A().initialize({});try{const c=await A().requestConsentInfo();if(c&&c.isConsentFormAvailable&&c.status=="REQUIRED")await A().showConsentForm()}catch(e){}return true}catch(e){ready=null;return false}})());
- setTimeout(init,1500);
+ /* ödüllü reklam önceden yüklenir: düğmeye basınca beklemeden açılsın. Yüklenemezse artan aralıkla yeniden dener. */
+ let rwP=null,rwOk=false,rwFail=0,rwT=null;
+ const rwLoad=()=>{if(rwOk)return Promise.resolve(true);if(rwP)return rwP;clearTimeout(rwT);
+  if(typeof OL=="undefined"||!OL.prof){rwT=setTimeout(rwLoad,2000);return Promise.resolve(false)}
+  rwP=(async()=>{try{if(!await init())throw 0;await A().prepareRewardVideoAd({adId:ADID.r});rwOk=true;rwFail=0;return true}catch(e){rwOk=false;rwFail++;rwT=setTimeout(rwLoad,Math.min(300000,15000*Math.pow(2,rwFail-1)));return false}finally{rwP=null}})();return rwP};
+ window.__rwState=()=>({ok:rwOk,loading:!!rwP,fail:rwFail});
+ setTimeout(()=>{init().then(()=>setTimeout(rwLoad,1500))},1500);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!rwOk&&!rwP)rwLoad()});
+ const wait=()=>{let o=document.createElement("div");o.dataset.nt="1";o.style.cssText="position:fixed;inset:0;z-index:99990;background:rgba(6,10,15,.6);display:flex;align-items:center;justify-content:center";
+  o.innerHTML="<div style='background:#141b24;border:1px solid #2a3442;border-radius:14px;padding:16px 20px;color:#e8edf3;font-weight:700;font-size:14px;display:flex;align-items:center;gap:10px'><i style='width:18px;height:18px;border-radius:50%;border:3px solid #2a3442;border-top-color:#2ee6a6;display:inline-block;animation:rwsp .8s linear infinite'></i>"+kzL("Reklam yükleniyor…|Loading ad…|Werbung wird geladen…|Cargando anuncio…|Загрузка рекламы…|Завантаження реклами…")+"</div><style>@keyframes rwsp{to{transform:rotate(360deg)}}</style>";
+  document.body.appendChild(o);return()=>{try{o.remove()}catch(e){}}};
  showAd=function(rew,cb){if(adOn)return;adOn=true;(async()=>{let ok=false;try{if(!await init())throw 0;
-  if(rew){let got=false;const h=await A().addListener("onRewardedVideoAdReward",()=>{got=true});try{await A().prepareRewardVideoAd({adId:ADID.r});const r=await A().showRewardVideoAd();if(r&&r.amount!=null)got=true;await new Promise(z=>setTimeout(z,400))}finally{try{h.remove()}catch(e){}}ok=true;adOn=false;if(got&&cb)cb();else toast(kzL("Reklam yarıda kaldı, ödül verilmedi|Ad not finished, no reward|Werbung abgebrochen, keine Belohnung|Anuncio incompleto, sin premio|Реклама не досмотрена, награды нет|Рекламу не додивилися, нагороди немає"))}
+  if(rew){let got=false,close=null;
+   if(!rwOk){close=wait();rwFail=0;let r=await Promise.race([rwLoad(),new Promise(z=>setTimeout(()=>z(false),12000))]);
+    if(!r&&!rwOk){clearTimeout(rwT);rwT=null;r=await Promise.race([rwLoad(),new Promise(z=>setTimeout(()=>z(false),8000))])}
+    close();if(!rwOk)throw 0}
+   const h=await A().addListener("onRewardedVideoAdReward",()=>{got=true});
+   try{rwOk=false;const r=await A().showRewardVideoAd();if(r&&r.amount!=null)got=true;await new Promise(z=>setTimeout(z,400))}finally{try{h.remove()}catch(e){}setTimeout(rwLoad,800)}
+   ok=true;adOn=false;if(got&&cb)cb();else toast(kzL("Reklam yarıda kaldı, ödül verilmedi|Ad not finished, no reward|Werbung abgebrochen, keine Belohnung|Anuncio incompleto, sin premio|Реклама не досмотрена, награды нет|Рекламу не додивилися, нагороди немає"))}
   else{await A().prepareInterstitial({adId:ADID.i});await A().showInterstitial();ok=true}}catch(e){}adOn=false;if(!ok&&rew)toast(kzL("Şu an reklam yok, biraz sonra dene|No ad available right now, try later|Gerade keine Werbung, später erneut|No hay anuncios ahora, prueba luego|Сейчас нет рекламы, попробуйте позже|Зараз немає реклами, спробуй пізніше"))})()}}
 
 /* Google Play ödemeleri (sadece Android uygulamasında). Satın alma sunucuda doğrulanır, ödülü sunucu verir. */
@@ -8620,7 +8636,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261214085414";let UPD={st:"",v:""};
+const WEBVER="20261214115452";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
