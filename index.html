@@ -8641,7 +8641,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261215054229";let UPD={st:"",v:""};
+const WEBVER="20261215060638";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -9053,10 +9053,11 @@ const sym=()=>on()?(CUR[lang()]||""):"";
 const NUM=/(\d[\d.,  ]*(?:\s?(?:K|M|B|T|bn|k))?)\s?₺/g;
 function cv(t){if(!t||t.indexOf("₺")<0)return t;const s=sym();if(!s)return t;if(s=="$")return t.replace(NUM,(m,n)=>"$"+n).replace(/₺/g,"$");return t.replace(/₺/g,s)}
 window.curCv=cv;
-function walk(n){if(!sym())return;if(n.nodeType==3){const v=n.nodeValue;if(v&&v.indexOf("₺")>=0){const w=cv(v);if(w!==v)n.nodeValue=w}return}if(n.nodeType!=1)return;if(n.tagName=="SCRIPT"||n.tagName=="STYLE"||n.tagName=="TEXTAREA")return;
+const SK={SCRIPT:1,STYLE:1,TEXTAREA:1};
+function walk(n){if(!sym())return;if(n.nodeType==3){const pp=n.parentNode;if(pp&&SK[pp.tagName])return;const v=n.nodeValue;if(v&&v.indexOf("₺")>=0){const w=cv(v);if(w!==v)n.nodeValue=w}return}if(n.nodeType!=1)return;if(n.tagName=="SCRIPT"||n.tagName=="STYLE"||n.tagName=="TEXTAREA")return;
 ["placeholder","title","aria-label"].forEach(a=>{const v=n.getAttribute&&n.getAttribute(a);if(v&&v.indexOf("₺")>=0)n.setAttribute(a,cv(v))});
 if(n.tagName=="INPUT"&&n.type!="text"&&n.value&&n.value.indexOf("₺")>=0)n.value=cv(n.value);
-const it=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let x;const L=[];while((x=it.nextNode()))if(x.nodeValue.indexOf("₺")>=0)L.push(x);L.forEach(t=>{const w=cv(t.nodeValue);if(w!==t.nodeValue)t.nodeValue=w});
+const it=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let x;const L=[];while((x=it.nextNode()))if(x.nodeValue.indexOf("₺")>=0&&!(x.parentNode&&SK[x.parentNode.tagName]))L.push(x);L.forEach(t=>{const w=cv(t.nodeValue);if(w!==t.nodeValue)t.nodeValue=w});
 n.querySelectorAll&&n.querySelectorAll("[placeholder*='₺'],[title*='₺'],[aria-label*='₺']").forEach(e=>["placeholder","title","aria-label"].forEach(a=>{const v=e.getAttribute(a);if(v&&v.indexOf("₺")>=0)e.setAttribute(a,cv(v))}))}
 let q=[],sch=0;const flush=()=>{sch=0;const a=q;q=[];a.forEach(n=>{try{if(n.isConnected)walk(n)}catch(e){}})};
 const mo=new MutationObserver(ms=>{if(!sym())return;for(const m of ms){if(m.type=="characterData")q.push(m.target);else if(m.type=="attributes")q.push(m.target);else m.addedNodes.forEach(n=>q.push(n))}if(!sch){sch=1;Promise.resolve().then(flush)}});
