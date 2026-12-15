@@ -8648,7 +8648,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261215080408";let UPD={st:"",v:""};
+const WEBVER="20261215081713";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -10537,6 +10537,69 @@ if(typeof cwSync=="function"){const _cs=cwSync;cwSync=async function(force){
  return res};
  try{if(window.CWX)CWX.sync=function(f){return cwSync(f)}}catch(e){}}
 window.__f1237=1;
+})();
+
+/* fix1238: İşletme defteri (yol haritası adım 4b, h23)
+   Proje defterinin (fix1236) işletmeler için olanı. Kapsam: İşletme sekmesindeki işletmeler ve Türkiye Turu hakları.
+   - Her yeni işletmeye bir anahtar verilir (b.bk2). Defter S.bzk[anahtar] = {p: toplam ödenen, e: toplam gelir,
+     pb/b: sunucuya işlenmiş, x: satıldı, L: eski yol}.
+   - Ödenen (alış + yükseltme) ve gelir (aylık gelir, sipariş, teklif, toptan satış, işletme satışı) toplamları
+     nakit eşitlemesinden ÖNCE bz_book ile bildirilir. Sunucu ödemeyi kasadan düşer, geliri tavana kadar ekler;
+     bu gelir saatlik nakit sınırına sayılmaz. S.cash değişmez, sadece cwLast sunucunun yaptığı kadar kaydırılır.
+   - Sunucu ödemeyi reddederse (kasa yetersiz) o işletme eski yoldan (cash_sync) devam eder.
+   - Bu güncellemeden önce alınmış işletmeler (anahtarsız) eski yoldan devam eder. */
+(function(){
+const key=()=>(Date.now().toString(36)+Math.random().toString(36).slice(2,10)).slice(0,22);
+const R=()=>{if(!S.bzk||typeof S.bzk!=="object")S.bzk={};return S.bzk};
+const T=()=>{try{return typeof tzS=="function"?tzS():null}catch(e){return null}};
+const ok=v=>typeof v==="number"&&isFinite(v);
+function units(){const a=[];try{(S.bz||[]).forEach(b=>{if(b&&b.bk2)a.push(b)})}catch(e){}
+ try{const t=T();if(t&&t.o)for(const id in t.o){const o=t.o[id];if(o&&o.bk2)a.push(o)}}catch(e){}return a}
+function reg(u){if(!u||u.bk2||!ok(+u.paid)||!(+u.paid>0))return;u.bk2=key();R()[u.bk2]={p:+u.paid,e:0,b:0,pb:0}}
+function addE(u,d){if(!u||!u.bk2||!ok(d)||d<=0)return;const r=R()[u.bk2];if(r&&!r.L)r.e+=d}
+/* --- alış: anahtar ver --- */
+if(typeof bzBuy=="function"){const _b=bzBuy;bzBuy=function(){const n=(S.bz||[]).length;const r=_b.apply(this,arguments);
+ try{if(S.bz.length>n)reg(S.bz[S.bz.length-1])}catch(e){}return r}}
+if(typeof tzBuy=="function"){const _t=tzBuy;tzBuy=function(id){const t=T(),had=!!(t&&t.o[id]);const r=_t.apply(this,arguments);
+ try{const t2=T();if(!had&&t2&&t2.o[id])reg(t2.o[id])}catch(e){}return r}}
+/* --- gelir: aylık kapanış (b.inc artışı) --- */
+if(typeof bzMonth=="function"){const _m=bzMonth;bzMonth=function(){const U=units(),i0=U.map(u=>+u.inc||0);const r=_m.apply(this,arguments);
+ try{U.forEach((u,i)=>addE(u,(+u.inc||0)-i0[i]))}catch(e){}return r}}
+/* --- gelir: kasa artışını işletmeye yaz --- */
+function viaCash(_f,pick){return function(){let u=null;try{u=pick.apply(this,arguments)}catch(e){}
+ const c0=+S.cash;const r=_f.apply(this,arguments);try{addE(u,(+S.cash)-c0)}catch(e){}return r}}
+if(typeof ofArrive=="function")ofArrive=viaCash(ofArrive,a=>a&&typeof ofBiz=="function"?ofBiz(a.u):null);
+if(typeof urCoTick=="function")urCoTick=viaCash(urCoTick,b=>b);
+if(typeof urDump=="function")urDump=viaCash(urDump,b=>b);
+/* --- satış: satış parası da gelir; işletme kapanır --- */
+if(typeof bzSell=="function"){const _s=bzSell;bzSell=function(k){const b=S.bz[k],c0=+S.cash;const r=_s.apply(this,arguments);
+ try{if(b&&b.bk2){addE(b,(+S.cash)-c0);if(S.bz.indexOf(b)<0){const x=R()[b.bk2];if(x)x.x=1}}}catch(e){}return r}}
+if(typeof tzSell=="function"){const _z=tzSell;tzSell=function(id){const t=T(),o=t&&t.o[id],c0=+S.cash;const r=_z.apply(this,arguments);
+ try{if(o&&o.bk2){addE(o,(+S.cash)-c0);const t2=T();if(!t2||!t2.o[id]){const x=R()[o.bk2];if(x)x.x=1}}}catch(e){}return r}}
+/* --- eşitleme --- */
+function refresh(){const D=R(),live=new Set();units().forEach(u=>{live.add(u.bk2);const r=D[u.bk2];if(!r){D[u.bk2]={p:+u.paid||0,e:0,b:0,pb:0};return}if(ok(+u.paid)&&+u.paid>r.p)r.p=+u.paid});
+ for(const k in D){const r=D[k];if(!live.has(k)&&!r.x)r.x=1; /* prestij/iflas ile giden */
+  if(r.x&&(r.L||(r.b>=r.e-.5&&r.pb>=r.p-.01)))delete D[k]}}
+let bzT=0,bzBusy=false;
+const cuBusy=()=>{try{return !!(window.__cuBusy&&window.__cuBusy())}catch(e){return false}};
+function pending(){const D=R(),now=Date.now(),inc=now-bzT>=8000,a=[];let pay=false;
+ for(const k in D){const r=D[k];if(r.L)continue;const pp=r.p>r.pb+.01,pe=r.e>r.b+.5;if(pp)pay=true;if(pp||(pe&&inc))a.push(k)}
+ return{a:a.slice(0,60),pay:pay}}
+async function book(list){const D=R(),L=list.map(k=>({k:k,p:Math.max(0,D[k].p),e:Math.max(0,D[k].e)}));bzT=Date.now();
+ let r;try{r=await olNet(OL.sb.rpc("bz_book",{p_list:L}),12000)}catch(e){return false}
+ if(!r||r.error||!r.data||!r.data.ok)return false;const d=r.data,acc=new Set(d.acc||[]),pac=new Set(d.pac||[]),rej=new Set(d.rej||[]);
+ if(ok(d.eff)&&d.eff!==0&&cwLast!=null){cwLast+=d.eff;S.cw=cwLast}
+ L.forEach(it=>{const x=D[it.k];if(!x)return;if(acc.has(it.k))x.b=Math.max(x.b,it.e);if(pac.has(it.k))x.pb=Math.max(x.pb,it.p);if(rej.has(it.k))x.L=1});
+ try{save()}catch(e){}return true}
+if(typeof cwSync=="function"){const _cs=cwSync;cwSync=async function(force){
+ if(OL.on&&OL.sb&&!bzBusy&&cwLast!=null&&!S.pzc&&!cuBusy()){
+  let P;try{refresh();P=pending()}catch(e){P={a:[]}}
+  if(P.a.length){if(cwBusy)return false;cwBusy=true;bzBusy=true;let good=true;
+   try{good=await book(P.a)}catch(e){good=false}finally{cwBusy=false;bzBusy=false}
+   if(!good&&P.pay)return false}} /* ödeme işlenemediyse nakit eşitlemesi beklesin (çift düşmesin) */
+ return _cs.apply(this,arguments)};
+ try{if(window.CWX)CWX.sync=function(f){return cwSync(f)}}catch(e){}}
+window.__f1238=1;window.__bzBook=()=>{bzT=0};
 })();
 
 
