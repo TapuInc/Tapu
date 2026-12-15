@@ -4322,7 +4322,7 @@ const PX=k=>L6(PU[k]);
 @media (prefers-reduced-motion:reduce){.pzf.an::before{animation:none}.pfo,.pfs{animation:none}}
 `;document.head.appendChild(s)})();
 /* ---- prestij hesapları ---- */
-function pzReq(n){return 2e9*Math.pow(2.2,n)}
+function pzReq(n){n=Math.max(0,Math.min(n,14));return n<4?2e9*Math.pow(2.2,n):2e9*Math.pow(2.2,3)*Math.pow(3,n-3)}
 function pzCash(p){return 4.5e6*Math.pow(2.2,p-1)}
 function pzNails(p){return 6+4*(p-1)}
 function pzOf(name){const h=mkH("pz"+name)%100;return h<25?0:h<45?1:h<60?2:h<72?3:h<82?4:h<89?6:h<94?8:h<97?11:h<99?14:20}
@@ -6118,7 +6118,7 @@ setTimeout(trPoll,7000);setInterval(trPoll,30000);
 /* Koleksiyon (Kazı·Gardırop·Pazar) + Ticaret (Müzayede·Teklifler) + Diğer araması */
 (function(){
 NAVMAP.kz="m";NAVMAP.gr="m";
-function pzMini(v){const n=pzN(),req=pzReq(n),p=Math.max(0,Math.min(1,(S.mw||0)/req)),ok=(S.mw||0)>=req;const c=card("cp");c.style.cssText+=";cursor:pointer;padding:10px 12px";const r=el("div","row",null,c);r.style.alignItems="center";const t=el("b",null,"🏙 "+kzL("Prestij|Prestige|Prestige|Prestigio|Престиж|Престиж")+" "+n,r);t.dataset.nt="1";t.style.flex="1";const m=el("span","mu",ok?kzL("Yeni şehir hazır ›|New city ready ›|Neue Stadt bereit ›|Nueva ciudad lista ›|Новый город готов ›|Нове місто готове ›"):kzL("Yeni şehir|New city|Neue Stadt|Nueva ciudad|Новый город|Нове місто")+" "+F(S.mw||0)+" / "+F(req),r);m.dataset.nt="1";m.style.fontSize="11.5px";if(ok)m.style.color="#2fe0a0";const b=el("div","bar",null,c);b.style.cssText="margin-top:6px;height:4px";el("i",null,null,b).style.width=(p*100)+"%";c.onclick=()=>go("gl")}
+function pzMini(v){const n=pzN(),req=pzReq(n),p=Math.max(0,Math.min(1,(S.mw||0)/req)),ok=n<(window.PZMAX||15)&&(S.mw||0)>=req;const c=card("cp");c.style.cssText+=";cursor:pointer;padding:10px 12px";const r=el("div","row",null,c);r.style.alignItems="center";const t=el("b",null,"🏙 "+kzL("Prestij|Prestige|Prestige|Prestigio|Престиж|Престиж")+" "+n,r);t.dataset.nt="1";t.style.flex="1";const m=el("span","mu",ok?kzL("Yeni şehir hazır ›|New city ready ›|Neue Stadt bereit ›|Nueva ciudad lista ›|Новый город готов ›|Нове місто готове ›"):kzL("Yeni şehir|New city|Neue Stadt|Nueva ciudad|Новый город|Нове місто")+" "+F(S.mw||0)+" / "+F(req),r);m.dataset.nt="1";m.style.fontSize="11.5px";if(ok)m.style.color="#2fe0a0";const b=el("div","bar",null,c);b.style.cssText="margin-top:6px;height:4px";el("i",null,null,b).style.width=(p*100)+"%";c.onclick=()=>go("gl")}
 const _glc=glCard;glCard=function(v){_glc(v);try{pzMini(v)}catch(e){}};
 
 const HB={col:[["kz","Kazı|Dig|Graben|Excavar|Раскопки|Розкопки"],["gr","Gardırop|Wardrobe|Garderobe|Armario|Гардероб|Гардероб"],["mk","Pazar|Market|Markt|Mercado|Рынок|Ринок"]],trd:[["au","Müzayede|Auction|Auktion|Subasta|Аукцион|Аукціон"],["tf","Teklifler|Offers|Angebote|Ofertas|Предложения|Пропозиції"]]};
@@ -8648,7 +8648,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261215154331";let UPD={st:"",v:""};
+const WEBVER="20261215160946";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -10435,7 +10435,7 @@ const _p=vPz;vPz=function(v){_p.apply(this,arguments);try{
  const h=el("b",null,K2("Prestij yolu|Prestige path|Prestige-Pfad|Ruta de prestigio|Путь престижа|Шлях престижу","Parcours de prestige"),c);h.style.fontSize="15px";
  const d=el("div","mu",K2("Her prestij için gereken en yüksek net değer ve yeni şehirdeki başlangıç parası.|Peak net worth needed for each prestige and the starting cash in the new city.|Benötigtes Höchst-Nettovermögen pro Prestige und Startgeld in der neuen Stadt.|Patrimonio máximo necesario para cada prestigio y dinero inicial en la nueva ciudad.|Нужный пик капитала для каждого престижа и стартовые деньги в новом городе.|Потрібний пік капіталу для кожного престижу та стартові гроші в новому місті.","Valeur nette maximale requise pour chaque prestige et argent de départ dans la nouvelle ville."),c);d.style.cssText="font-size:12px;margin:4px 0 8px";
  const mw=Math.max(S.mw||0,worth());
- for(let i=n;i<n+6;i++){const r=el("div","row",null,c);r.style.cssText="padding:6px 0;border-top:1px solid #ffffff12;align-items:center";
+ for(let i=n;i<Math.min(n+6,window.PZMAX||15);i++){const r=el("div","row",null,c);r.style.cssText="padding:6px 0;border-top:1px solid #ffffff12;align-items:center";
   const l=el("div",null,null,r);const t=el("b",null,K2("Prestij|Prestige|Prestige|Prestigio|Престиж|Престиж","Prestige")+" "+(i+1),l);t.style.fontSize="13.5px";
   const s=el("div","mu",K2("Başlangıç|Start|Start|Inicio|Старт|Старт","Départ")+" "+F(6e6+pzCash(i+1))+" · +"+pzNails(i+1)+" "+K2("çivi|nails|Nägel|clavos|гвоздей|цвяхів","clous"),l);s.style.fontSize="11.5px";
   const req=pzReq(i),b=el("b","num",F(req),r);b.style.cssText="font-size:14px;color:"+(i==n?(mw>=req?"var(--gr)":"var(--go)"):"var(--mu)");
@@ -10641,6 +10641,71 @@ function cleanSet(){try{const v=document.getElementById("v");if(!v)return;
   if(t.indexOf("🐞")==0&&!b.dataset.r39){b.dataset.r39="1";b.dataset.nt="1";b.textContent=K("Hata / öneri bildir|Report bug / suggestion|Fehler / Vorschlag melden|Reportar error / sugerencia|Сообщить об ошибке / идее|Повідомити про помилку / ідею","Signaler un bug / suggestion")}})}catch(e){}}
 if(typeof vSet=="function"){const _vs=vSet;vSet=function(v){_vs.apply(this,arguments);cleanSet();setTimeout(cleanSet,400)}}
 window.__f1239=1;
+})();
+
+/* fix1240: Faz 2 — prestij 15'e kadar (4'ten sonra ×3), kalıcı prestij mağazası, emlak vergisi, Yankı reklam kampanyası */
+(function(){
+const K=(s,f)=>(window.FR&&f)?f:kzL(s);
+const PZMAX=15;window.PZMAX=PZMAX;
+const lv=k=>((S.pzs||{})[k]|0);
+/* ---------- 1) prestij tavanı ---------- */
+if(typeof pzGo=="function"){const _g=pzGo;pzGo=function(){if(pzN()>=PZMAX){toast(K("En yüksek prestije ulaştın|You reached the highest prestige|Höchstes Prestige erreicht|Has alcanzado el prestigio máximo|Достигнут максимальный престиж|Досягнуто максимального престижу","Prestige maximal atteint"));return}
+ const k=S.pzs,tx=S.txd;const r=_g.apply(this,arguments);try{if(k)S.pzs=k;S.txd=0;S.etx=S.day;save()}catch(e){}return r}}
+if(typeof pzrCard=="function"){const _c=pzrCard;pzrCard=function(){if(pzN()>=PZMAX)return;return _c.apply(this,arguments)}}
+/* ---------- 2) kalıcı yükseltmeler ---------- */
+const UP=[
+ {k:"b",ic:"crane",n:"İnşaat hızı|Construction speed|Baugeschwindigkeit|Velocidad de obra|Скорость стройки|Швидкість будівництва",f:"Vitesse de construction",e:3},
+ {k:"s",ic:"shop",n:"Satış hızı|Sales speed|Verkaufstempo|Velocidad de venta|Скорость продаж|Швидкість продажу",f:"Vitesse de vente",e:3},
+ {k:"d",ic:"gem",n:"Kazı tozu|Dig dust|Grabungsstaub|Polvo de excavación|Пыль раскопок|Пил розкопок",f:"Poussière de fouille",e:5},
+ {k:"t",ic:"list",n:"Vergi indirimi|Tax discount|Steuerrabatt|Descuento fiscal|Налоговая скидка|Податкова знижка",f:"Remise fiscale",e:10}];
+const UPMAX=5,upCost=l=>1e9*Math.pow(4,l);
+if(typeof spd=="function"){const _s=spd;spd=function(){return _s.apply(this,arguments)*(1+.03*lv("b"))}}
+if(typeof rvf=="function"){const _r=rvf;rvf=function(p){let r=_r.apply(this,arguments);try{if(p&&p.ykc&&S.day<p.ykc.e)r*=p.ykc.m}catch(e){}return r*(1+.03*lv("s"))}}
+if(typeof kzEffM=="function"){const _k=kzEffM;kzEffM=function(){return _k.apply(this,arguments)*(1+.05*lv("d"))}}
+function upBuy(u,btn){const l=lv(u.k);if(l>=UPMAX)return;const c=upCost(l);if(S.cash<c)return toast(K("Kasa yetersiz|Not enough cash|Nicht genug Bargeld|Efectivo insuficiente|Недостаточно денег|Недостатньо грошей","Pas assez d'argent"));
+ if(!btn.dataset.ok){btn.dataset.ok="1";btn.textContent=K("Emin misin? Tekrar dokun|Sure? Tap again|Sicher? Nochmal tippen|¿Seguro? Toca otra vez|Уверен? Нажми ещё раз|Впевнений? Натисни ще раз","Sûr ? Touche encore");setTimeout(()=>{try{delete btn.dataset.ok;render()}catch(e){}},3000);return}
+ pay(c);S.pzs=S.pzs||{};S.pzs[u.k]=l+1;try{save()}catch(e){}try{vib([40,30,80])}catch(e){}toast(K(u.n,u.f)+" · "+K("Seviye|Level|Stufe|Nivel|Уровень|Рівень","Niveau")+" "+(l+1));render()}
+function upCard(v){const c=card();c.dataset.nt="1";
+ const h=el("b",null,K("Kalıcı yükseltmeler|Permanent upgrades|Dauerhafte Verbesserungen|Mejoras permanentes|Постоянные улучшения|Постійні покращення","Améliorations permanentes"),c);h.style.fontSize="15px";
+ el("div","mu",K("Çok pahalı, ama prestij yapınca kaybolmaz.|Very expensive, but kept when you prestige.|Sehr teuer, bleibt aber beim Prestige erhalten.|Muy caras, pero se conservan al hacer prestigio.|Очень дорого, но сохраняется при престиже.|Дуже дорого, але зберігається після престижу.","Très cher, mais conservé au prestige."),c).style.cssText="font-size:12.5px;margin:2px 0 8px";
+ UP.forEach(u=>{const l=lv(u.k),r=el("div","row",null,c);r.style.cssText="padding:8px 0;border-top:1px solid #ffffff12;align-items:center;gap:10px";
+  const ic=el("span",null,null,r);ic.style.cssText="flex:none;width:34px;height:34px;border-radius:10px;background:#ffffff0d;display:flex;align-items:center;justify-content:center";ic.innerHTML=window.SHA?SHA.ico(u.ic,22):"";
+  const m=el("div",null,null,r);m.style.cssText="flex:1;min-width:0";el("b",null,K(u.n,u.f),m).style.cssText="display:block;font-size:13.5px";
+  const pips=el("div",null,null,m);pips.style.cssText="display:flex;gap:3px;margin:4px 0 2px";for(let i=0;i<UPMAX;i++){const d=el("i",null,null,pips);d.style.cssText="width:16px;height:4px;border-radius:2px;background:"+(i<l?"var(--gr)":"#ffffff1f")}
+  el("div","mu",(u.k=="t"?"-":"+")+(l*u.e)+"%"+(l<UPMAX?" → "+(u.k=="t"?"-":"+")+((l+1)*u.e)+"%":""),m).style.fontSize="11.5px";
+  const b=el("button",l<UPMAX&&S.cash>=upCost(l)?"go sm":"sm",l>=UPMAX?K("Tamam|Max|Max|Máx|Макс|Макс","Max"):F(upCost(l)),r);b.style.cssText="flex:none;min-width:92px";b.disabled=l>=UPMAX;b.onclick=()=>upBuy(u,b)});
+ const lt=S.txl;if(lt){const t=el("div","mu",K("Son emlak vergisi|Last property tax|Letzte Grundsteuer|Último impuesto|Последний налог|Останній податок","Dernière taxe foncière")+": -"+F(lt.a)+" · "+K("Gün|Day|Tag|Día|День|День","Jour")+" "+lt.d+((S.txd||0)>0?" · "+K("Ödenmemiş|Unpaid|Offen|Pendiente|Не оплачено|Не сплачено","Impayé")+" "+F(S.txd):""),c);t.style.cssText="font-size:11.5px;margin-top:8px"}}
+if(typeof vPz=="function"){const _p=vPz;vPz=function(v){_p.apply(this,arguments);try{
+ if(pzN()>=PZMAX){[...v.querySelectorAll(".cd")].forEach(c=>{if(c.textContent.indexOf("(P"+(PZMAX+1)+")")>=0)c.remove()});[...v.querySelectorAll("button")].forEach(b=>{if(/prestij|prestige|престиж|prestigio/i.test(b.textContent)&&b.className.indexOf("go")>=0)b.remove()});const c=card();c.dataset.nt="1";c.style.borderColor="#ffd40066";const h=el("b",null,K("En yüksek prestij · "+PZMAX+"|Highest prestige · "+PZMAX+"|Höchstes Prestige · "+PZMAX+"|Prestigio máximo · "+PZMAX+"|Максимальный престиж · "+PZMAX+"|Максимальний престиж · "+PZMAX,"Prestige maximal · "+PZMAX),c);h.style.cssText="font-size:15px;color:#ffd400"}
+ upCard(v)}catch(e){}}}
+/* ---------- 3) emlak vergisi: 30 günde bir ---------- */
+function txBase(){let b=0;try{b+=typeof bkv=="function"?bkv():0;(S.pr||[]).forEach(p=>{if(p.prog>=p.L)b+=pworth(p)})}catch(e){}return b}
+function txRun(){if(S.etx==null){S.etx=S.day;return}if(S.day-S.etx<30)return;S.etx=S.day;if(S.day<60)return;const base=txBase();if(base<5e7&&!(S.txd>0))return;
+ const due=Math.round(base*.005*(1-.1*lv("t"))/1e3)*1e3+(S.txd||0),paid=pay(due);S.txd=Math.max(0,due-paid);S.txl={a:paid,d:S.day};
+ try{pushN({h:K("Emlak vergisi ödendi|Property tax paid|Grundsteuer bezahlt|Impuesto pagado|Налог на имущество уплачен|Податок на майно сплачено","Taxe foncière payée"),b:"-"+F(paid)+(S.txd>0?" · "+K("Kalan borç|Still owed|Noch offen|Pendiente|Остаток долга|Залишок боргу","Reste dû")+" "+F(S.txd):""),tone:"#e8a64a",go:["gl"]})}catch(e){}}
+if(typeof tick=="function"){const _t=tick;tick=function(){const r=_t.apply(this,arguments);try{txRun()}catch(e){}return r}}
+if(typeof worth=="function"){const _w=worth;worth=function(){return _w.apply(this,arguments)-(S.txd||0)}}
+/* ---------- 4) Yankı reklam kampanyası ---------- */
+const CT=[{p:.002,m:1.15},{p:.006,m:1.3},{p:.015,m:1.5}],CD=15;
+const CN=["Küçük|Small|Klein|Pequeña|Малая|Мала","Orta|Medium|Mittel|Mediana|Средняя|Середня","Büyük|Big|Groß|Grande|Большая|Велика"],CNF=["Petite","Moyenne","Grande"];
+const cCost=i=>Math.round(Math.max(2e6*(i+1),worth()*CT[i].p)/1e5)*1e5;
+const PT=[["{n} satışta! Erken gelen iyi daireyi kapar.","{n} is on sale! Early birds get the best units.","{n} ist im Verkauf! Wer früh kommt, bekommt die besten Wohnungen.","¡{n} ya está a la venta! Quien llega antes elige mejor.","{n} в продаже! Кто раньше, тот выбирает лучшие квартиры.","{n} у продажу! Хто раніше, той обирає кращі квартири.","{n} est en vente ! Les premiers choisissent les meilleurs logements."],
+ ["Anahtar teslim, tapusu hazır: {n}. Bilgi için DM.","Turnkey, deed ready: {n}. DM for details.","Schlüsselfertig, Grundbuch bereit: {n}. Infos per DM.","Llave en mano, escritura lista: {n}. Info por DM.","Под ключ, документы готовы: {n}. Подробности в личке.","Під ключ, документи готові: {n}. Деталі в особистих.","Clés en main, acte prêt : {n}. Infos en DM."],
+ ["{n} için kampanya başladı, fiyatlar bu hafta sabit.","Campaign started for {n}, prices fixed this week.","Aktion für {n} gestartet, Preise diese Woche fix.","Campaña para {n}: precios fijos esta semana.","Акция на {n}: цены зафиксированы на неделю.","Акція на {n}: ціни зафіксовані на тиждень.","Campagne lancée pour {n}, prix bloqués cette semaine."],
+ ["Yeni projemiz {n} vitrinde. Gelin görün.","Our new project {n} is in the showroom. Come and see.","Unser neues Projekt {n} ist zu besichtigen.","Nuestro nuevo proyecto {n} ya se puede visitar.","Наш новый проект {n} открыт для показа.","Наш новий проєкт {n} відкритий для показу.","Notre nouveau projet {n} est visible. Venez voir."]];
+function cBuy(p,i,b){const c=cCost(i);if(S.cash<c)return toast(K("Kasa yetersiz|Not enough cash|Nicht genug Bargeld|Efectivo insuficiente|Недостаточно денег|Недостатньо грошей","Pas assez d'argent"));
+ if(!b.dataset.ok){b.dataset.ok="1";b.textContent=K("Onayla|Confirm|Bestätigen|Confirmar|Подтвердить|Підтвердити","Confirmer")+" · "+F(c);setTimeout(()=>{try{delete b.dataset.ok;render()}catch(e){}},3000);return}
+ pay(c);p.ykc={m:CT[i].m,e:S.day+CD,t:i};try{p.log.unshift(K("Gün|Day|Tag|Día|День|День","Jour")+" "+S.day+": "+K("Yankı kampanyası başladı|Yankı campaign started|Yankı-Kampagne gestartet|Campaña en Yankı iniciada|Кампания в Yankı запущена|Кампанію в Yankı запущено","Campagne Yankı lancée"))}catch(e){}
+ try{const t=PT[Math.floor(Math.random()*PT.length)],L=["tr","en","de","es","ru","uk"].indexOf(LNG),s=(window.FR?t[6]:t[Math.max(0,L)]).replace("{n}",pname(p));if(typeof ykPost=="function")ykPost(s,null)}catch(e){}
+ try{save()}catch(e){}toast(K("Kampanya yayında|Campaign is live|Kampagne läuft|Campaña activa|Кампания запущена|Кампанія запущена","Campagne en ligne"));render()}
+if(typeof vDetail=="function"){const _d=vDetail;vDetail=function(v){_d.apply(this,arguments);try{const p=S.pr[pdi];if(!p||p.prog<p.L||p.done||leftT(p)<=0)return;
+ const c=card();c.dataset.nt="1";const hr=el("div",null,null,c);hr.style.cssText="display:flex;align-items:center;gap:8px";const ic=el("span",null,null,hr);ic.innerHTML=window.SHA?SHA.ico("play",22):"";el("b",null,K("Yankı'da tanıt|Promote on Yankı|Auf Yankı bewerben|Promocionar en Yankı|Реклама в Yankı|Реклама в Yankı","Promouvoir sur Yankı"),hr).style.fontSize="15px";
+ if(p.ykc&&S.day<p.ykc.e){const d=el("div",null,null,c);d.style.cssText="margin-top:8px;font-size:13px";d.textContent=K("Kampanya sürüyor|Campaign running|Kampagne läuft|Campaña en curso|Кампания идёт|Кампанія триває","Campagne en cours")+" · "+K("satış hızı|sales speed|Verkaufstempo|velocidad de venta|скорость продаж|швидкість продажу","vitesse de vente")+" +"+Math.round((p.ykc.m-1)*100)+"% · "+(p.ykc.e-S.day)+" "+K("gün kaldı|days left|Tage übrig|días restantes|дн. осталось|дн. залишилось","jours restants");
+  const br=el("div","bar",null,c);br.style.cssText="height:4px;margin-top:6px";el("i",null,null,br).style.width=Math.max(0,(p.ykc.e-S.day)/CD*100)+"%";return}
+ el("div","mu",K(CD+" gün boyunca bu projenin satışları hızlanır, Yankı'da senin adına gönderi çıkar.|For "+CD+" days this project sells faster and a post goes out on Yankı in your name.|"+CD+" Tage lang verkauft sich das Projekt schneller, und auf Yankı erscheint ein Beitrag von dir.|Durante "+CD+" días el proyecto vende más rápido y se publica un post en Yankı a tu nombre.|"+CD+" дней проект продаётся быстрее, а в Yankı выходит пост от твоего имени.|"+CD+" днів проєкт продається швидше, а в Yankı виходить пост від твого імені.","Pendant "+CD+" jours, ce projet se vend plus vite et un post paraît sur Yankı à ton nom."),c).style.cssText="font-size:12.5px;margin:6px 0 8px";
+ const g=el("div",null,null,c);g.style.cssText="display:grid;grid-template-columns:repeat(3,1fr);gap:6px";
+ CT.forEach((x,i)=>{const b=el("button",i==1?"go sm":"sm",null,g);b.style.cssText="display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px";const a=el("b",null,K(CN[i],CNF[i]),b);a.style.fontSize="12.5px";el("span",null,"+"+Math.round((x.m-1)*100)+"%",b).style.fontSize="15px";el("span",null,F(cCost(i)),b).style.cssText="font-size:11px;opacity:.8";b.onclick=()=>cBuy(p,i,b)})}catch(e){}}}
+window.__f1240=1;
 })();
 
 
