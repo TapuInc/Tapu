@@ -8641,7 +8641,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261215063121";let UPD={st:"",v:""};
+const WEBVER="20261215065750";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -10417,6 +10417,24 @@ calc=function(c){const k=_c.apply(this,arguments);
   if(isFinite(smx)&&smx>0){const Rt=k.m*k.T+k.T-k.R;k.m0=k.m;k.m=(k.R*smx+Rt-k.T)/k.T;k.smx=smx}}}catch(e){}
  return k};
 window.__f1234=1;
+})();
+
+/* fix1235: prestij yolu — sonraki prestijlerin gereken net değeri ve ödülleri (Kadrik: "tüm prestij fiyatlarını görebilir miyiz?") */
+(function(){
+if(typeof vPz!="function"||typeof pzReq!="function")return;
+const K2=(s,f)=>(typeof FR!="undefined"&&FR)?f:kzL(s);
+const _p=vPz;vPz=function(v){_p.apply(this,arguments);try{
+ const n=pzN(),c=card();c.dataset.nt="1";
+ const h=el("b",null,K2("Prestij yolu|Prestige path|Prestige-Pfad|Ruta de prestigio|Путь престижа|Шлях престижу","Parcours de prestige"),c);h.style.fontSize="15px";
+ const d=el("div","mu",K2("Her prestij için gereken en yüksek net değer ve yeni şehirdeki başlangıç parası.|Peak net worth needed for each prestige and the starting cash in the new city.|Benötigtes Höchst-Nettovermögen pro Prestige und Startgeld in der neuen Stadt.|Patrimonio máximo necesario para cada prestigio y dinero inicial en la nueva ciudad.|Нужный пик капитала для каждого престижа и стартовые деньги в новом городе.|Потрібний пік капіталу для кожного престижу та стартові гроші в новому місті.","Valeur nette maximale requise pour chaque prestige et argent de départ dans la nouvelle ville."),c);d.style.cssText="font-size:12px;margin:4px 0 8px";
+ const mw=Math.max(S.mw||0,worth());
+ for(let i=n;i<n+6;i++){const r=el("div","row",null,c);r.style.cssText="padding:6px 0;border-top:1px solid #ffffff12;align-items:center";
+  const l=el("div",null,null,r);const t=el("b",null,K2("Prestij|Prestige|Prestige|Prestigio|Престиж|Престиж","Prestige")+" "+(i+1),l);t.style.fontSize="13.5px";
+  const s=el("div","mu",K2("Başlangıç|Start|Start|Inicio|Старт|Старт","Départ")+" "+F(6e6+pzCash(i+1))+" · +"+pzNails(i+1)+" "+K2("çivi|nails|Nägel|clavos|гвоздей|цвяхів","clous"),l);s.style.fontSize="11.5px";
+  const req=pzReq(i),b=el("b","num",F(req),r);b.style.cssText="font-size:14px;color:"+(i==n?(mw>=req?"var(--gr)":"var(--go)"):"var(--mu)");
+  if(i==n&&mw<req){const br=el("div","bar",null,c);br.style.cssText="height:4px;margin:2px 0 4px";el("i",null,null,br).style.width=Math.min(100,mw/req*100)+"%"}}
+}catch(e){}};
+window.__f1235=1;
 })();
 
 
