@@ -6772,7 +6772,7 @@ for(let i=0;i<p.shares;i++){const d=el("i",null,null,bar);d.style.cssText="flex:
 let k=0;p.holders.forEach(h=>{for(let i=0;i<h.k;i++){const d=bar.children[k++];if(!d)continue;if(h.b)d.style.background=d.style.borderColor="#7d8794";else if(p.my_n>0&&h.n==(S.name||"Sen"))d.style.background=d.style.borderColor="#2fe0a0";}});
 const hs=el("div","mu",null,c);hs.dataset.nt="1";hs.style.fontSize="12px";hs.textContent=p.holders.map(h=>(h.b?"🏢 ":"")+h.n+" ×"+h.k).join(" · ")||"—";
 const st=el("div","row",null,c);st.style.marginTop="8px";const q=el("span","mu",null,st);q.dataset.nt="1";
-if(p.status=="open")q.textContent=p.taken+"/"+p.shares+" "+T("hisse|shares|Anteile|acciones|долей|часток")+" · "+T("kalan|left|übrig|quedan|осталось|залишилось")+" "+tm(p.left_open);else if(p.status=="done"){q.textContent="✔ "+T("Tamamlandı|Completed|Abgeschlossen|Completado|Завершён|Завершено")+" · ×"+(+p.mult).toFixed(2);if(p.my_pay){const g=el("b","num","+"+F(p.my_pay-(p.price*p.my_n)),st);g.dataset.nt="1";g.style.color=p.my_pay>=p.price*p.my_n?"var(--gr)":"var(--rd)"}return}
+if(p.status=="open")q.textContent=p.taken+"/"+p.shares+" "+T("hisse|shares|Anteile|acciones|долей|часток")+" · "+T("kalan|left|übrig|quedan|осталось|залишилось")+" "+tm(p.left_open);else if(p.status=="done"){q.textContent="✔ "+T("Tamamlandı|Completed|Abgeschlossen|Completado|Завершён|Завершено")+" · ×"+(+p.mult).toFixed(2);if(p.my_pay){const g=el("b","num",(v=>(v>=0?"+":"-")+F(Math.abs(v)))(p.my_pay-(p.price*p.my_n)),st);g.dataset.nt="1";g.style.color=p.my_pay>=p.price*p.my_n?"var(--gr)":"var(--rd)"}return}
 else q.textContent="🔨 "+T("İnşaat sürüyor|Under construction|Im Bau|En obra|Идёт стройка|Триває будівництво")+" · "+tm(p.left_build||0);
 if(p.my_n>0){const m=el("b",null,T("Hissen|Your shares|Deine Anteile|Tus acciones|Твои доли|Твої частки")+": "+p.my_n,st);m.dataset.nt="1";m.style.color="var(--gr)"}
 if(p.status!="open")return;
@@ -8641,7 +8641,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261214230924";let UPD={st:"",v:""};
+const WEBVER="20261215054229";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -10364,6 +10364,28 @@ if(typeof cwSync=="function"){const _cs=cwSync;cwSync=async function(force){
  return _cs.apply(this,arguments)};
  try{if(window.CWX)CWX.sync=function(f){return cwSync(f)}}catch(e){}}
 window.__f1230=1;
+})();
+
+/* fix1232: prestij kasası sunucuda (KadriK vakası)
+   Sorun: prestijde kasa sadece telefonda sıfırlanıyordu; sunucuya "harcadım" bildirimi gitmeden oyun kapanırsa
+   açılışta sunucudaki eski bakiye geri yükleniyordu (prestij sonrası 15,9 M → 628 M).
+   Çözüm: prestijde bekleyen iş (S.pzc) kaydedilir; nakit eşitlemesinden önce sunucuda cash_prestige çağrılır,
+   kasa sunucunun verdiği bakiyeye göre kurulur. İnternet yoksa iş bekler, açılışta tekrar denenir. */
+(function(){
+if(typeof pzGo=="function"){const _g=pzGo;pzGo=function(){const r=_g.apply(this,arguments);
+ try{S.pzc={p:S.pz|0,c:+S.cash||0,t:Date.now()};save()}catch(e){}return r}}
+async function pzcDo(){const P=S.pzc;if(!P||typeof P.p!=="number"||typeof P.c!=="number"){S.pzc=null;return true}
+ try{const r=await olNet(OL.sb.rpc("cash_prestige",{p_pz:P.p,p_start:Math.max(0,P.c)}),12000);
+  if(!r||r.error)return false;const d=r.data;
+  if(d&&typeof d.bal==="number"&&isFinite(d.bal)){const moved=(+S.cash)-P.c;S.cash=Math.max(0,d.bal+moved);
+   cwLast=d.bal;S.cw=d.bal;S.cwp=null;S.pzc=null;try{save()}catch(e){}try{if(!document.hidden)render()}catch(e){}return true}
+  if(d&&d.why==="yok"){S.pzc=null;return true}
+  return false}catch(e){return false}}
+if(typeof cwSync=="function"){const _cs=cwSync;cwSync=async function(force){
+ if(S.pzc&&OL.on&&OL.sb){if(cwBusy)return false;cwBusy=true;let ok=false;try{ok=await pzcDo()}finally{cwBusy=false}if(!ok)return false}
+ return _cs.apply(this,arguments)};
+ try{if(window.CWX)CWX.sync=function(f){return cwSync(f)}}catch(e){}}
+window.__f1232=1;
 })();
 
 
