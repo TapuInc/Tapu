@@ -635,7 +635,7 @@ if(k0)bump("sell",k0);if(!leftT(p)){p.done=true;p.log.unshift("Gün "+S.day+": T
 function tick(){S.day++;dirty=false;markets();cnTick();wkTick();bkTick();evTick();ibTick();tfTick();mgTick();ykTick();dvTick();tkInit();ofTick();rvTick();
 const sp=spd(),rb=repB()*(1+rsB("sal"));
 S.pr.forEach(p=>{if(p.done)return;if(p.prog<p.L){p.prog+=sp;if(p.prog>=p.L){p.prog=p.L;finish(p);dirty=true}else{const g=stgOf(p);if(g>p.stg){p.stg=g;if(g>=0){p.log.unshift("Gün "+S.day+": "+STG[g]+" aşamasına geçildi");if(g>0)dirty=true;if(Math.random()<.5)askChoice(pickPE(p,g),"h")}}else if(g>=0&&!chBusy&&!CHQ.length&&Math.random()<.006)askChoice(pickPE(p,g),"h")}}else sell(p,rb)});
-if(S.day%30==0){S.dep+=Math.min(S.dep,Math.max(5e6,.15*worth()))*S.rate*.7/1200*(1+ibf("int"));lnDue();const i=lnInt()+S.eloan*(S.rate+20)/1200;S.cash-=i;S.cur-=i;
+if(S.day%30==0){{const _fi=Math.min(S.dep,Math.max(5e6,.15*worth()))*S.rate*.7/1200*(1+ibf("int"));if(isFinite(_fi)&&_fi>0){S.dep+=_fi;S.dpi=(S.dpi||0)+_fi}}lnDue();const i=lnInt()+S.eloan*(S.rate+20)/1200;S.cash-=i;S.cur-=i;
 let rt=0;S.pr.forEach(p=>{if(p.prog>=p.L){let x=0;for(let t=0;t<3;t++)x+=p.rn[t]*uprice(p,t)*rentK(p);x*=rb;p.rinc+=x;rt+=x}});
 const g=rt-S.staff*1.5e5-wkWage()-upkeep()+bzMonth();S.cash+=g;S.cur+=g;dirty=true}
 if(S.cash<0){S.eloan+=-S.cash;S.cash=0;S.hadE=true;news("▼ Kasa açığı acil krediye eklendi")}
@@ -8648,7 +8648,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261215075405";let UPD={st:"",v:""};
+const WEBVER="20261215080408";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -10482,6 +10482,61 @@ if(typeof cwSync=="function"){const _cs=cwSync;cwSync=async function(force){
  return _cs.apply(this,arguments)};
  try{if(window.CWX)CWX.sync=function(f){return cwSync(f)}}catch(e){}}
 window.__f1236=1;window.__pjBook=()=>{pjT=0};
+})();
+
+/* fix1237: Mevduat ve kredi sunucuda (yol haritası adım 4a, h22)
+   Sunucunun bildiği mevduat/borç S.fn.d / S.fn.l. Her nakit eşitlemesinde fark hesaplanır:
+   - Para GETİREN hareketler (mevduat çekme, kredi çekme) ve faiz: nakit eşitlemesinden ÖNCE fin_sync. Sunucu kasaya ekler,
+     bu para saatlik nakit sınırına sayılmaz.
+   - Para GÖTÜREN hareketler (mevduat yatırma, borç ödeme): nakit eşitlemesinden SONRA fin_sync (önce bekleyen gelir kasaya
+     girsin, sunucuda "yetersiz" çıkmasın). Eşitleme sırasında bu tutar cwLast'tan düşülür ki cash_sync aynı parayı göndermesin.
+   - Reddedilen yatırma/ödeme telefonda geri alınır (para kaybolmasın, kopyalanmasın).
+   - Reddedilen kredi (sunucu tavanı) S.fn.x'e yazılır; o para eski yoldan (cash_sync sınırı) gider.
+   Telefondaki kasa S.cash sadece ret durumunda değişir. */
+(function(){
+const lnTot=()=>{try{return(typeof lnList=="function"?lnList().reduce((a,l)=>a+(+l.p||0),0):(+S.loan||0))+(+S.eloan||0)}catch(e){return(+S.loan||0)+(+S.eloan||0)}};
+const ok=v=>typeof v==="number"&&isFinite(v);
+const adj=e=>{if(ok(e)&&e!==0&&cwLast!=null){cwLast+=e;S.cw=cwLast}};
+let fnBusy=false,fnT=0;
+async function fnGet(){const r=await olNet(OL.sb.rpc("fin_get",{p_init_d:Math.max(0,+S.dep||0),p_init_l:Math.max(0,lnTot()-((S.fn&&S.fn.x)||0))}),12000);
+ if(!r||r.error||!r.data||!r.data.ok)return false;const d=r.data;
+ if(d.imp&&ok(d.dep)&&Math.abs(d.dep-(+S.dep||0))>1)S.dep=d.dep; /* içe aktarmada sunucu tavanı */
+ S.fn={d:+d.dep||0,l:+d.loan||0,x:0,z:S.pz|0};if(d.imp||d.reset)S.fn.x=Math.max(0,lnTot()-S.fn.l);
+ try{save()}catch(e){}return true}
+function diffs(){const F=S.fn,pi=Math.max(0,+S.dpi||0);
+ return{pi:pi,dd:(+S.dep||0)-F.d-pi,dl:lnTot()-F.l-(F.x||0)}}
+async function call(dd,dl,pi){const F=S.fn;const r=await olNet(OL.sb.rpc("fin_sync",{p_fd:F.d,p_fl:F.l,p_dd:dd,p_dl:dl,p_int:pi}),12000);
+ if(!r||r.error||!r.data)return null;return r.data}
+function apply(d,dd,dl,pi){const F=S.fn;
+ if(!d.ok){if(d.why==="esit"&&ok(d.dep)&&ok(d.loan)){F.d=d.dep;F.l=d.loan}else if(d.why==="yenile")S.fn=null;return}
+ adj(d.eff);F.d=+d.dep||0;F.l=+d.loan||0;
+ if(pi>0){S.dpi=0;const lost=pi-(+d.ia||0);if(lost>=1)S.dep=Math.max(0,(+S.dep||0)-lost)}
+ if(d.rd&&dd>0){S.dep=Math.max(0,(+S.dep||0)-dd);S.cash=(+S.cash)+dd;try{toast(kzL("Mevduat işlemi sunucuda onaylanmadı, geri alındı|Deposit not confirmed by the server, reverted|Einlage vom Server nicht bestätigt, rückgängig gemacht|Depósito no confirmado, revertido|Вклад не подтверждён, отменён|Вклад не підтверджено, скасовано"))}catch(e){}}
+ if(d.rl&&dl>0)F.x=(F.x||0)+dl;
+ if(d.rl&&dl<0){const x=-dl;S.cash=(+S.cash)+x;try{const L=lnList();if(L.length)L[0].p+=x;else S.eloan=(+S.eloan||0)+x;lnSync()}catch(e){S.eloan=(+S.eloan||0)+x}}
+ try{save()}catch(e){}}
+if(typeof cwSync=="function"){const _cs=cwSync;cwSync=async function(force){
+ if(!OL.on||!OL.sb||fnBusy||S.pzc||cwBusy)return _cs.apply(this,arguments);
+ fnBusy=true;let res,rm=0,mark=null;
+ try{
+  if(!S.fn||(S.fn.z|0)!==(S.pz|0)){if(cwLast==null||Date.now()-fnT<15000)return await _cs.apply(this,arguments);
+   if(!await fnGet()){fnT=Date.now();return await _cs.apply(this,arguments)}}
+  if(!S.fn.z&&S.fn.z!==0)S.fn.z=S.pz|0;
+  /* 1) para getirenler + faiz */
+  let D=diffs();const inD=D.dd<-0.5?D.dd:0,inL=D.dl>0.5?D.dl:0;
+  if(inD||inL||D.pi>0){const d=await call(inD,inL,D.pi);if(d)apply(d,inD,inL,D.pi)}
+  /* 2) nakit eşitlemesi; götürenler cwLast'tan önceden düşülür */
+  if(S.fn){D=diffs();rm=(D.dd>0.5?D.dd:0)+(D.dl<-0.5?-D.dl:0);}
+  const before=cwLast;if(rm>0&&cwLast!=null){cwLast-=rm;mark=cwLast}
+  res=await _cs.apply(this,arguments);
+  if(rm>0){if(cwLast===(mark!==null?mark:before)){if(mark!==null){cwLast+=rm;S.cw=cwLast}} /* eşitleme bakiyeye dokunmadı: geri al */
+   else S.cash=Math.max(0,(+S.cash)-rm)} /* eşitleme kasayı sunucu bakiyesine kurdu; götürülecek para henüz düşmedi */
+  /* 3) para götürenler */
+  if(rm>0&&S.fn&&cwLast!=null){D=diffs();const oD=D.dd>0.5?D.dd:0,oL=D.dl<-0.5?D.dl:0;if(oD||oL){const d=await call(oD,oL,0);if(d)apply(d,oD,oL,0)}}
+ }catch(e){}finally{fnBusy=false}
+ return res};
+ try{if(window.CWX)CWX.sync=function(f){return cwSync(f)}}catch(e){}}
+window.__f1237=1;
 })();
 
 
