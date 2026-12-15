@@ -8641,7 +8641,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261215061718";let UPD={st:"",v:""};
+const WEBVER="20261215063121";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -10402,6 +10402,21 @@ mgEnd=function(id,stars,score){const m=mgS(),now=Date.now(),left=mgLeft(),ok=lef
   if(stars==3&&Math.random()<.25){gemGain(1,"task");t+=" · +1 "+LT("elmas","gem")}bump("mg");m.n++}
  save();return{ok:ok,t:t,left:ok?0:left}};
 window.__f1233=1;
+})();
+
+/* fix1234: proje kurulumundaki "Tahmini kâr" satış bonuslarını da hesaba katsın (Kadrik: %15 görünen proje %110 bitti)
+   calc() satış fiyatını bonussuz hesaplıyordu; gerçek satış (sell) ecm × talep × itibar × (unvan + kalıcı + ofis) ile çarpılır.
+   Sadece tahmin (m) değişir; maliyet ve daire sayıları aynı. */
+(function(){
+if(typeof calc!="function")return;
+const _c=calc;
+calc=function(c){const k=_c.apply(this,arguments);
+ try{if(k&&k.T>0&&isFinite(k.m)){
+  const rs=typeof rsB=="function"?rsB("sal"):0;
+  const smx=ecm(c.q==null?0:c.q)*S.dm.m*repB()*(1+rs)*(1+tbuf()+bfv("sat")+ofb());
+  if(isFinite(smx)&&smx>0){const Rt=k.m*k.T+k.T-k.R;k.m0=k.m;k.m=(k.R*smx+Rt-k.T)/k.T;k.smx=smx}}}catch(e){}
+ return k};
+window.__f1234=1;
 })();
 
 
