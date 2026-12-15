@@ -8648,7 +8648,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261215074159";let UPD={st:"",v:""};
+const WEBVER="20261215075405";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -10442,6 +10442,46 @@ const _p=vPz;vPz=function(v){_p.apply(this,arguments);try{
   if(i==n&&mw<req){const br=el("div","bar",null,c);br.style.cssText="height:4px;margin:2px 0 4px";el("i",null,null,br).style.width=Math.min(100,mw/req*100)+"%"}}
 }catch(e){}};
 window.__f1235=1;
+})();
+
+/* fix1236: Proje defteri (yol haritası adım 3, h21)
+   Proje kurulunca maliyeti sunucudaki kasadan düşer (pj_start) ve proje sunucuya yazılır.
+   Projenin satış/kira toplamları pj_book ile bildirilir; sunucu artışı kendi tavanına göre kasaya ekler.
+   Bu gelir saatlik nakit sınırına sayılmaz. Telefondaki kasa (S.cash) hiç değişmez; sadece "sunucunun bildiği
+   bakiye" (cwLast) sunucunun yaptığı değişiklik kadar kaydırılır, böylece cash_sync aynı parayı tekrar göndermez.
+   Bu güncellemeden önce kurulan projeler (pjL) eski yoldan devam eder. */
+(function(){
+const pjKey=()=>(Date.now().toString(36)+Math.random().toString(36).slice(2,10)).slice(0,22);
+function pjInit(){try{if(!S||!Array.isArray(S.pr))return;if(S.pjv!==1){S.pr.forEach(p=>{if(!p.pk2)p.pjL=1});S.pjv=1}}catch(e){}}
+pjInit();
+if(typeof pzGo=="function"){const _g=pzGo;pzGo=function(){const r=_g.apply(this,arguments);try{S.pjv=1;(S.pr||[]).forEach(p=>{if(!p.pk2)p.pjL=1})}catch(e){}return r}}
+if(typeof mkProj=="function"){const _m=mkProj;mkProj=function(c){const n=S.pr.length,c0=+S.cash;const r=_m.apply(this,arguments);
+ try{if(r!==false&&S.pr.length>n){const p=S.pr[S.pr.length-1],cost=c0-(+S.cash);
+  if(isFinite(cost)&&cost>0&&!p.pk2){p.pk2=pjKey();p.pjc=cost;p.pjs=0;p.pjb=0}else if(!p.pk2)p.pjL=1}}catch(e){}return r}}
+const pjAdj=eff=>{if(typeof eff==="number"&&isFinite(eff)&&eff!==0&&cwLast!=null){cwLast+=eff;S.cw=cwLast}};
+async function pjStarts(){const a=(S.pr||[]).filter(p=>p.pk2&&!p.pjs&&!p.pjL);
+ for(const p of a){let r;try{r=await olNet(OL.sb.rpc("pj_start",{p_k:p.pk2,p_cost:p.pjc}),12000)}catch(e){return false}
+  if(!r||r.error)return false;const d=r.data||{};
+  if(d.ok){pjAdj(d.eff);p.pjs=1}else if(d.why==="hizli")return false;else{p.pjL=1;p.pjs=1}
+  try{save()}catch(e){}}
+ return true}
+let pjT=0;
+async function pjBook(){if(cwLast==null||Date.now()-pjT<30000)return true;
+ const a=(S.pr||[]).filter(p=>p.pk2&&p.pjs&&!p.pjL&&isFinite(p.earn)&&isFinite(p.rinc||0)&&((+p.earn||0)+(+p.rinc||0))>(+p.pjb||0)+.5).slice(0,60);
+ if(!a.length)return true;pjT=Date.now();
+ const L=a.map(p=>({k:p.pk2,e:Math.max(0,+p.earn||0),r:Math.max(0,+p.rinc||0)}));
+ let r;try{r=await olNet(OL.sb.rpc("pj_book",{p_list:L}),12000)}catch(e){return true}
+ if(!r||r.error||!r.data||!r.data.ok)return true;const d=r.data,acc=new Set(d.acc||[]);
+ pjAdj(d.eff);a.forEach((p,i)=>{if(acc.has(p.pk2))p.pjb=L[i].e+L[i].r});try{save()}catch(e){}return true}
+let pjBusy=false;
+if(typeof cwSync=="function"){const _cs=cwSync;cwSync=async function(force){
+ if(OL.on&&OL.sb&&!pjBusy&&(S.pr||[]).some(p=>p.pk2&&!p.pjL&&(!p.pjs||cwLast!=null))){
+  if(cwBusy)return false;cwBusy=true;pjBusy=true;let ok=true;
+  try{ok=await pjStarts();if(ok)await pjBook()}catch(e){ok=false}finally{cwBusy=false;pjBusy=false}
+  if(!ok)return false}
+ return _cs.apply(this,arguments)};
+ try{if(window.CWX)CWX.sync=function(f){return cwSync(f)}}catch(e){}}
+window.__f1236=1;window.__pjBook=()=>{pjT=0};
 })();
 
 
