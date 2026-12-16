@@ -8301,7 +8301,7 @@ function vRs(v){const bk=el("button","sm","‹ Geri",v);bk.onclick=()=>go("m");e
  if(q){const d=RS2.find(x=>x.k==q.k),b=el("div",null,null,r1);b.style.textAlign="right";const x=el("div","mu",null,b);x.dataset.nt="1";x.style.fontSize="12px";x.textContent="🔬 "+kzL(d.n)+" · "+(rsL(q.k)+1)+"/5";const y=el("b","num",null,b);y.dataset.nt="1";y.style.color=d.c;y.textContent=q.t+" "+kzL("gün kaldı|days left|Tage übrig|días restantes|дн. осталось|дн. лишилось");
   const rb=el("button",(S.gem||0)>=rsGem()?"go sm":"sm",null,hd);rb.dataset.nt="1";rb.style.cssText="width:100%;margin-top:8px";rb.textContent="⚡ "+kzL("Hemen bitir|Finish now|Sofort fertig|Terminar ya|Завершить сейчас|Завершити зараз")+" · "+rsGem()+" 💎";rb.onclick=rsRush}
  else{const b=el("div","mu",null,r1);b.dataset.nt="1";b.style.cssText="font-size:12px;text-align:right;max-width:55%";b.textContent=kzL("Laboratuvar boş · bir dal seç|Lab is idle · pick a branch|Labor frei · wähle einen Zweig|Laboratorio libre · elige una rama|Лаборатория свободна · выбери ветку|Лабораторія вільна · обери гілку")}
- const ex=el("div","mu",null,hd);ex.dataset.nt="1";ex.style.cssText="font-size:12px;margin-top:8px";ex.textContent=kzL("Aynı anda tek araştırma yapılır; süre oyun günüyle işler. Bonuslar kalıcıdır. 4. ve 5. seviyeler Altın Çivi ister.|One research at a time; time runs in game days. Bonuses are permanent. Levels 4 and 5 need Golden Nails.|Immer nur eine Forschung; die Zeit läuft in Spieltagen. Boni sind dauerhaft. Stufe 4 und 5 brauchen Goldnägel.|Una investigación a la vez; el tiempo corre en días de juego. Los bonos son permanentes. Los niveles 4 y 5 piden Clavos de Oro.|Одно исследование за раз; время идёт в игровых днях. Бонусы постоянны. Уровни 4 и 5 требуют Золотые гвозди.|Одне дослідження за раз; час іде в ігрових днях. Бонуси постійні. Рівні 4 і 5 потребують Золоті цвяхи.");
+ const ex=el("div","mu",null,hd);ex.dataset.nt="1";ex.style.cssText="font-size:12px;margin-top:8px";ex.textContent=kzL("Aynı anda tek araştırma yapılır; süre oyun günüyle işler. Bonuslar bu şehirde geçerlidir, prestij yapınca sıfırlanır. 4. ve 5. seviyeler Altın Çivi ister.|One research at a time; time runs in game days. Bonuses last for this city and reset when you prestige. Levels 4 and 5 need Golden Nails.|Immer nur eine Forschung; die Zeit läuft in Spieltagen. Boni gelten für diese Stadt und werden beim Prestige zurückgesetzt. Stufe 4 und 5 brauchen Goldnägel.|Una investigación a la vez; el tiempo corre en días de juego. Los bonos valen en esta ciudad y se reinician al hacer prestigio. Los niveles 4 y 5 piden Clavos de Oro.|Одно исследование за раз; время идёт в игровых днях. Бонусы действуют в этом городе и сбрасываются при престиже. Уровни 4 и 5 требуют Золотые гвозди.|Одне дослідження за раз; час іде в ігрових днях. Бонуси діють у цьому місті й скидаються після престижу. Рівні 4 і 5 потребують Золоті цвяхи.");
  [0,1].forEach(g=>{const h=el("div",null,null,v);h.dataset.nt="1";h.style.cssText="display:flex;align-items:center;gap:8px;margin:16px 2px 2px;font-weight:700;font-size:14px";h.textContent=g?kzL("İleri araştırmalar|Advanced research|Fortgeschrittene Forschung|Investigación avanzada|Продвинутые исследования|Просунуті дослідження"):kzL("Temel araştırmalar|Core research|Grundforschung|Investigación básica|Базовые исследования|Базові дослідження");
   const lock=g&&rsTot(0)<RSREQ;if(lock){const s=el("span","mu",null,h);s.style.cssText="font-weight:400;font-size:12px;margin-left:auto";s.textContent="🔒 "+kzL("Temel seviye|Core level|Grundstufe|Nivel básico|Базовый уровень|Базовий рівень")+" "+rsTot(0)+"/"+RSREQ}
   RS2.filter(d=>d.g==g).forEach(d=>{const l=rsL(d.k),act=q&&q.k==d.k,c2=card();if(lock)c2.style.opacity=".55";if(act)c2.style.borderColor=d.c;
@@ -8648,7 +8648,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261216100604";let UPD={st:"",v:""};
+const WEBVER="20261216101959";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -10792,9 +10792,11 @@ if(typeof vInv=="function"){const _v=vInv;vInv=function(v){_v.apply(this,argumen
  if(isub=="b")stkDecor(v);
  if(isub=="g"&&typeof cs!="undefined"&&cs>=0){const dv=[...v.querySelectorAll("div")].find(x=>/padding: 6px 0px 12px/.test(x.getAttribute("style")||""));if(dv)coinUI(dv,cs)}}catch(e){}}}
 /* ---------- 3) yama notları: çok dilli, sade; açılışta ve kazanç ekranından sonra ---------- */
-const PNK="2026-12-16b";
+const PNK="2026-12-16c";
 const N7=(...a)=>a;
 const NEW=[{v:"16.12",i:[
+ N7("Bankada vadeli kredi: 9, 12, 24 veya 36 ay seç; anapara her ay taksitle ödenir. Kısa vade daha ucuz. Kredi kartında taksit ve bu ayki ödeme görünür.","Term loans at the bank: pick 9, 12, 24 or 36 months and repay the principal in monthly installments. Shorter terms are cheaper. Each loan shows its installment and this month's payment.","Ratenkredite bei der Bank: 9, 12, 24 oder 36 Monate, Tilgung in Monatsraten. Kürzere Laufzeit ist günstiger. Jeder Kredit zeigt Rate und Zahlung dieses Monats.","Préstamos a plazo en el banco: elige 9, 12, 24 o 36 meses y paga el capital en cuotas mensuales. Los plazos cortos son más baratos.","Кредиты на срок в банке: 9, 12, 24 или 36 месяцев, тело гасится ежемесячными взносами. Короткий срок дешевле.","Кредити на строк у банку: 9, 12, 24 або 36 місяців, тіло гаситься щомісячними внесками. Короткий строк дешевший.","Prêts à échéance à la banque : 9, 12, 24 ou 36 mois, capital remboursé chaque mois. Les durées courtes coûtent moins cher."),
+ N7("Düzeltmeler: Olaylar ekranı çökmesi, ofisi elmasla bitirmede son günlerde boşa giden elmas. Ar-Ge'nin prestijte sıfırlandığı artık açıkça yazıyor.","Fixes: Events screen crash, wasted diamond when finishing the office in its last days. It's now clearly stated that R&D resets on prestige.","Korrekturen: Absturz im Ereignisbildschirm, verschwendeter Diamant beim Büro-Abschluss. Jetzt steht klar da, dass F&E beim Prestige zurückgesetzt wird.","Correcciones: cierre de la pantalla de eventos, diamante desperdiciado al terminar la oficina. Ahora se indica que la I+D se reinicia al hacer prestigio.","Исправлено: вылет экрана событий, лишний алмаз при ускорении офиса. Теперь прямо указано, что НИОКР сбрасывается при престиже.","Виправлено: виліт екрана подій, зайвий діамант під час прискорення офісу. Тепер прямо вказано, що НДДКР скидається після престижу.","Corrections : plantage de l'écran des événements, diamant gaspillé en fin d'amélioration du bureau. Il est désormais indiqué que la R&D se réinitialise au prestige."),
  N7("Üst çubuğa, gün sayacının yanına altın P prestij rozeti geldi: seviyeni gösterir, prestij hazır olunca parlar, dokununca prestij ekranını açar.","A golden P prestige badge now sits next to the day counter: it shows your level, glows when prestige is ready and opens the prestige screen.","Neben dem Tageszähler gibt es jetzt ein goldenes P-Prestige-Abzeichen: zeigt deine Stufe, leuchtet, wenn Prestige bereit ist, und öffnet den Prestige-Bildschirm.","Junto al contador de días hay una insignia dorada P de prestigio: muestra tu nivel, brilla cuando el prestigio está listo y abre la pantalla de prestigio.","Рядом со счётчиком дней появился золотой значок P: показывает уровень престижа, светится, когда престиж готов, и открывает экран престижа.","Біля лічильника днів з'явився золотий значок P: показує рівень престижу, світиться, коли престиж готовий, і відкриває екран престижу.","Un badge P doré apparaît à côté du compteur de jours : il affiche ton niveau, brille quand le prestige est prêt et ouvre l'écran de prestige."),
  N7("Prestijden sonra yanında getirdiğin eşyalar yeni şehirde 24 saat satılamaz ve net değerde satış değeri kadar sayılır.","Items you bring into a new city after prestige can't be sold for 24 hours and count at their sale value in net worth.","Gegenstände, die du nach dem Prestige mitnimmst, sind 24 Stunden nicht verkaufbar und zählen im Vermögen nur mit ihrem Verkaufswert.","Los objetos que llevas a la nueva ciudad tras el prestigio no se pueden vender durante 24 horas y cuentan en el patrimonio por su valor de venta.","Предметы, перевезённые после престижа, нельзя продать 24 часа, а в капитале они считаются по цене продажи.","Предмети, перевезені після престижу, не можна продати 24 години, а в капіталі вони рахуються за ціною продажу.","Les objets emportés dans la nouvelle ville après un prestige ne peuvent pas être vendus pendant 24 heures et comptent dans la valeur nette à leur prix de vente."),
  N7("Açılış ekranındaki yenilikler kutusu artık yükleme çubuğunun üstüne binmiyor.","The what's new box on the loading screen no longer covers the loading bar.","Der Neuigkeiten-Kasten im Ladebildschirm verdeckt den Ladebalken nicht mehr.","El cuadro de novedades de la pantalla de carga ya no tapa la barra de carga.","Блок новостей на экране загрузки больше не закрывает полосу загрузки.","Блок новин на екрані завантаження більше не закриває смугу завантаження.","L'encadré des nouveautés de l'écran de chargement ne masque plus la barre de chargement.")]},
@@ -10894,6 +10896,60 @@ function paint(){try{const dn=document.getElementById("dn");if(!dn||!dn.parentNo
 window.pzbPaint=paint;paint();setInterval(()=>{if(!document.hidden)paint()},2000);
 if(typeof render=="function"){const _r=render;render=function(){const r=_r.apply(this,arguments);try{paint()}catch(e){}return r}}
 window.__f1243=1;
+})();
+
+/* fix1244 (16.12): hata raporları
+   1) Olaylar ekranı çökmesi: slottaki eşya satılınca S.ev.s boşta kalıyordu → evItem null → "reading 'n'". Ekran açılmadan temizlenir.
+   2) Ofis "Elmasla bitir": son 2 günde 1 elmas alıp neredeyse hiçbir şey kazandırmıyordu (Pasa). Son 2 günde düğme "Bitmek üzere".
+   3) Prestij ekranı: Ar-Ge'nin sıfırlandığı yazılır (CeeZee; Ar-Ge yazısı arge.js'de düzeltildi).
+   4) Banka: vadeli kredi (9/12/24/36 ay). Faiz her 30 günde eskisi gibi kesilir; vadeli kredide ayrıca anapara taksiti
+      (kalan borç ÷ kalan ay) kasadan düşer. Kısa vade daha ucuz, uzun vade daha pahalı. Taksit borcu azalttığı için
+      sunucu defteri (fix1237 fin_sync, "ödeme" farkı) otomatik işler. Kredi kartında taksit, kalan ay ve bu ayki ödeme görünür. */
+(function(){
+const K=(s,f)=>(window.FR&&f)?f:kzL(s);
+/* ---------- 1) olaylar ---------- */
+function evClean(){try{const E=S.ev;if(!E)return;if(Array.isArray(E.s))E.s=E.s.map(id=>id&&evItem(id)?id:null);if(Array.isArray(E.a))E.a=E.a.filter(id=>id&&evItem(id))}catch(e){}}
+if(typeof vEv=="function"){const _e=vEv;vEv=function(){evClean();return _e.apply(this,arguments)}}
+evClean();
+/* ---------- 2) ofis ---------- */
+if(typeof ofSpeed=="function"){const _o=ofSpeed;ofSpeed=function(){if(S.of&&S.of.bt<=2)return toast(K("Geliştirme bitmek üzere|Almost finished|Fast fertig|Casi terminado|Почти готово|Майже готово","Presque terminé"));return _o.apply(this,arguments)}}
+if(typeof vOffice=="function"){const _v=vOffice;vOffice=function(v){const r=_v.apply(this,arguments);try{if(S.of&&S.of.bt>0&&S.of.bt<=2){[...document.querySelectorAll("button")].forEach(b=>{if(b.onclick===ofSpeed){b.disabled=true;b.dataset.nt="1";b.style.opacity=".6";b.textContent=K("Bitmek üzere|Almost finished|Fast fertig|Casi terminado|Почти готово|Майже готово","Presque terminé")}})}}catch(e){}return r}}
+/* ---------- 3) prestij ekranı: Ar-Ge sıfırlanır ---------- */
+if(typeof vPz=="function"){const _p=vPz;vPz=function(v){_p.apply(this,arguments);try{const w=[...v.querySelectorAll("div.mu")].find(e=>/⚠️/.test(e.textContent));if(w&&!w.dataset.rs){w.dataset.rs="1";w.dataset.nt="1";w.textContent+=" "+K("Ar-Ge seviyelerin de sıfırlanır.|Your R&D levels are reset too.|Auch deine F&E-Stufen werden zurückgesetzt.|Tus niveles de I+D también se reinician.|Уровни НИОКР тоже сбрасываются.|Рівні НДДКР теж скидаються.","Tes niveaux de R&D sont aussi réinitialisés.")}}catch(e){}}}
+/* ---------- 4) vadeli kredi ---------- */
+const TERMS=[9,12,24,36],ADJ={9:-2,12:-1,24:1,36:2},TRM={};
+const okB=B=>B&&!B.z&&!B.due;
+const ay=n=>n+" "+K("ay|mo|Mon.|meses|мес.|міс.","mois");
+const rem=l=>Math.max(1,(l.n|0)-(l.k|0));
+if(typeof lnRate=="function"){const _r=lnRate;lnRate=function(l){const r=_r.apply(this,arguments);try{if(l&&l.n&&ADJ[l.n]!=null&&r>0&&!(l.due&&S.day>l.due))return Math.max(4,r+ADJ[l.n])}catch(e){}return r}}
+if(typeof lnTake=="function"){const _t=lnTake;lnTake=function(id){const n0=lnList().length;const r=_t.apply(this,arguments);try{const L=lnList(),n=TRM[id]|0;if(n&&L.length>n0&&okB(bnkById(id))){const l=L[L.length-1];l.n=n;l.k=0;save();render()}}catch(e){}return r}}
+const pr=l=>(l&&l.n)?Math.min(l.p,l.p/rem(l)):0;
+function lnTermPay(){if(S.day%30)return;let ch=false;lnList().slice().forEach(l=>{if(!l.n||l.ld===S.day)return;l.ld=S.day;const q=pr(l);if(q<=0)return;
+ if(S.cash>=q){S.cash-=q;S.cur=(S.cur||0)-q;l.p-=q;l.k=(l.k|0)+1;ch=true;if(l.p<1||l.k>=l.n){S.ln.splice(S.ln.indexOf(l),1);try{news("◆ "+bnkById(l.b).n+": "+K("vadeli kredi bitti|term loan paid off|Ratenkredit abbezahlt|préstamo a plazo pagado|кредит погашен|кредит погашено","prêt remboursé"),"x")}catch(e){}}}
+ else{l.ms=(l.ms|0)+1;try{news("▼ "+bnkById(l.b).n+": "+K("kasa yetmedi, kredi taksiti ödenemedi|not enough cash for the loan installment|Kreditrate nicht bezahlt, zu wenig Geld|no hay efectivo para la cuota|не хватило денег на взнос|не вистачило грошей на внесок","pas assez d'argent pour l'échéance"),"r")}catch(e){}}});
+ if(ch)lnSync()}
+if(typeof lnDue=="function"){const _d=lnDue;lnDue=function(){const r=_d.apply(this,arguments);try{lnTermPay()}catch(e){}return r}}
+window.lnTermPay=lnTermPay;
+if(typeof vBank=="function"){const _b=vBank;vBank=function(v){const n0=v.children.length;_b.apply(this,arguments);try{
+ const cards=[...v.children].slice(n0).filter(e=>e.classList&&e.classList.contains("cd"));
+ /* üst özet */
+ const L=lnList(),tq=L.reduce((a,l)=>a+pr(l),0),ti=lnInt()+(S.eloan||0)*(S.rate+20)/1200;
+ if(cards[0]&&L.length){const s=el("div","mu",null,cards[0]);s.dataset.nt="1";s.style.cssText="margin-top:8px;font-size:12.5px";
+  s.textContent=(tq>0?K("Aylık taksit (anapara)|Monthly installment (principal)|Monatliche Rate (Tilgung)|Cuota mensual (capital)|Ежемесячный взнос (тело)|Щомісячний внесок (тіло)","Mensualité (capital)")+": "+F(tq)+" · ":"")+K("Bu ay toplam ödeme|Total due this month|Diesen Monat fällig|Total a pagar este mes|Итого в этом месяце|Разом цього місяця","Total à payer ce mois")+": "+F(tq+ti)+" · "+K("Sonraki ödeme|Next payment|Nächste Zahlung|Próximo pago|Следующий платёж|Наступний платіж","Prochain paiement")+": "+(30-S.day%30)+" "+K("gün|days|Tage|días|дн.|дн.","jours")}
+ BKS.forEach(B=>{const cd=cards.find(c=>{const b=c.querySelector(".row b");return b&&b.textContent==B.n});if(!cd)return;
+  /* krediler */
+  const rows=[...cd.children].filter(e=>e.classList.contains("row")&&e.querySelector("button")),mine=L.filter(l=>l.b==B.id);
+  rows.forEach((rw,i)=>{const l=mine[i];if(!l||!l.n)return;const lf=rw.firstElementChild;if(!lf)return;const d=el("div","mu",null,lf);d.dataset.nt="1";d.style.cssText="font-size:11px;margin-top:2px";
+   d.textContent=K("Vadeli|Term|Laufzeit|Plazo|Срок|Строк","Échéance")+" "+ay(l.n)+" · "+K("taksit|installment|Rate|cuota|взнос|внесок","échéance")+" "+((l.k|0)+1)+"/"+l.n+" · "+K("bu ay|this month|diesen Monat|este mes|в этом мес.|цього міс.","ce mois")+" ≈ "+F(pr(l)+l.p*lnRate(l)/1200);
+   if(l.ms){const m=el("div",null,null,lf);m.dataset.nt="1";m.style.cssText="font-size:11px;color:var(--rd)";m.textContent=K("Ödenmeyen taksit|Missed installments|Verpasste Raten|Cuotas impagas|Пропущено взносов|Пропущено внесків","Échéances manquées")+": "+l.ms}});
+  /* vade seçimi */
+  if(!okB(B)||lnAvail(B).why)return;const kids=[...cd.children],br=kids.reverse().find(e=>!e.classList.contains("row")&&e.querySelectorAll("button").length>=3);if(!br)return;
+  const w=document.createElement("div");w.dataset.nt="1";w.style.cssText="margin-top:10px";const lb=el("div","mu",null,w);lb.style.cssText="font-size:11.5px;margin-bottom:5px";
+  const base=Math.max(4,S.rate+B.sp),cur=TRM[B.id]|0;lb.textContent=K("Vade|Term|Laufzeit|Plazo|Срок|Строк","Durée")+": "+(cur?ay(cur)+" · "+K("faiz|rate|Zins|interés|ставка|ставка","taux")+" %"+Math.max(4,base+ADJ[cur])+" · "+K("her ay anapara taksiti ödenir|principal is repaid monthly|Tilgung jeden Monat|se amortiza cada mes|тело гасится ежемесячно|тіло гаситься щомісяця","capital remboursé chaque mois"):K("vadesiz (sadece faiz, istediğin zaman öde)|open-ended (interest only, repay any time)|ohne Laufzeit (nur Zinsen)|sin plazo (solo interés)|без срока (только проценты)|без строку (лише відсотки)","sans échéance (intérêts seuls)"));
+  const ch=el("div",null,null,w);ch.style.cssText="display:flex;gap:5px;flex-wrap:wrap";
+  [0,...TERMS].forEach(n=>{const b=el("button",n==cur?"go sm":"sm",n?ay(n):K("Vadesiz|Open|Offen|Libre|Без срока|Без строку","Libre"),ch);b.style.cssText="flex:1;min-width:52px;padding:6px 4px;font-size:12px";b.onclick=e=>{e.stopPropagation();TRM[B.id]=n;render()}});
+  br.before(w)})}catch(e){}}}
+window.__f1244=1;
 })();
 
 
