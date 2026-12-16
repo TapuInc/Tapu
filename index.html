@@ -8648,7 +8648,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261216095300";let UPD={st:"",v:""};
+const WEBVER="20261216100604";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -10792,9 +10792,10 @@ if(typeof vInv=="function"){const _v=vInv;vInv=function(v){_v.apply(this,argumen
  if(isub=="b")stkDecor(v);
  if(isub=="g"&&typeof cs!="undefined"&&cs>=0){const dv=[...v.querySelectorAll("div")].find(x=>/padding: 6px 0px 12px/.test(x.getAttribute("style")||""));if(dv)coinUI(dv,cs)}}catch(e){}}}
 /* ---------- 3) yama notları: çok dilli, sade; açılışta ve kazanç ekranından sonra ---------- */
-const PNK="2026-12-16a";
+const PNK="2026-12-16b";
 const N7=(...a)=>a;
 const NEW=[{v:"16.12",i:[
+ N7("Üst çubuğa, gün sayacının yanına altın P prestij rozeti geldi: seviyeni gösterir, prestij hazır olunca parlar, dokununca prestij ekranını açar.","A golden P prestige badge now sits next to the day counter: it shows your level, glows when prestige is ready and opens the prestige screen.","Neben dem Tageszähler gibt es jetzt ein goldenes P-Prestige-Abzeichen: zeigt deine Stufe, leuchtet, wenn Prestige bereit ist, und öffnet den Prestige-Bildschirm.","Junto al contador de días hay una insignia dorada P de prestigio: muestra tu nivel, brilla cuando el prestigio está listo y abre la pantalla de prestigio.","Рядом со счётчиком дней появился золотой значок P: показывает уровень престижа, светится, когда престиж готов, и открывает экран престижа.","Біля лічильника днів з'явився золотий значок P: показує рівень престижу, світиться, коли престиж готовий, і відкриває екран престижу.","Un badge P doré apparaît à côté du compteur de jours : il affiche ton niveau, brille quand le prestige est prêt et ouvre l'écran de prestige."),
  N7("Prestijden sonra yanında getirdiğin eşyalar yeni şehirde 24 saat satılamaz ve net değerde satış değeri kadar sayılır.","Items you bring into a new city after prestige can't be sold for 24 hours and count at their sale value in net worth.","Gegenstände, die du nach dem Prestige mitnimmst, sind 24 Stunden nicht verkaufbar und zählen im Vermögen nur mit ihrem Verkaufswert.","Los objetos que llevas a la nueva ciudad tras el prestigio no se pueden vender durante 24 horas y cuentan en el patrimonio por su valor de venta.","Предметы, перевезённые после престижа, нельзя продать 24 часа, а в капитале они считаются по цене продажи.","Предмети, перевезені після престижу, не можна продати 24 години, а в капіталі вони рахуються за ціною продажу.","Les objets emportés dans la nouvelle ville après un prestige ne peuvent pas être vendus pendant 24 heures et comptent dans la valeur nette à leur prix de vente."),
  N7("Açılış ekranındaki yenilikler kutusu artık yükleme çubuğunun üstüne binmiyor.","The what's new box on the loading screen no longer covers the loading bar.","Der Neuigkeiten-Kasten im Ladebildschirm verdeckt den Ladebalken nicht mehr.","El cuadro de novedades de la pantalla de carga ya no tapa la barra de carga.","Блок новостей на экране загрузки больше не закрывает полосу загрузки.","Блок новин на екрані завантаження більше не закриває смугу завантаження.","L'encadré des nouveautés de l'écran de chargement ne masque plus la barre de chargement.")]},
 {v:"15.12",i:[
@@ -10866,6 +10867,33 @@ function ldFix(n){try{const ld=document.getElementById("ld");if(!ld)return;const
  const tp=bt.querySelector(".tp");if(tp){tp.style.display="none";tp.after(d)}else bt.prepend(d)}catch(e){}}
 ldFix(0);
 window.__f1242=1;
+})();
+
+/* fix1243 (16.12): 1) taşınan eşya müzayedede de %20 değerle satılır (fix1242 kilidi bittikten sonra tam fiyat açığı)
+   2) üst çubukta, gün sayacının yanında altın "P" prestij rozeti (oyuncu isteği): seviye yazar, prestij hazırsa parlar, dokununca prestij ekranı */
+(function(){
+const K=(s,f)=>(window.FR&&f)?f:kzL(s);
+const MV=.2;
+/* ---------- 1) müzayede: kendi taşınan eşyan %20 değerle açılır ---------- */
+if(typeof newLot=="function"){const _n=newLot;newLot=function(){const r=_n.apply(this,arguments);try{const A=S.au,L=A&&A.lot;
+ if(L&&L.seller=="me"&&!L.mvx&&(A.own||[]).some(o=>o.id==L.id&&o.mv)){L.mvx=1;["val","start","cur","step","res"].forEach(k=>{if(typeof L[k]=="number")L[k]*=MV});if(Array.isArray(L.mx))L.mx=L.mx.map(x=>x*MV);save()}}catch(e){}return r}}
+/* ---------- 2) altın P rozeti ---------- */
+if(!document.getElementById("pzbcss")){const st=document.createElement("style");st.id="pzbcss";st.textContent=
+ "#pzb{flex:none;display:inline-flex;align-items:center;gap:2px;padding:1px 6px 1px 1px;border-radius:13px;background:linear-gradient(180deg,#3a2c0c,#241a06);border:1px solid #c99a2e66;cursor:pointer;-webkit-tap-highlight-color:transparent}"+
+ "#dn{white-space:nowrap}#pzb b{font-size:12px;font-weight:800;color:#ffd76a;line-height:1}"+
+ "#pzb.rd{border-color:#ffd76a;animation:pzbg 1.6s ease-in-out infinite}@keyframes pzbg{0%,100%{box-shadow:0 0 0 0 #ffd76a00}50%{box-shadow:0 0 10px 2px #ffd76a88}}"+
+ "@media (prefers-reduced-motion:reduce){#pzb.rd{animation:none;box-shadow:0 0 8px 1px #ffd76a77}}";document.head.appendChild(st)}
+const ICO='<svg viewBox="0 0 24 24" width="20" height="20" style="flex:none;display:block"><defs><linearGradient id="pzbg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2a8"/><stop offset=".5" stop-color="#f2b92e"/><stop offset="1" stop-color="#b9780e"/></linearGradient></defs><circle cx="12" cy="12" r="10.5" fill="url(#pzbg1)" stroke="#8a5a08" stroke-width=".9"/><circle cx="12" cy="12" r="8" fill="none" stroke="#fff6c8" stroke-width=".6" opacity=".7"/><path d="M9.3 17.2V6.8h3.6a3.1 3.1 0 0 1 0 6.2H9.3" fill="none" stroke="#5a3a04" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function ready(){try{if(typeof PZMAX!="undefined"&&pzN()>=PZMAX)return false;return Math.max(S.mw||0,worth())>=pzReq(pzN())}catch(e){return false}}
+function open_(){try{go("gl");setTimeout(()=>{try{const v=document.querySelector("#v")||document.body;const c=[...v.querySelectorAll(".cd,.card,div")].find(d=>d.firstElementChild&&/^(Prestij|Prestige|Престиж|Prestigio)$/.test((d.firstElementChild.textContent||"").trim()));if(c)c.scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}},120)}catch(e){}}
+function paint(){try{const dn=document.getElementById("dn");if(!dn||!dn.parentNode)return;let b=document.getElementById("pzb");const n=pzN(),rd=ready();
+ if(n<=0&&!rd){if(b)b.remove();return}
+ if(!b){b=document.createElement("span");b.id="pzb";b.dataset.nt="1";b.setAttribute("role","button");b.innerHTML=ICO+"<b class=\"num\"></b>";b.onclick=e=>{e.stopPropagation();open_()};dn.parentNode.insertBefore(b,dn)}
+ const t=b.querySelector("b");if(t.textContent!=String(n))t.textContent=String(n);b.classList.toggle("rd",rd);
+ b.title=rd?K("Prestij hazır!|Prestige ready!|Prestige bereit!|¡Prestigio listo!|Престиж готов!|Престиж готовий!","Prestige prêt !"):K("Prestij seviyesi|Prestige level|Prestige-Stufe|Nivel de prestigio|Уровень престижа|Рівень престижу","Niveau de prestige")+" "+n}catch(e){}}
+window.pzbPaint=paint;paint();setInterval(()=>{if(!document.hidden)paint()},2000);
+if(typeof render=="function"){const _r=render;render=function(){const r=_r.apply(this,arguments);try{paint()}catch(e){}return r}}
+window.__f1243=1;
 })();
 
 
