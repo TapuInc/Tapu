@@ -8648,7 +8648,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261216111545";let UPD={st:"",v:""};
+const WEBVER="20261216123908";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -10799,9 +10799,10 @@ if(typeof vInv=="function"){const _v=vInv;vInv=function(v){_v.apply(this,argumen
  if(isub=="b")stkDecor(v);
  if(isub=="g"&&typeof cs!="undefined"&&cs>=0){const dv=[...v.querySelectorAll("div")].find(x=>/padding: 6px 0px 12px/.test(x.getAttribute("style")||""));if(dv)coinUI(dv,cs)}}catch(e){}}}
 /* ---------- 3) yama notları: çok dilli, sade; açılışta ve kazanç ekranından sonra ---------- */
-const PNK="2026-12-16d";
+const PNK="2026-12-16e";
 const N7=(...a)=>a;
 const NEW=[{v:"16.12",i:[
+ N7("Sıralamada en altta artık kendi sıran görünüyor; ilk 100'de olmasan bile kaçıncı olduğunu bilirsin.","The ranking now shows your own position at the bottom, even if you're not in the top 100.","Die Rangliste zeigt unten jetzt deinen eigenen Platz, auch außerhalb der Top 100.","La clasificación ahora muestra tu puesto abajo, aunque no estés en el top 100.","Внизу рейтинга теперь видно твоё место, даже если ты не в топ-100.","Унизу рейтингу тепер видно твоє місце, навіть якщо ти не в топ-100.","Le classement affiche maintenant ta place en bas, même hors du top 100."),
  N7("Banka ekranı sadeleşti: mevduatta önce Yatır ya da Çek'i seç, tek düğmeyle onayla. Kredi vadesi tek yerden seçilir.","The bank screen is simpler: for deposits pick Deposit or Withdraw first, then confirm with one button. Loan term is chosen in one place.","Der Bankbildschirm ist einfacher: erst Einzahlen oder Abheben wählen, dann mit einem Knopf bestätigen. Die Kreditlaufzeit wählst du an einer Stelle.","La pantalla del banco es más simple: elige Depositar o Retirar y confirma con un botón. El plazo del préstamo se elige en un solo lugar.","Экран банка стал проще: выбери «Внести» или «Снять» и подтверди одной кнопкой. Срок кредита выбирается в одном месте.","Екран банку став простішим: обери «Внести» або «Зняти» і підтверди однією кнопкою. Строк кредиту обирається в одному місці.","L'écran de la banque est plus simple : choisis Déposer ou Retirer, puis confirme d'un bouton. La durée du prêt se choisit à un seul endroit."),
  N7("Bankada vadeli kredi: 9, 12, 24 veya 36 ay seç; anapara her ay taksitle ödenir. Kısa vade daha ucuz. Kredi kartında taksit ve bu ayki ödeme görünür.","Term loans at the bank: pick 9, 12, 24 or 36 months and repay the principal in monthly installments. Shorter terms are cheaper. Each loan shows its installment and this month's payment.","Ratenkredite bei der Bank: 9, 12, 24 oder 36 Monate, Tilgung in Monatsraten. Kürzere Laufzeit ist günstiger. Jeder Kredit zeigt Rate und Zahlung dieses Monats.","Préstamos a plazo en el banco: elige 9, 12, 24 o 36 meses y paga el capital en cuotas mensuales. Los plazos cortos son más baratos.","Кредиты на срок в банке: 9, 12, 24 или 36 месяцев, тело гасится ежемесячными взносами. Короткий срок дешевле.","Кредити на строк у банку: 9, 12, 24 або 36 місяців, тіло гаситься щомісячними внесками. Короткий строк дешевший.","Prêts à échéance à la banque : 9, 12, 24 ou 36 mois, capital remboursé chaque mois. Les durées courtes coûtent moins cher."),
  N7("Düzeltmeler: Olaylar ekranı çökmesi, ofisi elmasla bitirmede son günlerde boşa giden elmas. Ar-Ge'nin prestijte sıfırlandığı artık açıkça yazıyor.","Fixes: Events screen crash, wasted diamond when finishing the office in its last days. It's now clearly stated that R&D resets on prestige.","Korrekturen: Absturz im Ereignisbildschirm, verschwendeter Diamant beim Büro-Abschluss. Jetzt steht klar da, dass F&E beim Prestige zurückgesetzt wird.","Correcciones: cierre de la pantalla de eventos, diamante desperdiciado al terminar la oficina. Ahora se indica que la I+D se reinicia al hacer prestigio.","Исправлено: вылет экрана событий, лишний алмаз при ускорении офиса. Теперь прямо указано, что НИОКР сбрасывается при престиже.","Виправлено: виліт екрана подій, зайвий діамант під час прискорення офісу. Тепер прямо вказано, що НДДКР скидається після престижу.","Corrections : plantage de l'écran des événements, diamant gaspillé en fin d'amélioration du bureau. Il est désormais indiqué que la R&D se réinitialise au prestige."),
@@ -10959,6 +10960,31 @@ if(typeof vBank=="function"){const _b=vBank;vBank=function(v){const n0=v.childre
   w.textContent=K("Kredi al|Borrow|Kredit aufnehmen|Pedir préstamo|Взять кредит|Взяти кредит","Emprunter")+" · "+(t?ay(t):K("vadesiz|open-ended|ohne Laufzeit|sin plazo|без срока|без строку","sans échéance"))+" · "+K("faiz|rate|Zins|interés|ставка|ставка","taux")+" %"+(t?Math.max(4,base+ADJ[t]):base)+(!okB(B)&&TRG?" ("+K("bu bankada vade seçilemez|no term option at this bank|hier keine Laufzeit wählbar|sin plazo en este banco|в этом банке без срока|у цьому банку без строку","pas d'échéance ici")+")":"");
   br.before(w)})}catch(e){}}}
 window.__f1244=1;
+})();
+
+/* fix1245 (16.12): Sıralama > Oyuncular: listenin altında sabit "Senin sıran" kartı.
+   Liste sunucudan ilk 100 kişi gelir; oyuncu kendini göremezse sırası sunucu fonksiyonu my_rank() (h27) ile bulunur.
+   Kart her zaman görünür (ilk 100'deyse de), dokununca listede kendi satırına kaydırır (varsa). */
+(function(){
+const K=(s,f)=>(window.FR&&f)?f:kzL(s);
+if(!document.getElementById("mrkcss")){const st=document.createElement("style");st.id="mrkcss";st.textContent=
+ "#mrk{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:5;margin-top:12px;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:linear-gradient(180deg,#123a2e,#0d2a22);border:1px solid #2fe0a066;box-shadow:0 6px 22px #0008;cursor:pointer}"+
+ "#mrk .rk{font-size:20px;font-weight:800;color:#3ff0b0;min-width:54px;text-align:center;line-height:1}#mrk .rk small{display:block;font-size:10px;font-weight:600;color:#9fbfb3;margin-top:3px}"+
+ "#mrk .nm{flex:1;min-width:0}#mrk .nm b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mrk .nm span{font-size:11.5px;color:#9fbfb3}#mrk .wv{font-weight:700;font-size:14px;white-space:nowrap}";
+ document.head.appendChild(st)}
+let cache=null,ct=0;
+async function get(){if(cache&&Date.now()-ct<30000)return cache;const r=await OL.sb.rpc("my_rank");if(r&&r.data&&r.data.ok){cache=r.data;ct=Date.now()}return cache}
+function draw(v,d){let c=document.getElementById("mrk");if(!c){c=document.createElement("div");c.id="mrk";c.dataset.nt="1"}v.appendChild(c);c.textContent="";
+ if(!d||d.hidden||!d.rank){c.remove();return}
+ const rk=el("div","rk","#"+d.rank,c);el("small",null,K("SIRAN|YOUR RANK|DEIN RANG|TU PUESTO|ТВОЁ МЕСТО|ТВОЄ МІСЦЕ","TON RANG"),rk);
+ const nm=el("div","nm",null,c);el("b",null,d.name||S.name||"",nm);
+ const pct=d.total>0?Math.max(1,Math.ceil(d.rank/d.total*100)):0;
+ el("span",null,(d.pz>0?"P"+d.pz+" · ":"")+d.total+" "+K("oyuncu içinde|players|Spielern|jugadores|игроков|гравців","joueurs")+(d.total>=20&&pct?" · "+K("ilk %"+pct+"|top "+pct+"%|Top "+pct+"%|top "+pct+"%|топ "+pct+"%|топ "+pct+"%","top "+pct+" %"):""),nm);
+ el("div","wv",F(+d.worth||0),c);
+ c.onclick=()=>{try{const me=v.querySelector(".me");if(me){me.scrollIntoView({behavior:"smooth",block:"center"});me.animate([{boxShadow:"0 0 0 2px #3ff0b0"},{boxShadow:"0 0 0 0 #3ff0b000"}],{duration:1400})}else toast(K("İlk 100'e girince listede de görünürsün|You'll show in the list once you reach the top 100|Ab Top 100 erscheinst du auch in der Liste|Aparecerás en la lista al entrar al top 100|В списке появишься, когда войдёшь в топ-100|У списку з'явишся, коли ввійдеш у топ-100","Tu apparaîtras dans la liste en entrant dans le top 100"))}catch(e){}}}
+if(typeof vRank=="function"){const _r=vRank;vRank=function(v){_r.apply(this,arguments);try{if(typeof OL=="undefined"||!OL.on||!OL.sb)return;if(typeof RK_SUB!="undefined"&&RK_SUB!="pl")return;
+ get().then(d=>{if(v.isConnected)draw(v,d)}).catch(()=>{})}catch(e){}}}
+window.__f1245=1;
 })();
 
 
