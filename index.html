@@ -8648,7 +8648,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261215162620";let UPD={st:"",v:""};
+const WEBVER="20261216095300";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -10792,9 +10792,12 @@ if(typeof vInv=="function"){const _v=vInv;vInv=function(v){_v.apply(this,argumen
  if(isub=="b")stkDecor(v);
  if(isub=="g"&&typeof cs!="undefined"&&cs>=0){const dv=[...v.querySelectorAll("div")].find(x=>/padding: 6px 0px 12px/.test(x.getAttribute("style")||""));if(dv)coinUI(dv,cs)}}catch(e){}}}
 /* ---------- 3) yama notları: çok dilli, sade; açılışta ve kazanç ekranından sonra ---------- */
-const PNK="2026-12-15c";
+const PNK="2026-12-16a";
 const N7=(...a)=>a;
-const NEW=[{v:"15.12",i:[
+const NEW=[{v:"16.12",i:[
+ N7("Prestijden sonra yanında getirdiğin eşyalar yeni şehirde 24 saat satılamaz ve net değerde satış değeri kadar sayılır.","Items you bring into a new city after prestige can't be sold for 24 hours and count at their sale value in net worth.","Gegenstände, die du nach dem Prestige mitnimmst, sind 24 Stunden nicht verkaufbar und zählen im Vermögen nur mit ihrem Verkaufswert.","Los objetos que llevas a la nueva ciudad tras el prestigio no se pueden vender durante 24 horas y cuentan en el patrimonio por su valor de venta.","Предметы, перевезённые после престижа, нельзя продать 24 часа, а в капитале они считаются по цене продажи.","Предмети, перевезені після престижу, не можна продати 24 години, а в капіталі вони рахуються за ціною продажу.","Les objets emportés dans la nouvelle ville après un prestige ne peuvent pas être vendus pendant 24 heures et comptent dans la valeur nette à leur prix de vente."),
+ N7("Açılış ekranındaki yenilikler kutusu artık yükleme çubuğunun üstüne binmiyor.","The what's new box on the loading screen no longer covers the loading bar.","Der Neuigkeiten-Kasten im Ladebildschirm verdeckt den Ladebalken nicht mehr.","El cuadro de novedades de la pantalla de carga ya no tapa la barra de carga.","Блок новостей на экране загрузки больше не закрывает полосу загрузки.","Блок новин на екрані завантаження більше не закриває смугу завантаження.","L'encadré des nouveautés de l'écran de chargement ne masque plus la barre de chargement.")]},
+{v:"15.12",i:[
  N7("Prestij artık 15'e kadar gidiyor. Kalıcı yükseltmeler geldi: prestijte kaybolmaz.","Prestige now goes up to 15. New permanent upgrades that survive prestige.","Prestige geht jetzt bis 15. Neue dauerhafte Verbesserungen, die das Prestige überstehen.","El prestigio llega ahora hasta 15. Nuevas mejoras permanentes que se conservan.","Престиж теперь до 15. Новые постоянные улучшения сохраняются при престиже.","Престиж тепер до 15. Нові постійні покращення зберігаються після престижу.","Le prestige va désormais jusqu'à 15. Nouvelles améliorations permanentes conservées au prestige."),
  N7("Emlak vergisi: 30 günde bir arsa bankası ve bitmiş binalardan küçük bir vergi.","Property tax: a small tax on land bank and finished buildings every 30 days.","Grundsteuer: alle 30 Tage eine kleine Steuer auf Grundstücke und fertige Gebäude.","Impuesto inmobiliario: un pequeño impuesto cada 30 días sobre terrenos y edificios terminados.","Налог на имущество: раз в 30 дней небольшой налог на участки и готовые здания.","Податок на майно: раз на 30 днів невеликий податок на ділянки й готові будинки.","Taxe foncière : une petite taxe tous les 30 jours sur les terrains et bâtiments terminés."),
  N7("Projelerini Yankı'da tanıt: 15 gün boyunca satışlar hızlanır.","Promote your projects on Yankı: faster sales for 15 days.","Bewirb deine Projekte auf Yankı: 15 Tage schnellere Verkäufe.","Promociona tus proyectos en Yankı: ventas más rápidas durante 15 días.","Рекламируй проекты в Yankı: 15 дней продажи идут быстрее.","Рекламуй проєкти в Yankı: 15 днів продажі йдуть швидше.","Fais la promotion de tes projets sur Yankı : ventes plus rapides pendant 15 jours."),
@@ -10816,6 +10819,53 @@ ldNote(0);
 /* ayarlardaki düğme: güncel sürüm etiketi */
 if(typeof vSet=="function"){const _v=vSet;vSet=function(v){_v.apply(this,arguments);try{const t=typeof PX=="function"?PX("pnH"):"";[...v.querySelectorAll("button")].forEach(b=>{if(t&&b.textContent.indexOf(t+" · ")==0)b.textContent=t+" · "+NEW[0].v})}catch(e){}}}
 window.__f1241=1;
+})();
+
+/* fix1242 (16.12): taşınan eşyalar + açılış yama notu
+   1) R3lla vakası: prestijden sonra S.mw=worth() içinde taşınan eşyalar TAM değerle sayılıyordu; yeni şehirde
+      hemen "prestij hazır" olup 45 sn'de ikinci prestij atılabiliyordu. Artık taşınan (mv) eşyalar net değerde
+      de satış değeri kadar (%20) sayılır ve prestijden sonra 24 saat satılamaz / takasa, pazara, müzayedeye konamaz.
+      Sunucu tarafı: h26 (submit_stats: son prestijden sonraki servet + iki prestij arası en az 1 saat).
+   2) Açılış ekranındaki "Yenilikler" kutusu absolute olduğu için yükleme çubuğunun üstüne biniyordu: akışa alındı. */
+(function(){
+const K=(s,f)=>(window.FR&&f)?f:kzL(s);
+const MV=.2,LOCK=864e5;
+/* ---------- prestij zamanı ---------- */
+if(typeof pzGo=="function"){const _g=pzGo;pzGo=function(){const p0=pzN();const r=_g.apply(this,arguments);try{if(pzN()>p0){S.mvT=Date.now();save()}}catch(e){}return r}}
+function mvLeft(){const t=+S.mvT||0;if(!t)return 0;const d=Date.now()-t;return d<0?LOCK:Math.max(0,LOCK-d)}
+window.mvLeft=mvLeft;
+const lk=o=>!!(o&&o.mv&&mvLeft()>0);
+function hm(){const m=Math.ceil(mvLeft()/6e4),h=Math.floor(m/60),mm=m%60;return h+":"+(mm<10?"0":"")+mm}
+function no(){toast(K("📦 Taşınan eşya yeni şehirde 24 saat satılamaz. Kalan "+hm()+"|📦 Moved items can't be sold for 24 h in a new city. "+hm()+" left|📦 Umgezogene Gegenstände sind 24 Std. in der neuen Stadt gesperrt. Noch "+hm()+"|📦 Los objetos trasladados no se pueden vender durante 24 h en la nueva ciudad. Quedan "+hm()+"|📦 Перевезённые предметы нельзя продать 24 ч в новом городе. Осталось "+hm()+"|📦 Перевезені предмети не можна продати 24 год у новому місті. Залишилось "+hm(),"📦 Les objets déménagés ne peuvent pas être vendus pendant 24 h dans la nouvelle ville. Reste "+hm()));return false}
+const auL=id=>(S.au&&S.au.own||[]).some(o=>o.id==id&&lk(o));
+const mkL=u=>(S.mk&&S.mk.own||[]).some(o=>o.u==u&&lk(o));
+/* ---------- satış / takas yolları ---------- */
+if(typeof sellNow=="function"){const _s=sellNow;sellNow=function(id){if(auL(id))return no();return _s.apply(this,arguments)}}
+if(typeof listAuc=="function"){const _l=listAuc;listAuc=function(id){if(auL(id))return no();return _l.apply(this,arguments)}}
+if(typeof sellSheet=="function"){const _ss=sellSheet;sellSheet=function(id){if(auL(id))return no();return _ss.apply(this,arguments)}}
+if(typeof mkSell=="function"){const _m=mkSell;mkSell=function(u){if(mkL(u))return no();return _m.apply(this,arguments)}}
+if(typeof kzSellI=="function"){const _k=kzSellI;kzSellI=function(e){if(lk(e))return no();return _k.apply(this,arguments)}}
+if(typeof grSell=="function"){const _r=grSell;grSell=function(e){if(lk(e))return no();return _r.apply(this,arguments)}}
+if(typeof kzSellDlg=="function"){const _d=kzSellDlg;kzSellDlg=function(e){if(lk(e)||(e&&mvLeft()>0&&[...(S.kz&&S.kz.inv||[]),...(S.gr&&S.gr.inv||[])].some(x=>x.s===e.s&&x.mv)))return no();return _d.apply(this,arguments)}}
+if(typeof trCand=="function"){const _t=trCand;trCand=function(){const a=_t.apply(this,arguments);if(mvLeft()<=0)return a;try{const kz=(S.kz&&S.kz.inv)||[],gr=(S.gr&&S.gr.inv)||[];return a.filter(x=>!(x.k?gr:kz).some(e=>e.s===x.s&&e.mv))}catch(e){return a}}}
+if(typeof ykSellItems=="function"){const _y=ykSellItems;ykSellItems=function(){const r=_y.apply(this,arguments);if(mvLeft()<=0)return r;try{return r.filter(x=>!mkL(x.key)&&!auL(x.key))}catch(e){return r}}}
+/* ---------- net değer: taşınan eşya satış değeri kadar (%20) ---------- */
+if(typeof ocv=="function"){const _o=ocv;ocv=function(){let v=_o.apply(this,arguments);try{(S.au&&S.au.own||[]).forEach(o=>{if(o.mv){const it=itemById(o.id);if(it)v-=itemVal(it)*.92*(1-MV)}})}catch(e){}return v}}
+if(typeof mkv=="function"){const _v=mkv;mkv=function(){let v=_v.apply(this,arguments);try{
+ (S.mk&&S.mk.own||[]).forEach(o=>{if(o.mv){const d=mkDef(o.id);if(d)v-=(o.fv||mkFair(d))*.5*(1-MV)}});
+ if(S.kz&&typeof kzFv=="function")S.kz.inv.forEach(e=>{if(e.mv)v-=kzFv(e)*.4*(1-MV)});
+ if(S.gr&&typeof grVal=="function")S.gr.inv.forEach(e=>{if(e.mv)v-=grVal(e)*.4*(1-MV)})}catch(e){}return Math.max(0,v)}}
+/* bu sürümden önce prestij atıp taşınan eşyası olanlarda şişmiş en yüksek servet bir kez düzeltilir */
+try{if(!S.f1242){const has=[...(S.au&&S.au.own||[]),...(S.mk&&S.mk.own||[]),...(S.kz&&S.kz.inv||[]),...(S.gr&&S.gr.inv||[])].some(o=>o&&o.mv);
+ if(has&&(S.pz|0)>0){const w=worth();if(isFinite(w)&&S.mw>w)S.mw=Math.max(6e6,w)}S.f1242=1}}catch(e){}
+/* ---------- açılış ekranı: yenilikler kutusu yükleme çubuğunun üstüne binmesin ---------- */
+function ldFix(n){try{const ld=document.getElementById("ld");if(!ld)return;const d=ld.querySelector(".ldpn"),bt=ld.querySelector(".bt");
+ if(!d||!bt){if(n<20)setTimeout(()=>ldFix(n+1),250);return}
+ if(d.dataset.fx)return;d.dataset.fx="1";
+ d.style.cssText="padding:12px 14px;border-radius:16px;background:linear-gradient(180deg,#ffffff0c,#ffffff05);border:1px solid #2fe0a033;font-size:12.5px;line-height:1.45;color:#cfd8e2;text-align:left;max-height:22vh;overflow:hidden";
+ const tp=bt.querySelector(".tp");if(tp){tp.style.display="none";tp.after(d)}else bt.prepend(d)}catch(e){}}
+ldFix(0);
+window.__f1242=1;
 })();
 
 
