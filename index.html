@@ -8648,7 +8648,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261216125616";let UPD={st:"",v:""};
+const WEBVER="20261217073600";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -10986,6 +10986,92 @@ function draw(v,d){let c=document.getElementById("mrk");if(!c){c=document.create
 if(typeof vRank=="function"){const _r=vRank;vRank=function(v){_r.apply(this,arguments);try{if(typeof OL=="undefined"||!OL.on||!OL.sb)return;if(typeof RK_SUB!="undefined"&&RK_SUB!="pl")return;
  get().then(d=>{if(v.isConnected)draw(v,d)}).catch(()=>{})}catch(e){}}}
 window.__f1245=1;
+})();
+
+/* fix1246 (17.12): Dünya haritası — 1. aşama (salt görüntü). Arsalar'da "Harita | Dünya YENİ | Ortak | Tapularım"; ilk ay Dünya açık gelir (seçim hatırlanır).
+   Açma/kapama SUNUCUDAN: dunya_on() RPC; yoksa ya da hata verirse KAPALI (oyun eskisiyle birebir aynı). Geri alma: dunya_on() false döndürür.
+   Arayüz + veri güncelleme paketindeki dunya/ klasöründen ilk açılışta yüklenir (dunya/build_oyun.py üretir; oyun HTML'ine gömülmez).
+   Sahiplik/para YOK: bütün arsalar sahipsiz. Her ilçenin 1. mahallesi = bugünkü ilanlar (parcels), "Burada proje kur" = bugünkü "Seç"
+   (su=ldMk; go("ps")). Diğer mahalleler "Yakında". Bot arayüzü window.__dunya (BAGLANTI §10). Test: ol/bots/dunya1.js (+ DUNYA_ON=0). */
+(function(){
+const DV="c76d567e"; // build_online.py paket sürümüyle değiştirir (önbellek)
+const K=(t,f)=>(window.FR&&f)?f:kzL(t);
+let ON=false,dw=false,HOST=null,PARK=null,LOAD=null,SUP=false,FAIL="";const STOP={};
+window.__dunyaOpen=false;
+async function chk(){let v=false;try{const r=await OL.sb.rpc("dunya_on");v=!!(r&&!r.error&&r.data===true)}catch(e){v=false}
+ if(v!==ON){ON=v;dw=ON?dflt():false;if(tab=="p")render()}}
+/* ilk ay (17 Oca 2027'ye kadar) Arsalar Dünya ile açılır; oyuncu bir kez seçince onun seçimi kalır */
+function dflt(){try{const s=localStorage.getItem("tapu_dwsel");if(s)return s==="w"}catch(e){}return Date.now()<Date.UTC(2027,0,17)}
+function pick(x){try{localStorage.setItem("tapu_dwsel",x)}catch(e){}}
+(function wt(){if(typeof OL!="undefined"&&OL&&OL.sb){chk();setInterval(()=>{if(!document.hidden)chk()},600000)}else setTimeout(wt,1000)})();
+
+if(!document.getElementById("dwcss")){const st=document.createElement("style");st.id="dwcss";st.textContent=
+"#wtabs .wtab{position:relative}#wtabs .wtab .nw{display:inline-block;margin-left:6px;vertical-align:1px;background:var(--go);color:#2a1a00;font-size:9.5px;font-weight:700;border-radius:8px;padding:1px 5px;line-height:1.4}"+
+"#wmap{position:relative;border:1px solid var(--bd);border-radius:14px;overflow:hidden;background:#0a0f16}#wcv{display:block;width:100%;aspect-ratio:1/1;touch-action:none;cursor:grab}"+
+"#wmap .zb{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}#wmap .zb button{width:34px;height:34px;padding:0;min-height:0}"+
+"#wph{position:absolute;left:8px;top:8px;font-size:12px;padding:4px 10px;border-radius:10px;background:#0a0f16cc;border:1px solid var(--bd);display:flex;align-items:center;gap:6px}#wph i{width:8px;height:8px;border-radius:50%;display:inline-block}"+
+"#wbc{position:absolute;left:8px;bottom:8px;right:52px;font-size:12px;display:flex;gap:5px;flex-wrap:wrap}#wbc a{background:#0a0f16cc;border:1px solid var(--bd);border-radius:9px;padding:3px 8px;color:var(--tx);text-decoration:none;cursor:pointer}#wbc a:last-child{border-color:var(--gr);color:var(--gr)}"+
+"#wq{width:100%;margin:0}#wres{margin-top:6px;display:none}#wres button{display:flex;width:100%;align-items:center;gap:10px;text-align:left;border:0;border-bottom:1px solid var(--bd);border-radius:0;min-height:44px;padding:8px 4px}#wres button:last-child{border-bottom:0}#wres small{margin-left:auto;color:var(--mu);font-size:12px}#wres small.yk{color:var(--go)}"+
+".wdot{width:8px;height:8px;border-radius:50%;flex:none}#wplan{display:block;width:100%;border-radius:12px;cursor:pointer;touch-action:manipulation}.own{display:inline-flex;align-items:center;gap:5px}.own i{width:8px;height:8px;border-radius:50%}"+
+".wsel{outline:2px solid var(--gr);outline-offset:2px}.wnote{font-size:11px;color:var(--mu);margin:4px 2px 0}.dsw{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.dsw button{flex:0 0 auto;min-height:32px;padding:4px 11px;font-size:12.5px;border-radius:16px;white-space:nowrap}"+
+"@media (prefers-reduced-motion:reduce){#vw *,#vw *::before,#vw *::after{animation:none!important;transition:none!important}}";
+ document.head.appendChild(st)}
+
+function host(){if(HOST)return HOST;PARK=document.createElement("div");PARK.style.display="none";document.body.appendChild(PARK);
+ HOST=document.createElement("div");HOST.id="vw";HOST.innerHTML='<div class="cd" style="padding:10px"><input id="wq" placeholder="'+K("Ülke, il veya ilçe ara…|Search country, province or district…|Land, Provinz oder Bezirk suchen…|Buscar país, provincia o distrito…|Поиск страны, провинции или района…|Пошук країни, провінції або району…","Rechercher un pays, une province ou un district…")+'" autocomplete="off" enterkeyhint="search"><div id="wres"></div></div>'+
+ '<div id="wmap"><canvas id="wcv"></canvas><div id="wph"><i></i><span>'+K("Gün|Day|Tag|Día|День|День","Jour")+' <b class="num" id="wday">–</b> · <span id="wpn">–</span></span></div>'+
+ '<div class="zb"><button class="sm" id="zin" aria-label="+">+</button><button class="sm" id="zout" aria-label="−">−</button><button class="sm" id="zup" aria-label="⌂">⌂</button></div><div id="wbc"></div></div>'+
+ '<div class="mu" id="wlg" style="margin:6px 2px 0"></div><div id="wbody"><div class="cd"><b>'+K("Dünya yükleniyor…|Loading world…|Welt wird geladen…|Cargando mundo…|Загрузка мира…|Завантаження світу…","Chargement du monde…")+'</b></div></div>';return HOST}
+function park(){if(HOST&&HOST.parentNode!==PARK){HOST.style.display="none";PARK.appendChild(HOST)}window.__dunyaOpen=false}
+
+/* oyun köprüsü: önizleme arayüzü (dunya.js) yalnız bunları kullanır */
+let MC={},MT=0;
+function gp(i,d,k,t){const ls=parcels(i,d).filter(x=>!String(x.key).startsWith("dn."));let pk=ls[k];if(!pk||pk.i!==t)pk=ls.find(x=>x.i===t)||null;return pk}
+function card(i,d,k,t){if(Date.now()-MT>1500){MC={};MT=Date.now()}const key=i+"."+d+"."+k+"."+t;if(key in MC)return MC[key];let r=null;
+ try{const pk=gp(i,d,k,t);if(pk){const cc=ldMk({il:i,d:d,pk:pk,i:pk.i,key:pk.key}),c=calc(cc),mn=calc(Object.assign({},cc,{q:0,mx:0,kk:1})).C;
+  r={lp:c.lp,mn:mn,da:String(P[pk.i][2]),su:"~"+c.L+" gün",ka:PC1(c.m),kv:c.m*100,e:pk.e,ar:Math.round(pk.ar),lack:S.cash<mn,full:actN()>=slotMax(),own:!!(S.po&&S.po[pk.key])}}}catch(e){r=null}
+ return MC[key]=r}
+window.__DGAME={toast:t=>toast(t),lang:()=>window.FR?"fr":(typeof LNG=="string"?LNG:"tr"),F:n=>F(n),cash:()=>S.cash,
+ days:()=>S.day+Math.min(1,Math.max(0,(Date.now()-S.last)/120000)),
+ gq:(i,d,k,t)=>{const c=card(i,d,k,t);return c?{lp:c.lp,e:c.e,ar:c.ar}:null},card:card,slots:()=>actN()+"/"+slotMax(),
+ proj:(i,d,k,t)=>{const c=card(i,d,k,t);if(!c)return;if(c.own||c.lack||c.full){toast(c.own?"Bu arsa zaten sende":c.lack?"Kasa yetersiz":"Proje sırası dolu");return}
+  const pk=gp(i,d,k,t);su=ldMk({il:i,d:d,pk:pk,i:pk.i,key:pk.key});go("ps")},
+ screen:()=>tab=="ps"?"ps":"map",back:()=>go("p"),api:null};
+
+function js(u){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=()=>{s.remove();no(new Error(u))};document.head.appendChild(s)})}
+function load(){if(LOAD)return LOAD;FAIL="";const b="dunya/",q="?v="+DV;
+ LOAD=(window.__DD?Promise.resolve():js(b+"veri.js"+q)).then(()=>window.__DGAME.api?0:js(b+"dunya.js"+q)).then(()=>{if(!window.__DGAME.api)throw new Error("api")})
+  .catch(e=>{LOAD=null;FAIL=String(e&&e.message||e);const w=document.getElementById("wbody");if(w){w.textContent="";const c=el("div","cd",null,w);el("b",null,K("Dünya yüklenemedi|World could not load|Welt konnte nicht geladen werden|No se pudo cargar el mundo|Не удалось загрузить мир|Не вдалося завантажити світ","Impossible de charger le monde"),c);
+   el("div","mu",K("Uygulamayı kapatıp açınca güncelleme tamamlanır.|Close and reopen the app to finish the update.|Schließe die App und öffne sie neu, um das Update abzuschließen.|Cierra y vuelve a abrir la app para terminar la actualización.|Закрой и снова открой приложение, чтобы завершить обновление.|Закрий і знову відкрий застосунок, щоб завершити оновлення.","Ferme et rouvre l'appli pour terminer la mise à jour."),c);const r=el("button","sm",K("Tekrar dene|Try again|Erneut versuchen|Reintentar|Повторить|Спробувати ще","Réessayer"),c);r.style.cssText="width:100%;margin-top:8px";r.onclick=()=>load()}throw e});
+ return LOAD}
+
+/* Arsalar: Ortak'ın sekme satırına "Dünya" eklenir. Dünya seçiliyken harita/ilçeler çizilmez: core vArsa ilk satırda (ilInit) durdurulur. */
+const _ii=ilInit;ilInit=function(){if(SUP){SUP=false;throw STOP}return _ii.apply(this,arguments)};
+const _va=vArsa;vArsa=function(v){
+ if(!ON){dw=false;return _va.apply(this,arguments)}
+ if(dw){SUP=true;try{_va.apply(this,arguments)}catch(e){if(e!==STOP){SUP=false;throw e}}SUP=false}else _va.apply(this,arguments);
+ const tb=[...v.children].find(x=>x.classList&&x.classList.contains("tabs2"));if(!tb)return;tb.id="wtabs";
+ const bs=[...tb.querySelectorAll("button")],har=bs[0];if(dw){bs.forEach(b=>b.classList.remove("sel"));while(tb.nextSibling)tb.nextSibling.remove()}
+ tb.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.classList.contains("wtab")){dw=false;pick("h")}},true);
+ const wb=document.createElement("button");wb.className="wtab"+(dw?" sel":"");wb.innerHTML=kzL("Dünya|World|Welt|Mundo|Мир|Світ")+'<span class="nw">'+kzL("YENİ|NEW|NEU|NUEVO|НОВОЕ|НОВЕ")+"</span>";wb.dataset.nt="1";
+ if(window.FR)wb.firstChild.textContent="Monde";
+ if(har&&har.nextSibling)tb.insertBefore(wb,har.nextSibling);else tb.appendChild(wb);
+ wb.onclick=()=>{if(dw)return;dw=true;pick("w");if(har&&har.onclick)har.onclick();else render()};
+ if(!dw)return;
+ const h=host();h.style.display="";v.appendChild(h);window.__dunyaOpen=true;load().catch(()=>{})};
+
+/* render: Dünya açıkken her oyun gününde (2 dk) baştan çizilmez (harita kaydırması/seçim kaybolmasın); üst çubuk patch() ile güncellenir. */
+const _r=render;render=function(){
+ if(dw&&ON&&tab=="p"&&HOST&&HOST.parentNode&&HOST.parentNode.id=="v"){try{patch()}catch(e){}return}
+ park();return _r.apply(this,arguments)};
+
+/* bot arayüzü: modül yüklenince gerçek arayüze (dunya.js) yönlendirir */
+const A=()=>window.__DGAME.api;
+window.__dunya={ver:1,on:()=>ON,
+ open:()=>{if(!ON)return Promise.resolve(false);if(tab!="p"||!dw){dw=true;go("p")}return load().then(()=>A().open())},
+ tr:()=>A()&&A().tr(),il:i=>A()&&A().il(i),ilce:(i,d)=>A()&&A().ilce(i,d),mh:m=>A()&&A().mh(m),pick:st=>A()?A().pick(st):-1,act:re=>!!(A()&&A().act(re)),
+ state:()=>A()?A().state():{level:null,screen:tab=="ps"?"ps":"map",fail:FAIL},names:()=>A()?A().names():[],price:()=>A()&&A().price(),
+ close:()=>{if(A())A().close()}};
 })();
 
 
