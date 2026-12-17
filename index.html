@@ -8656,7 +8656,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261217083712";let UPD={st:"",v:""};
+const WEBVER="20261217113244";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -10807,9 +10807,10 @@ if(typeof vInv=="function"){const _v=vInv;vInv=function(v){_v.apply(this,argumen
  if(isub=="b")stkDecor(v);
  if(isub=="g"&&typeof cs!="undefined"&&cs>=0){const dv=[...v.querySelectorAll("div")].find(x=>/padding: 6px 0px 12px/.test(x.getAttribute("style")||""));if(dv)coinUI(dv,cs)}}catch(e){}}}
 /* ---------- 3) yama notları: çok dilli, sade; açılışta ve kazanç ekranından sonra ---------- */
-const PNK="2026-12-17c";
+const PNK="2026-12-17d";
 const N7=(...a)=>a;
 const NEW=[{v:"17.12",i:[
+ N7("Arsa görselleri yenilendi: Bütçeme uygun arsa bul ve ilan kartlarında artık Dünya haritasındaki yeni 3B arsa çizimleri var. Dünya haritasına geri dönünce yanlış yerin (Adalar) açılması düzeltildi.","New plot art: Find a plot in my budget and listing cards now use the same 3D plot drawings as the World map. Fixed the World map opening the wrong place (Adalar) when you come back.","Neue Grundstücksbilder: Passendes Grundstück finden und Angebotskarten zeigen jetzt dieselben 3D-Zeichnungen wie die Weltkarte. Behoben: Weltkarte öffnete beim Zurückkehren den falschen Ort (Adalar).","Nuevas imágenes de terrenos: Buscar terreno según mi presupuesto y las tarjetas usan ahora los mismos dibujos 3D del mapa Mundo. Corregido: al volver, el mapa abría un lugar equivocado (Adalar).","Новые изображения участков: подбор по бюджету и карточки объявлений теперь с теми же 3D-рисунками, что на карте мира. Исправлено: при возврате карта открывала не то место (Адалар).","Нові зображення ділянок: підбір за бюджетом і картки оголошень тепер з тими ж 3D-малюнками, що на мапі світу. Виправлено: при поверненні мапа відкривала не те місце (Адалар).","Nouvelles images de terrains : Trouver un terrain selon mon budget et les annonces utilisent les mêmes dessins 3D que la carte du Monde. Corrigé : au retour, la carte ouvrait le mauvais endroit (Adalar)."),
  N7("YENİ (beta): Dünya haritası! Arsalar sekmesinde küreden Türkiye'ye, ile, ilçeye ve mahallelere in; ilk mahalledeki arsalara bugünkü gibi proje kur. Tapu ve mahalle patronluğu sonraki adımda. Hata bulursan bildir, ödül kazan.","NEW (beta): the World map! In the Plots tab zoom from the globe to Türkiye, provinces, districts and neighborhoods; build on first-neighborhood plots as usual. Deeds and neighborhood bosses come next. Report bugs to earn rewards.","NEU (Beta): die Weltkarte! Im Tab Grundstücke vom Globus zur Türkei, zu Provinzen, Bezirken und Vierteln; im ersten Viertel wie gewohnt bauen. Urkunden und Viertel-Bosse folgen. Melde Fehler für Belohnungen.","NUEVO (beta): ¡el mapa Mundo! En Terrenos, del globo a Türkiye, provincias, distritos y barrios; construye en el primer barrio como siempre. Escrituras y jefes de barrio llegarán después. Reporta errores y gana premios.","НОВОЕ (бета): карта мира! Во вкладке Участки — от глобуса к Турции, провинциям, районам и кварталам; в первом квартале строй как обычно. Акты и боссы кварталов — дальше. Сообщай об ошибках и получай награды.","НОВЕ (бета): мапа світу! У вкладці Ділянки — від глобуса до Туреччини, провінцій, районів і кварталів; у першому кварталі будуй як завжди. Акти й боси кварталів — далі. Повідомляй про помилки й отримуй нагороди.","NOUVEAU (bêta) : la carte du Monde ! Dans Terrains, du globe à la Türkiye, aux provinces, districts et quartiers ; construis dans le premier quartier comme d'habitude. Titres et chefs de quartier arrivent ensuite. Signale les bugs pour gagner des récompenses."),
  N7("Ortak projeler yenilendi: üstte Ortaklıklarım özeti (projelerdeki paran, bitenlerden kârın), kendi ortaklıkların en üstte, renkli bölümler ve hisse çubuğunda renk açıklaması.","Joint projects refreshed: a My partnerships summary on top (money in projects, profit from finished ones), your own partnerships first, colored sections and a color key on the share bar.","Gemeinschaftsprojekte neu: oben eine Übersicht deiner Beteiligungen (Geld in Projekten, Gewinn), eigene Beteiligungen zuerst, farbige Bereiche und eine Farblegende.","Proyectos conjuntos renovados: resumen de tus participaciones arriba (dinero invertido, beneficio), las tuyas primero, secciones de colores y leyenda de colores.","Совместные проекты обновлены: сверху сводка твоих долей (деньги в проектах, прибыль), твои проекты первыми, цветные блоки и легенда цветов.","Спільні проєкти оновлено: згори підсумок твоїх часток (гроші в проєктах, прибуток), твої проєкти першими, кольорові блоки та легенда кольорів.","Projets communs rafraîchis : résumé de tes participations en haut (argent investi, bénéfice), les tiennes en premier, sections colorées et légende des couleurs."),
  N7("11 yeni üst düzey mega proje: Kanal İstanbul'dan Mars Kolonisi'ne. Prestij 5'ten itibaren açılır, her biri bir öncekinden pahalı ve daha büyük gelir getirir.","11 new top-tier mega projects, from Kanal Istanbul to a Mars Colony. They unlock from Prestige 5; each costs more than the last and pays more.","11 neue Top-Megaprojekte, vom Kanal Istanbul bis zur Mars-Kolonie. Ab Prestige 5 freigeschaltet; jedes kostet mehr und bringt mehr.","11 nuevos megaproyectos de élite, del Kanal Estambul a una colonia en Marte. Se desbloquean desde Prestigio 5; cada uno cuesta y rinde más.","11 новых мегапроектов высшего уровня: от Канала Стамбул до колонии на Марсе. Открываются с престижа 5; каждый дороже и доходнее предыдущего.","11 нових мегапроєктів найвищого рівня: від Каналу Стамбул до колонії на Марсі. Відкриваються з престижу 5; кожен дорожчий і прибутковіший.","11 nouveaux méga-projets haut de gamme, du Canal d'Istanbul à une colonie sur Mars. Débloqués dès le Prestige 5 ; chacun coûte et rapporte plus."),
@@ -11009,7 +11010,7 @@ window.__f1245=1;
    Sahiplik/para YOK: bütün arsalar sahipsiz. Her ilçenin 1. mahallesi = bugünkü ilanlar (parcels), "Burada proje kur" = bugünkü "Seç"
    (su=ldMk; go("ps")). Diğer mahalleler "Yakında". Bot arayüzü window.__dunya (BAGLANTI §10). Test: ol/bots/dunya1.js (+ DUNYA_ON=0). */
 (function(){
-const DV="ea448f07"; // build_online.py paket sürümüyle değiştirir (önbellek)
+const DV="c50b4af0"; // build_online.py paket sürümüyle değiştirir (önbellek)
 const K=(t,f)=>(window.FR&&f)?f:kzL(t);
 let ON=false,dw=false,HOST=null,PARK=null,LOAD=null,SUP=false,FAIL="";const STOP={};
 window.__dunyaOpen=false;
@@ -11057,16 +11058,28 @@ function card(i,d,k,t){if(Date.now()-MT>1500){MC={};MT=Date.now()}const key=i+".
  try{const pk=gp(i,d,k,t);if(pk){const cc=ldMk({il:i,d:d,pk:pk,i:pk.i,key:pk.key}),c=calc(cc),mn=calc(Object.assign({},cc,{q:0,mx:0,kk:1})).C;
   r={lp:c.lp,mn:mn,da:String(P[pk.i][2]),su:"~"+c.L+" gün",ka:PC1(c.m),kv:c.m*100,e:pk.e,ar:Math.round(pk.ar),lack:S.cash<mn,full:actN()>=slotMax(),own:!!(S.po&&S.po[pk.key])}}}catch(e){r=null}
  return MC[key]=r}
-window.__DGAME={toast:t=>toast(t),lang:()=>window.FR?"fr":(typeof LNG=="string"?LNG:"tr"),F:n=>F(n),cash:()=>S.cash,
+window.__DGAME={season:()=>season(),toast:t=>toast(t),lang:()=>window.FR?"fr":(typeof LNG=="string"?LNG:"tr"),F:n=>F(n),cash:()=>S.cash,
  days:()=>S.day+Math.min(1,Math.max(0,(Date.now()-S.last)/120000)),
  gq:(i,d,k,t)=>{const c=card(i,d,k,t);return c?{lp:c.lp,e:c.e,ar:c.ar}:null},card:card,slots:()=>actN()+"/"+slotMax(),
  proj:(i,d,k,t)=>{const c=card(i,d,k,t);if(!c)return;if(c.own||c.lack||c.full){toast(c.own?"Bu arsa zaten sende":c.lack?"Kasa yetersiz":"Proje sırası dolu");return}
   const pk=gp(i,d,k,t);su=ldMk({il:i,d:d,pk:pk,i:pk.i,key:pk.key});go("ps")},
  screen:()=>tab=="ps"?"ps":"map",back:()=>go("p"),api:null};
 
+/* izometrik arsa görselleri: açılışta yüklenir (Dünya kapalıyken de). Kurulum ekranı + ilan kartları Dünya'daki arsanın AYNISINI çizer (aynı id/bölge/mevsim/evre). Yüklenemezse eski çizim. */
+let ISOP=null;
+function isoLoad(){if(ISOP)return ISOP;ISOP=(window.ISO?Promise.resolve():js("dunya/iso.js?v="+DV)).then(()=>{if(tab=="ps"||(tab=="p"&&!dw))render()}).catch(()=>{ISOP=null});return ISOP}
+const REGN={Akdeniz:"akdeniz",Ege:"ege",Marmara:"marmara",Karadeniz:"karadeniz","İç Anadolu":"ic","Doğu Anadolu":"dogu","Güneydoğu":"guneydogu"};
+function regOf(il,pf,e){const o=IL[il];if(!o)return"ic";if(o.n=="Nevşehir"&&pf<2)return"kapadokya";if(pf===3)return e=="sea"?"prestij":"sehir";if(pf===2&&["İstanbul","Ankara","İzmir"].includes(o.n))return"sehir";return REGN[RG[o.r]]||"ic"}
+if(typeof ldArt=="function"){const _ld=ldArt;ldArt=function(par,i,e,sd,pf){if(!window.ISO||!ISO.draw)return _ld.apply(this,arguments);
+ try{let il=mapSel,d=mapD;if(tab=="ps"&&su&&su.il!=null){il=su.il;d=su.d}let id="x."+il+"."+d+"."+i+"."+e;
+  if(d!=null){const ls=parcels(il,d).filter(x=>!String(x.key).startsWith("dn."));const k=ls.findIndex(x=>x.i===i&&x.e===e&&x.sd===sd);if(k>=0)id=il+"."+d+".0."+k}
+  const ph=Math.floor(S.day/6)%4,a=el("div","lda",null,par);a.dataset.nt="1";a.innerHTML=ISO.draw({id:id,reg:regOf(il,pf,e),feat:e,sea:season(),night:ph===2,ph:ph,own:{st:"bos"},bld:null,thumb:tab=="ps"?0:1});return a}
+ catch(x){return _ld.apply(this,arguments)}}}
+setTimeout(isoLoad,3000);
+
 function js(u){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=()=>{s.remove();no(new Error(u))};document.head.appendChild(s)})}
 function load(){if(LOAD)return LOAD;FAIL="";const b="dunya/",q="?v="+DV;
- LOAD=(window.__DD?Promise.resolve():js(b+"veri.js"+q)).then(()=>window.__DGAME.api?0:js(b+"dunya.js"+q)).then(()=>{if(!window.__DGAME.api)throw new Error("api")})
+ LOAD=isoLoad().then(()=>window.__DD?0:js(b+"veri.js"+q)).then(()=>window.__DGAME.api?0:js(b+"dunya.js"+q)).then(()=>{if(!window.__DGAME.api)throw new Error("api")})
   .catch(e=>{LOAD=null;FAIL=String(e&&e.message||e);const w=document.getElementById("wbody");if(w){w.textContent="";const c=el("div","cd",null,w);el("b",null,K("Dünya yüklenemedi|World could not load|Welt konnte nicht geladen werden|No se pudo cargar el mundo|Не удалось загрузить мир|Не вдалося завантажити світ","Impossible de charger le monde"),c);
    el("div","mu",K("Uygulamayı kapatıp açınca güncelleme tamamlanır.|Close and reopen the app to finish the update.|Schließe die App und öffne sie neu, um das Update abzuschließen.|Cierra y vuelve a abrir la app para terminar la actualización.|Закрой и снова открой приложение, чтобы завершить обновление.|Закрий і знову відкрий застосунок, щоб завершити оновлення.","Ferme et rouvre l'appli pour terminer la mise à jour."),c);const r=el("button","sm",K("Tekrar dene|Try again|Erneut versuchen|Reintentar|Повторить|Спробувати ще","Réessayer"),c);r.style.cssText="width:100%;margin-top:8px";r.onclick=()=>load()}throw e});
  return LOAD}
@@ -11084,7 +11097,7 @@ const _va=vArsa;vArsa=function(v){
  if(har&&har.nextSibling)tb.insertBefore(wb,har.nextSibling);else tb.appendChild(wb);
  wb.onclick=()=>{if(dw)return;dw=true;pick("w");if(har&&har.onclick)har.onclick();else render()};
  if(!dw)return;
- const h=host();h.style.display="";v.appendChild(h);window.__dunyaOpen=true;markSeen();load().catch(()=>{})};
+ const h=host();h.style.display="";v.appendChild(h);window.__dunyaOpen=true;markSeen();load().then(()=>requestAnimationFrame(()=>{try{A()&&A().refit&&A().refit()}catch(e){}})).catch(()=>{})};
 
 /* render: Dünya açıkken her oyun gününde (2 dk) baştan çizilmez (harita kaydırması/seçim kaybolmasın); üst çubuk patch() ile güncellenir. */
 const _r=render;render=function(){
