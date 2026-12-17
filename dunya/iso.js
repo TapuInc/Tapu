@@ -524,10 +524,11 @@ function draw(o){ANIM=!CALM()&&!o.thumb;PH=o.night?2:(o.ph||0);WR=rng(hash('wr'+
  const ex=Math.max(0,Math.ceil(TOPZ-(Y0+W/4-16)));
  if(NIGHT)s+='<rect width="'+VW+'" height="'+VH+'" fill="#0a1a33" fill-opacity=".12"/>';
  if(PH==1||PH==3)s+='<rect width="'+VW+'" height="'+VH+'" fill="'+(PH==1?'#ff7a2a':'#ff9ec4')+'" fill-opacity="'+(PH==1?.16:.12)+'" pointer-events="none"/>';
- if(!o.thumb&&!CALM()&&wxKinds(REG).length)s+='<g class="wx" pointer-events="none">'+wxKinds(REG).map(k=>wxLayer(k,VW,VH,o.id)).join('')+'</g><style>@media (prefers-reduced-motion:reduce){.wx{display:none}}</style>';
+ const WXH=!o.thumb?wxHtml(wxKinds(REG),o.id||o.seed||''):'';
  if(ex)s='<rect y="'+(-ex)+'" width="'+VW+'" height="'+(ex+2)+'" fill="'+(NIGHT?'#060c16':REG.sky[0])+'"/>'+s;
  const vb=o.thumb&&!ex?'28 70 324 216':'0 '+(-ex)+' '+VW+' '+(VH+ex);
- return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb+'" width="100%" role="img" style="display:block">'+s+'</svg>'}
+ const sv='<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb+'" width="100%" role="img" style="display:block">'+s+'</svg>';
+ return WXH?'<div class="isop" style="position:relative;line-height:0">'+sv+WXH+'</div>':sv}
 /* ---------- mahalle çevresi: bölgeye göre doğa (deniz / orman / dağ eteği / şehir silüeti) ---------- */
 const NATR={
  akdeniz:{hl:['#7d9bb5','#6a89a4',50,28,1],tr:[['palm',3],['citrus',3],['pine',4]],dn:14},
@@ -674,12 +675,25 @@ function district(o){const pl=(o.plots||[]).slice(),cols=o.cols||4,rows=Math.cei
  for(let c=0;c<=cols;c++)for(let r=0;r<=rows;r++){if(lr()>.3+.7*dev)continue;const [x,y]=GP(c*(1+g)-g/2,r*(1+g)-g/2),L=18*k*3;life+='<line x1="'+(x+6*k*3).toFixed(1)+'" y1="'+y.toFixed(1)+'" x2="'+(x+6*k*3).toFixed(1)+'" y2="'+(y-L).toFixed(1)+'" stroke="'+C('#3a4048')+'" stroke-width="'+(1.3*k*3).toFixed(1)+'"/><circle cx="'+(x+6*k*3).toFixed(1)+'" cy="'+(y-L).toFixed(1)+'" r="'+(2.2*k*3).toFixed(1)+'" fill="'+(ONL()?'#ffe7a8':C('#c9ced4'))+'"/>'+(ONL()?'<ellipse cx="'+(x+6*k*3).toFixed(1)+'" cy="'+(y+2).toFixed(1)+'" rx="'+(16*k*3).toFixed(1)+'" ry="'+(8*k*3).toFixed(1)+'" fill="#ffe7a8" fill-opacity=".16"/>':'')}
  const vg='vg'+(++SKN),VIG='<defs><radialGradient id="'+vg+'" cx="50%" cy="54%" r="62%"><stop offset=".55" stop-color="'+NT.outer+'" stop-opacity="0"/><stop offset="1" stop-color="'+NT.outer+'" stop-opacity=".92"/></radialGradient></defs><rect x="'+vbx.toFixed(1)+'" y="'+vby.toFixed(1)+'" width="'+vw.toFixed(1)+'" height="'+vh.toFixed(1)+'" fill="url(#'+vg+')" pointer-events="none"/>';
  const VB=vbx.toFixed(1)+' '+vby.toFixed(1)+' '+vw.toFixed(1)+' '+vh.toFixed(1),body=(bg+NT.back+NT.ringB+ground+GT.road+life+inner+NT.ringF+NT.front+VIG+GT.gate+((PH==1||PH==3)?'<rect x="'+vbx.toFixed(1)+'" y="'+vby.toFixed(1)+'" width="'+vw.toFixed(1)+'" height="'+vh.toFixed(1)+'" fill="'+(PH==1?'#ff7a2a':'#ff9ec4')+'" fill-opacity="'+(PH==1?.1:.085)+'" pointer-events="none"/>':'')).replace(STRIP,'');
- const ovc=CALM()?'':(NIGHT?'':cloudShade(vbx,vby,vw,vh,o.seed||o.reg))+(wxKinds(reg).length?'<g class="wx" pointer-events="none" transform="translate('+vbx.toFixed(1)+' '+vby.toFixed(1)+')">'+wxKinds(reg).map(k=>wxLayer(k,vw,vh,o.seed||o.reg)).join('')+'</g>':'');
+ const ovc=CALM()?'':(NIGHT?'':cloudShade(vbx,vby,vw,vh,o.seed||o.reg))+'';const WXD=wxHtml(wxKinds(reg),o.seed||o.reg||'');
  const main='<svg xmlns="http://www.w3.org/2000/svg" class="isod" data-vb="'+[vbx,vby,vw,vh].map(v=>v.toFixed(1)).join(' ')+'" viewBox="'+VB+'" width="100%" role="img" style="display:block">'+body+tags+pop+'</svg>';
- return '<div class="isow" style="position:relative">'+main+(ovc?'<svg xmlns="http://www.w3.org/2000/svg" class="isov" viewBox="'+VB+'" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;will-change:transform">'+ovc+'<style>@media (prefers-reduced-motion:reduce){.isov{display:none}}</style></svg>':'')+'</div>'}
+ return '<div class="isow" style="position:relative">'+main+(ovc?'<svg xmlns="http://www.w3.org/2000/svg" class="isov" viewBox="'+VB+'" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;will-change:transform">'+ovc+'<style>@media (prefers-reduced-motion:reduce){.isov{display:none}}</style></svg>':'')+WXD+'</div>'}
 /* ---------- hava durumu: kar / yağmur (SMIL, az eleman) + bulut gölgesi ---------- */
 function wxKinds(reg){const a=[],k=wxKind(reg);if(k)a.push(k);if(!NIGHT&&SEA==2)a.push('leaf');else if(!NIGHT&&SEA==0&&PH!=2)a.push('petal');return a}
 function wxKind(reg){return SEA==3?(reg&&reg.snow?'snow':'rain'):SEA==2?'rain':''}
+/* CSS hava katmanı: desen döşeli HTML katmanı translateY ile kayar → SVG her karede yeniden çizilmez (eski SMIL telefonda takılıyordu) */
+let WXS=0;const WXT={};
+function wxTile(k){if(WXT[k])return WXT[k];const q=rng(hash('wxt'+k));let w,h,b='';
+ if(k=='sf'||k=='sn'){w=h=k=='sf'?150:210;const n=k=='sf'?16:9;for(let i=0;i<n;i++){const r=k=='sf'?.8+q()*.9:1.6+q()*1.3;b+='<circle cx="'+(q()*w).toFixed(1)+'" cy="'+(q()*h).toFixed(1)+'" r="'+r.toFixed(2)+'" fill="#fff" fill-opacity="'+(.5+q()*.45).toFixed(2)+'"/>'}}
+ else if(k=='ra'||k=='rb'){w=h=k=='ra'?110:150;const n=k=='ra'?11:7;for(let i=0;i<n;i++){const x=q()*w,y=q()*h,L=(k=='ra'?8:12)+q()*6;b+='<line x1="'+x.toFixed(1)+'" y1="'+y.toFixed(1)+'" x2="'+(x-L*.22).toFixed(1)+'" y2="'+(y+L).toFixed(1)+'" stroke="#cfe3f5" stroke-opacity="'+(.3+q()*.3).toFixed(2)+'" stroke-width="'+(k=='ra'?.9:1.2)+'" stroke-linecap="round"/>'}}
+ else{w=h=240;const C=k=='leaf'?['#d9822b','#c4552a','#e0a93a','#a8632a']:['#ffd0e0','#ffffff','#ffb8d0'];for(let i=0;i<5;i++){const x=q()*w,y=q()*h,r=2.4+q()*1.8;b+='<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="'+r.toFixed(1)+'" ry="'+(r*.5).toFixed(1)+'" fill="'+C[Math.floor(q()*C.length)]+'" fill-opacity=".9" transform="rotate('+Math.floor(q()*180)+' '+x.toFixed(1)+' '+y.toFixed(1)+')"/>'}}
+ return WXT[k]={w,h,u:'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'">'+b+'</svg>')+'")'}}
+const WXL={snow:[['sf',9],['sn',5.5]],rain:[['ra',.42],['rb',.62]],leaf:[['leaf',11]],petal:[['petal',13]]};
+function wxCss(){if(WXS||typeof document=='undefined')return;WXS=1;let c='.wxo{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;pointer-events:none;contain:strict;border-radius:inherit}.wxo.rn{background:rgba(10,26,42,.1)}.wxo i{position:absolute;left:0;width:100%;will-change:transform;animation:wxf linear infinite;backface-visibility:hidden}@keyframes wxf{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,var(--t),0)}}@media (prefers-reduced-motion:reduce){.wxo{display:none}}';
+ Object.values(WXL).forEach(L=>L.forEach(([k,d])=>{const t=wxTile(k);c+='.wxo i.w-'+k+'{--t:'+t.h+'px;top:-'+t.h+'px;height:calc(100% + '+t.h+'px);background-image:'+t.u+';background-size:'+t.w+'px '+t.h+'px;animation-duration:'+d+'s}'}));
+ const st=document.createElement('style');st.id='wxcss';st.textContent=c;document.head.appendChild(st)}
+function wxHtml(kinds,seed){if(!kinds.length||CALM())return'';wxCss();const q=rng(hash('wxh'+seed));let h='<div class="wxo'+(kinds.indexOf('rain')>=0?' rn':'')+'" aria-hidden="true">';
+ kinds.forEach(k=>(WXL[k]||[]).forEach(([c,d])=>{h+='<i class="w-'+c+'" style="animation-delay:-'+(q()*d).toFixed(2)+'s;background-position:'+Math.floor(q()*200)+'px 0"></i>'}));return h+'</div>'}
 function wxLayer(kind,w,h,seed){const q=rng(hash('wx'+seed+kind)),sc=w/390,n=kind=='snow'?30:kind=='leaf'||kind=='petal'?16:42;let s='';
  if(kind=='rain')s+='<rect width="'+w.toFixed(0)+'" height="'+h.toFixed(0)+'" fill="#0a1a2a" fill-opacity=".1"/>';
  for(let i=0;i<n;i++){const x=q()*w;

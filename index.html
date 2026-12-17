@@ -8656,7 +8656,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261217121014";let UPD={st:"",v:""};
+const WEBVER="20261217122214";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -10810,9 +10810,10 @@ if(typeof vInv=="function"){const _v=vInv;vInv=function(v){_v.apply(this,argumen
  if(isub=="b")stkDecor(v);
  if(isub=="g"&&typeof cs!="undefined"&&cs>=0){const dv=[...v.querySelectorAll("div")].find(x=>/padding: 6px 0px 12px/.test(x.getAttribute("style")||""));if(dv)coinUI(dv,cs)}}catch(e){}}}
 /* ---------- 3) yama notları: çok dilli, sade; açılışta ve kazanç ekranından sonra ---------- */
-const PNK="2026-12-17e";
+const PNK="2026-12-17f";
 const N7=(...a)=>a;
 const NEW=[{v:"17.12",i:[
+ N7("Bina tipi geri geldi: yeni projede arsaya uygun Apartman, Villa, Otel, AVM, Gökdelen ya da Çiftlik seç ve kat sayısını ayarla. Otel ve AVM kirada, villa ve gökdelen satışta daha çok kazandırır. Arsa görselleri tam ekran oldu, kar ve yağmur artık telefonu yormuyor.","Building types are back: in a new project pick an Apartment, Villa, Hotel, Mall, Skyscraper or Farm that fits the plot and set the floors. Hotels and malls earn more from rent, villas and skyscrapers from sales. Plot art now fills the frame, and snow and rain no longer slow the phone.","Gebäudetypen sind zurück: Wähle im neuen Projekt Wohnhaus, Villa, Hotel, Einkaufszentrum, Wolkenkratzer oder Bauernhof und stelle die Stockwerke ein. Hotels und Einkaufszentren bringen mehr Miete, Villen und Wolkenkratzer mehr beim Verkauf. Grundstücksbilder füllen den Rahmen, Schnee und Regen bremsen das Handy nicht mehr.","Vuelven los tipos de edificio: en un proyecto nuevo elige Edificio, Villa, Hotel, Centro comercial, Rascacielos o Granja y ajusta las plantas. Hoteles y centros comerciales rinden más en alquiler; villas y rascacielos, en venta. Las imágenes llenan el marco y la nieve y la lluvia ya no ralentizan el móvil.","Типы зданий вернулись: в новом проекте выбери многоэтажку, виллу, отель, ТЦ, небоскрёб или ферму и задай этажи. Отели и ТЦ выгоднее в аренде, виллы и небоскрёбы — при продаже. Картинки участков заполняют рамку, снег и дождь больше не тормозят телефон.","Типи будівель повернулися: у новому проєкті обери багатоповерхівку, віллу, готель, ТЦ, хмарочос або ферму та задай поверхи. Готелі й ТЦ вигідніші в оренді, вілли й хмарочоси — при продажу. Зображення ділянок заповнюють рамку, сніг і дощ більше не гальмують телефон.","Les types de bâtiment reviennent : dans un nouveau projet, choisis Immeuble, Villa, Hôtel, Centre commercial, Gratte-ciel ou Ferme et règle les étages. Hôtels et centres commerciaux rapportent plus en location, villas et gratte-ciel à la vente. Les images remplissent le cadre et la neige et la pluie ne ralentissent plus le téléphone."),
  N7("YENİ (beta): Tapu! Dünya haritasında sahipsiz bir arsanın tapusunu al; arsa senin olur, bir daha arsa bedeli ödemeden proje kurarsın. Arsanı kat karşılığına açarsan başka oyuncular kurar, gelirlerinden pay alırsın. Arsalarım sayfası, emlak vergisi ve sisteme satış da geldi.","NEW (beta): Deeds! On the World map buy the deed of a free plot; it becomes yours and you build without paying for the land again. Open your plot for flats-for-land and other players build while you get a share. My plots page, property tax and selling to the system are here too.","NEU (Beta): Urkunden! Kauf auf der Weltkarte die Urkunde eines freien Grundstücks; es gehört dir und du baust ohne Landkosten. Öffne es für Wohnung gegen Land, andere bauen und du bekommst einen Anteil. Dazu: Meine Grundstücke, Grundsteuer und Verkauf an das System.","NUEVO (beta): ¡Escrituras! En el mapa Mundo compra la escritura de un terreno libre; será tuyo y construirás sin pagar el terreno. Ábrelo al pago en pisos: otros construyen y recibes una parte. También: Mis terrenos, impuesto y venta al sistema.","НОВОЕ (бета): акты! На карте мира купи акт свободного участка — он твой, строй без оплаты земли. Открой участок под «квартиры за землю»: строят другие, ты получаешь долю. Также: Мои участки, налог и продажа системе.","НОВЕ (бета): акти! На мапі світу купи акт вільної ділянки — вона твоя, будуй без оплати землі. Відкрий ділянку під «квартири за землю»: будують інші, ти отримуєш частку. Також: Мої ділянки, податок і продаж системі.","NOUVEAU (bêta) : les titres ! Sur la carte du Monde, achète le titre d'un terrain libre ; il est à toi et tu construis sans payer le terrain. Ouvre-le en échange contre logements : d'autres construisent, tu touches une part. Aussi : Mes terrains, taxe foncière et vente au système."),
  N7("Arsa görselleri yenilendi: Bütçeme uygun arsa bul ve ilan kartlarında artık Dünya haritasındaki yeni 3B arsa çizimleri var. Dünya haritasına geri dönünce yanlış yerin (Adalar) açılması düzeltildi.","New plot art: Find a plot in my budget and listing cards now use the same 3D plot drawings as the World map. Fixed the World map opening the wrong place (Adalar) when you come back.","Neue Grundstücksbilder: Passendes Grundstück finden und Angebotskarten zeigen jetzt dieselben 3D-Zeichnungen wie die Weltkarte. Behoben: Weltkarte öffnete beim Zurückkehren den falschen Ort (Adalar).","Nuevas imágenes de terrenos: Buscar terreno según mi presupuesto y las tarjetas usan ahora los mismos dibujos 3D del mapa Mundo. Corregido: al volver, el mapa abría un lugar equivocado (Adalar).","Новые изображения участков: подбор по бюджету и карточки объявлений теперь с теми же 3D-рисунками, что на карте мира. Исправлено: при возврате карта открывала не то место (Адалар).","Нові зображення ділянок: підбір за бюджетом і картки оголошень тепер з тими ж 3D-малюнками, що на мапі світу. Виправлено: при поверненні мапа відкривала не те місце (Адалар).","Nouvelles images de terrains : Trouver un terrain selon mon budget et les annonces utilisent les mêmes dessins 3D que la carte du Monde. Corrigé : au retour, la carte ouvrait le mauvais endroit (Adalar)."),
  N7("YENİ (beta): Dünya haritası! Arsalar sekmesinde küreden Türkiye'ye, ile, ilçeye ve mahallelere in; ilk mahalledeki arsalara bugünkü gibi proje kur. Tapu ve mahalle patronluğu sonraki adımda. Hata bulursan bildir, ödül kazan.","NEW (beta): the World map! In the Plots tab zoom from the globe to Türkiye, provinces, districts and neighborhoods; build on first-neighborhood plots as usual. Deeds and neighborhood bosses come next. Report bugs to earn rewards.","NEU (Beta): die Weltkarte! Im Tab Grundstücke vom Globus zur Türkei, zu Provinzen, Bezirken und Vierteln; im ersten Viertel wie gewohnt bauen. Urkunden und Viertel-Bosse folgen. Melde Fehler für Belohnungen.","NUEVO (beta): ¡el mapa Mundo! En Terrenos, del globo a Türkiye, provincias, distritos y barrios; construye en el primer barrio como siempre. Escrituras y jefes de barrio llegarán después. Reporta errores y gana premios.","НОВОЕ (бета): карта мира! Во вкладке Участки — от глобуса к Турции, провинциям, районам и кварталам; в первом квартале строй как обычно. Акты и боссы кварталов — дальше. Сообщай об ошибках и получай награды.","НОВЕ (бета): мапа світу! У вкладці Ділянки — від глобуса до Туреччини, провінцій, районів і кварталів; у першому кварталі будуй як завжди. Акти й боси кварталів — далі. Повідомляй про помилки й отримуй нагороди.","NOUVEAU (bêta) : la carte du Monde ! Dans Terrains, du globe à la Türkiye, aux provinces, districts et quartiers ; construis dans le premier quartier comme d'habitude. Titres et chefs de quartier arrivent ensuite. Signale les bugs pour gagner des récompenses."),
@@ -11014,7 +11015,7 @@ window.__f1245=1;
    Sahiplik/para YOK: bütün arsalar sahipsiz. Her ilçenin 1. mahallesi = bugünkü ilanlar (parcels), "Burada proje kur" = bugünkü "Seç"
    (su=ldMk; go("ps")). Diğer mahalleler "Yakında". Bot arayüzü window.__dunya (BAGLANTI §10). Test: ol/bots/dunya1.js (+ DUNYA_ON=0). */
 (function(){
-const DV="03b8248c"; // build_online.py paket sürümüyle değiştirir (önbellek)
+const DV="7c3035ed"; // build_online.py paket sürümüyle değiştirir (önbellek)
 const K=(t,f)=>(window.FR&&f)?f:kzL(t);
 let ON=false,dw=false,HOST=null,PARK=null,LOAD=null,SUP=false,FAIL="";const STOP={};
 window.__dunyaOpen=false;
@@ -11078,7 +11079,8 @@ if(typeof ldArt=="function"){const _ld=ldArt;ldArt=function(par,i,e,sd,pf){if(!w
  try{let il=mapSel,d=mapD;if(tab=="ps"&&su&&su.il!=null){il=su.il;d=su.d}let id="x."+il+"."+d+"."+i+"."+e;
   if(d!=null){const ls=parcels(il,d).filter(x=>!String(x.key).startsWith("dn."));const k=ls.findIndex(x=>x.i===i&&x.e===e&&x.sd===sd);if(k>=0)id=il+"."+d+".0."+k}
   if(tab=="ps"&&su&&su.ar2){const q=String(su.ar2).split(".");id=q.length===3?q[0]+"."+q[1]+".0."+q[2]:su.ar2}
-  const ph=Math.floor(S.day/6)%4,a=el("div","lda",null,par);a.dataset.nt="1";a.innerHTML=ISO.draw({id:id,reg:regOf(il,pf,e),feat:e,sea:season(),night:ph===2,ph:ph,own:{st:"bos"},bld:null,thumb:tab=="ps"?0:1});return a}
+  const ph=Math.floor(S.day/6)%4,a=el("div","lda",null,par);let bb=null;
+  try{if(tab=="ps"&&su&&window.__btOpts){const o=__btOpts(su);if(o){const t=su.bt&&o.al[su.bt]?su.bt:o.t0,nf=t==="ciftlik"?1:Math.max(1,Math.min(o.al[t],(su.bt===t&&su.nf)|0||o.al[t]));bb={t,nf,fc:"paint",rf:"flat",pi:0,ph:3,co:Object.keys(ISO.DP)[0],ex:[],mine:1}}}}catch(x){bb=null}a.dataset.nt="1";a.innerHTML=ISO.draw({id:id,reg:regOf(il,pf,e),feat:e,sea:season(),night:ph===2,ph:ph,own:{st:"bos"},bld:bb,thumb:tab=="ps"?0:1});const sv=a.querySelector("svg");if(sv)sv.setAttribute("preserveAspectRatio","xMidYMid slice");return a}
  catch(x){return _ld.apply(this,arguments)}}}
 setTimeout(isoLoad,3000);
 
@@ -11420,6 +11422,60 @@ let HT=0;async function heal(){if(!G.tapu()||CU()||cwLast==null||Date.now()-HT<6
  }catch(e){}}
 setInterval(()=>{if(!document.hidden)heal()},15000);
 window.__tapuHeal=()=>{HT=0;MNT=0;return heal()};
+})();
+
+/* fix1250: Bina tipi + kat sayısı (Dünya önizlemesindeki "Bina tipi" oyuna). Arsanın ilçe profiline ve arsa tipine göre izinli tipler (ISO.allowed).
+   Ekonomi (hafif): kat sayısı daire sayısını ölçekler (en fazla ×1,5); tip fiyat/maliyet/kira/süre çarpanı verir. Seçilmezse oyun eskisiyle birebir aynı.
+   Proje: p.bt, p.nf, p.pm *= fiyat çarpanı (uprice), p.btr = kira çarpanı (rentK sarılı). Dünya haritasında tapulu arsadaki proje bu tip/katla çizilir. */
+(function(){
+const K=(s,f)=>(typeof FR!="undefined"&&FR)?f:kzL(s);
+const TN={konut:K("Apartman|Apartment|Wohnhaus|Edificio|Многоэтажка|Багатоповерхівка","Immeuble"),villa:K("Villa|Villa|Villa|Villa|Вилла|Вілла","Villa"),avm:K("AVM|Mall|Einkaufszentrum|Centro comercial|ТЦ|ТЦ","Centre commercial"),
+ otel:K("Otel|Hotel|Hotel|Hotel|Отель|Готель","Hôtel"),kule:K("Gökdelen|Skyscraper|Wolkenkratzer|Rascacielos|Небоскрёб|Хмарочос","Gratte-ciel"),ciftlik:K("Çiftlik|Farm|Bauernhof|Granja|Ферма|Ферма","Ferme")};
+const TE={konut:{p:1,c:1,r:1,t:1},villa:{p:1.15,c:1.10,r:1,t:1},otel:{p:.92,c:1.08,r:1.25,t:1.05},avm:{p:.88,c:1.12,r:1.35,t:1.1},kule:{p:1.10,c:1.12,r:1,t:1.2},ciftlik:{p:1,c:1,r:1,t:1}};
+const TD={konut:K("Dengeli: satış ve kira için standart.|Balanced: standard for sale and rent.|Ausgewogen: Standard für Verkauf und Miete.|Equilibrado: estándar para vender y alquilar.|Баланс: стандарт для продажи и аренды.|Баланс: стандарт для продажу та оренди.","Équilibré : standard pour vente et location."),
+ villa:K("Lüks: daireler %15 pahalı satılır, maliyet %10 fazla.|Luxury: units sell 15% higher, cost 10% more.|Luxus: Wohnungen 15 % teurer, Kosten 10 % höher.|Lujo: se venden un 15 % más caras, cuestan un 10 % más.|Люкс: продажа на 15% дороже, затраты на 10% выше.|Люкс: продаж на 15% дорожче, витрати на 10% вищі.","Luxe : vente 15 % plus chère, coût 10 % plus élevé."),
+ otel:K("Kira işi: kira %25 fazla, satış %8 düşük. Kirala ile en iyisi.|Rental business: rent +25%, sales −8%. Best with Rent out.|Mietgeschäft: Miete +25 %, Verkauf −8 %. Am besten mit Vermieten.|Negocio de alquiler: alquiler +25 %, venta −8 %. Mejor con Alquilar.|Арендный бизнес: аренда +25%, продажа −8%. Лучше со «Сдать».|Орендний бізнес: оренда +25%, продаж −8%. Найкраще з «Здати».","Location : loyer +25 %, vente −8 %. Idéal avec Louer."),
+ avm:K("Ticari: kira %35 fazla, satış %12 düşük, maliyet %12 fazla.|Commercial: rent +35%, sales −12%, cost +12%.|Gewerbe: Miete +35 %, Verkauf −12 %, Kosten +12 %.|Comercial: alquiler +35 %, venta −12 %, coste +12 %.|Коммерция: аренда +35%, продажа −12%, затраты +12%.|Комерція: оренда +35%, продаж −12%, витрати +12%.","Commercial : loyer +35 %, vente −12 %, coût +12 %."),
+ kule:K("Prestij: fiyat %10 yüksek, maliyet %12 fazla, inşaat %20 uzun.|Prestige: price +10%, cost +12%, build time +20%.|Prestige: Preis +10 %, Kosten +12 %, Bauzeit +20 %.|Prestigio: precio +10 %, coste +12 %, obra +20 %.|Престиж: цена +10%, затраты +12%, стройка +20%.|Престиж: ціна +10%, витрати +12%, будівництво +20%.","Prestige : prix +10 %, coût +12 %, chantier +20 %."),
+ ciftlik:K("Tek katlı çiftlik evi.|Single-storey farmhouse.|Einstöckiges Bauernhaus.|Casa de campo de una planta.|Одноэтажный фермерский дом.|Одноповерховий фермерський будинок.","Ferme de plain-pied.")};
+const L={tip:K("Bina tipi|Building type|Gebäudetyp|Tipo de edificio|Тип здания|Тип будівлі","Type de bâtiment"),kat:K("Kat sayısı|Floors|Stockwerke|Plantas|Этажей|Поверхів","Étages"),
+ yeni:K("YENİ|NEW|NEU|NUEVO|НОВОЕ|НОВЕ","NOUVEAU"),mx:K("en fazla|up to|bis zu|hasta|до|до","jusqu'à"),kt:K("kat|floors|Stockw.|plantas|эт.|пов.","étages"),tek:K("tek kat|1 floor|1 Stockwerk|1 planta|1 этаж|1 поверх","1 étage"),
+ lim:K("Bu arsada en fazla|Max on this plot|Max. auf diesem Grundstück|Máximo en este terreno|Максимум на участке|Максимум на ділянці","Maximum sur ce terrain"),
+ sc:K("Kat sayısı daire sayısını ve maliyeti birlikte değiştirir.|Floors change the number of units and the cost together.|Stockwerke ändern Wohnungszahl und Kosten zusammen.|Las plantas cambian viviendas y coste a la vez.|Этажи меняют число квартир и затраты вместе.|Поверхи змінюють кількість квартир і витрати разом.","Les étages changent ensemble le nombre de logements et le coût.")};
+const PFK=["kirsal","kasaba","sehir","prestij"];
+function opts(c){try{if(!window.ISO||!ISO.allowed||!c||c.il==null||c.d==null||c.i==null)return null;const al=ISO.allowed(PFK[dprof(c.il,c.d)]||"kasaba",c.i),ks=Object.keys(al);if(!ks.length)return null;const t0=al.konut?"konut":ks[0];return{al,ks,t0,B:Math.max(1,al[t0])}}catch(e){return null}}
+function fac(c){if(!c||!c.bt)return null;const o=opts(c);if(!o||!o.al[c.bt])return null;const nf=c.bt==="ciftlik"?1:Math.max(1,Math.min(o.al[c.bt],(c.nf|0)||o.al[c.bt]));return{f:Math.max(.2,Math.min(1.5,nf/o.B)),e:TE[c.bt]||TE.konut,nf}}
+window.__btFac=fac;window.__btOpts=opts;
+if(typeof calc=="function"){const _c=calc;calc=function(c){const x=fac(c);if(!x)return _c.apply(this,arguments);const d=P[c.i],nd=d.slice();
+ nd[2]=Math.max(1,Math.round(d[2]*x.f));nd[3]=d[3]*x.e.c;nd[4]=d[4]*x.e.p;nd[5]=d[5]*x.e.t;P[c.i]=nd;
+ try{const k=_c.apply(this,arguments);k.rent*=x.e.r;k.yld*=x.e.r;k.m=(k.R+k.rent/.009-k.T)/k.T;return k}finally{P[c.i]=d}}}
+if(typeof rentK=="function"){const _r=rentK;rentK=function(p){const v=_r.apply(this,arguments);return p&&p.btr?v*p.btr:v}}
+if(typeof mkProj=="function"){const _m=mkProj;mkProj=function(c){const n=S.pr.length,x=fac(c),r=_m.apply(this,arguments);
+ try{if(x&&S.pr.length>n){const p=S.pr[S.pr.length-1];p.bt=c.bt;p.nf=x.nf;p.pm=(p.pm||1)*x.e.p;if(x.e.r!==1)p.btr=x.e.r}}catch(e){}return r}}
+/* simgeler: sade bina siluetleri */
+const IC={konut:'<rect x="9" y="5" width="14" height="22" rx="1.5"/><path d="M12 9h2M18 9h2M12 13h2M18 13h2M12 17h2M18 17h2M14.5 27v-4h3v4"/>',
+ villa:'<path d="M5 15 16 7l11 8"/><rect x="8" y="14" width="16" height="12" rx="1"/><path d="M14 26v-5h4v5"/>',
+ avm:'<rect x="4" y="11" width="24" height="15" rx="1.5"/><path d="M4 15h24M9 26v-6h14v6M7 11l2-4h14l2 4"/>',
+ otel:'<rect x="8" y="4" width="16" height="23" rx="1.5"/><path d="M12 8h8M12 12h8M12 16h8M14 27v-5h4v5"/><path d="M11 4V2h10v2"/>',
+ kule:'<path d="M12 28V8l4-5 4 5v20z"/><path d="M14.5 12h3M14.5 16h3M14.5 20h3"/>',
+ ciftlik:'<path d="M4 16 13 9l9 7"/><rect x="6" y="15" width="14" height="11"/><path d="M11 26v-5h4v5M23 26V13a3 3 0 0 1 6 0v13z"/>'};
+const ico=(t,on)=>'<svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="'+(on?"#2fe0a0":"currentColor")+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+IC[t]+'</svg>';
+if(typeof vSetup=="function"){const _s=vSetup;vSetup=function(v){_s.apply(this,arguments);try{if(!su)return;const o=opts(su);if(!o||o.ks.length<1)return;
+ const cards=[...v.querySelectorAll(":scope > .cd")],ar=cards[su.pk?2:1];if(!ar)return;
+ const c=document.createElement("div");c.className="cd";c.id="btcard";ar.after(c);
+ const hd=el("div","lsh",null,c);hd.style.cssText="display:flex;align-items:center;gap:6px";el("span",null,L.tip,hd);const y=el("span","chip",L.yeni,hd);y.style.cssText="font-size:10px;padding:1px 7px;background:#f2c14e;color:#3a2a00;letter-spacing:.06em";
+ const cur=su.bt&&o.al[su.bt]?su.bt:o.t0,g=el("div",null,null,c);g.style.cssText="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px";
+ o.ks.forEach(t=>{const on=t===cur,b=el("button",null,null,g);b.dataset.bt=t;b.style.cssText="display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px 8px;border-radius:14px;min-width:0;line-height:1.15;font-size:12.5px;font-weight:"+(on?700:500)+";background:"+(on?"linear-gradient(180deg,#2ee6a626,#2ee6a60d)":"#ffffff07")+";border:2px solid "+(on?"var(--gr)":"#ffffff14")+";color:"+(on?"#fff":"var(--mu)");
+  const ic=el("div",null,null,b);ic.style.lineHeight="0";ic.innerHTML=ico(t,on);el("span",null,TN[t],b);const sm=el("span",null,t==="ciftlik"?L.tek:L.mx+" "+o.al[t]+" "+L.kt,b);sm.style.cssText="font-size:10.5px;opacity:.75";b.dataset.nt="1";
+  b.onclick=()=>{su.bt=t;su.nf=o.al[t];render()}});
+ el("div","lsd",TD[cur],c).style.marginTop="8px";
+ if(cur!=="ciftlik"){const mx=o.al[cur],nf=Math.max(1,Math.min(mx,(su.bt===cur&&su.nf)|0||mx));const kh=el("div","lsh",L.kat,c);kh.style.margin="14px 0 8px";
+  const sg=el("div","lseg",null,c);[["−",-1],[nf+" "+L.kt,0],["+",1]].forEach(([tx,dv])=>{const b=el("button",dv?"":"sel",tx,sg);b.dataset.nt="1";if(dv)b.onclick=()=>{const x=nf+dv;if(x<1||x>mx){toast(L.lim+" "+mx+" "+L.kt);return}su.bt=cur;su.nf=x;render()}});
+  const t=el("div","lsd",L.lim+" "+mx+" "+L.kt+". "+L.sc,c);t.style.marginTop="6px";t.dataset.nt="1"}
+ }catch(e){}}}
+/* Dünya: tapulu arsamdaki proje gerçek tip/kat/evreyle çizilsin */
+try{if(window.__DGAME)__DGAME.myBld=id=>{const p=(S.pr||[]).find(q=>q.ar2===id&&!q.arF);if(!p)return null;return{t:p.bt||null,nf:p.nf||0,ph:p.prog>=p.L?3:Math.min(2,Math.floor(3*p.prog/Math.max(1,p.L)))}}}catch(e){}
+window.__f1250=1;
 })();
 
 

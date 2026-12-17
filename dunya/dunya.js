@@ -191,7 +191,7 @@ function isoData(i,d){const e=KAT.k[i+"."+d],pf=e[0],FC=["paint","brick","stone"
 function svApply(D,i,d){if(!TP())return;const v=DB.dist(i,d);if(!v)return;D.ms.forEach((M,m)=>M.pl.forEach(p=>{const sp=v.by[m?i+"."+d+"."+m+"."+p.k:i+"."+d+"."+p.k];p.sv=sp||null;if(!sp)return;
  p.st=sp.me?"benim":sp.own?(sp.ask?"satilik":"rakip"):"bos";p.kko=sp.kko||0;p.ask=sp.ask||0;p.borc=0;p.onm=sp.own&&!sp.me?(sp.name||"Oyuncu"):null;p.o=p.onm?{o:hsh(p.onm)%OWN.length}:null;
  p.own={st:p.st,c:p.o?OWNC[p.o.o]:null,boss:false,offer:false};
- if(sp.busy){const ks=Object.keys(p.al),t=ks[0];p.bld={t,nf:Math.max(1,Math.round((p.al[t]||2)*.6)),fc:"paint",rf:"flat",pi:0,ph:1,co:Object.keys(ISO.DP)[0],ex:[]};if(sp.me)p.bld.mine=1}else p.bld=null}));D.boss=null;D.ms.forEach(M=>M.boss=null)}
+ if(sp.busy){const mb=DB.myBld?DB.myBld(sp.id):null,ks=Object.keys(p.al),t=mb&&mb.t&&p.al[mb.t]?mb.t:ks[0];p.bld={t,nf:mb&&mb.nf?Math.min(mb.nf,p.al[t]||mb.nf):Math.max(1,Math.round((p.al[t]||2)*.6)),fc:"paint",rf:"flat",pi:0,ph:mb?mb.ph:1,co:Object.keys(ISO.DP)[0],ex:[]};if(sp.me||mb)p.bld.mine=1}else p.bld=null}));D.boss=null;D.ms.forEach(M=>M.boss=null)}
 function gmRe(){if(!ISOV)return;svApply(ISOV,V.il,V.d);isoRender();if(V.parcel>=0)isoPick(V.parcel,null)}
 function gmAct(a,p){const sp=p.sv,X={i:V.il,d:V.d,m:p.m,k:p.k,t:p.t,e:sp.e||p.feat,ar:sp.ar||p.m2,base:p.base,name:KAT.P[p.t]};
  if(a==="ars"){gmArs();return}
