@@ -8656,7 +8656,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261217113244";let UPD={st:"",v:""};
+const WEBVER="20261217121014";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -10487,7 +10487,10 @@ async function pjBook(){if(cwLast==null||Date.now()-pjT<30000)return true;
  const L=a.map(p=>({k:p.pk2,e:Math.max(0,+p.earn||0),r:Math.max(0,+p.rinc||0)}));
  let r;try{r=await olNet(OL.sb.rpc("pj_book",{p_list:L}),12000)}catch(e){return true}
  if(!r||r.error||!r.data||!r.data.ok)return true;const d=r.data,acc=new Set(d.acc||[]);
- pjAdj(d.eff);a.forEach((p,i)=>{if(acc.has(p.pk2))p.pjb=L[i].e+L[i].r});try{save()}catch(e){}return true}
+ pjAdj(d.eff);
+ /* fix1249: kat karşılığı payı arsa sahibine gitti; telefondaki kasadan da düş (yoksa cash_sync aynı parayı geri gönderir) */
+ if(typeof d.kk==="number"&&isFinite(d.kk)&&d.kk>0){S.cash=Math.max(0,(+S.cash)-d.kk);if(d.kk>=1000)try{toast(((window.__TAPUM||{}).kkpay||"Kat karşılığı payı arsa sahibine")+": "+F(d.kk))}catch(e){}}
+ a.forEach((p,i)=>{if(acc.has(p.pk2))p.pjb=L[i].e+L[i].r});try{save()}catch(e){}return true}
 let pjBusy=false;
 if(typeof cwSync=="function"){const _cs=cwSync;cwSync=async function(force){
  if(OL.on&&OL.sb&&!pjBusy&&(S.pr||[]).some(p=>p.pk2&&!p.pjL&&(!p.pjs||cwLast!=null))){
@@ -10807,9 +10810,10 @@ if(typeof vInv=="function"){const _v=vInv;vInv=function(v){_v.apply(this,argumen
  if(isub=="b")stkDecor(v);
  if(isub=="g"&&typeof cs!="undefined"&&cs>=0){const dv=[...v.querySelectorAll("div")].find(x=>/padding: 6px 0px 12px/.test(x.getAttribute("style")||""));if(dv)coinUI(dv,cs)}}catch(e){}}}
 /* ---------- 3) yama notları: çok dilli, sade; açılışta ve kazanç ekranından sonra ---------- */
-const PNK="2026-12-17d";
+const PNK="2026-12-17e";
 const N7=(...a)=>a;
 const NEW=[{v:"17.12",i:[
+ N7("YENİ (beta): Tapu! Dünya haritasında sahipsiz bir arsanın tapusunu al; arsa senin olur, bir daha arsa bedeli ödemeden proje kurarsın. Arsanı kat karşılığına açarsan başka oyuncular kurar, gelirlerinden pay alırsın. Arsalarım sayfası, emlak vergisi ve sisteme satış da geldi.","NEW (beta): Deeds! On the World map buy the deed of a free plot; it becomes yours and you build without paying for the land again. Open your plot for flats-for-land and other players build while you get a share. My plots page, property tax and selling to the system are here too.","NEU (Beta): Urkunden! Kauf auf der Weltkarte die Urkunde eines freien Grundstücks; es gehört dir und du baust ohne Landkosten. Öffne es für Wohnung gegen Land, andere bauen und du bekommst einen Anteil. Dazu: Meine Grundstücke, Grundsteuer und Verkauf an das System.","NUEVO (beta): ¡Escrituras! En el mapa Mundo compra la escritura de un terreno libre; será tuyo y construirás sin pagar el terreno. Ábrelo al pago en pisos: otros construyen y recibes una parte. También: Mis terrenos, impuesto y venta al sistema.","НОВОЕ (бета): акты! На карте мира купи акт свободного участка — он твой, строй без оплаты земли. Открой участок под «квартиры за землю»: строят другие, ты получаешь долю. Также: Мои участки, налог и продажа системе.","НОВЕ (бета): акти! На мапі світу купи акт вільної ділянки — вона твоя, будуй без оплати землі. Відкрий ділянку під «квартири за землю»: будують інші, ти отримуєш частку. Також: Мої ділянки, податок і продаж системі.","NOUVEAU (bêta) : les titres ! Sur la carte du Monde, achète le titre d'un terrain libre ; il est à toi et tu construis sans payer le terrain. Ouvre-le en échange contre logements : d'autres construisent, tu touches une part. Aussi : Mes terrains, taxe foncière et vente au système."),
  N7("Arsa görselleri yenilendi: Bütçeme uygun arsa bul ve ilan kartlarında artık Dünya haritasındaki yeni 3B arsa çizimleri var. Dünya haritasına geri dönünce yanlış yerin (Adalar) açılması düzeltildi.","New plot art: Find a plot in my budget and listing cards now use the same 3D plot drawings as the World map. Fixed the World map opening the wrong place (Adalar) when you come back.","Neue Grundstücksbilder: Passendes Grundstück finden und Angebotskarten zeigen jetzt dieselben 3D-Zeichnungen wie die Weltkarte. Behoben: Weltkarte öffnete beim Zurückkehren den falschen Ort (Adalar).","Nuevas imágenes de terrenos: Buscar terreno según mi presupuesto y las tarjetas usan ahora los mismos dibujos 3D del mapa Mundo. Corregido: al volver, el mapa abría un lugar equivocado (Adalar).","Новые изображения участков: подбор по бюджету и карточки объявлений теперь с теми же 3D-рисунками, что на карте мира. Исправлено: при возврате карта открывала не то место (Адалар).","Нові зображення ділянок: підбір за бюджетом і картки оголошень тепер з тими ж 3D-малюнками, що на мапі світу. Виправлено: при поверненні мапа відкривала не те місце (Адалар).","Nouvelles images de terrains : Trouver un terrain selon mon budget et les annonces utilisent les mêmes dessins 3D que la carte du Monde. Corrigé : au retour, la carte ouvrait le mauvais endroit (Adalar)."),
  N7("YENİ (beta): Dünya haritası! Arsalar sekmesinde küreden Türkiye'ye, ile, ilçeye ve mahallelere in; ilk mahalledeki arsalara bugünkü gibi proje kur. Tapu ve mahalle patronluğu sonraki adımda. Hata bulursan bildir, ödül kazan.","NEW (beta): the World map! In the Plots tab zoom from the globe to Türkiye, provinces, districts and neighborhoods; build on first-neighborhood plots as usual. Deeds and neighborhood bosses come next. Report bugs to earn rewards.","NEU (Beta): die Weltkarte! Im Tab Grundstücke vom Globus zur Türkei, zu Provinzen, Bezirken und Vierteln; im ersten Viertel wie gewohnt bauen. Urkunden und Viertel-Bosse folgen. Melde Fehler für Belohnungen.","NUEVO (beta): ¡el mapa Mundo! En Terrenos, del globo a Türkiye, provincias, distritos y barrios; construye en el primer barrio como siempre. Escrituras y jefes de barrio llegarán después. Reporta errores y gana premios.","НОВОЕ (бета): карта мира! Во вкладке Участки — от глобуса к Турции, провинциям, районам и кварталам; в первом квартале строй как обычно. Акты и боссы кварталов — дальше. Сообщай об ошибках и получай награды.","НОВЕ (бета): мапа світу! У вкладці Ділянки — від глобуса до Туреччини, провінцій, районів і кварталів; у першому кварталі будуй як завжди. Акти й боси кварталів — далі. Повідомляй про помилки й отримуй нагороди.","NOUVEAU (bêta) : la carte du Monde ! Dans Terrains, du globe à la Türkiye, aux provinces, districts et quartiers ; construis dans le premier quartier comme d'habitude. Titres et chefs de quartier arrivent ensuite. Signale les bugs pour gagner des récompenses."),
  N7("Ortak projeler yenilendi: üstte Ortaklıklarım özeti (projelerdeki paran, bitenlerden kârın), kendi ortaklıkların en üstte, renkli bölümler ve hisse çubuğunda renk açıklaması.","Joint projects refreshed: a My partnerships summary on top (money in projects, profit from finished ones), your own partnerships first, colored sections and a color key on the share bar.","Gemeinschaftsprojekte neu: oben eine Übersicht deiner Beteiligungen (Geld in Projekten, Gewinn), eigene Beteiligungen zuerst, farbige Bereiche und eine Farblegende.","Proyectos conjuntos renovados: resumen de tus participaciones arriba (dinero invertido, beneficio), las tuyas primero, secciones de colores y leyenda de colores.","Совместные проекты обновлены: сверху сводка твоих долей (деньги в проектах, прибыль), твои проекты первыми, цветные блоки и легенда цветов.","Спільні проєкти оновлено: згори підсумок твоїх часток (гроші в проєктах, прибуток), твої проєкти першими, кольорові блоки та легенда кольорів.","Projets communs rafraîchis : résumé de tes participations en haut (argent investi, bénéfice), les tiennes en premier, sections colorées et légende des couleurs."),
@@ -11010,7 +11014,7 @@ window.__f1245=1;
    Sahiplik/para YOK: bütün arsalar sahipsiz. Her ilçenin 1. mahallesi = bugünkü ilanlar (parcels), "Burada proje kur" = bugünkü "Seç"
    (su=ldMk; go("ps")). Diğer mahalleler "Yakında". Bot arayüzü window.__dunya (BAGLANTI §10). Test: ol/bots/dunya1.js (+ DUNYA_ON=0). */
 (function(){
-const DV="c50b4af0"; // build_online.py paket sürümüyle değiştirir (önbellek)
+const DV="03b8248c"; // build_online.py paket sürümüyle değiştirir (önbellek)
 const K=(t,f)=>(window.FR&&f)?f:kzL(t);
 let ON=false,dw=false,HOST=null,PARK=null,LOAD=null,SUP=false,FAIL="";const STOP={};
 window.__dunyaOpen=false;
@@ -11073,6 +11077,7 @@ function regOf(il,pf,e){const o=IL[il];if(!o)return"ic";if(o.n=="Nevşehir"&&pf<
 if(typeof ldArt=="function"){const _ld=ldArt;ldArt=function(par,i,e,sd,pf){if(!window.ISO||!ISO.draw)return _ld.apply(this,arguments);
  try{let il=mapSel,d=mapD;if(tab=="ps"&&su&&su.il!=null){il=su.il;d=su.d}let id="x."+il+"."+d+"."+i+"."+e;
   if(d!=null){const ls=parcels(il,d).filter(x=>!String(x.key).startsWith("dn."));const k=ls.findIndex(x=>x.i===i&&x.e===e&&x.sd===sd);if(k>=0)id=il+"."+d+".0."+k}
+  if(tab=="ps"&&su&&su.ar2){const q=String(su.ar2).split(".");id=q.length===3?q[0]+"."+q[1]+".0."+q[2]:su.ar2}
   const ph=Math.floor(S.day/6)%4,a=el("div","lda",null,par);a.dataset.nt="1";a.innerHTML=ISO.draw({id:id,reg:regOf(il,pf,e),feat:e,sea:season(),night:ph===2,ph:ph,own:{st:"bos"},bld:null,thumb:tab=="ps"?0:1});return a}
  catch(x){return _ld.apply(this,arguments)}}}
 setTimeout(isoLoad,3000);
@@ -11171,7 +11176,7 @@ if(typeof vProj=="function"){const _p=vProj;vProj=function(v){_p.apply(this,argu
 if(typeof vSetup=="function"){const _s=vSetup;vSetup=function(v){_s.apply(this,arguments);try{
  const h=[...v.querySelectorAll(".lsh")].find(x=>/^Arsa anlaşması$/.test(x.textContent.trim()));if(!h||su&&su.bank)return;const c=h.parentNode;
  const T=document.createElement("div");T.className="lsd";T.dataset.nt="1";T.style.cssText="margin-top:10px;display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:5px 8px;font-size:11.5px;align-items:start";
- const H=[["",""],[K("Satın al|Buy|Kaufen|Comprar|Купить|Купити","Acheter"),"#2fe0a0"],[K("Kat karşılığı|Flats-for-land|Wohnung gegen Land|Pago en pisos|Квартиры за землю|Квартири за землю","Échange contre logements"),"#c79bff"],[K("Tapu (Dünya, yakında)|Deed (World, soon)|Urkunde (Welt, bald)|Escritura (Mundo, pronto)|Акт (Мир, скоро)|Акт (Світ, незабаром)","Titre (Monde, bientôt)"),"#f2c14e"]];
+ const H=[["",""],[K("Satın al|Buy|Kaufen|Comprar|Купить|Купити","Acheter"),"#2fe0a0"],[K("Kat karşılığı|Flats-for-land|Wohnung gegen Land|Pago en pisos|Квартиры за землю|Квартири за землю","Échange contre logements"),"#c79bff"],[K("Tapu (Dünya)|Deed (World)|Urkunde (Welt)|Escritura (Mundo)|Акт (Мир)|Акт (Світ)","Titre (Monde)"),"#f2c14e"]];
  H.forEach(x=>{const e=el("b",null,x[0],T);e.style.color=x[1]||"var(--mu)"});
  [[K("Arsa bedeli|Plot price|Grundstückspreis|Precio del terreno|Цена участка|Ціна ділянки","Prix du terrain"),K("Peşin ödersin|Paid up front|Sofort bezahlt|Pagas al inicio|Платишь сразу|Платиш одразу","Payé d'avance"),K("Ödemezsin|Not paid|Nicht bezahlt|No pagas|Не платишь|Не платиш","Non payé"),K("Bir kez ödersin|Paid once|Einmal bezahlt|Pagas una vez|Платишь один раз|Платиш один раз","Payé une fois")],
   [K("Daireler|Units|Wohnungen|Viviendas|Квартиры|Квартири","Logements"),K("Hepsi senin|All yours|Alle deine|Todas tuyas|Все твои|Усі твої","Tous à toi"),K("Bir kısmı arsa sahibine|Some go to the owner|Teil an Eigentümer|Parte al dueño|Часть владельцу|Частина власнику","Une partie au propriétaire"),K("Hepsi senin|All yours|Alle deine|Todas tuyas|Все твои|Усі твої","Tous à toi")],
@@ -11286,6 +11291,135 @@ mars:()=>SKY("ma","#2a0f14","#c2573a")+STARS(14,50)+C(48,34,6,"#e8d0b0",.8)+P("M
 const W=b=>'<svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">'+b+'</svg>',CA={};
 if(typeof tzArt!="undefined"&&tzArt.mg){const _g=tzArt.mg;tzArt.mg=id=>A[id]?(CA[id]||(CA[id]=W(A[id]()))):_g(id)}
 window.__mgArt=A;
+})();
+
+/* fix1249: Dünya 3. aşama — TAPU (h31 tapu_on anahtarı; kapalıysa Dünya eskisi gibi salt görüntü)
+   - Tapusunu al (ar_buy): önce cwSync, sonra sunucu kasadan düşer; telefonda S.cash aynı tutar düşer, cwLast += eff (fix1236 deseni).
+   - Kendi arsanda / kat karşılığına açık arsada proje: önce sunucu (pj_start2), olursa yerel mkProj (arsa bedeli yok: bank yolu).
+     Proje bitip tüm daireler satılınca (kiralık yoksa) ar_busy(false); proje yok olduysa (prestij, iflas) iyileştirici serbest bırakır.
+   - Kat karşılığı payı: pj_book 'kk' kadar S.cash düşülür (fix1236 içinde).
+   - Net değer: tapulara ödenen × %20, en fazla net değerin %30'u.
+   - Çevrimdışı hesap sürerken (window.__cuBusy()) hiçbir ar_* çağrılmaz. */
+(function(){
+const G=window.__DGAME;if(!G)return;
+const K=(s,f)=>(typeof FR!="undefined"&&FR)?f:kzL(s);
+let TON=false;
+async function tchk(){if(!OL.on||!OL.sb)return;try{const r=await OL.sb.rpc("tapu_on");TON=!!(r&&!r.error&&r.data===true)}catch(e){TON=false}}
+setTimeout(tchk,3500);setInterval(tchk,600000);
+G.tapu=()=>TON&&!!OL.on&&!!OL.sb;
+window.__tapuOn=v=>{TON=!!v};
+const rpc=async(n,a)=>{const r=await olNet(OL.sb.rpc(n,a||{}),12000);if(!r||r.error)throw new Error("net");return r.data};
+const adj=eff=>{if(typeof eff==="number"&&isFinite(eff)&&eff!==0&&cwLast!=null){cwLast+=eff;S.cw=cwLast}};
+const WHY={yok:K("Arsa bulunamadı|Plot not found|Grundstück nicht gefunden|Terreno no encontrado|Участок не найден|Ділянку не знайдено","Terrain introuvable"),
+ sahipli:K("Bu arsayı az önce başkası aldı|Someone just bought this plot|Jemand hat das Grundstück gerade gekauft|Alguien acaba de comprar este terreno|Этот участок только что купили|Цю ділянку щойно купили","Quelqu'un vient d'acheter ce terrain"),
+ ayrildi:K("Bu arsa eski sahibine ayrıldı|This plot is reserved for its former owner|Für den früheren Eigentümer reserviert|Reservado para su antiguo dueño|Участок зарезервирован за прежним владельцем|Ділянку зарезервовано за колишнім власником","Réservé à l'ancien propriétaire"),
+ kota:K("Tapu kotan dolu (prestij yükseldikçe artar)|Deed limit reached (grows with prestige)|Urkundenlimit erreicht (steigt mit Prestige)|Límite de escrituras (sube con el prestigio)|Лимит актов (растёт с престижем)|Ліміт актів (зростає з престижем)","Limite de titres atteinte (augmente avec le prestige)"),
+ yeni_hesap:K("Yeni hesaplar ilk 3 gün en fazla 5 tapu alabilir|New accounts can buy at most 5 deeds in the first 3 days|Neue Konten: höchstens 5 Urkunden in den ersten 3 Tagen|Cuentas nuevas: máximo 5 escrituras los 3 primeros días|Новые аккаунты: не больше 5 актов за первые 3 дня|Нові акаунти: не більше 5 актів за перші 3 дні","Nouveaux comptes : 5 titres max les 3 premiers jours"),
+ hizli:K("Çok hızlı, biraz bekle|Too fast, wait a moment|Zu schnell, kurz warten|Demasiado rápido, espera|Слишком быстро, подожди|Занадто швидко, зачекай","Trop rapide, attends un peu"),
+ sinir:K("Bu ilçede tapu sınırına ulaştın|You've reached the deed limit in this district|Urkundenlimit in diesem Bezirk erreicht|Límite de escrituras en este distrito|Лимит актов в этом районе|Ліміт актів у цьому районі","Limite de titres dans ce district"),
+ cuzdan:K("Kasa sunucuyla eşitleniyor, birazdan tekrar dene|Syncing cash with the server, try again shortly|Kasse wird synchronisiert, gleich erneut versuchen|Sincronizando caja, inténtalo enseguida|Касса синхронизируется, попробуй чуть позже|Каса синхронізується, спробуй трохи згодом","Synchronisation de la caisse, réessaie bientôt"),
+ yetersiz:K("Kasa yetersiz|Not enough cash|Nicht genug Geld|Caja insuficiente|Недостаточно денег|Недостатньо грошей","Pas assez d'argent"),
+ senin_degil:K("Bu arsa senin değil|This plot isn't yours|Dieses Grundstück gehört dir nicht|Este terreno no es tuyo|Этот участок не твой|Ця ділянка не твоя","Ce terrain n'est pas à toi"),
+ kilit:K("Yeni alınan arsa 24 saat satılamaz|A new plot can't be sold for 24 hours|Neues Grundstück 24 Stunden unverkäuflich|Un terreno nuevo no se vende en 24 horas|Новый участок нельзя продать 24 часа|Нову ділянку не можна продати 24 години","Terrain neuf invendable 24 h"),
+ proje:K("Arsada proje var|There's a project on the plot|Auf dem Grundstück läuft ein Projekt|Hay un proyecto en el terreno|На участке идёт проект|На ділянці триває проєкт","Un projet est en cours sur le terrain"),
+ borc:K("Önce vergi borcunu öde|Pay the tax debt first|Zuerst die Steuerschuld zahlen|Paga primero la deuda fiscal|Сначала оплати налоговый долг|Спершу сплати податковий борг","Paie d'abord la dette fiscale"),
+ oran:K("Oran %20 ile %50 arası olmalı|Share must be 20–50%|Anteil muss 20–50 % sein|La parte debe ser 20–50 %|Доля должна быть 20–50%|Частка має бути 20–50%","La part doit être de 20 à 50 %"),
+ sahipsiz:K("Bu arsanın sahibi yok|This plot has no owner|Dieses Grundstück hat keinen Eigentümer|Este terreno no tiene dueño|У участка нет владельца|Ділянка не має власника","Ce terrain n'a pas de propriétaire"),
+ kapali:K("Sahibi kat karşılığını kapattı|The owner closed flats-for-land|Der Eigentümer hat Wohnung gegen Land geschlossen|El dueño cerró el pago en pisos|Владелец закрыл «квартиры за землю»|Власник закрив «квартири за землю»","Le propriétaire a fermé l'échange contre logements"),
+ borc_yok:K("Borç yok|No debt|Keine Schulden|Sin deuda|Долга нет|Боргу немає","Aucune dette")};
+WHY.dolu=WHY.proje;
+const M={no:K("Olmadı, sonra tekrar dene|Didn't work, try again later|Hat nicht geklappt, später erneut|No funcionó, inténtalo más tarde|Не получилось, попробуй позже|Не вийшло, спробуй пізніше","Ça n'a pas marché, réessaie plus tard"),
+ net:K("Bağlantı yok, sonra tekrar dene|No connection, try again later|Keine Verbindung, später erneut|Sin conexión, inténtalo más tarde|Нет связи, попробуй позже|Немає зв'язку, спробуй пізніше","Pas de connexion, réessaie plus tard"),
+ off:K("Tapu şu an kapalı|Deeds are off right now|Urkunden sind gerade aus|Las escrituras están desactivadas|Акты сейчас выключены|Акти зараз вимкнено","Les titres sont désactivés"),
+ cu:K("Sen yokken geçen günler hesaplanıyor, biraz bekle|Calculating the days you were away, wait a moment|Die Tage deiner Abwesenheit werden berechnet, kurz warten|Calculando los días de ausencia, espera|Считаем дни твоего отсутствия, подожди|Рахуємо дні твоєї відсутності, зачекай","Calcul des jours d'absence, attends un peu"),
+ srv:K("Sunucuya bağlanılamadı|Couldn't reach the server|Server nicht erreichbar|No se pudo conectar al servidor|Нет связи с сервером|Немає зв'язку із сервером","Serveur injoignable"),
+ full:K("Proje sırası dolu|Project slots full|Projektplätze voll|Huecos de proyecto llenos|Слоты проектов заняты|Слоти проєктів зайняті","Emplacements de projets pleins"),
+ buy:K("Tapu senin|The deed is yours|Die Urkunde gehört dir|La escritura es tuya|Акт твой|Акт твій","Le titre est à toi"),
+ kkon:K("Kat karşılığına açıldı|Opened for flats-for-land|Für Wohnung gegen Land geöffnet|Abierto al pago en pisos|Открыто под «квартиры за землю»|Відкрито під «квартири за землю»","Ouvert en échange contre logements"),
+ kkoff:K("Kat karşılığı kapatıldı|Flats-for-land closed|Wohnung gegen Land geschlossen|Pago en pisos cerrado|«Квартиры за землю» закрыто|«Квартири за землю» закрито","Échange contre logements fermé"),
+ pay:K("Vergi borcu ödendi|Tax debt paid|Steuerschuld bezahlt|Deuda fiscal pagada|Налоговый долг оплачен|Податковий борг сплачено","Dette fiscale payée"),
+ sold:K("Arsa satıldı|Plot sold|Grundstück verkauft|Terreno vendido|Участок продан|Ділянку продано","Terrain vendu"),
+ chk:K("Tapu kontrol ediliyor…|Checking the deed…|Urkunde wird geprüft…|Comprobando la escritura…|Проверяем акт…|Перевіряємо акт…","Vérification du titre…"),
+ fail:K("Proje kurulamadı|Project couldn't start|Projekt konnte nicht starten|No se pudo iniciar el proyecto|Не удалось начать проект|Не вдалося почати проєкт","Le projet n'a pas pu démarrer"),
+ own:K("Tapulu arsan|Your deeded plot|Dein Grundstück mit Urkunde|Tu terreno escriturado|Твой участок с актом|Твоя ділянка з актом","Ton terrain titré"),
+ ownd:K("Arsa bedeli yok. Proje bitip daireler satılınca arsa yine senin olur; kiraya verirsen bina arsada kalır.|No land cost. When the project ends and units are sold the plot stays yours; if you rent them out, the building stays.|Keine Landkosten. Nach Projekt und Verkauf bleibt das Grundstück dir; vermietest du, bleibt das Gebäude.|Sin coste de terreno. Al terminar y vender, el terreno sigue siendo tuyo; si alquilas, el edificio se queda.|Без оплаты земли. После проекта и продаж участок остаётся твоим; если сдашь в аренду, здание останется.|Без оплати землі. Після проєкту й продажів ділянка лишається твоєю; якщо здаси в оренду, будівля лишиться.","Pas de coût du terrain. Après le projet et les ventes, le terrain reste à toi ; si tu loues, le bâtiment reste."),
+ kk:K("Kat karşılığı · sahibine %|Flats-for-land · owner gets |Wohnung gegen Land · Eigentümer erhält |Pago en pisos · el dueño recibe |Квартиры за землю · владельцу |Квартири за землю · власнику ","Échange contre logements · propriétaire : "),
+ kkd:K("Arsa bedeli yok. Satış ve kira gelirinin bu oranı arsa sahibine gider.|No land cost. This share of sales and rent goes to the plot owner.|Keine Landkosten. Dieser Anteil an Verkauf und Miete geht an den Eigentümer.|Sin coste de terreno. Esta parte de ventas y alquileres va al dueño.|Без оплаты земли. Эта доля продаж и аренды идёт владельцу.|Без оплати землі. Ця частка продажів і оренди йде власнику.","Pas de coût du terrain. Cette part des ventes et loyers va au propriétaire."),
+ kkpay:K("Kat karşılığı payı arsa sahibine|Flats-for-land share to the owner|Anteil an den Eigentümer|Parte para el dueño|Доля владельцу участка|Частка власнику ділянки","Part au propriétaire")};
+window.__TAPUM=M;
+const CU=()=>{try{return !!(window.__cuBusy&&window.__cuBusy())}catch(e){return false}};
+const why=w=>toast(WHY[w]||M.no);
+function ready(){if(!G.tapu()){toast(M.off);return false}if(CU()){toast(M.cu);return false}
+ if(cwLast==null){toast(M.srv);if(window.CWX)CWX.sync(true);return false}return true}
+const sync=()=>window.CWX?CWX.sync(true):Promise.resolve(true);
+
+/* ilçe verisi (20 sn önbellek) */
+const DC={};
+G.dist=(i,d)=>{const k=i+"."+d;let o=DC[k];if(G.tapu()&&!CU()&&(!o||(!o.p&&Date.now()-o.t>20000))){o=o||(DC[k]={t:0,v:null});o.p=1;
+ rpc("ar_district",{p_il:i,p_d:d}).then(v=>{const by={};(v&&v.plots||[]).forEach(p=>by[p.id]=p);v.by=by;o.v=v;o.t=Date.now();o.p=0;try{G.api&&G.api.svDone&&G.api.svDone(i,d)}catch(e){}})
+  .catch(e=>{o.p=0;o.t=Date.now();window.__tapuErr=String(e&&e.stack||e)})}return o&&o.v};
+const stale=(i,d)=>{const o=DC[i+"."+d];if(o)o.t=0};
+
+/* benim arsalarım (net değer + iyileştirici) */
+let MN=null,MNT=0;
+G.mine=async()=>{const v=await rpc("ar_mine");v.kota=Math.max(5,5*(pzN()|0));MN=v;MNT=Date.now();
+ try{const L=v.plots||[];S.arV=L.reduce((s,p)=>s+(+p.paid||0),0);S.arN=L.length}catch(e){}return v};
+if(typeof worth=="function"){const _w=worth;worth=function(){const w=_w.apply(this,arguments);try{const a=+S.arV||0;if(a>0&&isFinite(w))return w+Math.min(.2*a,.3*Math.max(0,w))}catch(e){}return w}}
+if(typeof pzGo=="function"){const _g=pzGo;pzGo=function(){const r=_g.apply(this,arguments);try{S.arV=0;MNT=0}catch(e){}return r}}
+
+/* eylemler */
+const hs=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
+function setupOwn(sp,X,other){if(actN()>=slotMax()){toast(M.full);return}
+ let e=X.e;if(!EV[e])e=Object.keys(EV)[0];const E=EV[e],id=sp.id;
+ const pk={k:0,key:"ar."+id,i:X.t,e:e,lk:E.lk,sk:E.sk,ck:E.ck,ar:+X.ar||100,sd:hs(id)%9973};
+ su=ldMk({il:X.i,d:X.d,pk:pk,i:X.t,key:pk.key,bank:"ar."+id,paid:0,ar2:id,ar2k:other?sp.kko:0});go("ps")}
+G.act=async(a,sp,X)=>{
+ if(a==="own"){if(ready())setupOwn(sp,X,false);return}
+ if(a==="kkb"){if(ready())setupOwn(sp,X,true);return}
+ if(!ready())return;
+ try{
+  if(a==="buy"){await sync();if(S.cash<sp.buy){toast(WHY.yetersiz);return}
+   const r=await rpc("ar_buy",{p_id:sp.id});if(!r||!r.ok){why(r&&r.why);stale(X.i,X.d);return}
+   S.cash=Math.max(0,S.cash-r.price);adj(r.eff);try{save()}catch(e){}toast(M.buy);stale(X.i,X.d);G.mine().catch(()=>{});render();return}
+  if(a==="kko"){const r=await rpc("ar_kko",{p_id:sp.id,p_pct:X.pct});if(!r||!r.ok){why(r&&r.why);return}toast(X.pct?M.kkon+" · %"+X.pct:M.kkoff);stale(X.i,X.d);return}
+  if(a==="pay"){await sync();const r=await rpc("ar_pay_debt",{p_id:sp.id});if(!r||!r.ok){why(r&&r.why);return}S.cash=Math.max(0,S.cash+r.eff);adj(r.eff);try{save()}catch(e){}toast(M.pay);stale(sp.il,sp.d);render();return}
+  if(a==="sell"){const r=await rpc("ar_sell_sys",{p_id:sp.id});if(!r||!r.ok){why(r&&r.why);return}S.cash+=r.eff;adj(r.eff);try{save()}catch(e){}toast(M.sold+": +"+F(r.eff));stale(sp.il,sp.d);G.mine().catch(()=>{});render();return}
+ }catch(e){toast(M.net)}};
+
+/* tapulu arsada proje başlat: önce sunucu */
+const pjKey=()=>(Date.now().toString(36)+Math.random().toString(36).slice(2,10)).slice(0,22);
+const LSK="tapu_ar2",lsGet=()=>{try{return JSON.parse(localStorage.getItem(LSK)||"[]")}catch(e){return[]}},lsSet=a=>{try{localStorage.setItem(LSK,JSON.stringify(a))}catch(e){}};
+let BUSY=0;
+async function startOwn(c){if(BUSY)return;if(!ready())return;if(actN()>=slotMax()){toast(M.full);return}
+ const k=calc(c);if(!(k.C>0)||S.cash<k.C){toast(WHY.yetersiz);return}
+ BUSY=1;toast(M.chk);
+ try{await sync();if(S.cash<k.C){toast(WHY.yetersiz);return}
+  const key=pjKey(),r=await rpc("pj_start2",{p_k:key,p_cost:k.C,p_plot:c.ar2});
+  if(!r||!r.ok){why(r&&r.why);return}
+  const n=S.pr.length,ok=mkProj(Object.assign(c,{__ok:1}));
+  if(ok&&S.pr.length>n){const p=S.pr[S.pr.length-1];p.pk2=key;p.pjc=k.C;p.pjs=1;p.pjb=0;delete p.pjL;p.ar2=c.ar2;if(c.ar2k)p.ar2k=c.ar2k;
+   try{p.log[0]="Gün "+S.day+": Proje başlatıldı ("+(c.ar2k?"kat karşılığı, sahibine %"+c.ar2k:"tapulu arsan")+")"}catch(e){}
+   adj(r.eff);const L=lsGet();if(!L.includes(c.ar2)){L.push(c.ar2);lsSet(L)}try{save()}catch(e){}
+   const id=c.ar2.split(".");stale(+id[0],+id[1]);su=null;go("j")}
+  else{adj(r.eff);S.cash=Math.max(0,S.cash+(+r.eff||0));rpc("ar_busy",{p_id:c.ar2,p_on:false}).catch(()=>{});toast(M.fail)}
+ }catch(e){toast(M.net)}finally{BUSY=0}}
+if(typeof mkProj=="function"){const _m=mkProj;mkProj=function(c){if(c&&c.ar2&&!c.__ok){startOwn(c);return false}return _m.apply(this,arguments)}}
+
+/* kurulum ekranı: "Arsa bankandan geliyor" bloğu tapu/kat karşılığı açıklamasıyla değişir */
+if(typeof vSetup=="function"){const _s=vSetup;vSetup=function(v){_s.apply(this,arguments);try{if(!su||!su.ar2)return;
+ const t=su.ar2k?M.kk+su.ar2k+(M.kk.endsWith("%")?"":"%"):M.own,d=su.ar2k?M.kkd:M.ownd;
+ const h=[...v.querySelectorAll("div")].find(x=>x.style.fontWeight==="600"&&x.nextElementSibling&&x.nextElementSibling.classList.contains("lsd"));
+ if(h){h.textContent=t;h.dataset.nt="1";h.style.color=su.ar2k?"#c79bff":"var(--gr)";h.nextElementSibling.textContent=d;h.nextElementSibling.dataset.nt="1"}}catch(e){}}}
+
+/* iyileştirici: biten ya da yok olan projelerin arsasını serbest bırak (60 sn) */
+const fin=p=>p.done&&(p.left||[]).every(x=>!(x>0))&&!(p.rn||[]).some(x=>x>0);
+let HT=0;async function heal(){if(!G.tapu()||CU()||cwLast==null||Date.now()-HT<60000)return;HT=Date.now();
+ try{const act=new Set();for(const p of S.pr||[]){if(!p.ar2||p.arF)continue;if(fin(p)){const r=await rpc("ar_busy",{p_id:p.ar2,p_on:false});if(r&&(r.ok||r.why==="senin_degil")){p.arF=1;try{save()}catch(e){}}}else act.add(p.ar2)}
+  const L=lsGet(),keep=[];for(const id of L){if(act.has(id)){keep.push(id);continue}try{const r=await rpc("ar_busy",{p_id:id,p_on:false});if(!(r&&(r.ok||r.why==="senin_degil")))keep.push(id)}catch(e){keep.push(id)}}lsSet(keep);
+  if(Date.now()-MNT>300000){const v=await G.mine();for(const p of v.plots||[]){if(p.busy&&!p.kk_by&&!act.has(p.id)){await rpc("ar_busy",{p_id:p.id,p_on:false}).catch(()=>{})}}}
+ }catch(e){}}
+setInterval(()=>{if(!document.hidden)heal()},15000);
+window.__tapuHeal=()=>{HT=0;MNT=0;return heal()};
 })();
 
 
