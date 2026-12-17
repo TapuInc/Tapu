@@ -8648,7 +8648,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261217073600";let UPD={st:"",v:""};
+const WEBVER="20261217081903";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -10799,9 +10799,13 @@ if(typeof vInv=="function"){const _v=vInv;vInv=function(v){_v.apply(this,argumen
  if(isub=="b")stkDecor(v);
  if(isub=="g"&&typeof cs!="undefined"&&cs>=0){const dv=[...v.querySelectorAll("div")].find(x=>/padding: 6px 0px 12px/.test(x.getAttribute("style")||""));if(dv)coinUI(dv,cs)}}catch(e){}}}
 /* ---------- 3) yama notları: çok dilli, sade; açılışta ve kazanç ekranından sonra ---------- */
-const PNK="2026-12-16f";
+const PNK="2026-12-17a";
 const N7=(...a)=>a;
-const NEW=[{v:"16.12",i:[
+const NEW=[{v:"17.12",i:[
+ N7("Projeler ekranı yenilendi: inşaatı süren, satışta olan ve tamamen satılan projeler ayrı renkli bölümlerde; üstteki çiplerle hızlıca geçersin.","Projects screen refreshed: under construction, on sale and fully sold projects sit in separate colored sections; jump between them with the chips on top.","Projekte neu gestaltet: im Bau, im Verkauf und komplett verkauft stehen in eigenen farbigen Bereichen; oben wechselst du schnell per Chip.","Pantalla de proyectos renovada: en obra, en venta y vendidos del todo están en secciones de colores; salta entre ellas con los botones de arriba.","Экран проектов обновлён: строящиеся, в продаже и полностью проданные — в отдельных цветных блоках; переключайся кнопками сверху.","Екран проєктів оновлено: ті, що будуються, у продажу та повністю продані — в окремих кольорових блоках; перемикайся кнопками згори.","Écran des projets rafraîchi : en chantier, en vente et entièrement vendus sont dans des sections colorées ; passe de l'une à l'autre avec les boutons du haut."),
+ N7("Mega projeler yenilendi: üstte özet (aylık gelir, kalıcı bonuslar), her kartta ne işe yaradığı, aylık geliri ve süresi; kilitli olanlarda net değer ilerlemesi.","Mega projects refreshed: a summary on top (monthly income, permanent bonuses), and each card shows what it does, its monthly income and duration; locked ones show your net worth progress.","Megaprojekte neu: oben eine Übersicht (Monatseinnahmen, dauerhafte Boni), jede Karte zeigt Wirkung, Monatseinnahmen und Dauer; gesperrte zeigen deinen Vermögensfortschritt.","Megaproyectos renovados: resumen arriba (ingresos mensuales, bonos permanentes); cada tarjeta muestra qué hace, su ingreso mensual y duración; las bloqueadas muestran tu progreso de patrimonio.","Мегапроекты обновлены: сверху сводка (доход в месяц, постоянные бонусы), на каждой карточке — что даёт, доход и срок; у закрытых — прогресс капитала.","Мегапроєкти оновлено: згори підсумок (дохід на місяць, постійні бонуси), на кожній картці — що дає, дохід і термін; у закритих — прогрес капіталу.","Méga-projets rafraîchis : un résumé en haut (revenu mensuel, bonus permanents), chaque carte indique son effet, son revenu mensuel et sa durée ; les verrouillés montrent ta progression de valeur nette."),
+ N7("Proje kurarken \"Satın al\" ve \"Kat karşılığı\" farkı artık küçük bir tabloyla anlatılıyor.","When starting a project, the difference between \"Buy\" and \"Flats-for-land\" is now explained in a small table.","Beim Projektstart erklärt eine kleine Tabelle den Unterschied zwischen \"Kaufen\" und \"Wohnung gegen Land\".","Al iniciar un proyecto, una tabla explica la diferencia entre \"Comprar\" y \"Pago en pisos\".","При запуске проекта разницу между «Купить» и «Квартиры за землю» объясняет небольшая таблица.","Під час запуску проєкту різницю між «Купити» і «Квартири за землю» пояснює невелика таблиця.","Au lancement d'un projet, un petit tableau explique la différence entre « Acheter » et « Échange contre logements »."),
+ N7("Düzeltmeler: \"Bütçeme uygun arsa bul\" artık telefonu dondurmuyor; olaylar ekranındaki çökme; dil değiştirince Yankı'da eski dilde kalan gönderiler.","Fixes: \"Find a plot I can afford\" no longer freezes the phone; Events screen crash; Echo posts left in the old language after switching language.","Korrekturen: \"Bezahlbares Grundstück finden\" friert nicht mehr ein; Absturz im Ereignisbildschirm; Echo-Beiträge in der alten Sprache nach Sprachwechsel.","Correcciones: \"Buscar parcela asequible\" ya no congela el móvil; cierre de la pantalla de eventos; publicaciones de Eco en el idioma anterior.","Исправлено: «Найти участок по бюджету» больше не подвешивает телефон; вылет экрана событий; посты Эха на старом языке после смены языка.","Виправлено: «Знайти ділянку за бюджетом» більше не підвішує телефон; виліт екрана подій; дописи Луни старою мовою після зміни мови.","Corrections : « Trouver un terrain abordable » ne fige plus le téléphone ; plantage de l'écran des événements ; posts d'Écho restés dans l'ancienne langue.")]},{v:"16.12",i:[
  N7("Holding sohbetinde bir ismin üstüne dokununca o oyuncunun profili açılır.","Tap a name in holding chat to open that player's profile.","Tippe im Holding-Chat auf einen Namen, um das Profil zu öffnen.","Toca un nombre en el chat del holding para ver su perfil.","Нажми на имя в чате холдинга, чтобы открыть профиль игрока.","Натисни на ім'я в чаті холдингу, щоб відкрити профіль гравця.","Touche un nom dans le chat du holding pour ouvrir le profil du joueur."),
  N7("Sıralamada en altta artık kendi sıran görünüyor; ilk 100'de olmasan bile kaçıncı olduğunu bilirsin.","The ranking now shows your own position at the bottom, even if you're not in the top 100.","Die Rangliste zeigt unten jetzt deinen eigenen Platz, auch außerhalb der Top 100.","La clasificación ahora muestra tu puesto abajo, aunque no estés en el top 100.","Внизу рейтинга теперь видно твоё место, даже если ты не в топ-100.","Унизу рейтингу тепер видно твоє місце, навіть якщо ти не в топ-100.","Le classement affiche maintenant ta place en bas, même hors du top 100."),
  N7("Banka ekranı sadeleşti: mevduatta önce Yatır ya da Çek'i seç, tek düğmeyle onayla. Kredi vadesi tek yerden seçilir.","The bank screen is simpler: for deposits pick Deposit or Withdraw first, then confirm with one button. Loan term is chosen in one place.","Der Bankbildschirm ist einfacher: erst Einzahlen oder Abheben wählen, dann mit einem Knopf bestätigen. Die Kreditlaufzeit wählst du an einer Stelle.","La pantalla del banco es más simple: elige Depositar o Retirar y confirma con un botón. El plazo del préstamo se elige en un solo lugar.","Экран банка стал проще: выбери «Внести» или «Снять» и подтверди одной кнопкой. Срок кредита выбирается в одном месте.","Екран банку став простішим: обери «Внести» або «Зняти» і підтверди однією кнопкою. Строк кредиту обирається в одному місці.","L'écran de la banque est plus simple : choisis Déposer ou Retirer, puis confirme d'un bouton. La durée du prêt se choisit à un seul endroit."),
@@ -10994,7 +10998,7 @@ window.__f1245=1;
    Sahiplik/para YOK: bütün arsalar sahipsiz. Her ilçenin 1. mahallesi = bugünkü ilanlar (parcels), "Burada proje kur" = bugünkü "Seç"
    (su=ldMk; go("ps")). Diğer mahalleler "Yakında". Bot arayüzü window.__dunya (BAGLANTI §10). Test: ol/bots/dunya1.js (+ DUNYA_ON=0). */
 (function(){
-const DV="c76d567e"; // build_online.py paket sürümüyle değiştirir (önbellek)
+const DV="ea448f07"; // build_online.py paket sürümüyle değiştirir (önbellek)
 const K=(t,f)=>(window.FR&&f)?f:kzL(t);
 let ON=false,dw=false,HOST=null,PARK=null,LOAD=null,SUP=false,FAIL="";const STOP={};
 window.__dunyaOpen=false;
@@ -11072,6 +11076,102 @@ window.__dunya={ver:1,on:()=>ON,
  tr:()=>A()&&A().tr(),il:i=>A()&&A().il(i),ilce:(i,d)=>A()&&A().ilce(i,d),mh:m=>A()&&A().mh(m),pick:st=>A()?A().pick(st):-1,act:re=>!!(A()&&A().act(re)),
  state:()=>A()?A().state():{level:null,screen:tab=="ps"?"ps":"map",fail:FAIL},names:()=>A()?A().names():[],price:()=>A()&&A().price(),
  close:()=>{if(A())A().close()}};
+})();
+
+/* fix1247 (17.12): 1) Olaylar slotu çökmesi ("reading 'n'"): evClean her eşyayı ayrı dener (bir bozuk eşya temizliği durdurmasın).
+   2) "Bütçeme uygun arsa bul" telefonda 2-3 sn donduruyordu (6.500 hesap tek seferde): parça parça arar, ekran donmaz.
+   3) Yankı: başka dilde üretilmiş eski gönderiler (oyuncu dil değiştirince) akıştan kalkar (hata #14, CeeZee).
+   4) Projeler: "İnşaatı süren / Bitti, satılıyor / Tamamen satıldı" renkli kutularda, üstte hızlı geçiş çipleri.
+   5) Mega projeler: özet (tamamlanan, aylık gelir, kalıcı bonuslar), "Benim / Yapılabilir / Kilitli" bölümleri, her kartta ne işe yaradığı.
+   Test: ol/bots/f1247.js */
+(function(){
+const K=(s,f)=>(window.FR&&f)?f:kzL(s);
+if(!document.getElementById("f1247css")){const st=document.createElement("style");st.id="f1247css";st.textContent=
+".pjq{display:flex;gap:6px;overflow-x:auto;margin:2px 0 4px;scrollbar-width:none}.pjq button{flex:0 0 auto;min-height:0;padding:6px 12px;font-size:12.5px;border-radius:16px;display:inline-flex;align-items:center;gap:6px}.pjq i{width:8px;height:8px;border-radius:50%}"+
+".pjg{border-radius:16px;padding:4px 10px 2px;margin:14px 0 6px;border:1px solid var(--bd)}.pjg>h2{display:flex;align-items:center;gap:8px;margin:10px 2px 4px}.pjg>h2 i{width:10px;height:10px;border-radius:50%;flex:none}"+
+".pjg.pa{border-color:#f2a93b66;background:linear-gradient(180deg,#f2a93b1c,transparent 140px)}.pjg.pa>h2{color:#f5b955}.pjg.pa>h2 i{background:#f2a93b;box-shadow:0 0 8px #f2a93b}.pjg.pa .cd{border-left:3px solid #f2a93b}"+
+".pjg.pb{border-color:#2fe0a066;background:linear-gradient(180deg,#2fe0a01a,transparent 140px)}.pjg.pb>h2{color:#3ff0b0}.pjg.pb>h2 i{background:#2fe0a0;box-shadow:0 0 8px #2fe0a0}.pjg.pb .cd{border-left:3px solid #2fe0a0}"+
+".pjg.pc{border-color:#8a96a844;background:#8a96a80d}.pjg.pc>h2{color:#9aa6b8}.pjg.pc>h2 i{background:#8a96a8}.pjg.pc .cd{opacity:.82}"+
+".mgs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.mgs>div{background:#0e151d;border:1px solid var(--bd);border-radius:12px;padding:8px}.mgs span{display:block;font-size:11px;color:var(--mu)}.mgs b{font-size:15px}"+
+".mgb{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}.mgb span{font-size:11.5px;padding:3px 8px;border-radius:10px;background:#2fe0a01a;color:#3ff0b0;border:1px solid #2fe0a044}"+
+".mgk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.mgk>div{font-size:11px;color:var(--mu)}.mgk b{display:block;font-size:13px;color:var(--tx)}"+
+".mgd.done{border-color:#2fe0a088}.mgd.run{border-color:#f2a93b88}.mgd.lock{opacity:.78}";
+ document.head.appendChild(st)}
+
+/* ---------- 1) Olaylar: sağlam temizlik ---------- */
+function evClean2(){try{const E=S.ev;if(!E)return;const ok=id=>{if(!id)return false;try{const it=evItem(id);return !!(it&&it.n!=null)}catch(e){return false}};
+ if(Array.isArray(E.s))E.s=E.s.map(id=>ok(id)?id:null);if(Array.isArray(E.a))E.a=E.a.filter(ok)}catch(e){}}
+if(typeof vEv=="function"){const _e=vEv;vEv=function(){evClean2();return _e.apply(this,arguments)}}
+evClean2();
+
+/* ---------- 2) Bütçeme uygun arsa bul: parça parça ---------- */
+if(typeof arsaBul=="function"){let run=false;
+ arsaBul=function(){if(typeof actN=="function"&&actN()>=slotMax())return toast(kzL("Proje sıran dolu|Your project slots are full|Projektplätze voll|Plazas de proyecto llenas|Слоты проектов заняты|Слоти проєктів зайняті"));
+  if(run)return;run=true;toast(K("Kasana uygun arsa aranıyor…|Searching plots for your cash…|Suche passende Grundstücke…|Buscando terrenos para tu caja…|Ищем участки по кассе…|Шукаємо ділянки під касу…","Recherche de terrains pour ta caisse…"));
+  let best=null,il=0;const cash=S.cash,t0b=tab;
+  (function step(){const t0=performance.now();
+   for(;il<IL.length&&performance.now()-t0<25;il++){let ds;try{ds=dsts(il)}catch(e){continue}
+    for(let d=0;d<Math.min(ds.length,4);d++){let ls;try{ls=parcels(il,d)}catch(e){continue}
+     for(const pk of ls){if(S.po&&S.po[pk.key])continue;for(const kk of [0,1]){const cc=ldMk({il,d,pk,i:pk.i,key:pk.key,kk});const k=calc(cc);if(!isFinite(k.C)||k.C>cash||k.m<=.05)continue;const sc=k.m*Math.sqrt(k.C)*(kk?.85:1);if(!best||sc>best[0])best=[sc,cc]}}}}
+   if(il<IL.length){setTimeout(step,0);return}
+   run=false;if(tab!==t0b)return; // oyuncu bu arada başka ekrana geçtiyse zorla götürme
+   if(!best)return toast(kzL("Şu an kasana uygun kârlı arsa yok. Satışları bekle.|No profitable plot fits your cash right now. Wait for sales.|Gerade passt kein rentables Grundstück. Warte auf Verkäufe.|Ahora no hay parcela rentable para tu caja. Espera ventas.|Сейчас нет выгодного участка по кассе. Дождись продаж.|Зараз немає вигідної ділянки під касу. Зачекай продажів."));
+   try{mapSel=best[1].il;mapD=best[1].d}catch(e){}su=best[1];su._fit=1;go("ps")})()}}
+
+/* ---------- 3) Yankı: başka dilde üretilmiş gönderiler ---------- */
+function ykLang(){try{const Y=ykS(),l=typeof LNG=="string"?LNG:"tr";if(!Y||!Array.isArray(Y.posts))return;const n=Y.posts.length;Y.posts=Y.posts.filter(x=>x.a=="me"||!x.lg||x.lg===l);if(Y.posts.length!==n)save()}catch(e){}}
+if(typeof vYk=="function"){const _y=vYk;vYk=function(){ykLang();return _y.apply(this,arguments)}}
+
+/* ---------- 4) Projeler: renkli gruplar ---------- */
+if(typeof vProj=="function"){const _p=vProj;vProj=function(v){_p.apply(this,arguments);try{
+ const hs=[...v.children].filter(e=>e.tagName==="H2");if(!hs.length)return;const G=[];
+ hs.forEach(h=>{const t=h.textContent,cls=/^(İnşaat|Under|Im Bau|En constr|Стро|Буд|En cours|Devam)/i.test(t)?"pa":/^(Bitti|Finished|Fertig|Terminado|Готово|Terminé|Satışta)/i.test(t)?"pb":"pc";
+  const box=document.createElement("div");box.className="pjg "+cls;v.insertBefore(box,h);const ic=document.createElement("i");h.insertBefore(ic,h.firstChild);
+  let n=h;const mv=[];while(n&&!(n!==h&&n.tagName==="H2")&&!(n.tagName==="BUTTON"&&n.classList.contains("go"))){mv.push(n);n=n.nextElementSibling}mv.forEach(x=>box.appendChild(x));G.push([cls,box,(h.textContent.match(/\((\d+)\)/)||[])[1]||""])});
+ if(G.length>1){const q=document.createElement("div");q.className="pjq";q.dataset.nt="1";const col={pa:"#f2a93b",pb:"#2fe0a0",pc:"#8a96a8"},nm={pa:K("İnşaatta|Building|Im Bau|En obra|Строятся|Будуються","En chantier"),pb:K("Satışta|Selling|Im Verkauf|En venta|В продаже|У продажу","En vente"),pc:K("Satıldı|Sold|Verkauft|Vendidos|Продано|Продано","Vendus")};
+  G.forEach(([c,b,n])=>{const x=document.createElement("button");x.className="sm";x.innerHTML='<i style="background:'+col[c]+'"></i>';x.appendChild(document.createTextNode(nm[c]+(n?" "+n:"")));x.onclick=()=>b.scrollIntoView({behavior:"smooth",block:"start"});q.appendChild(x)});
+  v.insertBefore(q,G[0][1])}}catch(e){}}}
+
+/* ---------- 6) Kurulum ekranı: Satın al / Kat karşılığı / Tapu farkı (Bilal: "farkı ne?") ---------- */
+if(typeof vSetup=="function"){const _s=vSetup;vSetup=function(v){_s.apply(this,arguments);try{
+ const h=[...v.querySelectorAll(".lsh")].find(x=>/^Arsa anlaşması$/.test(x.textContent.trim()));if(!h||su&&su.bank)return;const c=h.parentNode;
+ const T=document.createElement("div");T.className="lsd";T.dataset.nt="1";T.style.cssText="margin-top:10px;display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:5px 8px;font-size:11.5px;align-items:start";
+ const H=[["",""],[K("Satın al|Buy|Kaufen|Comprar|Купить|Купити","Acheter"),"#2fe0a0"],[K("Kat karşılığı|Flats-for-land|Wohnung gegen Land|Pago en pisos|Квартиры за землю|Квартири за землю","Échange contre logements"),"#c79bff"],[K("Tapu (Dünya, yakında)|Deed (World, soon)|Urkunde (Welt, bald)|Escritura (Mundo, pronto)|Акт (Мир, скоро)|Акт (Світ, незабаром)","Titre (Monde, bientôt)"),"#f2c14e"]];
+ H.forEach(x=>{const e=el("b",null,x[0],T);e.style.color=x[1]||"var(--mu)"});
+ [[K("Arsa bedeli|Plot price|Grundstückspreis|Precio del terreno|Цена участка|Ціна ділянки","Prix du terrain"),K("Peşin ödersin|Paid up front|Sofort bezahlt|Pagas al inicio|Платишь сразу|Платиш одразу","Payé d'avance"),K("Ödemezsin|Not paid|Nicht bezahlt|No pagas|Не платишь|Не платиш","Non payé"),K("Bir kez ödersin|Paid once|Einmal bezahlt|Pagas una vez|Платишь один раз|Платиш один раз","Payé une fois")],
+  [K("Daireler|Units|Wohnungen|Viviendas|Квартиры|Квартири","Logements"),K("Hepsi senin|All yours|Alle deine|Todas tuyas|Все твои|Усі твої","Tous à toi"),K("Bir kısmı arsa sahibine|Some go to the owner|Teil an Eigentümer|Parte al dueño|Часть владельцу|Частина власнику","Une partie au propriétaire"),K("Hepsi senin|All yours|Alle deine|Todas tuyas|Все твои|Усі твої","Tous à toi")],
+  [K("Proje bitince|After the project|Nach dem Projekt|Tras el proyecto|После проекта|Після проєкту","Après le projet"),K("Arsa boşa düşer|Plot is freed|Grundstück wird frei|Terreno queda libre|Участок освобождается|Ділянка звільняється","Terrain libéré"),K("Arsa boşa düşer|Plot is freed|Grundstück wird frei|Terreno queda libre|Участок освобождается|Ділянка звільняється","Terrain libéré"),K("Arsa senin kalır, tekrar kurarsın|Plot stays yours, build again|Bleibt deins, erneut bauen|Sigue siendo tuyo, vuelves a construir|Остаётся твоим, строй снова|Лишається твоєю, будуй знову","Reste à toi, reconstruis")]
+ ].forEach(r=>r.forEach((x,i)=>{const e=el(i?"span":"span",i?null:"mu",x,T);if(!i)e.style.fontWeight="600"}));
+ c.appendChild(T);const n=el("div","lsd",K("İlanlardaki \"Arsayı al\": arsayı şimdi alıp bekletirsin (arsa bankası), proje sonra kurulur; bedel yine bir kez ödenir ve proje bitince arsa boşa düşer.|\"Buy plot\" in listings: you buy now and keep it in your land bank to build later; you still pay once and the plot is freed after the project.|\"Grundstück kaufen\" in Angeboten: jetzt kaufen und in der Grundstücksbank halten, später bauen; einmal bezahlt, nach dem Projekt frei.|\"Comprar terreno\" en anuncios: lo compras ahora y lo guardas en tu banco para construir luego; pagas una vez y queda libre tras el proyecto.|«Купить участок» в объявлениях: покупаешь сейчас и держишь в земельном банке, строишь позже; платишь один раз, после проекта участок освобождается.|«Купити ділянку» в оголошеннях: купуєш зараз і тримаєш у земельному банку, будуєш пізніше; платиш один раз, після проєкту ділянка звільняється.","« Acheter le terrain » dans les annonces : tu l'achètes maintenant et le gardes en banque foncière pour construire plus tard ; payé une fois, libéré après le projet."),c);n.dataset.nt="1";n.style.marginTop="8px"}catch(e){}}}
+
+/* ---------- 5) Mega projeler ---------- */
+if(typeof vMega=="function"&&typeof MGP!="undefined"){
+ const BN={sal:K("satış hızı|sales speed|Verkaufstempo|velocidad de venta|скорость продаж|швидкість продажу","vitesse de vente"),bz:K("işletme geliri|business income|Betriebseinnahmen|ingresos de negocios|доход бизнеса|дохід бізнесу","revenus des entreprises"),cst:K("inşaat maliyeti|build cost|Baukosten|coste de obra|стоимость стройки|вартість будівництва","coût de construction"),spd:K("inşaat hızı|build speed|Bautempo|velocidad de obra|скорость стройки|швидкість будівництва","vitesse de construction")};
+ const bon=m=>Object.keys(m[5]).map(k=>(k=="cst"?"−":"+")+(m[5][k]*100).toFixed(m[5][k]*100%1?1:0)+"% "+BN[k]);
+ const inc=m=>m[3]*.012*(((mgM().l[m[0]]||{}).k)?.1:1);
+ vMega=function(v){const M=mgM(),st=m=>{const o=M.l[m[0]]||{s:0,t:0};return mgDone(m[0])?"done":o.t>0||o.s>0?"run":worth()<m[4]?"lock":"can"};
+  const all=MGP.map(m=>[m,st(m)]),done=all.filter(x=>x[1]=="done"),runL=all.filter(x=>x[1]=="run"),can=all.filter(x=>x[1]=="can"),lock=all.filter(x=>x[1]=="lock");
+  // özet
+  const c=card();c.dataset.nt="1";const r=el("div","row",null,c);el("b",null,K("Mega projelerim|My mega projects|Meine Megaprojekte|Mis megaproyectos|Мои мегапроекты|Мої мегапроєкти","Mes méga-projets"),r).style.fontSize="17px";el("span","chip "+(done.length?"g":"n"),done.length+"/"+MGP.length,r);
+  el("div","mu",K("Mega projeler 4 aşamada biter (her aşamada bedelin dörtte biri). Biten proje her ay gelir, itibar ve KALICI bonus verir; prestijde de kalır.|Mega projects finish in 4 stages (a quarter of the price each). Finished ones pay monthly income, reputation and a PERMANENT bonus that stays through prestige.|Megaprojekte haben 4 Phasen (je ein Viertel des Preises). Fertige bringen monatliche Einnahmen, Ruf und einen DAUERHAFTEN Bonus, auch nach dem Prestige.|Los megaproyectos tienen 4 fases (un cuarto del precio cada una). Al terminar dan ingresos mensuales, reputación y un bono PERMANENTE que se mantiene con el prestigio.|Мегапроект строится в 4 этапа (по четверти цены). Готовый даёт ежемесячный доход, репутацию и ПОСТОЯННЫЙ бонус, который остаётся после престижа.|Мегапроєкт будується у 4 етапи (по чверті ціни). Готовий дає щомісячний дохід, репутацію і ПОСТІЙНИЙ бонус, що лишається після престижу.","Les méga-projets se font en 4 étapes (un quart du prix chacune). Terminés, ils rapportent un revenu mensuel, de la réputation et un bonus PERMANENT conservé au prestige."),c).style.cssText="font-size:12.5px;margin-top:6px";
+  const g=el("div","mgs",null,c);[[K("Aylık gelir|Monthly income|Monatlich|Ingreso mensual|Доход в месяц|Дохід на місяць","Revenu mensuel"),F(done.reduce((s,x)=>s+inc(x[0]),0))],[K("İnşaatta|Building|Im Bau|En obra|Строятся|Будуються","En chantier"),""+runL.length],[K("İtibar|Reputation|Ruf|Reputación|Репутация|Репутація","Réputation"),"+"+done.reduce((s,x)=>s+x[0][6],0)]].forEach(a=>{const d=el("div",null,null,g);el("span",null,a[0],d);el("b","num",a[1],d)});
+  if(done.length){const T={};done.forEach(([m])=>{for(const k in m[5])T[k]=(T[k]||0)+m[5][k]});const b=el("div","mgb",null,c);Object.keys(T).forEach(k=>el("span",null,(k=="cst"?"−":"+")+(T[k]*100).toFixed(1).replace(/\.0$/,"")+"% "+BN[k],b))}
+  const sec=(t,L)=>{if(!L.length)return;el("h2",null,t+" ("+L.length+")",v);L.forEach(([m,s])=>one(m,s))};
+  function one(m,s){const o=M.l[m[0]]||{s:0,t:0},c2=card();c2.classList.add("mgd",s);mgImg(c2,m[0]);
+   const h=el("div","row",null,c2),l=el("div",null,null,h);l.style.minWidth="0";const n=el("b",null,LT(m[1],m[2]),l);n.dataset.nt="1";n.style.fontSize="16px";const d=el("div","mu",LT(m[7],m[8]),l);d.dataset.nt="1";d.style.fontSize="12px";
+   el("span","chip "+(s=="done"?"g":s=="run"?"":"n"),s=="done"?K("Tamamlandı|Completed|Fertig|Completado|Готово|Готово","Terminé"):s=="run"?K("İnşaatta|Building|Im Bau|En obra|Строится|Будується","En chantier"):s=="lock"?K("Kilitli|Locked|Gesperrt|Bloqueado|Закрыто|Закрито","Verrouillé"):F(m[3]),h).dataset.nt="1";
+   const w=el("div","mu",null,c2);w.dataset.nt="1";w.style.cssText="font-size:12px;margin-top:8px;color:var(--tx)";w.textContent=K("Ne işe yarar: |What it does: |Wirkung: |Qué hace: |Что даёт: |Що дає: ","Effet : ")+bon(m).join(" · ")+" · +"+m[6]+" "+K("itibar|rep|Ruf|reputación|репутации|репутації","réputation");
+   const kg=el("div","mgk",null,c2);kg.dataset.nt="1";[[K("Toplam bedel|Total cost|Gesamtkosten|Coste total|Общая цена|Загальна ціна","Coût total"),F(m[3])],[K("Aylık gelir|Monthly income|Monatlich|Ingreso mensual|В месяц|На місяць","Revenu mensuel"),F(inc(m))],[K("Süre|Duration|Dauer|Duración|Срок|Термін","Durée"),MGD.reduce((a,b)=>a+b,0)+" "+K("gün|days|Tage|días|дн.|дн.","jours")]].forEach(a=>{const x=el("div",null,a[0],kg);el("b","num",a[1],x)});
+   if(s=="lock"){const p=Math.min(1,worth()/m[4]),bx=el("div",null,null,c2);bx.dataset.nt="1";bx.style.marginTop="10px";const rr=el("div","row mu",null,bx);rr.style.fontSize="12px";el("span",null,K("Gerekli net değer|Required net worth|Benötigtes Vermögen|Patrimonio necesario|Нужный капитал|Потрібний капітал","Valeur nette requise"),rr);el("b","num",F(worth())+" / "+F(m[4]),rr);const br=el("div","bar",null,bx);br.style.cssText="height:6px;margin-top:5px";const bi=el("i",null,null,br);bi.style.width=(p*100).toFixed(1)+"%";return}
+   const rw=el("div","row",null,c2);rw.style.marginTop="10px";
+   if(s=="done"){el("span","mu",K("Her 30 günde gelir kasana girer.|Income arrives every 30 days.|Einnahmen alle 30 Tage.|Ingresos cada 30 días.|Доход каждые 30 дней.|Дохід кожні 30 днів.","Revenu tous les 30 jours."),rw).dataset.nt="1";return}
+   const a=el("span","mu",null,rw);a.dataset.nt="1";a.textContent=K("Aşama|Stage|Phase|Fase|Этап|Етап","Étape")+" "+Math.min(4,o.s+1)+"/4"+(o.t>0?" · "+o.t+" "+K("gün kaldı|days left|Tage übrig|días restantes|дн. осталось|дн. лишилось","jours restants"):"");
+   const pb=el("div","bar",null,c2);pb.style.cssText="height:6px;margin-top:6px";const pi=el("i",null,null,pb);pi.style.width=((o.s+(o.t>0?1-o.t/MGD[Math.min(3,o.s)]:0))/4*100).toFixed(1)+"%";
+   if(o.t<=0&&o.s<4){const b=el("button",S.cash>=m[3]/4?"go sm":"sm",null,rw);b.dataset.nt="1";b.textContent=(o.s?K("Sonraki aşama · |Next stage · |Nächste Phase · |Siguiente fase · |Следующий этап · |Наступний етап · ","Étape suivante · "):LT("Başlat · ","Start · "))+F(m[3]/4);b.onclick=()=>mgStart(m)}}
+  sec(K("İnşaatı süren|Under construction|Im Bau|En construcción|Строятся|Будуються","En construction"),runL);
+  sec(K("Yapılabilir|Available|Verfügbar|Disponibles|Доступны|Доступні","Disponibles"),can);
+  sec(K("Tamamlananlar|Completed|Fertig|Completados|Готовые|Готові","Terminés"),done);
+  sec(K("Kilitli · net değerin yükselince açılır|Locked · opens as your net worth grows|Gesperrt · öffnet mit wachsendem Vermögen|Bloqueados · se abren al crecer tu patrimonio|Закрыты · откроются с ростом капитала|Закриті · відкриються з ростом капіталу","Verrouillés · s'ouvrent quand ta valeur nette augmente"),lock)}}
 })();
 
 
