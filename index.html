@@ -8656,7 +8656,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261217122214";let UPD={st:"",v:""};
+const WEBVER="20261217133236";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -10810,9 +10810,10 @@ if(typeof vInv=="function"){const _v=vInv;vInv=function(v){_v.apply(this,argumen
  if(isub=="b")stkDecor(v);
  if(isub=="g"&&typeof cs!="undefined"&&cs>=0){const dv=[...v.querySelectorAll("div")].find(x=>/padding: 6px 0px 12px/.test(x.getAttribute("style")||""));if(dv)coinUI(dv,cs)}}catch(e){}}}
 /* ---------- 3) yama notları: çok dilli, sade; açılışta ve kazanç ekranından sonra ---------- */
-const PNK="2026-12-17f";
+const PNK="2026-12-17g";
 const N7=(...a)=>a;
 const NEW=[{v:"17.12",i:[
+ N7("YENİ (beta): Arsa pazarı! Dünya haritasında tapulu arsanı satışa çıkar, başka oyuncuların satılık arsasını al ya da satılık olmayan arsaya teklif ver. Teklifin kabul edilmezse paran geri döner. Gelen ve verdiğin teklifler Arsalarım'daki Teklifler sekmesinde.","NEW (beta): Plot market! On the World map list your deeded plot for sale, buy other players' plots, or make an offer on a plot that isn't for sale. If your offer isn't accepted, your money comes back. Offers you get and make are in the Offers tab of My plots.","NEU (Beta): Grundstücksmarkt! Biete auf der Weltkarte dein Grundstück an, kauf Grundstücke anderer Spieler oder mach ein Angebot für ein nicht angebotenes. Wird es nicht angenommen, bekommst du dein Geld zurück. Angebote findest du unter „Angebote“ in Meine Grundstücke.","NUEVO (beta): ¡Mercado de terrenos! En el mapa Mundo pon tu terreno en venta, compra terrenos de otros jugadores u oferta por uno que no esté en venta. Si no aceptan tu oferta, recuperas el dinero. Las ofertas están en la pestaña Ofertas de Mis terrenos.","НОВОЕ (бета): рынок участков! На карте мира выставляй свой участок, покупай участки других игроков или предлагай цену за непродаваемые. Если предложение не примут, деньги вернутся. Предложения — во вкладке «Предложения» в «Мои участки».","НОВЕ (бета): ринок ділянок! На карті світу виставляй свою ділянку, купуй ділянки інших гравців або пропонуй ціну за ті, що не продаються. Якщо пропозицію не приймуть, гроші повернуться. Пропозиції — у вкладці «Пропозиції» в «Мої ділянки».","NOUVEAU (bêta) : marché des terrains ! Sur la carte du monde, mets ton terrain en vente, achète ceux des autres joueurs ou fais une offre sur un terrain qui n'est pas à vendre. Si ton offre n'est pas acceptée, ton argent revient. Les offres sont dans l'onglet Offres de Mes terrains."),
  N7("Bina tipi geri geldi: yeni projede arsaya uygun Apartman, Villa, Otel, AVM, Gökdelen ya da Çiftlik seç ve kat sayısını ayarla. Otel ve AVM kirada, villa ve gökdelen satışta daha çok kazandırır. Arsa görselleri tam ekran oldu, kar ve yağmur artık telefonu yormuyor.","Building types are back: in a new project pick an Apartment, Villa, Hotel, Mall, Skyscraper or Farm that fits the plot and set the floors. Hotels and malls earn more from rent, villas and skyscrapers from sales. Plot art now fills the frame, and snow and rain no longer slow the phone.","Gebäudetypen sind zurück: Wähle im neuen Projekt Wohnhaus, Villa, Hotel, Einkaufszentrum, Wolkenkratzer oder Bauernhof und stelle die Stockwerke ein. Hotels und Einkaufszentren bringen mehr Miete, Villen und Wolkenkratzer mehr beim Verkauf. Grundstücksbilder füllen den Rahmen, Schnee und Regen bremsen das Handy nicht mehr.","Vuelven los tipos de edificio: en un proyecto nuevo elige Edificio, Villa, Hotel, Centro comercial, Rascacielos o Granja y ajusta las plantas. Hoteles y centros comerciales rinden más en alquiler; villas y rascacielos, en venta. Las imágenes llenan el marco y la nieve y la lluvia ya no ralentizan el móvil.","Типы зданий вернулись: в новом проекте выбери многоэтажку, виллу, отель, ТЦ, небоскрёб или ферму и задай этажи. Отели и ТЦ выгоднее в аренде, виллы и небоскрёбы — при продаже. Картинки участков заполняют рамку, снег и дождь больше не тормозят телефон.","Типи будівель повернулися: у новому проєкті обери багатоповерхівку, віллу, готель, ТЦ, хмарочос або ферму та задай поверхи. Готелі й ТЦ вигідніші в оренді, вілли й хмарочоси — при продажу. Зображення ділянок заповнюють рамку, сніг і дощ більше не гальмують телефон.","Les types de bâtiment reviennent : dans un nouveau projet, choisis Immeuble, Villa, Hôtel, Centre commercial, Gratte-ciel ou Ferme et règle les étages. Hôtels et centres commerciaux rapportent plus en location, villas et gratte-ciel à la vente. Les images remplissent le cadre et la neige et la pluie ne ralentissent plus le téléphone."),
  N7("YENİ (beta): Tapu! Dünya haritasında sahipsiz bir arsanın tapusunu al; arsa senin olur, bir daha arsa bedeli ödemeden proje kurarsın. Arsanı kat karşılığına açarsan başka oyuncular kurar, gelirlerinden pay alırsın. Arsalarım sayfası, emlak vergisi ve sisteme satış da geldi.","NEW (beta): Deeds! On the World map buy the deed of a free plot; it becomes yours and you build without paying for the land again. Open your plot for flats-for-land and other players build while you get a share. My plots page, property tax and selling to the system are here too.","NEU (Beta): Urkunden! Kauf auf der Weltkarte die Urkunde eines freien Grundstücks; es gehört dir und du baust ohne Landkosten. Öffne es für Wohnung gegen Land, andere bauen und du bekommst einen Anteil. Dazu: Meine Grundstücke, Grundsteuer und Verkauf an das System.","NUEVO (beta): ¡Escrituras! En el mapa Mundo compra la escritura de un terreno libre; será tuyo y construirás sin pagar el terreno. Ábrelo al pago en pisos: otros construyen y recibes una parte. También: Mis terrenos, impuesto y venta al sistema.","НОВОЕ (бета): акты! На карте мира купи акт свободного участка — он твой, строй без оплаты земли. Открой участок под «квартиры за землю»: строят другие, ты получаешь долю. Также: Мои участки, налог и продажа системе.","НОВЕ (бета): акти! На мапі світу купи акт вільної ділянки — вона твоя, будуй без оплати землі. Відкрий ділянку під «квартири за землю»: будують інші, ти отримуєш частку. Також: Мої ділянки, податок і продаж системі.","NOUVEAU (bêta) : les titres ! Sur la carte du Monde, achète le titre d'un terrain libre ; il est à toi et tu construis sans payer le terrain. Ouvre-le en échange contre logements : d'autres construisent, tu touches une part. Aussi : Mes terrains, taxe foncière et vente au système."),
  N7("Arsa görselleri yenilendi: Bütçeme uygun arsa bul ve ilan kartlarında artık Dünya haritasındaki yeni 3B arsa çizimleri var. Dünya haritasına geri dönünce yanlış yerin (Adalar) açılması düzeltildi.","New plot art: Find a plot in my budget and listing cards now use the same 3D plot drawings as the World map. Fixed the World map opening the wrong place (Adalar) when you come back.","Neue Grundstücksbilder: Passendes Grundstück finden und Angebotskarten zeigen jetzt dieselben 3D-Zeichnungen wie die Weltkarte. Behoben: Weltkarte öffnete beim Zurückkehren den falschen Ort (Adalar).","Nuevas imágenes de terrenos: Buscar terreno según mi presupuesto y las tarjetas usan ahora los mismos dibujos 3D del mapa Mundo. Corregido: al volver, el mapa abría un lugar equivocado (Adalar).","Новые изображения участков: подбор по бюджету и карточки объявлений теперь с теми же 3D-рисунками, что на карте мира. Исправлено: при возврате карта открывала не то место (Адалар).","Нові зображення ділянок: підбір за бюджетом і картки оголошень тепер з тими ж 3D-малюнками, що на мапі світу. Виправлено: при поверненні мапа відкривала не те місце (Адалар).","Nouvelles images de terrains : Trouver un terrain selon mon budget et les annonces utilisent les mêmes dessins 3D que la carte du Monde. Corrigé : au retour, la carte ouvrait le mauvais endroit (Adalar)."),
@@ -11015,7 +11016,7 @@ window.__f1245=1;
    Sahiplik/para YOK: bütün arsalar sahipsiz. Her ilçenin 1. mahallesi = bugünkü ilanlar (parcels), "Burada proje kur" = bugünkü "Seç"
    (su=ldMk; go("ps")). Diğer mahalleler "Yakında". Bot arayüzü window.__dunya (BAGLANTI §10). Test: ol/bots/dunya1.js (+ DUNYA_ON=0). */
 (function(){
-const DV="7c3035ed"; // build_online.py paket sürümüyle değiştirir (önbellek)
+const DV="efd56111"; // build_online.py paket sürümüyle değiştirir (önbellek)
 const K=(t,f)=>(window.FR&&f)?f:kzL(t);
 let ON=false,dw=false,HOST=null,PARK=null,LOAD=null,SUP=false,FAIL="";const STOP={};
 window.__dunyaOpen=false;
@@ -11422,6 +11423,8 @@ let HT=0;async function heal(){if(!G.tapu()||CU()||cwLast==null||Date.now()-HT<6
  }catch(e){}}
 setInterval(()=>{if(!document.hidden)heal()},15000);
 window.__tapuHeal=()=>{HT=0;MNT=0;return heal()};
+/* fix1251 (pazar) bu araçları kullanır */
+G.__x={ready,sync,rpc,adj,why,WHY,M,stale,CU,K};
 })();
 
 /* fix1250: Bina tipi + kat sayısı (Dünya önizlemesindeki "Bina tipi" oyuna). Arsanın ilçe profiline ve arsa tipine göre izinli tipler (ISO.allowed).
@@ -11476,6 +11479,85 @@ if(typeof vSetup=="function"){const _s=vSetup;vSetup=function(v){_s.apply(this,a
 /* Dünya: tapulu arsamdaki proje gerçek tip/kat/evreyle çizilsin */
 try{if(window.__DGAME)__DGAME.myBld=id=>{const p=(S.pr||[]).find(q=>q.ar2===id&&!q.arF);if(!p)return null;return{t:p.bt||null,nf:p.nf||0,ph:p.prog>=p.L?3:Math.min(2,Math.floor(3*p.prog/Math.max(1,p.L)))}}}catch(e){}
 window.__f1250=1;
+})();
+
+/* fix1251: Dünya 4. aşama — ARSA PAZARI (tapu_on açıkken)
+   - İlana koy / kaldır (ar_ask), satılık arsayı al (ar_buy_ask, + harç), teklif ver / geri çek (ar_offer, ar_offer_cancel), gelen teklife cevap (ar_offer_answer).
+   - Para deseni fix1249 ile aynı: önce cwSync, sunucu sonucu eff → S.cash += eff, cwLast += eff. Sunucudan kendiliğinden gelen para
+     (ilandaki arsan satıldı, teklif iadesi, 3 gün dolan teklif) cash_sync bakiyesiyle gelir; burada ayrıca EKLENMEZ.
+   - Bildirim: 90 sn'de bir ar_mine → yeni gelen teklif, teklifinin sonucu, ilandaki arsanın satılması (toast). */
+(function(){
+const G=window.__DGAME;if(!G||!G.__x)return;
+const X=G.__x,K=X.K,rpc=X.rpc,adj=X.adj,sync=X.sync,M=X.M;
+const W={fiyat:K("Fiyat izin verilen bandın dışında|Price is outside the allowed range|Preis außerhalb des erlaubten Bereichs|Precio fuera del rango permitido|Цена вне допустимого диапазона|Ціна поза допустимим діапазоном","Prix hors de la fourchette autorisée"),
+ satista_degil:K("Bu arsa artık satılık değil|This plot is no longer for sale|Dieses Grundstück steht nicht mehr zum Verkauf|Este terreno ya no está en venta|Участок больше не продаётся|Ділянка більше не продається","Ce terrain n'est plus à vendre"),
+ senin:K("Bu arsa zaten senin|This plot is already yours|Dieses Grundstück gehört dir schon|Este terreno ya es tuyo|Этот участок уже твой|Ця ділянка вже твоя","Ce terrain est déjà à toi"),
+ fiyat_degisti:K("Satıcı fiyatı değiştirdi, yeniden bak|The seller changed the price, check again|Der Verkäufer hat den Preis geändert|El vendedor cambió el precio|Продавец изменил цену|Продавець змінив ціну","Le vendeur a changé le prix"),
+ satilamaz:K("Bu arsa şu an satılamaz|This plot can't be sold right now|Dieses Grundstück ist gerade unverkäuflich|Este terreno no se puede vender ahora|Участок сейчас нельзя продать|Ділянку зараз не можна продати","Ce terrain ne peut pas être vendu pour l'instant"),
+ gunluk_sinir:K("Bugünkü oyunculardan alım hakkın doldu|Today's limit for buying from players is reached|Tageslimit für Käufe von Spielern erreicht|Límite diario de compras a jugadores alcanzado|Дневной лимит покупок у игроков исчерпан|Денний ліміт покупок у гравців вичерпано","Limite du jour d'achats aux joueurs atteinte"),
+ alici_sinir:K("Alıcının sınırı doldu, teklif iptal edildi|The buyer hit a limit, the offer was cancelled|Der Käufer hat ein Limit erreicht, Angebot storniert|El comprador alcanzó un límite, oferta cancelada|Покупатель упёрся в лимит, предложение отменено|Покупець досяг ліміту, пропозицію скасовано","L'acheteur a atteint une limite, offre annulée"),
+ cok_teklif:K("En fazla 20 açık teklifin olabilir|You can have at most 20 open offers|Höchstens 20 offene Angebote|Máximo 20 ofertas abiertas|Не больше 20 открытых предложений|Не більше 20 відкритих пропозицій","20 offres ouvertes au maximum"),
+ yok:K("Teklif artık geçerli değil|The offer is no longer valid|Das Angebot ist nicht mehr gültig|La oferta ya no es válida|Предложение больше не действует|Пропозиція більше не діє","L'offre n'est plus valable")};
+const T={ask:K("İlana kondu|Listed for sale|Zum Verkauf angeboten|Puesto en venta|Выставлено на продажу|Виставлено на продаж","Mis en vente"),
+ unask:K("İlan kaldırıldı|Listing removed|Angebot entfernt|Anuncio retirado|Объявление снято|Оголошення знято","Annonce retirée"),
+ off:K("Teklif gönderildi, paran emanette|Offer sent, your money is held in escrow|Angebot gesendet, Geld treuhänderisch verwahrt|Oferta enviada, tu dinero está en depósito|Предложение отправлено, деньги на удержании|Пропозицію надіслано, гроші на утриманні","Offre envoyée, ton argent est bloqué"),
+ offc:K("Teklif geri çekildi, paran iade edildi|Offer withdrawn, money refunded|Angebot zurückgezogen, Geld erstattet|Oferta retirada, dinero devuelto|Предложение отозвано, деньги возвращены|Пропозицію відкликано, гроші повернуто","Offre retirée, argent remboursé"),
+ acc:K("Arsa satıldı|Plot sold|Grundstück verkauft|Terreno vendido|Участок продан|Ділянку продано","Terrain vendu"),
+ rej:K("Teklif reddedildi|Offer declined|Angebot abgelehnt|Oferta rechazada|Предложение отклонено|Пропозицію відхилено","Offre refusée"),
+ nIn:K("Arsana teklif geldi|You got an offer for your plot|Neues Angebot für dein Grundstück|Recibiste una oferta por tu terreno|Пришло предложение за твой участок|Надійшла пропозиція за твою ділянку","Tu as reçu une offre pour ton terrain"),
+ nKab:K("Teklifin kabul edildi, tapu senin|Your offer was accepted, the deed is yours|Dein Angebot wurde angenommen, die Urkunde gehört dir|Tu oferta fue aceptada, la escritura es tuya|Твоё предложение приняли, акт твой|Твою пропозицію прийнято, акт твій","Ton offre a été acceptée, le titre est à toi"),
+ nRed:K("Teklifin reddedildi, paran iade edildi|Your offer was declined, money refunded|Dein Angebot wurde abgelehnt, Geld erstattet|Tu oferta fue rechazada, dinero devuelto|Твоё предложение отклонили, деньги возвращены|Твою пропозицію відхилено, гроші повернуто","Ton offre a été refusée, argent remboursé"),
+ nSure:K("Teklifinin süresi doldu, paran iade edildi|Your offer expired, money refunded|Dein Angebot ist abgelaufen, Geld erstattet|Tu oferta caducó, dinero devuelto|Срок предложения истёк, деньги возвращены|Термін пропозиції сплив, гроші повернуто","Ton offre a expiré, argent remboursé"),
+ nSat:K("İlandaki arsan satıldı|Your listed plot was sold|Dein angebotenes Grundstück wurde verkauft|Tu terreno en venta se vendió|Твой участок из объявления продан|Твою ділянку з оголошення продано","Ton terrain en vente a été vendu")};
+const toastW=(r)=>{const w=r&&r.why;let t=W[w]||X.WHY[w]||M.no;if(w==="fiyat"&&r.min!=null)t+=": "+F(r.min)+" – "+F(r.max);if(w==="gunluk_sinir"&&r.left!=null)t+=" ("+F(r.left)+")";toast(t)};
+const after=(i,d)=>{try{save()}catch(e){}if(i!=null)X.stale(i,d);SEEN=null;G.mine().catch(()=>{});render()};
+const plotID=id=>{const x=String(id||"").split(".").map(Number);return{i:x[0],d:x[1]}};
+
+/* benim pazar durumum (G.mine sarılır: açık tekliflerim / gelenler önbellekte) */
+let MY=null;const _mine=G.mine;G.mine=async function(){const v=await _mine.apply(this,arguments);MY=v;try{scan(v)}catch(e){}try{bdPaint()}catch(e){}return v};
+G.myOff=id=>MY&&(MY.out||[]).find(o=>o.plot===id&&o.status==="acik")||null;
+G.inOff=id=>MY&&(MY.in||[]).filter(o=>o.plot===id)||[];
+G.pz=()=>pzN()|0;
+G.band=sp=>G.act("band",sp);
+
+const _act=G.act;let BUSY=0;
+G.act=async function(a,sp,Y){if(!/^(ask|unask|bask|off|offc|acc|rej|seen|band)$/.test(a))return _act.apply(this,arguments);
+ /* teklif aralığı: 0 TL'lik deneme sunucuda hemen "fiyat" ile döner (para hareketi yok), sahibin prestijine göre min/max verir */
+ if(a==="band"){if(!G.tapu()||X.CU())return null;try{const r=await rpc("ar_offer",{p_id:sp.id,p_price:0});if(r&&r.why==="fiyat"&&r.min!=null)return{min:+r.min,max:+r.max}}catch(e){}return null}
+ if(a==="seen"){if(G.tapu()&&!X.CU())try{await rpc("ar_seen");if(MY)(MY.out||[]).forEach(o=>{if(o.status!=="acik")o.seen=true});bdPaint()}catch(e){}return}
+ if(!X.ready()||BUSY)return;BUSY=1;Y=Y||{};
+ try{
+  if(a==="ask"||a==="unask"){const r=await rpc("ar_ask",{p_id:sp.id,p_price:a==="ask"?Y.price:null});if(!r||!r.ok){toastW(r);return}
+   toast(a==="ask"?T.ask+": "+F(r.ask):T.unask);const q=plotID(sp.id);after(q.i,q.d);return}
+  if(a==="bask"){await sync();const need=(+sp.ask||0)+(+Y.harc||0);if(S.cash<need){toast(X.WHY.yetersiz);return}
+   const r=await rpc("ar_buy_ask",{p_id:sp.id,p_price:sp.ask});if(!r||!r.ok){toastW(r);const q=plotID(sp.id);X.stale(q.i,q.d);return}
+   S.cash=Math.max(0,S.cash+r.eff);adj(r.eff);toast(M.buy);const q=plotID(sp.id);after(q.i,q.d);return}
+  if(a==="off"){await sync();const need=(+Y.price||0)+(+Y.harc||0);if(S.cash<need){toast(X.WHY.yetersiz);return}
+   const r=await rpc("ar_offer",{p_id:sp.id,p_price:Y.price});if(!r||!r.ok){toastW(r);return r}
+   S.cash=Math.max(0,S.cash+r.eff);adj(r.eff);toast(T.off);const q=plotID(sp.id);after(q.i,q.d);return}
+  if(a==="offc"){await sync();const r=await rpc("ar_offer_cancel",{p_offer:Y.id});if(!r||!r.ok){toastW(r);return}
+   S.cash+=r.eff;adj(r.eff);toast(T.offc);after();return}
+  if(a==="acc"||a==="rej"){await sync();const r=await rpc("ar_offer_answer",{p_offer:Y.id,p_accept:a==="acc"});if(!r||!r.ok){toastW(r);after();return}
+   if(a==="acc"&&typeof r.eff==="number"){S.cash+=r.eff;adj(r.eff);toast(T.acc+": +"+F(r.eff))}else toast(T.rej);after();return}
+ }catch(e){toast(M.net)}finally{BUSY=0}};
+
+/* bildirim: yeni gelen teklif, teklif sonucu, ilandaki arsanın satılması */
+let SEEN=null;
+function scan(v){const inI=new Set((v.in||[]).map(o=>o.id)),out={},ask={};(v.out||[]).forEach(o=>out[o.id]=o.status);(v.plots||[]).forEach(p=>{if(p.ask)ask[p.id]=1});
+ if(SEEN){let n=0,sync1=0;inI.forEach(id=>{if(!SEEN.inI.has(id))n++});if(n)toast(T.nIn+(n>1?" ("+n+")":""));
+  for(const id in out){const was=SEEN.out[id],now=out[id];if(was==="acik"&&now!=="acik"&&now!=="iptal"){sync1=1;toast(now==="kabul"?T.nKab:now==="red"?T.nRed:now==="sure"?T.nSure:T.nRed)}}
+  const mine=new Set((v.plots||[]).map(p=>p.id));for(const id in SEEN.ask)if(!mine.has(id)){sync1=1;toast(T.nSat)}
+  if(sync1&&window.CWX)CWX.sync(true)}
+ SEEN={inI,out,ask}}
+let PT=0;setInterval(()=>{if(document.hidden||!G.tapu()||X.CU()||cwLast==null||Date.now()-PT<90000)return;PT=Date.now();G.mine().catch(()=>{})},5000);
+window.__pazarScan=()=>{PT=0;return G.mine()};
+/* rozet: gelen açık teklif + görülmemiş teklif sonucu → Dünya sekmesi ve Arsalarım düğmesinde kırmızı sayı */
+const bdN=()=>MY?(MY.in||[]).length+(MY.out||[]).filter(o=>o.status!=="acik"&&!o.seen).length:0;
+function bdPaint(){try{const n=G.tapu()?bdN():0;const T=[...document.querySelectorAll("button.wtab")].filter(b=>b.querySelector(".nw")),g=document.getElementById("wgars");
+ for(const b of g?T.concat(g):T){let x=b.querySelector(".pzbd");if(!n){if(x)x.remove();continue}if(!x){x=document.createElement("span");x.className="pzbd";x.dataset.nt="1";
+  x.style.cssText="display:inline-block;min-width:18px;height:18px;line-height:18px;border-radius:9px;background:#ff5a5a;color:#fff;font-size:11px;font-weight:700;text-align:center;padding:0 5px;margin-left:6px;box-sizing:border-box";b.appendChild(x)}
+  if(x.textContent!==String(n))x.textContent=String(n)}}catch(e){}}
+setInterval(()=>{if(!document.hidden)bdPaint()},2000);window.__pazarBadge=()=>{bdPaint();return bdN()};
 })();
 
 
