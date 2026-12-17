@@ -8656,7 +8656,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261217142110";let UPD={st:"",v:""};
+const WEBVER="20261217143351";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -10810,9 +10810,10 @@ if(typeof vInv=="function"){const _v=vInv;vInv=function(v){_v.apply(this,argumen
  if(isub=="b")stkDecor(v);
  if(isub=="g"&&typeof cs!="undefined"&&cs>=0){const dv=[...v.querySelectorAll("div")].find(x=>/padding: 6px 0px 12px/.test(x.getAttribute("style")||""));if(dv)coinUI(dv,cs)}}catch(e){}}}
 /* ---------- 3) yama notları: çok dilli, sade; açılışta ve kazanç ekranından sonra ---------- */
-const PNK="2026-12-17h";
+const PNK="2026-12-17i";
 const N7=(...a)=>a;
 const NEW=[{v:"17.12",i:[
+ N7("YENİ (beta): Kira binası bakımı! Tapulu arsandaki kiralık bina proje bitince arsada kalır. Bakımı her gün biraz düşer; bakım düştükçe kira geliri azalır (en fazla %40). Arsalarım'dan tamir edebilir ya da otomatik bakımı açabilirsin.","NEW (beta): Rental building upkeep! A rental building on your deeded plot stays there after the project ends. Its upkeep drops a little every day, and rent falls as it drops (by up to 40%). Repair it from My plots or turn on auto upkeep.","NEU (Beta): Wartung von Mietgebäuden! Ein Mietgebäude auf deinem Grundstück bleibt nach dem Projekt stehen. Der Zustand sinkt täglich etwas, die Miete fällt dabei (um bis zu 40 %). Repariere es in Meine Grundstücke oder schalte die automatische Wartung ein.","NUEVO (beta): ¡Mantenimiento de edificios de alquiler! Un edificio de alquiler en tu terreno escriturado se queda al terminar el proyecto. Su mantenimiento baja un poco cada día y el alquiler cae (hasta un 40 %). Repáralo en Mis terrenos o activa el mantenimiento automático.","НОВОЕ (бета): обслуживание арендных зданий! Арендное здание на твоём участке остаётся после проекта. Обслуживание понемногу падает каждый день, вместе с ним и аренда (до 40%). Ремонтируй в «Мои участки» или включи автообслуживание.","НОВЕ (бета): обслуговування орендних будівель! Орендна будівля на твоїй ділянці лишається після проєкту. Обслуговування трохи падає щодня, разом із ним і оренда (до 40%). Ремонтуй у «Мої ділянки» або ввімкни автообслуговування.","NOUVEAU (bêta) : entretien des immeubles locatifs ! Un immeuble locatif sur ton terrain titré reste après le projet. Son entretien baisse un peu chaque jour et le loyer baisse avec (jusqu'à 40 %). Répare-le dans Mes terrains ou active l'entretien automatique."),
  N7("YENİ (beta): Mahalle patronluğu! Bir mahallenin değerinin en az %30'una ve en büyük payına sahip olursan patron olursun; her saat kasana patron geliri yatar. Dünya haritasında taçlar, mahalle pay çubuğu, ilçe ve il patronları görünür. Patronluklarını Arsalarım'da, en büyük patronları sıralamada, mahalledeki son olayları Yankı haberlerinde görürsün.","NEW (beta): Neighborhood bosses! Own at least 30% of a neighborhood's value and the biggest share to become its boss; boss income goes to your cash every hour. The World map now shows crowns, a neighborhood share bar and district and province bosses. See your titles in My plots, the top bosses in the ranking and the latest events in Echo news.","NEU (Beta): Viertel-Bosse! Besitze mindestens 30 % des Viertelwerts und den größten Anteil, um Boss zu werden; stündlich kommt Boss-Einkommen in deine Kasse. Die Weltkarte zeigt Kronen, einen Anteilsbalken sowie Bezirks- und Provinz-Bosse. Deine Titel stehen in Meine Grundstücke, die größten Bosse in der Rangliste, die neuesten Ereignisse in den Echo-Nachrichten.","NUEVO (beta): ¡Jefes de barrio! Ten al menos el 30 % del valor de un barrio y la mayor parte para ser su jefe; cada hora llegan ingresos de jefe a tu caja. El mapa Mundo muestra coronas, una barra de reparto y jefes de distrito y provincia. Tus títulos están en Mis terrenos, los mayores jefes en el ranking y lo último en las noticias de Eco.","НОВОЕ (бета): боссы кварталов! Владей минимум 30% стоимости квартала и самой большой долей, чтобы стать боссом; каждый час в кассу приходит доход босса. На карте мира — короны, полоса долей, боссы районов и провинций. Твои звания — в «Мои участки», лучшие боссы — в рейтинге, последние события — в новостях Эха.","НОВЕ (бета): боси кварталів! Володій щонайменше 30% вартості кварталу й найбільшою часткою, щоб стати босом; щогодини в касу надходить дохід боса. На карті світу — корони, смуга часток, боси районів і провінцій. Твої звання — у «Мої ділянки», найкращі боси — у рейтингу, останні події — у новинах Відлуння.","NOUVEAU (bêta) : chefs de quartier ! Possède au moins 30 % de la valeur d'un quartier et la plus grosse part pour en devenir le chef ; un revenu de chef arrive dans ta caisse chaque heure. La carte du monde affiche couronnes, barre des parts et chefs de district et de province. Tes titres sont dans Mes terrains, les plus grands chefs dans le classement et les derniers événements dans les nouvelles d'Écho."),
  N7("YENİ (beta): Arsa pazarı! Dünya haritasında tapulu arsanı satışa çıkar, başka oyuncuların satılık arsasını al ya da satılık olmayan arsaya teklif ver. Teklifin kabul edilmezse paran geri döner. Gelen ve verdiğin teklifler Arsalarım'daki Teklifler sekmesinde.","NEW (beta): Plot market! On the World map list your deeded plot for sale, buy other players' plots, or make an offer on a plot that isn't for sale. If your offer isn't accepted, your money comes back. Offers you get and make are in the Offers tab of My plots.","NEU (Beta): Grundstücksmarkt! Biete auf der Weltkarte dein Grundstück an, kauf Grundstücke anderer Spieler oder mach ein Angebot für ein nicht angebotenes. Wird es nicht angenommen, bekommst du dein Geld zurück. Angebote findest du unter „Angebote“ in Meine Grundstücke.","NUEVO (beta): ¡Mercado de terrenos! En el mapa Mundo pon tu terreno en venta, compra terrenos de otros jugadores u oferta por uno que no esté en venta. Si no aceptan tu oferta, recuperas el dinero. Las ofertas están en la pestaña Ofertas de Mis terrenos.","НОВОЕ (бета): рынок участков! На карте мира выставляй свой участок, покупай участки других игроков или предлагай цену за непродаваемые. Если предложение не примут, деньги вернутся. Предложения — во вкладке «Предложения» в «Мои участки».","НОВЕ (бета): ринок ділянок! На карті світу виставляй свою ділянку, купуй ділянки інших гравців або пропонуй ціну за ті, що не продаються. Якщо пропозицію не приймуть, гроші повернуться. Пропозиції — у вкладці «Пропозиції» в «Мої ділянки».","NOUVEAU (bêta) : marché des terrains ! Sur la carte du monde, mets ton terrain en vente, achète ceux des autres joueurs ou fais une offre sur un terrain qui n'est pas à vendre. Si ton offre n'est pas acceptée, ton argent revient. Les offres sont dans l'onglet Offres de Mes terrains."),
  N7("Bina tipi geri geldi: yeni projede arsaya uygun Apartman, Villa, Otel, AVM, Gökdelen ya da Çiftlik seç ve kat sayısını ayarla. Otel ve AVM kirada, villa ve gökdelen satışta daha çok kazandırır. Arsa görselleri tam ekran oldu, kar ve yağmur artık telefonu yormuyor.","Building types are back: in a new project pick an Apartment, Villa, Hotel, Mall, Skyscraper or Farm that fits the plot and set the floors. Hotels and malls earn more from rent, villas and skyscrapers from sales. Plot art now fills the frame, and snow and rain no longer slow the phone.","Gebäudetypen sind zurück: Wähle im neuen Projekt Wohnhaus, Villa, Hotel, Einkaufszentrum, Wolkenkratzer oder Bauernhof und stelle die Stockwerke ein. Hotels und Einkaufszentren bringen mehr Miete, Villen und Wolkenkratzer mehr beim Verkauf. Grundstücksbilder füllen den Rahmen, Schnee und Regen bremsen das Handy nicht mehr.","Vuelven los tipos de edificio: en un proyecto nuevo elige Edificio, Villa, Hotel, Centro comercial, Rascacielos o Granja y ajusta las plantas. Hoteles y centros comerciales rinden más en alquiler; villas y rascacielos, en venta. Las imágenes llenan el marco y la nieve y la lluvia ya no ralentizan el móvil.","Типы зданий вернулись: в новом проекте выбери многоэтажку, виллу, отель, ТЦ, небоскрёб или ферму и задай этажи. Отели и ТЦ выгоднее в аренде, виллы и небоскрёбы — при продаже. Картинки участков заполняют рамку, снег и дождь больше не тормозят телефон.","Типи будівель повернулися: у новому проєкті обери багатоповерхівку, віллу, готель, ТЦ, хмарочос або ферму та задай поверхи. Готелі й ТЦ вигідніші в оренді, вілли й хмарочоси — при продажу. Зображення ділянок заповнюють рамку, сніг і дощ більше не гальмують телефон.","Les types de bâtiment reviennent : dans un nouveau projet, choisis Immeuble, Villa, Hôtel, Centre commercial, Gratte-ciel ou Ferme et règle les étages. Hôtels et centres commerciaux rapportent plus en location, villas et gratte-ciel à la vente. Les images remplissent le cadre et la neige et la pluie ne ralentissent plus le téléphone."),
@@ -11017,7 +11018,7 @@ window.__f1245=1;
    Sahiplik/para YOK: bütün arsalar sahipsiz. Her ilçenin 1. mahallesi = bugünkü ilanlar (parcels), "Burada proje kur" = bugünkü "Seç"
    (su=ldMk; go("ps")). Diğer mahalleler "Yakında". Bot arayüzü window.__dunya (BAGLANTI §10). Test: ol/bots/dunya1.js (+ DUNYA_ON=0). */
 (function(){
-const DV="52466366"; // build_online.py paket sürümüyle değiştirir (önbellek)
+const DV="c6e227c7"; // build_online.py paket sürümüyle değiştirir (önbellek)
 const K=(t,f)=>(window.FR&&f)?f:kzL(t);
 let ON=false,dw=false,HOST=null,PARK=null,LOAD=null,SUP=false,FAIL="";const STOP={};
 window.__dunyaOpen=false;
@@ -11594,6 +11595,65 @@ async function scan(){if(BUSY||!G.tapu()||X.CU()||cwLast==null)return;const uid=
   MB=out;lsS(now);ST=Date.now()}catch(e){}finally{BUSY=0}}
 setInterval(()=>{if(!document.hidden&&Date.now()-ST>300000)scan()},10000);
 window.__bossScan=()=>{ST=0;return scan()};
+})();
+
+/* fix1253: Dünya — KİRA BİNASI BAKIMI (sunucu: ar_bld, _ar_bk günde 10 puan, ar_repair, cron ar_bakim oto ≤50)
+   - Tapulu (ya da kat karşılığı) arsadaki proje bitip satılık daire kalmayınca kiralık varsa: ar_bld → bina arsada kalır (p.arB=1).
+   - KİRA ÇARPANI (ŞART, yoksa para çoğalır): sunucu bakımı sadece pj_book kira TAVANINA uygular; tavan geniş, fazlası cash_sync'ten geçebilir.
+     Bu yüzden oyundaki kira (rentK) da aynı çarpanla düşer: .6 + .4 × bakım/100. Kat karşılığı (p.ar2k) binasında bakım yok (sunucu 100 sayar).
+     Bakım yerelde sunucu anlık görüntüsünden (ar_mine bk) gerçek zamanla düşürülür: bk − 10 × geçen gün.
+   - Tamir: ar_repair (bedeli sunucu hesaplar: günlük kira × 1,5 × eksik/100) → S.cash += eff, cwLast += eff (fix1249 deseni).
+   - Otomatik bakım: ar_ayar(p_bakim). Sunucunun yaptığı tamir parası cash_sync ile gelir; bakım puanı sonraki ar_mine'da düzelir.
+   - Arsa kaybolursa (haciz, satış) p.arX=1 → çarpan 1 (bina artık bizim değil). */
+(function(){
+const G=window.__DGAME;if(!G||!G.__x)return;
+const X=G.__x,K=X.K,rpc=X.rpc,adj=X.adj,sync=X.sync,M=X.M;
+const bkNow=p=>p.arBk==null?100:Math.max(0,+p.arBk-10*(Date.now()-(p.arBkT||Date.now()))/864e5);
+const own=p=>p&&p.ar2&&p.arB&&!p.ar2k&&!p.arX;
+const mult=p=>own(p)?.6+.4*bkNow(p)/100:1;
+let RK0=null;
+if(typeof rentK=="function"){RK0=rentK;rentK=function(p){const v=RK0.apply(this,arguments);try{const m=mult(p);if(m<1&&isFinite(v))return v*m}catch(e){}return v}}
+window.__bkMult=mult;window.__bkNow=bkNow;
+const T={fix:K("Tamir edildi|Repaired|Repariert|Reparado|Отремонтировано|Відремонтовано","Réparé"),
+ ok:K("Bina zaten bakımlı|The building is already in good shape|Das Gebäude ist schon in gutem Zustand|El edificio ya está en buen estado|Здание уже в порядке|Будівля вже в порядку","Le bâtiment est déjà en bon état"),
+ nb:K("Bu arsada bakımı sana ait bir bina yok|There's no building here for you to maintain|Hier gibt es kein Gebäude, das du warten musst|Aquí no hay un edificio que debas mantener|Здесь нет здания, которое ты обслуживаешь|Тут немає будівлі, яку ти обслуговуєш","Il n'y a pas de bâtiment à entretenir ici"),
+ on:K("Otomatik bakım açıldı|Auto upkeep on|Automatische Wartung an|Mantenimiento automático activado|Автообслуживание включено|Автообслуговування увімкнено","Entretien automatique activé"),
+ off:K("Otomatik bakım kapatıldı|Auto upkeep off|Automatische Wartung aus|Mantenimiento automático desactivado|Автообслуживание выключено|Автообслуговування вимкнено","Entretien automatique désactivé"),
+ bld:K("Kira binan arsada kaldı. Bakım her gün biraz düşer; Arsalarım'dan tamir edebilirsin.|Your rental building stays on the plot. Upkeep drops a little every day; repair it from My plots.|Dein Mietgebäude bleibt auf dem Grundstück. Der Zustand sinkt täglich etwas; repariere es in Meine Grundstücke.|Tu edificio de alquiler se queda en el terreno. El mantenimiento baja un poco cada día; repáralo en Mis terrenos.|Арендное здание остаётся на участке. Обслуживание понемногу падает каждый день; ремонт — в «Мои участки».|Орендна будівля лишається на ділянці. Обслуговування трохи падає щодня; ремонт — у «Мої ділянки».","Ton immeuble locatif reste sur le terrain. L'entretien baisse un peu chaque jour ; répare-le dans Mes terrains.")};
+
+/* günlük kira (tam, bakımsız) ve tahmini tamir bedeli: sunucu = günlük kira × 1,5 × eksik/100; 1 gerçek gün = 24 oyun ayı */
+const rentMonth=p=>{let x=0;try{for(let t=0;t<3;t++)x+=(p.rn[t]||0)*uprice(p,t)*(RK0?RK0(p):1)}catch(e){}return x};
+const prOf=id=>(S.pr||[]).find(p=>p.ar2===id&&p.arB&&!p.arX);
+G.bkInfo=id=>{const p=prOf(id);if(!p)return null;const bk=bkNow(p),m=own(p)?.6+.4*bk/100:1;return{bk:Math.round(bk),mult:m,kk:!!p.ar2k,cost:own(p)?Math.round(rentMonth(p)*24*1.5*(100-bk)/100):0,rent:rentMonth(p)}};
+let SET={oto_vergi:true,oto_bakim:false};G.autoBk=()=>!!SET.oto_bakim;
+
+/* ar_mine ile bakım anlık görüntüsü + kaybolan arsa */
+const _mine=G.mine;G.mine=async function(){const v=await _mine.apply(this,arguments);try{if(v.set)SET=Object.assign({oto_vergi:true,oto_bakim:false},v.set);
+ const by={};(v.plots||[]).forEach(q=>by[q.id]=q);let ch=0;
+ for(const p of S.pr||[]){if(!p.ar2||!p.arB||p.ar2k||p.arX)continue;const q=by[p.ar2];
+  if(!q||!q.bld){p.arX=1;ch=1;continue}p.arBk=+q.bk;p.arBkT=Date.now();ch=1}
+ if(ch)try{save()}catch(e){}}catch(e){}return v};
+
+/* kira binası kaydı (20 sn) */
+const isBld=p=>p&&p.ar2&&!p.arB&&p.done&&(p.left||[]).every(x=>!(x>0))&&(p.rn||[]).some(x=>x>0);
+let RB=0;async function reg(){if(RB||!G.tapu()||X.CU()||cwLast==null)return;const L=(S.pr||[]).filter(isBld);if(!L.length)return;RB=1;
+ try{for(const p of L){let r;try{r=await rpc("ar_bld",{p_id:p.ar2,p_bld:{t:p.bt||null,nf:p.nf||null}})}catch(e){break}
+   if(r&&r.ok){p.arB=1;p.arBk=100;p.arBkT=Date.now();if(!p.ar2k)toast(T.bld)}else if(r&&r.why==="senin_degil"){p.arB=1;p.arX=1}
+   const id=String(p.ar2).split(".");X.stale(+id[0],+id[1])}
+  try{save()}catch(e){}}finally{RB=0}}
+setInterval(()=>{if(!document.hidden)reg()},20000);window.__bldReg=reg;
+
+/* eylemler: tamir, otomatik bakım */
+const _act=G.act;let BUSY=0;
+G.act=async function(a,sp,Y){if(a!=="fix"&&a!=="oto")return _act.apply(this,arguments);if(!X.ready()||BUSY)return;BUSY=1;Y=Y||{};
+ try{
+  if(a==="fix"){const p=prOf(sp.id);if(p&&!own(p)){toast(T.nb);return}if(p&&bkNow(p)>=99.5){toast(T.ok);return}
+   await sync();const r=await rpc("ar_repair",{p_id:sp.id});
+   if(!r||!r.ok){const w=r&&r.why;toast(w==="saglam"?T.ok:w==="bina_yok"||w==="senin_degil"?T.nb:w==="yetersiz"?X.WHY.yetersiz+(r.cost?": "+F(r.cost):""):M.no);return}
+   S.cash=Math.max(0,S.cash+r.eff);adj(r.eff);(S.pr||[]).forEach(q=>{if(q.ar2===sp.id&&q.arB){q.arBk=100;q.arBkT=Date.now()}});
+   toast(T.fix+(r.cost?": −"+F(r.cost):""));try{save()}catch(e){}const id=String(sp.id).split(".");X.stale(+id[0],+id[1]);G.mine().catch(()=>{});render();return}
+  if(a==="oto"){const r=await rpc("ar_ayar",{p_vergi:SET.oto_vergi!==false,p_bakim:!!Y.on});if(!r||!r.ok){toast(M.no);return}SET.oto_bakim=!!Y.on;toast(Y.on?T.on:T.off);return}
+ }catch(e){toast(M.net)}finally{BUSY=0}};
 })();
 
 
