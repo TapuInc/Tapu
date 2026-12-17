@@ -906,6 +906,7 @@ function body(){crumbs();const b=$("wbody");let h="";const lg=$("wlg");
   +(GM?"":`<div class="wnote">Sahipler, fiyatlar ve binalar örnek; düğmeler önizlemede çalışmaz. Arsa listesi yeni mahalle kataloğundan (taslak).</div>`)}}
  b.innerHTML=h;if(V.level!=="world"&&!/OpenStreetMap/.test(lg.textContent))lg.insertAdjacentHTML("beforeend",'<span style="opacity:.6"> · <span>Sınırlar © OpenStreetMap katkıcıları</span></span>');
  const gt=$("gotr");if(gt)gt.onclick=goTR;
+ if(GM&&DB.extra)try{DB.extra(V.level,V.il,V.d,b)}catch(e){}
  document.querySelectorAll("#wlg [data-pm]").forEach(x=>x.onclick=()=>{PM=x.dataset.pm==="1";try{localStorage.setItem("tapu_wpm",PM?"1":"0")}catch(e){}body()});
  b.querySelectorAll("[data-last]").forEach(x=>x.onclick=()=>{const L=LSJ0("tapu_wlast",null);if(L&&META.il[L[0]]&&META.il[L[0]].d[L[1]]!=null){goIlce(L[0],L[1]);$("wmap").scrollIntoView({behavior:"smooth",block:"start"})}});
  b.querySelectorAll("[data-d]").forEach(x=>x.onclick=()=>{goIlce(V.il,+x.dataset.d);$("wmap").scrollIntoView({behavior:"smooth",block:"start"})});

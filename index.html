@@ -8677,7 +8677,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261217164105";let UPD={st:"",v:""};
+const WEBVER="20261217183211";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -10831,9 +10831,10 @@ if(typeof vInv=="function"){const _v=vInv;vInv=function(v){_v.apply(this,argumen
  if(isub=="b")stkDecor(v);
  if(isub=="g"&&typeof cs!="undefined"&&cs>=0){const dv=[...v.querySelectorAll("div")].find(x=>/padding: 6px 0px 12px/.test(x.getAttribute("style")||""));if(dv)coinUI(dv,cs)}}catch(e){}}}
 /* ---------- 3) yama notları: çok dilli, sade; açılışta ve kazanç ekranından sonra ---------- */
-const PNK="2026-12-17k";
+const PNK="2026-12-17l";
 const N7=(...a)=>a;
 const NEW=[{v:"17.12",i:[
+ N7("Arsalar artık tek harita: eski Harita sekmesi kalktı, her şey Dünya'da. Arsa bankan, kentsel dönüşüm ve piyasa durumu Türkiye görünümünün altında; il fiyat endeksi ilde, mahalle gelişimi ve dönüşüm arsaları ilçede.","Plots now have a single map: the old Map tab is gone, everything is in the World. Your land bank, urban renewal and market status are under the Türkiye view; the province price index is on the province, neighborhood growth and renewal plots on the district.","Grundstücke haben jetzt eine einzige Karte: Der alte Karten-Tab ist weg, alles ist in der Welt. Grundstücksbank, Stadterneuerung und Marktlage findest du unter der Türkei-Ansicht; den Preisindex in der Provinz, Viertelentwicklung und Erneuerungsgrundstücke im Bezirk.","Las parcelas ahora tienen un solo mapa: la antigua pestaña Mapa desapareció, todo está en el Mundo. Tu banco de parcelas, la renovación urbana y el estado del mercado están bajo la vista de Türkiye; el índice de precios en la provincia, el desarrollo del barrio y las parcelas de renovación en el distrito.","Теперь у участков одна карта: старой вкладки «Карта» больше нет, всё в Мире. Банк участков, реновация и состояние рынка — под видом Турции; индекс цен — в провинции, развитие района и участки реновации — в районе.","Тепер у ділянок одна мапа: старої вкладки «Мапа» більше немає, усе у Світі. Банк ділянок, реновація та стан ринку — під виглядом Туреччини; індекс цін — у провінції, розвиток району та ділянки реновації — в районі.","Les terrains n'ont plus qu'une carte : l'ancien onglet Carte a disparu, tout est dans le Monde. Ta banque de terrains, la rénovation urbaine et l'état du marché sont sous la vue Türkiye ; l'indice des prix dans la province, le développement du quartier et les terrains de rénovation dans le district."),
  N7("Dünya: il ve ilçe patronları haritada küçük taçlarla, Türkiye lideri Türkiye kartında. Patron olma ve arsa satış haberleri artık Yankı'da (her oyuncu için 2 saatte en fazla 1). Mahalle haritası kilitli açılır, sayfa rahat kayar; gezmek için Haritayı gez'e dokun. Projeyi Dünya'dan başlatınca Arsalar'a geri dönersin. Yeni sıralama: En pahalı.","World: province and district bosses show as small crowns on the map, the Türkiye leader on the Türkiye card. Boss and plot sale news now appear in Echo (at most 1 per player every 2 hours). The neighborhood map opens locked so the page scrolls easily; tap Explore map to move around. Starting a project from the World map brings you back to Plots. New sort: Most expensive.","Welt: Provinz- und Bezirks-Bosse als kleine Kronen auf der Karte, der Türkei-Anführer auf der Türkei-Karte. Boss- und Verkaufsnachrichten jetzt in Echo (höchstens 1 pro Spieler alle 2 Stunden). Die Viertelkarte öffnet gesperrt, die Seite scrollt leicht; zum Erkunden auf Karte erkunden tippen. Nach Projektstart auf der Weltkarte geht es zurück zu Grundstücke. Neue Sortierung: Teuerste.","Mundo: los jefes de provincia y distrito aparecen como coronas pequeñas en el mapa y el líder de Türkiye en su tarjeta. Las noticias de jefes y ventas llegan a Eco (como máximo 1 por jugador cada 2 horas). El mapa del barrio se abre bloqueado para desplazar la página; toca Explorar mapa para moverte. Al iniciar un proyecto desde el mapa Mundo vuelves a Terrenos. Nuevo orden: Más caro.","Мир: боссы провинций и районов — маленькие короны на карте, лидер Турции — на карточке Турции. Новости о боссах и продажах теперь в Эхе (не больше 1 на игрока за 2 часа). Карта квартала открывается заблокированной, страница легко листается; нажми «Изучить карту», чтобы двигаться. После старта проекта с карты мира ты возвращаешься в «Участки». Новая сортировка: «Самые дорогие».","Світ: боси провінцій і районів — маленькі корони на карті, лідер Туреччини — на картці Туреччини. Новини про босів і продажі тепер у Відлунні (не більше 1 на гравця за 2 години). Карта кварталу відкривається заблокованою, сторінка легко гортається; натисни «Переглянути карту», щоб рухатися. Після старту проєкту з карти світу повертаєшся в «Ділянки». Нове сортування: «Найдорожчі».","Monde : les chefs de province et de district apparaissent en petites couronnes sur la carte, le leader de Türkiye sur sa carte. Les nouvelles de chefs et de ventes arrivent dans Écho (1 par joueur toutes les 2 heures au plus). La carte du quartier s'ouvre verrouillée pour faire défiler la page ; touche Explorer la carte pour te déplacer. Après un projet lancé depuis le Monde, tu reviens à Terrains. Nouveau tri : Plus cher."),
  N7("Patronlar: sıralamada bir oyuncuya dokun; patronluklarını ve arsalarını gör, oradan teklif ver ya da satılık arsasını al. İlçe ve il patronu kartı artık haritayı kapatmıyor. Arsalarım ve Patronlar düğmeleri yenilendi.","Bosses: tap a player in the ranking to see their titles and plots, then make an offer or buy a plot they're selling. The district and province boss card no longer covers the map. My plots and Bosses buttons got a new look.","Bosse: Tippe in der Rangliste auf einen Spieler, sieh seine Titel und Grundstücke und mach ein Angebot oder kauf ein angebotenes Grundstück. Die Bezirks- und Provinz-Boss-Karte verdeckt die Karte nicht mehr. Neue Schaltflächen für Meine Grundstücke und Bosse.","Jefes: toca un jugador en el ranking para ver sus títulos y terrenos, y ofertar o comprar uno en venta. La tarjeta de jefes de distrito y provincia ya no tapa el mapa. Nuevos botones de Mis terrenos y Jefes.","Боссы: нажми на игрока в рейтинге — увидишь его звания и участки, сможешь предложить цену или купить выставленный участок. Карточка боссов района и провинции больше не закрывает карту. Новые кнопки «Мои участки» и «Боссы».","Боси: натисни на гравця в рейтингу — побачиш його звання й ділянки, зможеш запропонувати ціну або купити виставлену ділянку. Картка босів району й провінції більше не закриває карту. Нові кнопки «Мої ділянки» та «Боси».","Chefs : touche un joueur dans le classement pour voir ses titres et terrains, puis fais une offre ou achète un terrain en vente. La carte des chefs de district et de province ne cache plus la carte. Nouveaux boutons Mes terrains et Chefs."),
  N7("YENİ (beta): Kira binası bakımı! Tapulu arsandaki kiralık bina proje bitince arsada kalır. Bakımı her gün biraz düşer; bakım düştükçe kira geliri azalır (en fazla %40). Arsalarım'dan tamir edebilir ya da otomatik bakımı açabilirsin.","NEW (beta): Rental building upkeep! A rental building on your deeded plot stays there after the project ends. Its upkeep drops a little every day, and rent falls as it drops (by up to 40%). Repair it from My plots or turn on auto upkeep.","NEU (Beta): Wartung von Mietgebäuden! Ein Mietgebäude auf deinem Grundstück bleibt nach dem Projekt stehen. Der Zustand sinkt täglich etwas, die Miete fällt dabei (um bis zu 40 %). Repariere es in Meine Grundstücke oder schalte die automatische Wartung ein.","NUEVO (beta): ¡Mantenimiento de edificios de alquiler! Un edificio de alquiler en tu terreno escriturado se queda al terminar el proyecto. Su mantenimiento baja un poco cada día y el alquiler cae (hasta un 40 %). Repáralo en Mis terrenos o activa el mantenimiento automático.","НОВОЕ (бета): обслуживание арендных зданий! Арендное здание на твоём участке остаётся после проекта. Обслуживание понемногу падает каждый день, вместе с ним и аренда (до 40%). Ремонтируй в «Мои участки» или включи автообслуживание.","НОВЕ (бета): обслуговування орендних будівель! Орендна будівля на твоїй ділянці лишається після проєкту. Обслуговування трохи падає щодня, разом із ним і оренда (до 40%). Ремонтуй у «Мої ділянки» або ввімкни автообслуговування.","NOUVEAU (bêta) : entretien des immeubles locatifs ! Un immeuble locatif sur ton terrain titré reste après le projet. Son entretien baisse un peu chaque jour et le loyer baisse avec (jusqu'à 40 %). Répare-le dans Mes terrains ou active l'entretien automatique."),
@@ -11041,7 +11042,7 @@ window.__f1245=1;
    Sahiplik/para YOK: bütün arsalar sahipsiz. Her ilçenin 1. mahallesi = bugünkü ilanlar (parcels), "Burada proje kur" = bugünkü "Seç"
    (su=ldMk; go("ps")). Diğer mahalleler "Yakında". Bot arayüzü window.__dunya (BAGLANTI §10). Test: ol/bots/dunya1.js (+ DUNYA_ON=0). */
 (function(){
-const DV="e8a845ef"; // build_online.py paket sürümüyle değiştirir (önbellek)
+const DV="4450eb59"; // build_online.py paket sürümüyle değiştirir (önbellek)
 const K=(t,f)=>(window.FR&&f)?f:kzL(t);
 let ON=false,dw=false,HOST=null,PARK=null,LOAD=null,SUP=false,FAIL="";const STOP={};
 window.__dunyaOpen=false;
@@ -11059,7 +11060,7 @@ function announce(){try{if(localStorage.getItem("tapu_dwann"))return;localStorag
 function seen(){try{return localStorage.getItem("tapu_dwseen")==="1"}catch(e){return false}}
 function markSeen(){if(seen())return;try{localStorage.setItem("tapu_dwseen","1")}catch(e){}try{const N=typeof APP!="undefined"&&APP&&Capacitor.Plugins.LocalNotifications;if(N)N.cancel({notifications:[{id:NID}]}).catch(()=>{})}catch(e){}}
 /* ilk ay (17 Oca 2027'ye kadar) Arsalar Dünya ile açılır; oyuncu bir kez seçince onun seçimi kalır */
-function dflt(){try{const s=localStorage.getItem("tapu_dwsel");if(s)return s==="w"}catch(e){}return Date.now()<Date.UTC(2027,0,17)}
+function dflt(){return true} /* fix1255: eski Harita kaldırıldı, Arsalar hep Dünya ile açılır */
 function pick(x){try{localStorage.setItem("tapu_dwsel",x)}catch(e){}}
 (function wt(){if(typeof OL!="undefined"&&OL&&OL.sb){chk();setInterval(()=>{if(!document.hidden)chk()},600000)}else setTimeout(wt,1000)})();
 
@@ -11123,7 +11124,7 @@ const _va=vArsa;vArsa=function(v){
  if(!ON){dw=false;return _va.apply(this,arguments)}
  if(dw){SUP=true;try{_va.apply(this,arguments)}catch(e){if(e!==STOP){SUP=false;throw e}}SUP=false}else _va.apply(this,arguments);
  const tb=[...v.children].find(x=>x.classList&&x.classList.contains("tabs2"));if(!tb)return;tb.id="wtabs";
- const bs=[...tb.querySelectorAll("button")],har=bs[0];if(dw){bs.forEach(b=>b.classList.remove("sel"));while(tb.nextSibling)tb.nextSibling.remove()}
+ const bs=[...tb.querySelectorAll("button")],har=bs[0];if(har)har.style.display="none";if(dw){bs.forEach(b=>b.classList.remove("sel"));while(tb.nextSibling)tb.nextSibling.remove()}
  tb.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.classList.contains("wtab")){dw=false;pick("h")}},true);
  const wb=document.createElement("button");wb.className="wtab"+(dw?" sel":"");wb.innerHTML=kzL("Dünya|World|Welt|Mundo|Мир|Світ")+'<span class="nw">'+"BETA"+"</span>";wb.dataset.nt="1";
  if(window.FR)wb.firstChild.textContent="Monde";
@@ -11717,6 +11718,58 @@ if(typeof ykPers=="function"&&typeof ykAdd=="function"&&typeof ykS=="function"){
  setTimeout(()=>ykAr(),20000);setInterval(()=>{if(!document.hidden)ykAr()},300000);window.__ykAr=ykAr;
 }
 if(typeof snowCards=="function"){const _s=snowCards;snowCards=function(){_s.apply(this,arguments);try{document.querySelectorAll("#vw .cd.snw").forEach(c=>c.classList.remove("snw"))}catch(e){}}}
+})();
+
+/* fix1255 (17.12): Eski "Harita" sekmesi kaldırıldı (fix1246: düğme gizli, Arsalar hep Dünya ile açılır). Eski haritanın işlevleri Dünya'nın altına taşındı:
+   Türkiye: özet (proje/il/bölge indirimi) + Arsa bankam + Kentsel dönüşüm + Piyasa durumu. İl: fiyat endeksi/eğilim/etiket/olay + VIP sipariş + o ilin dönüşümleri.
+   İlçe: mahalle gelişimi (dvCard) + dönüşüm arsaları (Dünya'da yoktu). Kartlar çekirdek fonksiyonlarla çizilir (card() #v'ye yazar → geçici #v).
+   Başka ekrandan "haritaya git" (mapSel değişip go("p")) Dünya'yı o ile/ilçeye götürür. Dünya kapalıysa (dunya_on false) hiçbir şey değişmez. Test: bots/f1255.js */
+(function(){
+const K=(t,f)=>(window.FR&&f)?f:kzL(t);let LAST=null;
+function inV(box,fn){const real=document.getElementById("v");if(real)real.id="v__wo";const t=document.createElement("div");t.id="v";t.style.display="none";document.body.appendChild(t);
+ try{fn(t)}catch(e){}finally{t.id="";if(real)real.id="v";while(t.firstChild)box.appendChild(t.firstChild);t.remove()}}
+const A=()=>window.__DGAME&&__DGAME.api;
+function dnL(il){return (S.dn||[]).filter(e=>S.day<e.exp&&(il==null||e.il===il))}
+function dnBox(v,il){const L=dnL(il);if(!L.length)return;const c=card();c.style.cssText+=";border-color:#e0a03f55;background:linear-gradient(135deg,#3a2b1a88,var(--cd) 70%)";el("b",null,K("Kentsel dönüşüm|Urban renewal|Stadterneuerung|Renovación urbana|Реновация|Реновація","Rénovation urbaine"),c).style.fontSize="15px";
+ el("div","mu","Belediye güçsüz yapıları yıkıyor. Yıkımdan sonra o bölgede indirimli, büyük arsalar satışa çıkar.",c).style.cssText="font-size:11.5px;margin:4px 0 6px";
+ L.forEach(e=>{const r=el("div","row",null,c);r.style.cssText+=";margin-top:8px;gap:8px";const l=el("div",null,null,r);l.style.cssText="flex:1;min-width:0";const nm=el("b",null,IL[e.il].n+" · "+dsts(e.il)[e.d],l);nm.dataset.nt="1";nm.style.fontSize="13px";
+  const st=el("div","mu",null,l);st.style.fontSize="11.5px";st.textContent=S.day<e.day?trT("Yıkıma kalan")+" "+(e.day-S.day)+" "+trT("gün"):e.n+" "+trT("dönüşüm arsası")+" · "+(e.exp-S.day)+" "+trT("gün kaldı");
+  const b=el("button","sm","Git",r);b.style.flex="none";b.onclick=()=>{try{A().ilce(e.il,e.d);document.getElementById("wmap").scrollIntoView({behavior:"smooth",block:"start"})}catch(x){}}})}
+function trBox(v){const nd=ilDiv(),nr=ilReg();let c=card("cp");const r0=el("div","row",null,c);lab(r0,"p",K("Şirketim|My company|Meine Firma|Mi empresa|Моя компания|Моя компанія","Mon entreprise"));el("span","chip g",nd+" ilde proje · sıra "+actN()+"/"+slotMax(),r0);
+ el("div","mu",nd?nr+" bölgede varlığın var · inşaat maliyetinde %"+(ilDisc()*100).toFixed(1)+" bölge indirimi":"Bir ile dokun, parselleri gör ve projeni başlat. Farklı illerde proje yapmak inşaat maliyetini düşürür.",c).style.marginTop="4px";
+ bankCard(v);dnBox(v,null);
+ el("h2",null,"Piyasa durumu",v);c=card();const r=el("div","row",null,c);const l3=el("div",null,null,r);el("div","mu","Genel konut endeksi",l3);el("b","num","×"+S.hp.toFixed(2),l3).style.color=S.hp>=1?"var(--gr)":"var(--rd)";
+ const dm=el("div",null,null,c);dm.style.cssText="margin-top:12px;padding-top:10px;border-top:1px solid var(--bd)";el("div","mu","Talep",dm).style.fontSize="12px";const dg=el("div",null,null,dm);dg.style.cssText="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px";
+ TY.forEach((t,i)=>{const x=S.dem[i],up=x>1.08,dn=x<.92,col=up?"var(--gr)":dn?"var(--rd)":"var(--mu)",tl=el("div",null,null,dg);tl.style.cssText="padding:9px 6px;border-radius:12px;background:#ffffff0a;text-align:center;border:1px solid "+(up?"#2fe0a055":dn?"#e0453f55":"var(--bd)");el("div","mu",t.n,tl).style.fontSize="12px";const v2=el("b","num",(up?"▲ ":dn?"▼ ":"● ")+"×"+x.toFixed(2),tl);v2.style.cssText="display:block;font-size:15px;margin-top:3px;color:"+col;el("div","mu",up?"Yüksek":dn?"Düşük":"Dengeli",tl).style.fontSize="10.5px"})}
+function ilBox(v,il){const o=IL[il],x=S.il[il];if(!o||!x)return;const c=card();const r=el("div","row",null,c);const l=el("div",null,null,r);el("b",null,K("Piyasa|Market|Markt|Mercado|Рынок|Ринок","Marché"),l).style.fontSize="16px";el("div","mu","Plaka "+o.pl+" · "+RG[o.r],l);
+ const rr=el("div",null,null,r);rr.style.textAlign="right";el("div","mu","Arsa fiyat endeksi",rr);el("b","num","×"+(o.m*x.h).toFixed(2),rr).style.cssText="font-size:19px;color:"+(x.h>=1?"var(--gr)":"var(--rd)");
+ const tg=el("div",null,null,c);tg.style.cssText="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px";o.t.split("").forEach(t=>el("span","chip n",TG[t],tg));
+ el("span","chip "+(x.h>=1.04?"":x.h<=.96?"r":"n"),x.h>=1.04?"Fiyatlar yükseliyor":x.h<=.96?"Fiyatlar düşüyor":"Fiyatlar dengede",tg);
+ if(x.ev)el("div",null,"Olay: "+x.ev+" · "+x.evl+" gün",c).style.cssText="margin-top:8px;font-size:13px";
+ const mine=S.pr.filter(p=>p.il==il);if(mine.length)el("div","mu","Bu ilde "+mine.length+" projen var",c).style.marginTop="6px";
+ try{ibS().v.filter(q=>q.st==1&&q.il===il).forEach(q=>{const c=card();c.style.borderColor="#e0a03f88";const r=el("div","row",null,c);el("b",null,"VIP sipariş bu ilde",r).style.fontSize="14px";el("span","chip g","VIP",r);const t=el("div","mu",null,c);t.style.cssText="font-size:12px;margin-top:6px";t.textContent=P[q.i][0]+" · "+(q.q==0?"Her kalite":q.q==1?"Standart ve üstü":"Sadece Lüks")+" · "+Math.max(0,q.by-S.day)+" gün kaldı"})}catch(e){}
+ dnBox(v,il)}
+function ilceBox(v,il,d){mapSel=il;mapDi=il;mapD=d;MS0=il;MD0=d;dvCard(v,il,d);
+ const pf=dprof(il,d),ls=parcels(il,d).filter(pk=>String(pk.key).startsWith("dn."));if(!ls.length)return;
+ el("h2",null,K("Dönüşüm arsaları|Urban renewal plots|Stadterneuerungs-Grundstücke|Parcelas de renovación urbana|Участки реновации|Ділянки реновації","Terrains de rénovation urbaine"),v);
+ ls.forEach(pk=>{const cc=ldMk({il:il,d:d,pk:pk,i:pk.i,key:pk.key}),k=calc(cc),mn=calc(Object.assign({},cc,{q:0,mx:0,kk:1})).C,own=S.po[pk.key],c2=card();
+  ldArt(c2,pk.i,pk.e,pk.sd,pf);const r=el("div","row",null,c2),l=el("div",null,null,r);el("b",null,P[pk.i][0],l).style.fontSize="16px";const ch=el("div",null,null,l);ch.style.cssText="display:flex;gap:5px;flex-wrap:wrap;margin-top:5px";el("span","chip n",SZL[pk.rk=SZR[pk.i]],ch);el("span","chip n",fAr(pk.ar),ch);el("span","chip g","Dönüşüm arsası · %15 indirimli",ch);
+  const rt=el("div",null,null,r);rt.style.textAlign="right";el("div","mu","Arsa bedeli",rt);el("b","num",F(k.lp),rt);
+  const g=el("div","g4",null,c2);g.style.gridTemplateColumns="repeat(3,1fr)";[["Daire",P[pk.i][2]],["Süre","~"+k.L+" gün"],["Tahmini kâr",PC1(k.m)]].forEach((x,j)=>{const a=el("div",null,null,g);el("span","mu",x[0],a);const b=el("b","num",""+x[1],a);if(j==2)b.style.color=k.m>=0?"var(--gr)":"var(--rd)"});
+  const lack=S.cash<mn,full=actN()>=slotMax();if(lack){const w=el("div",null,"Kasa yetersiz · en az "+F(mn)+" gerekir",c2);w.style.cssText="font-size:12px;color:var(--rd);margin-top:6px"}
+  const bt=el("div",null,null,c2);bt.style.cssText="display:flex;gap:6px;margin-top:8px";
+  if(own){const b0=el("button","sm","Sende",bt);b0.disabled=true;b0.style.flex="1";return}
+  const b1=el("button",lack||full?"sm":"go",lack?"Kilitli":full?"Sıra dolu":"Seç",bt);b1.style.flex="1";b1.disabled=lack||full;b1.onclick=()=>{su=cc;go("ps")}})}
+function fill(){if(!LAST)return;const b=document.getElementById("wbody");if(!b)return;let w=document.getElementById("wold");if(!w||!b.contains(w)){w=document.createElement("div");w.id="wold";w.style.marginTop="14px";b.appendChild(w)}else w.textContent="";
+ const [lv,il,d]=LAST;inV(w,v=>{if(lv==="tr")trBox(v);else if(lv==="il")ilBox(v,il);else if(lv==="ilce")ilceBox(v,il,d)})}
+(function hook(){if(window.__DGAME){__DGAME.extra=(lv,il,d,b)=>{LAST=lv==="world"?null:[lv,il,d];fill()}}else setTimeout(hook,500)})();
+/* oyun günü / yatırım sonrası render(): Dünya açıkken alt kartları tazele */
+const _r=render;render=function(){_r.apply(this,arguments);if(window.__dunyaOpen&&tab=="p"&&LAST)try{fill()}catch(e){}};
+/* başka ekrandan haritaya gitme (mapSel değişip go("p")) → Dünya o ilçeyi açar */
+let MS0=typeof mapSel=="number"?mapSel:null,MD0=typeof mapD=="number"?mapD:null;
+const _g=go;go=function(t){const req=t=="p"&&MS0!=null&&(mapSel!==MS0||mapD!==MD0);_g.apply(this,arguments);
+ if(req){const il=mapSel,d=mapDi===il&&mapD!=null?mapD:defD(il);MS0=il;MD0=d;let n=0;(function f(){const a=A();if(window.__dunyaOpen&&a&&a.ilce){try{a.ilce(il,d)}catch(e){}return}if(++n<30)setTimeout(f,200)})()}
+ else if(t=="p"){MS0=mapSel;MD0=mapD}};
 })();
 
 
