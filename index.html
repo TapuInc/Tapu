@@ -8716,7 +8716,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261218104841";let UPD={st:"",v:""};
+const WEBVER="20261218110421";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -10870,9 +10870,11 @@ if(typeof vInv=="function"){const _v=vInv;vInv=function(v){_v.apply(this,argumen
  if(isub=="b")stkDecor(v);
  if(isub=="g"&&typeof cs!="undefined"&&cs>=0){const dv=[...v.querySelectorAll("div")].find(x=>/padding: 6px 0px 12px/.test(x.getAttribute("style")||""));if(dv)coinUI(dv,cs)}}catch(e){}}}
 /* ---------- 3) yama notları: çok dilli, sade; açılışta ve kazanç ekranından sonra ---------- */
-const PNK="2026-12-18q";
+const PNK="2026-12-18r";
 const N7=(...a)=>a;
 const NEW=[{v:"18.12",i:[
+ N7("Ana ekrandaki vinç yeniden çizildi: kafes kule, operatör kabini, karşı ağırlıklar ve bom üzerinde gidip gelen araba. Projeler listesindeki resimler artık Dünya haritasındaki izometrik arsa ve bina çizimiyle aynı.","The home-screen crane has been redrawn: lattice tower, operator cab, counterweights and a trolley moving along the jib. Pictures in the Projects list now match the isometric plot and building art of the World map.","Der Kran auf dem Startbildschirm wurde neu gezeichnet: Gitterturm, Führerkabine, Gegengewichte und eine Laufkatze am Ausleger. Die Bilder in der Projektliste passen jetzt zur isometrischen Grundstücks- und Gebäudegrafik der Weltkarte.","La grúa de la pantalla principal se ha redibujado: torre de celosía, cabina del operador, contrapesos y un carro que recorre la pluma. Las imágenes de la lista de Proyectos ahora coinciden con el dibujo isométrico de terrenos y edificios del mapa Mundo.","Кран на главном экране перерисован: решётчатая башня, кабина оператора, противовесы и тележка, движущаяся по стреле. Картинки в списке проектов теперь совпадают с изометрическими участками и зданиями карты мира.","Кран на головному екрані перемальовано: ґратчаста вежа, кабіна оператора, противаги й візок, що рухається стрілою. Зображення у списку проєктів тепер збігаються з ізометричними ділянками та будівлями мапи світу.","La grue de l’écran d’accueil a été redessinée : tour en treillis, cabine, contrepoids et un chariot qui se déplace sur la flèche. Les images de la liste des projets correspondent désormais aux terrains et bâtiments isométriques de la carte du Monde.")
+]},{v:"18.12       ",i:[
  N7("Oyun daha akıcı açılıyor: yükleme ekranı takılmıyor, uzun süre uzak kaldıktan sonraki hesaplama daha az donduruyor.","The game opens more smoothly: the loading screen no longer stutters, and the catch-up after a long break freezes less.","Das Spiel startet flüssiger: Der Ladebildschirm ruckelt nicht mehr, und die Nachberechnung nach langer Pause friert weniger.","El juego abre con más fluidez: la pantalla de carga ya no se traba y el cálculo tras una larga ausencia congela menos.","Игра запускается плавнее: экран загрузки больше не подтормаживает, а пересчёт после долгого отсутствия меньше подвисает.","Гра запускається плавніше: екран завантаження більше не підвисає, а перерахунок після довгої відсутності менше гальмує.","Le jeu démarre plus fluidement : l’écran de chargement ne saccade plus et le rattrapage après une longue absence fige moins.")
 ]},{v:"18.12      ",i:[
  N7("Premium penceresinde gerçek parayla aylık abonelik seçeneği görünüyor (99,99 TL). Google Play bağlantısı tamamlanınca açılacak; şimdilik premium elmasla alınır. Üst çubuk dar ekranlarda artık taşmıyor.","The Premium window now shows a monthly real-money subscription ($4.99). It opens once the Google Play connection is ready; for now Premium is bought with diamonds. The top bar no longer overflows on narrow screens.","Im Premium-Fenster gibt es jetzt ein monatliches Echtgeld-Abo (4,99 $). Es startet, sobald Google Play angebunden ist; bis dahin gibt es Premium mit Diamanten. Die obere Leiste läuft auf schmalen Bildschirmen nicht mehr über.","La ventana Premium muestra ahora una suscripción mensual con dinero real (4,99 $). Se abrirá cuando Google Play esté conectado; por ahora Premium se compra con diamantes. La barra superior ya no se desborda en pantallas estrechas.","В окне Premium появилась ежемесячная подписка за реальные деньги (4,99 $). Она откроется после подключения Google Play; пока Premium покупается за алмазы. Верхняя панель больше не вылезает на узких экранах.","У вікні Premium з’явилася щомісячна підписка за реальні гроші (4,99 $). Вона відкриється після підключення Google Play; поки що Premium купується за діаманти. Верхня панель більше не виходить за край на вузьких екранах.","La fenêtre Premium affiche maintenant un abonnement mensuel en argent réel (4,99 $). Il ouvrira dès que Google Play sera relié ; en attendant, Premium s’achète en diamants. La barre du haut ne déborde plus sur les écrans étroits.")
@@ -12532,6 +12534,101 @@ try{if(typeof seSize=="function"){const _z=seSize;seSize=function(){try{if(SF&&S
 try{if(typeof sxAc=="function"){const _a=sxAc;let act=false;const on=()=>{act=true;setTimeout(()=>{try{if(typeof musSync=="function")musSync()}catch(e){}},0)};["pointerdown","touchstart","keydown"].forEach(k=>addEventListener(k,on,{capture:true,once:true,passive:true}));
  sxAc=function(){try{if(!act&&!(SX&&SX.ac)&&!(navigator.userActivation&&navigator.userActivation.hasBeenActive))return null}catch(e){}return _a.apply(this,arguments)}}}catch(e){}
 window.__f1269=1;
+})();
+
+/* fix1270 (18.12): ANA EKRAN VİNCİ yeniden çizildi (Bilal: "yapay zeka gibi duruyor").
+   Eski: düz iki çizgi + eğilip duran tek çubuk bom. Yeni: gerçek kule vinci — beton taban, kafes kule (iki yüz, gölgeli),
+   döner tabla + operatör kabini, kafes bom (üst/alt kiriş + çapraz), karşı bom + beton ağırlıklar, kule tepesi ve askı halatları,
+   bom üzerinde gidip gelen araba, çift halat + kanca bloğu, sapanla asılı demir kiriş demeti (hafif salınım), uçak ikaz lambaları.
+   Bom artık eğilmiyor (yandan bakışta dönen bom eğilmez); hareket araba + yük salınımı ile. */
+(function(){
+if(typeof scene!="function")return;
+if(!document.getElementById("crn2css")){const st=document.createElement("style");st.id="crn2css";st.textContent=
+ ".crt2{animation:crt2m 16s ease-in-out infinite}@keyframes crt2m{0%,100%{transform:translateX(0)}45%,55%{transform:translateX(-26px)}}"+
+ ".crs2{animation:crs2m 3.6s ease-in-out infinite alternate}@keyframes crs2m{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}"+
+ ".crl2{animation:bkk 1.6s steps(1) infinite}"+
+ "@media (prefers-reduced-motion:reduce){.crt2,.crs2{animation:none}}";document.head.appendChild(st)}
+const f=n=>(+n).toFixed(1);
+const L=(x1,y1,x2,y2,c,w,o)=>'<line x1="'+f(x1)+'" y1="'+f(y1)+'" x2="'+f(x2)+'" y2="'+f(y2)+'" stroke="'+c+'" stroke-width="'+w+'"'+(o?' opacity="'+o+'"':'')+'/>';
+const RR=(x,y,w,h,c,ex)=>'<rect x="'+f(x)+'" y="'+f(y)+'" width="'+f(w)+'" height="'+f(h)+'" fill="'+c+'"'+(ex||'')+'/>';
+function crane(cx,G,cy){
+ const Y1="#e3a21c",Y2="#b97f10",Y3="#f4c54a",ST="#c8ced6",DK="#3b414c";
+ const cy0=cy;cy=Math.max(cy,104);/* tepe + ikaz lambası üstteki 'Ekonomi' rozetinin altında kalmasın */
+ const ch=G-cy,top=cy;let s='<g data-nt="1">';
+ /* taban: beton blok + ankraj */
+ s+=RR(cx-11,G-5,22,6,"#5d636d")+RR(cx-11,G-5,22,1.2,"#7c838e")+RR(cx-8,G-8,16,3,"#4a4f58");
+ /* kule: iki kiriş (sol açık, sağ gölgede), 8 birimlik bölmeler, çapraz + yatay */
+ const xl=cx-3.6,xr=cx+3.6,yb=G-8,yt=top+9,seg=8,n=Math.max(4,Math.floor((yb-yt)/seg));const sg=(yb-yt)/n;
+ s+=L(xl,yb,xl,yt,Y1,1.5)+L(xr,yb,xr,yt,Y2,1.5);
+ for(let i=0;i<n;i++){const a=yb-i*sg,b=a-sg;s+=L(xl,a,xr,a,Y2,.6)+(i%2?L(xl,a,xr,b,Y1,.55):L(xr,a,xl,b,Y1,.55))}
+ s+=L(xl,yt,xr,yt,Y2,.8);
+ /* merdiven izi (kulenin içinde ince) */
+ s+=L(cx,yb,cx,yt+2,"#8a6510",.35,.7);
+ /* döner tabla + kabin (sağda) */
+ s+=RR(cx-6,top+6,12,3.4,DK)+RR(cx-6,top+6,12,.9,"#5a616d");
+ s+='<path d="M'+f(cx+3.6)+' '+f(top+9.4)+'h7.6l1.4-3.2v-6.4h-9z" fill="'+Y1+'" stroke="'+Y2+'" stroke-width=".5"/>'+RR(cx+5.4,top+1.6,4.6,3.6,"#8fd0ea",' opacity=".9"')+L(cx+5.4,top+1.6,cx+10,top+5.2,"#ffffff",.4,.5);
+ /* kule tepesi (kedi başı) */
+ const ax=cx,ay=top-17;
+ s+='<path d="M'+f(cx-3.6)+' '+f(top+0.5)+'L'+f(ax)+' '+f(ay)+'L'+f(cx+3.6)+' '+f(top+0.5)+'" fill="none" stroke="'+Y1+'" stroke-width="1.2" stroke-linejoin="round"/>'+L(cx-2,top-6,cx+2,top-6,Y2,.6)+L(cx-1,top-11,cx+1,top-11,Y2,.5);
+ /* bom (sola, inşaatın üstüne): üst kiriş y=top, alt kiriş y=top+4.4, uç daralır */
+ const Lj=84,xj=cx-Lj,jt=top,jb=top+4.4;
+ s+=L(cx-3.6,jt,xj+5,jt,Y1,1.1)+L(cx-3.6,jb,xj,jb,Y2,1.2)+L(xj,jb,xj+5,jt,Y2,.9);
+ for(let x=cx-3.6,k=0;x>xj+6;x-=5.2,k++){const x2=Math.max(xj+5,x-5.2);s+=k%2?L(x,jb,x2,jt,Y1,.5):L(x,jt,x2,jb,Y1,.5)}
+ /* karşı bom (sağa) + beton ağırlıklar */
+ const xc=cx+30;s+=L(cx+3.6,jt,xc,jt,Y1,1.1)+L(cx+3.6,jb,xc,jb,Y2,1.2)+L(xc,jt,xc,jb,Y2,.9);
+ for(let x=cx+3.6,k=0;x<xc-1;x+=5,k++){const x2=Math.min(xc,x+5);s+=k%2?L(x,jb,x2,jt,Y1,.5):L(x,jt,x2,jb,Y1,.5)}
+ for(let i=0;i<3;i++){const bx=cx+15+i*5;s+=RR(bx,jb,4.6,8.5,i==1?"#8d939d":"#9aa0aa")+RR(bx,jb,4.6,1,"#b9bec6")+RR(bx+3.8,jb+1,.8,7.5,"#6f7580")}
+ /* askı halatları: tepeden bomun 2/3'üne, uca yakına ve karşı bom ucuna */
+ s+=L(ax,ay,cx-Lj*.42,jt,ST,.55)+L(ax,ay,xj+10,jt,ST,.45)+L(ax,ay,xc,jt,ST,.6);
+ /* ikaz lambaları */
+ s+='<circle class="crl2" cx="'+f(ax)+'" cy="'+f(ay-1.4)+'" r="1.7" fill="#ff3b3b" style="animation-delay:-0s"/><circle class="crl2" cx="'+f(xj+1)+'" cy="'+f(jt-1)+'" r="1.2" fill="#ff3b3b" style="animation-delay:-0.8s"/>';
+ /* araba + halat + kanca + yük (araba bom boyunca gider, yük hafif sallanır) */
+ const tx=cx-30,ty=jb,drop=Math.max(12,Math.min(30,ch*.2)-(cy-cy0));
+ s+='<g class="crt2" style="animation-delay:-0s">';
+ s+=RR(tx-4.5,ty,9,2.6,DK)+'<circle cx="'+f(tx-2.6)+'" cy="'+f(ty+.2)+'" r=".9" fill="#222"/><circle cx="'+f(tx+2.6)+'" cy="'+f(ty+.2)+'" r=".9" fill="#222"/>';
+ s+='<g class="crs2" style="transform-origin:'+f(tx)+'px '+f(ty+2.6)+'px;animation-delay:-0s">';
+ const hy=ty+2.6+drop;
+ s+=L(tx-1.2,ty+2.6,tx-1.2,hy,"#1d2128",.5)+L(tx+1.2,ty+2.6,tx+1.2,hy,"#1d2128",.5);
+ s+='<path d="M'+f(tx-2.6)+' '+f(hy)+'h5.2l-.6 4.2h-4z" fill="'+Y3+'" stroke="'+Y2+'" stroke-width=".4"/>'+RR(tx-2.6,hy+1.6,5.2,.9,DK);
+ s+='<path d="M'+f(tx)+' '+f(hy+4.2)+'v1.8a1.6 1.6 0 1 1-1.6 1.6" fill="none" stroke="#9aa3ad" stroke-width=".9" stroke-linecap="round"/>';
+ const ly=hy+12;s+=L(tx,hy+7,tx-9,ly,"#e3e8ee",.75)+L(tx,hy+7,tx+9,ly,"#e3e8ee",.75);
+ s+=RR(tx-12,ly,24,1.5,"#7d8691")+RR(tx-12,ly+1.5,24,2,"#5c646f")+RR(tx-12,ly+3.5,24,1.5,"#7d8691")+RR(tx-12,ly,24,.5,"#a7b0ba");
+ s+='</g></g>';
+ return s+'</g>'}
+window.__crane2=crane;
+const RX=/<g data-nt="1"><path d="M(-?[\d.]+) (\d+)V(-?[\d.]+)M[\s\S]*?<g class="jb2"[\s\S]*?<\/g><\/g>/;
+const _sc=scene;scene=function(){let s=_sc.apply(this,arguments);if(window.__crOld)return s;try{s=s.replace(RX,(m,a,g,c)=>crane(+a+3,+g,+c))}catch(e){}return s};
+try{R.sk=null}catch(e){}
+window.__f1270=1;
+})();
+
+/* fix1271 (18.12): PROJE LİSTESİ GÖRSELLERİ İZOMETRİK (Bilal: düz yeşil arsa + bina, oyunun izometrik görselleriyle uyuşmuyor).
+   vis2'deki küçük resim (biten projeler, 64 px) ve "SATILIK" şeridi artık Dünya'daki çizimle (ISO.draw) aynı: aynı arsa id'si,
+   bölge, mevsim, bina tipi ve kat sayısı. ISO henüz yüklenmediyse eski çizim kalır; yüklenince liste bir kez yenilenir.
+   Çizimler önbellekte (aynı proje her render'da yeniden çizilmez). */
+(function(){
+if(typeof pcard!="function")return;
+const REGN={Akdeniz:"akdeniz",Ege:"ege",Marmara:"marmara",Karadeniz:"karadeniz","İç Anadolu":"ic","Doğu Anadolu":"dogu","Güneydoğu":"guneydogu"};
+function regOf(il,pf,e){try{const o=IL[il];if(!o)return"ic";if(o.n=="Nevşehir"&&pf<2)return"kapadokya";if(pf===3)return e=="sea"?"prestij":"sehir";if(pf===2&&["İstanbul","Ankara","İzmir"].includes(o.n))return"sehir";return REGN[RG[o.r]]||"ic"}catch(x){return"ic"}}
+const C=new Map();
+function isoSvg(p,vb){if(!window.ISO||!ISO.draw||!window.__btOpts||p.il==null||p.d==null)return null;
+ let id="pj."+(p.pid||p.pk2||p.i),feat=null;
+ try{if(p.ar2){const q=String(p.ar2).split(".");id=q.length===3?q[0]+"."+q[1]+".0."+q[2]:p.ar2}else{const ls=parcels(p.il,p.d).filter(x=>!String(x.key).startsWith("dn."));const k=ls.findIndex(x=>x.key===p.pk);if(k>=0){id=p.il+"."+p.d+".0."+k;feat=ls[k].e}}}catch(x){}
+ const o=__btOpts(p);if(!o)return null;/* tip seçilmemiş eski projede arsanın kendi türü: müstakil ev / villa arsasına villa */const t=p.bt&&o.al[p.bt]?p.bt:((p.i===6||p.i===7||p.i===5)&&o.al.villa?"villa":o.t0),nf=t==="ciftlik"?1:Math.max(1,Math.min(o.al[t],(p.nf|0)||Math.min(o.al[t],o.B)));
+ let pf=1;try{pf=dprof(p.il,p.d)}catch(x){}const sea=(typeof season=="function")?season():0;
+ const key=[id,t,nf,sea,vb].join("|");if(C.has(key))return C.get(key);
+ let h=ISO.draw({id,reg:regOf(p.il,pf,feat),feat,sea,night:false,ph:0,own:{st:"bos"},bld:{t,nf,fc:"paint",rf:"flat",pi:0,ph:3,co:Object.keys(ISO.DP)[0],ex:[],mine:1},thumb:1});
+ h=h.replace(/<svg([^>]*?)viewBox="[^"]*"/,'<svg$1viewBox="'+vb+'"').replace(/<svg /,'<svg width="100%" height="100%" preserveAspectRatio="xMidYMid slice" ');
+ if(C.size>80)C.clear();C.set(key,h);return h}
+window.__pjIso=isoSvg;
+/* küçük resim: bina + arsanın ortası (kare); şerit: arsanın tamamı yatay */
+const VB_T="112 92 156 156",VB_W="28 104 324 101";
+const _pc=pcard;pcard=function(p,i,cp){const r=_pc.apply(this,arguments);try{if(cp||p.prog<p.L||window.__pjIsoOff)return r;const c=$("v").lastElementChild;if(!c||!c.classList.contains("cd"))return r;
+ if(p.done){const th=c.firstElementChild;if(th&&th.style&&th.style.width==="64px"&&th.querySelector("svg")){const h=isoSvg(p,VB_T);if(h){const sv=th.querySelector("svg");const w=document.createElement("div");w.innerHTML=h;const ns=w.firstElementChild;if(ns){ns.setAttribute("data-nt","1");sv.replaceWith(ns);th.style.background="#1a2a22";th.classList.add("pjiso")}}}}
+ else{const a=[...c.children].reverse().find(x=>x.style&&x.style.height==="96px"&&x.querySelector("svg"));if(a){const h=isoSvg(p,VB_W);if(h){const sv=a.querySelector("svg");const w=document.createElement("div");w.innerHTML=h;const ns=w.firstElementChild;if(ns){ns.setAttribute("data-nt","1");sv.replaceWith(ns);a.classList.add("pjiso")}}}}}catch(e){}return r};
+/* ISO geç yüklenirse proje listesini bir kez yenile */
+let tries=0;const iv=setInterval(()=>{tries++;if(window.ISO&&ISO.draw){clearInterval(iv);try{if(typeof tab!="undefined"&&tab=="j")render()}catch(e){}}else if(tries>40)clearInterval(iv)},1000);
+window.__f1271=1;
 })();
 
 
