@@ -8713,7 +8713,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261218095136";let UPD={st:"",v:""};
+const WEBVER="20261218100646";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -12476,6 +12476,34 @@ if(typeof gain=="function"){const _g=gain;gain=function(x){try{if(x>0&&isFinite(
  const bk=Object.keys(b);if(bk.length>40){bk.sort((p,q)=>b[p]-b[q]);delete b[bk[0]]}}}catch(e){}return _g.apply(this,arguments)}}
 
 window.__f1267=1;
+})();
+
+/* fix1268 (18.12): Üst çubuk sığmıyordu (premium rozeti eklenince). "Gün 1234" yerine takvim simgesi + sayı (her dilde aynı, dar). */
+(function(){
+if(!document.getElementById("dncss")){const st=document.createElement("style");st.id="dncss";st.textContent=
+ "#dn{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;font-variant-numeric:tabular-nums}"+
+ "#dn:before{content:'';flex:none;width:13px;height:13px;opacity:.85;background:currentColor;"+
+ "-webkit-mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='3'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E\") center/contain no-repeat;"+
+ "mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='3'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E\") center/contain no-repeat}";
+ document.head.appendChild(st)}
+const fx=()=>{const e=document.getElementById("dn");if(!e)return;const t=e.textContent||"";const m=t.match(/\d[\d.,]*\s?[KkКк]?/);if(!m)return;const n=m[0].replace(/\s/g,"");if(n!==t){e.textContent=n;e.dataset.nt="1"}
+ try{e.title=kzL("Oyun günü|Game day|Spieltag|Día de juego|Игровой день|Ігровий день")+" "+n}catch(x){}};
+/* sığmazsa kademeli sıkıştır: 1) boşluklar + saat küçülür, 2) premium tacı sadece simge + köşede gün, 3) elmas/çivi "+" düğmeleri gizlenir, 4) büyük sayılar kısalır */
+if(!document.getElementById("tbcss")){const st=document.createElement("style");st.id="tbcss";st.textContent=
+ ".hd.tb1 #hs{gap:3px}.hd.tb1 #hs .hp{padding:3px 4px 3px 6px;gap:3px}.hd.tb1 #dn{gap:2px}.hd.tb1 #clk{width:24px;height:24px}.hd.tb1 #pmb,.hd.tb1 #pzb{margin-right:0}"+
+ ".hd.tb2 #pmb.on{padding:1px;overflow:visible}.hd.tb2 #pmb.on b{position:absolute;right:-5px;bottom:-5px;font-size:9px;background:#3a2470;border:1px solid #9b6bff;border-radius:7px;padding:0 3px;line-height:12px}"+
+ ".hd.tb3 #hs .hpl{display:none}.hd.tb3 #hs .hp{padding:3px 7px 3px 6px}";document.head.appendChild(st)}
+const kn=n=>{n=+n||0;if(n<10000)return null;const u=n>=1e6?[1e6,"M"]:[1e3,"K"];return (Math.floor(n/u[0]*10)/10).toString().replace(".",(LU[LNG]||LU.tr).d)+u[1]};
+function fit(){try{const d=document.getElementById("dn");if(!d)return;const hd=d.closest(".hd");if(!hd)return;const W=hd.getBoundingClientRect().right+1;
+ const over=()=>{const c=document.getElementById("clk");return (c||d).getBoundingClientRect().right>W};
+ hd.classList.remove("tb1","tb2","tb3","tb4");if(!over())return;
+ for(const k of ["tb1","tb2","tb3"]){hd.classList.add(k);if(!over())return}
+ hd.classList.add("tb4");hd.querySelectorAll("#hs .hp b.num").forEach(b=>{const s=kn(String(b.textContent).replace(/\D/g,""));if(s&&b.textContent!==s){b.dataset.nt="1";b.textContent=s}})}catch(e){}}
+window.__tbFit=fit;setInterval(()=>{if(!document.hidden)fit()},3000);
+if(typeof render=="function"){const _r=render;render=function(){const r=_r.apply(this,arguments);try{fit()}catch(e){}return r}}
+addEventListener("resize",fit);
+const go_=()=>{const e=document.getElementById("dn");if(!e){setTimeout(go_,500);return}fx();new MutationObserver(fx).observe(e,{childList:true,characterData:true,subtree:true});setTimeout(fit,800);const hd=e.closest(".hd");let q=0;if(hd)new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;fit()})}).observe(hd,{childList:true,subtree:true})};go_();
+window.__f1268=1;
 })();
 
 
