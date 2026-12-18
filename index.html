@@ -8722,7 +8722,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261218143501";let UPD={st:"",v:""};
+const WEBVER="20261218211725";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -11875,7 +11875,7 @@ const _p=ykPool;ykPool=function(p){try{if(p&&p.a==="g2"&&/^ar:/.test(String(p.k|
 
 /* fix1257 (18.12): PROJE ÖLÇEĞİ. Oyuncular "büyük proje yapamıyoruz" dedi: normal arsada en büyük proje ≈6 milyar, P6'da prestij şartı 575 milyar.
    Kurulumda "Proje ölçeği" (#sccard): ×1,2,5,10…100000. Ölçek arsa bedeli (P[i][1]), birim inşaat (P[i][3]) ve birim satış fiyatını (P[i][4]) aynı oranda büyütür;
-   daire sayısı aynı, süre ×(1+0,15·log10 k). Proje: p.sc, p.pm*=k (uprice → satış + kira). Kârlılık oranı DEĞİŞMEZ.
+   daire sayısı aynı, süre ×(1+0,4·log10 k) [19.12: 0,15'ten 0,4'e; ×200 ≈ 1,35 → 1,92 kat, ekonomi freni]. Proje: p.sc, p.pm*=k (uprice → satış + kira). Kârlılık oranı DEĞİŞMEZ.
    En büyük ölçek prestije bağlı: k ≤ 0,3·pzReq(pz)/6e9 (1-2-5 basamak). Tapulu (ar2) / kat karşılığı (kk) / arsa bankası (bank) projelerde ×1 (arsa bedeli ödenmiyor).
    Varsayılan: kasanın ≤%60'ını kullanan en büyük izinli ölçek (su.sc yoksa). Sunucu: pj_start sınırı 1e15, pj_book tavanı maliyete oranlı → SQL gerekmez.
    Test: bots/f1257.js */
@@ -11893,7 +11893,7 @@ function okC(c){return !!(c&&!c.kk&&(deed(c)||(!c.bank&&!c.ar2)))}
 function scOf(c){if(!okC(c))return 1;const k=+c.sc||1;return k>1?Math.min(k,maxSc()):1}
 window.__scMax=maxSc;window.__scOf=scOf;
 if(typeof calc=="function"){const _c=calc;calc=function(c){const k=scOf(c);if(k<=1)return _c.apply(this,arguments);const d=P[c.i],nd=d.slice();nd[1]=d[1]*k;nd[3]=d[3]*k;nd[4]=d[4]*SAT(k);P[c.i]=nd;
- try{const r=_c.apply(this,arguments);r.L=Math.round(r.L*(1+.15*Math.log10(k)));
+ try{const r=_c.apply(this,arguments);r.L=Math.round(r.L*(1+.4*Math.log10(k)));
   if(deed(c)){const ex=r.lp/k*(k-1),V=(1+r.m)*r.T,T0=r.T;r.C+=ex;r.T+=ex;r.lc=(r.lc||0)+ex;r.imar=ex;r.m=V/r.T-1;if(r.yld)r.yld*=T0/r.T}return r}finally{P[c.i]=d}}}
 if(typeof mkProj=="function"){const _m=mkProj;mkProj=function(c){const n=S.pr.length,k=scOf(c),r=_m.apply(this,arguments);
  try{if(k>1&&S.pr.length>n){const p=S.pr[S.pr.length-1];p.sc=k;p.pm=(p.pm||1)*SAT(k)}}catch(e){}return r}}
