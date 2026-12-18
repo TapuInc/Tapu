@@ -8713,7 +8713,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261218090800";let UPD={st:"",v:""};
+const WEBVER="20261218093012";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -12109,7 +12109,7 @@ if(!document.getElementById("pmcss")){const st=document.createElement("style");s
  "#pmb.chr:before{content:'';position:absolute;top:0;right:1px;width:7px;height:7px;border-radius:50%;background:#ff5a5a;box-shadow:0 0 0 1.5px #170c33}#pmb.low b{color:#ffd76a}@media (prefers-reduced-motion:reduce){#pmb.off,#pmb.off:after{animation:none}#pmb.off{box-shadow:0 0 7px 1px #9b6bff88}}"+
  ".pmk{border-radius:16px;overflow:hidden;margin:-2px -2px 10px}.pmrow{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #ffffff10;font-size:13.5px}.pmrow:last-child{border-bottom:0}"+
  ".pmpk{touch-action:manipulation;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:space-between;width:100%;margin:6px 0;padding:11px 12px;border-radius:12px;background:#1b1433;border:1px solid #9b6bff55;color:#fff;font-size:14px}"+
- ".pmpk.cf{background:#3a2470;border-color:#c9a6ff}.pmpk b{color:#e9d4ff}.pmpk:disabled{opacity:.45}"+
+ ".pmpk:active,.anbt:active,#pmm button:active,#anm button:active{transform:none !important;filter:brightness(1.18)}.pmpk{transition:background .15s,border-color .15s !important;user-select:none;-webkit-user-select:none}.pmpk *{pointer-events:none}.pmpk.cf{background:#3a2470;border-color:#c9a6ff}.pmpk b{color:#e9d4ff}.pmpk:disabled{opacity:.45}"+
  ".pfPrem{box-shadow:0 0 0 2px #9b6bff,0 0 14px 2px #9b6bff66 !important;border-radius:14px}.pfPremT{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:#e9d4ff;background:linear-gradient(90deg,#3a2470,#24124f);border:1px solid #9b6bff88;border-radius:20px;padding:2px 9px 2px 3px;margin:6px 0}";
  document.head.appendChild(st)}
 function lbl(){const ms=pmLeft();if(ms<=0)return"";const d=Math.floor(ms/864e5);const dd=Math.ceil(ms/864e5);if(d>=1)return dd+Q("g|d|T|d|д|д|j");return Math.max(1,Math.ceil(ms/36e5))+Q("s|h|h|h|ч|г|h")}
@@ -12156,7 +12156,7 @@ function pmOpen(){try{kzCss()}catch(e){}const[o,b]=kzModal();o.id="pmm";const dr
  const n1=el("div","mu",Q("Elmasla alınır. Günlük nakit ekonomiyle birlikte büyür: en zengin 10 oyuncunun ortalama servetine bağlıdır.|Paid with diamonds. The daily cash grows with the economy: it follows the average wealth of the top 10 players.|Mit Diamanten bezahlt. Das tägliche Geld wächst mit der Wirtschaft: Es folgt dem Durchschnittsvermögen der Top 10.|Se paga con diamantes. El efectivo diario crece con la economía: sigue la riqueza media del top 10.|Оплата алмазами. Ежедневные деньги растут вместе с экономикой: зависят от среднего богатства топ-10.|Оплата діамантами. Щоденні гроші зростають разом з економікою: залежать від середнього статку топ-10.|Payé en diamants. L'argent quotidien suit l'économie : il dépend de la fortune moyenne du top 10."),b);n1.style.cssText="font-size:11.5px;margin-top:8px";
  const n2=el("div","mu",Q("Gerçek parayla satın alma yakında.|Buying with real money is coming soon.|Kauf mit echtem Geld folgt bald.|La compra con dinero real llegará pronto.|Покупка за реальные деньги скоро.|Покупка за реальні гроші незабаром.|L'achat en argent réel arrive bientôt."),b);n2.style.cssText="font-size:11.5px;margin-top:4px";
  const bb=el("div","kzbt",null,b);const cl=el("button","sm",Q("Kapat|Close|Schließen|Cerrar|Закрыть|Закрити|Fermer"),bb);cl.onclick=()=>o.remove();[n1,n2,cl].forEach(nt)};
- draw();pmFetch().then(()=>{if(document.body.contains(o))draw()})}
+ const sig=()=>{const P=PM();return [P.u,P.dr,P.ch,P.p&&P.p[30],pmOn()].join("|")};draw();const s0=sig();pmFetch().then(()=>{if(document.body.contains(o)&&sig()!==s0&&!pmCf)draw()})}
 window.pmOpen=pmOpen;
 async function pmChest(btn,draw){if(btn)btn.disabled=true;try{const r=await rpc("prem_chest");if(!r||!r.ok){if(r&&r.next){PM().ch=new Date(r.next).getTime()}why(r&&r.why==="erken"?"hizli":"net");return}
  try{if(typeof gemSet=="function")gemSet(+r.gem_bal)}catch(e){}try{nlAdd(+r.nails||0)}catch(e){}try{if(typeof grChestGain=="function")grChestGain(+r.ch||0)}catch(e){}PM().ch=new Date(r.next).getTime();try{save()}catch(e){}
@@ -12170,7 +12170,7 @@ async function pmBuy(dy,draw){if(pmBusy)return;const P=PM(),pr=P.p&&P.p[dy];if(!
  try{const r=await rpc("prem_buy",{p_days:dy});if(!r||!r.ok){why(r&&r.why);return}
   try{if(typeof gemSet=="function")gemSet(+r.gem_bal);else S.gem=+r.gem_bal}catch(e){}P.u=new Date(r.until).getTime();P.off=new Date(r.now).getTime()-Date.now();try{save()}catch(e){}
   try{celebrate("TAPU Premium",Q("Kalan|Remaining|Verbleibend|Restante|Осталось|Залишилось|Restant")+": "+lbl())}catch(e){toast("Premium · "+lbl())}try{sfx("build")}catch(e){}
-  paint();try{render()}catch(e){}}catch(e){why("net")}finally{pmBusy=false;try{draw()}catch(e){}}}
+  paint();try{const o=document.getElementById("pmm");if(o)o.remove()}catch(e){}try{render()}catch(e){}return}catch(e){why("net")}finally{pmBusy=false}try{draw()}catch(e){}}
 
 /* ================= 3) ANITLAR ================= */
 const TY={M:"Cam Kule|Glass Tower|Glasturm|Torre de Cristal|Стеклянная башня|Скляна вежа|Tour de verre",
