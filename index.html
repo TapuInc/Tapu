@@ -8728,7 +8728,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261218230722";let UPD={st:"",v:""};
+const WEBVER="20261218231325";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -12796,7 +12796,7 @@ if(!document.getElementById("pxcss")){const st=document.createElement("style");s
 .pxp{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
 .pxp span{display:inline-flex;align-items:center;gap:4px;background:#2a1756;border:1px solid #6b43b8;border-radius:10px;padding:2px 8px 2px 4px;font-size:12px;font-weight:700;color:#efe3ff}
 .pxp svg{width:18px;height:18px;flex:none}
-#pxo{position:fixed;inset:0;z-index:9700;background:radial-gradient(ellipse at 50% 38%,#3a1a78 0,#150a30 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;box-sizing:border-box;animation:pxfi .25s ease-out;overflow:hidden}
+#pxo{position:fixed;inset:0;z-index:2147483000;background:radial-gradient(ellipse at 50% 38%,#3a1a78 0,#150a30 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;box-sizing:border-box;animation:pxfi .25s ease-out;overflow:hidden}
 @keyframes pxfi{from{opacity:0}to{opacity:1}}
 #pxo .pxt{font-size:19px;font-weight:800;color:#f4e8ff;text-align:center;letter-spacing:.2px}
 #pxo .pxs{font-size:13px;color:#b9a6e0;text-align:center;min-height:18px}
@@ -12831,8 +12831,9 @@ window.pmcOpen=function(){
  let sp="";for(let i=0;i<14;i++){const a=i/14*6.283,d=70+(i%3)*30;sp+=`<i class="pxsp" style="--dx:${Math.round(Math.cos(a)*d)}px;--dy:${Math.round(Math.sin(a)*d-20)}px;animation-delay:${(i%4)*.05}s"></i>`}
  o.innerHTML=`<div class="pxt">${Q("Haftalık premium sandığı|Weekly premium chest|Wöchentliche Premium-Truhe|Cofre premium semanal|Еженедельный премиум-сундук|Щотижнева преміум-скриня|Coffre premium hebdo")}</div><div class="pxcw"><div class="pxg"></div>${chest}${sp}</div><div class="pxs">${Q("Sandık açılıyor…|Opening the chest…|Truhe wird geöffnet…|Abriendo el cofre…|Сундук открывается…|Скриня відкривається…|Ouverture du coffre…")}</div><div class="pxr"></div><button class="go pxb">${Q("Tamam|OK|OK|Aceptar|Готово|Готово|OK")}</button>`;
  document.body.appendChild(o);
+ const pm=document.getElementById("pmm");if(pm)pm.style.visibility="hidden";const back=()=>{const m=document.getElementById("pmm");if(m)m.style.visibility=""};
  const t0=Date.now();let done=false;
- const ctl={close(){done=true;o.remove()},
+ const ctl={close(){done=true;o.remove();back()},
   show(r){const go=()=>{if(!o.isConnected)return;o.classList.remove("wt");o.classList.add("op");
     const rw=[["gem",+r.gems||0],["ch",+r.ch||0],["nail",+r.nails||0]].filter(x=>x[1]>0);const nm={};LIST().forEach(([k,n,t])=>nm[k]=t);
     const row=o.querySelector(".pxr");
@@ -12842,7 +12843,7 @@ window.pmcOpen=function(){
     setTimeout(()=>{try{sfx("coin")}catch(e){}},700);
     setTimeout(()=>{if(o.isConnected)o.classList.add("dn")},700+rw.length*550+300)};
    const w=Math.max(0,1100-(Date.now()-t0));setTimeout(go,w)}};
- o.querySelector(".pxb").onclick=()=>{o.remove()};
+ o.querySelector(".pxb").onclick=()=>{o.remove();back()};
  return ctl};
 })();
 
