@@ -8728,7 +8728,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261218231325";let UPD={st:"",v:""};
+const WEBVER="20261218233251";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -12891,6 +12891,125 @@ function pass(){try{
 }catch(e){}}
 if(typeof render=="function"){const _r=render;render=function(){if(window.__fvDrag)return;const x=_r.apply(this,arguments);pass();return x}}
 window.__fvPass=pass;
+})();
+
+/* fix1278 (19.12, h46): ORTAK COIN PİYASASI. coin_on() açıksa coinler sunucuda: herkes aynı fiyatı, hacmi ve haberleri görür; al/sat/çıkar sunucuda.
+   S.cn sunucu tahtasının AYNASI (S.cn[i] = {p,pp,q,c,h,k,d?}); sistem coinleri sıra = CN sırası (ord), oyuncu coinleri arkada (oluşturma sırası).
+   Böylece çekirdek vCoin, worth()/cnv, favoriler, uyarılar aynen çalışır. Yerel fiyat motoru (cnTick/cnMicro/cnNews/cnMkt/cnEvt/cnImp) S.cxSv=1 olunca durur.
+   Para: alım = önce cwSync, sonra cx_buy → S.cash −= tutar, cwLast += eff (fix1249 deseni). Satış = cx_sell → S.cash += eff, cwLast += eff.
+   cnBuyC/cnSellC (robot yatırımcı, uyarı satışı, fix1241 tutar satışı) sıraya alınıp sunucuya gider; anında tahmini değer döner.
+   Satırlarda 24 sa hacim, oyuncu coininde kurucu adı, kurucu kilidi; üst kartta "Canlı piyasa". */
+(function(){
+const FRx=()=>typeof FR!="undefined"&&FR;
+const Q=s=>{const a=s.split("|");return FRx()?(a[6]||a[1]):kzL(a.slice(0,6).join("|"))};
+const nt=e=>{if(e)e.dataset.nt="1";return e};
+const rpc=async(n,a)=>{const r=await olNet(OL.sb.rpc(n,a||{}),12000);if(!r||r.error)throw new Error("net");return r.data};
+const adj=eff=>{if(typeof eff==="number"&&isFinite(eff)&&eff!==0&&typeof cwLast!="undefined"&&cwLast!=null){cwLast+=eff;S.cw=cwLast}};
+const sync=()=>window.CWX?CWX.sync(true):Promise.resolve(true);
+const CX={on:false,b:null,at:0,seq:-1,ens:false,q:Promise.resolve(),busy:0,v:{},by:{},lk:{},me:{}};window.__CXS=CX;
+const live=()=>!!(S&&S.cxSv);
+const WHY={yetersiz:"Kasa yetersiz|Not enough cash|Nicht genug Geld|Efectivo insuficiente|Недостаточно денег|Недостатньо грошей|Pas assez d'argent",
+ kilit:"Kurucu kilidi: coinini çıkardıktan 24 saat sonra satabilirsin|Founder lock: you can sell 24 hours after launching your coin|Gründersperre: Verkauf erst 24 Std. nach dem Start|Bloqueo de fundador: puedes vender 24 h después de lanzarla|Блокировка основателя: продажа через 24 ч после запуска|Блокування засновника: продаж через 24 год після запуску|Verrou du fondateur : vente possible 24 h après le lancement",
+ hizli:"Çok hızlı işlem, biraz bekle|Too many trades, wait a moment|Zu viele Trades, kurz warten|Demasiadas operaciones, espera|Слишком много сделок, подожди|Забагато угод, зачекай|Trop d'opérations, patiente",
+ kapali:"Coin piyasası şu an kapalı|The coin market is closed right now|Der Coin-Markt ist gerade geschlossen|El mercado de monedas está cerrado|Рынок монет сейчас закрыт|Ринок монет зараз закритий|Le marché des coins est fermé",
+ tutar:"Geçersiz tutar|Invalid amount|Ungültiger Betrag|Importe no válido|Неверная сумма|Невірна сума|Montant invalide",
+ sembol_var:"Bu sembol zaten kullanılıyor|This symbol is already taken|Dieses Symbol ist vergeben|Ese símbolo ya existe|Этот символ уже занят|Цей символ уже зайнятий|Ce symbole est déjà pris",
+ en_fazla:"En fazla 3 coin çıkarabilirsin|You can launch at most 3 coins|Du kannst höchstens 3 Coins starten|Puedes lanzar como máximo 3 monedas|Можно выпустить не более 3 монет|Можна випустити не більше 3 монет|Tu peux lancer 3 coins au maximum",
+ ad:"Coin adı 2-14 harf olmalı|Coin name must be 2-14 letters|Name muss 2-14 Zeichen haben|El nombre debe tener 2-14 letras|Название: 2-14 символов|Назва: 2-14 символів|Le nom doit faire 2 à 14 lettres",
+ ad_uygunsuz:"Bu ad uygun değil|This name is not allowed|Dieser Name ist nicht erlaubt|Ese nombre no está permitido|Это название недопустимо|Ця назва неприпустима|Ce nom n'est pas autorisé",
+ sembol:"Sembol 3-5 harf ya da rakam olmalı|Symbol must be 3-5 letters or digits|Symbol: 3-5 Zeichen|El símbolo debe tener 3-5 caracteres|Символ: 3-5 знаков|Символ: 3-5 знаків|Le symbole doit faire 3 à 5 caractères",
+ yok_elde:"Bu coinden elinde yok|You don't hold this coin|Du hältst diesen Coin nicht|No tienes esta moneda|У тебя нет этой монеты|У тебе немає цієї монети|Tu n'as pas ce coin",
+ cuzdan:"Kasa henüz eşitlenmedi, birazdan tekrar dene|Wallet not synced yet, try again shortly|Kasse noch nicht synchron, gleich nochmal|Caja aún no sincronizada, reintenta|Касса ещё не синхронизирована, попробуй позже|Каса ще не синхронізована, спробуй пізніше|Caisse pas encore synchronisée, réessaie",
+ net:"Bağlantı yok, işlem yapılmadı|No connection, nothing was traded|Keine Verbindung, kein Handel|Sin conexión, no se operó|Нет связи, сделка не прошла|Немає зв'язку, угода не відбулася|Pas de connexion, aucune opération"};
+const why=w=>{try{toast(Q(WHY[w]||WHY.net))}catch(e){}};
+
+/* ---------- yerel motoru durdur ---------- */
+["cnTick","cnMicro","cnNews","cnMkt","cnEvt","cnImp"].forEach(nm=>{const f=window[nm];if(typeof f!="function")return;window[nm]=function(){if(live())return 1;return f.apply(this,arguments)}});
+
+/* ---------- ayna ---------- */
+function symIdx(sym){for(let i=0;i<S.cn.length;i++){try{if(cdf(i).sym===sym)return i}catch(e){}}return -1}
+const NEWT={yeni:"{n} ({s}) piyasaya çıktı|{n} ({s}) has launched|{n} ({s}) ist gestartet|{n} ({s}) ha salido al mercado|{n} ({s}) вышла на рынок|{n} ({s}) вийшла на ринок|{n} ({s}) est lancé"};
+function hsh(n){let h=2166136261;for(const ch of String(n)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function apply(b){if(!b||!Array.isArray(b.coins))return;CX.b=b;CX.at=Date.now();
+ const selSym=(typeof cs!="undefined"&&cs>=0&&S.cn[cs])?(()=>{try{return cdf(cs).sym}catch(e){return null}})():null;
+ const mine={};(b.mine||[]).forEach(m=>mine[m.s]=m);
+ const sys=b.coins.filter(c=>!c.own).sort((a,b)=>a.o-b.o),pl=b.coins.filter(c=>c.own).sort((a,b)=>String(a.at).localeCompare(String(b.at)));
+ const arr=[];
+ sys.forEach(c=>{const k=c.o;if(k<0||k>=CN.length)return;arr[k]={p:+c.p,pp:+c.p24||+c.p,q:mine[c.s]?+mine[c.s].q:0,c:mine[c.s]?+mine[c.s].c:0,h:(c.h||[]).map(Number).slice(-48),k:1}});
+ for(let k=0;k<CN.length;k++)if(!arr[k]){const a=CN[k];arr[k]={p:a[3],pp:a[3],q:0,c:0,h:[a[3]],k:1}}
+ pl.forEach(c=>arr.push({p:+c.p,pp:+c.p24||+c.p,q:mine[c.s]?+mine[c.s].q:0,c:mine[c.s]?+mine[c.s].c:0,h:(c.h||[]).map(Number).slice(-48),k:1,
+  d:{sym:c.s,n:c.n,th:c.th==null?12:c.th,p0:+c.p,sg:+c.sg||.07,b:+c.b||1.3,lq:+c.d||1e8,ic:+c.ic||0,col:CNC[(+c.col||0)%CNC.length],own:c.me?1:0,by:c.by||""}}));
+ S.cn=arr;CX.v={};CX.by={};CX.lk={};CX.me={};
+ b.coins.forEach(c=>{CX.v[c.s]=+c.v||0;if(c.own){CX.by[c.s]=c.by||"";CX.lk[c.s]=c.lk?new Date(c.lk).getTime():0;CX.me[c.s]=!!c.me}});
+ S.cx=S.cx||{m:0,tax:0,fee:0,mk:0};S.cx.m=+b.m||0;S.cx.mk=pl.filter(c=>c.me).length;
+ try{const L=cnL();S.cnw=(b.news||[]).map(n=>{const i=n.s?symIdx(n.s):-1;let t;
+   if(n.k==="mkt")t=(n.u?"▲ ":"▼ ")+L[n.u?"gp":"gn"][hsh(n.id)%L[n.u?"gp":"gn"].length];
+   else if(n.k==="evt"&&i>=0)t=cnFill(n.u?L.up:L.dn,i,n.x);
+   else if(n.k==="yeni"&&i>=0)t="◆ "+cnFill(Q(NEWT.yeni),i);
+   else if(i>=0){const P=L[n.u?"p":"n"];t=cnFill(P[hsh(n.id)%P.length],i)}
+   return t?{d:S.day,i,u:!!n.u,t}:null}).filter(Boolean)}catch(e){}
+ if(selSym&&typeof cs!="undefined"){const j=symIdx(selSym);cs=j}}
+async function poll(force){if(!live()||!OL||!OL.on||!OL.sb)return;if(CX.busy&&!force)return;
+ try{const b=await rpc("cx_board");if(!b)return;const ch=b.seq!==CX.seq;CX.seq=b.seq;apply(b);
+  if((ch||force)&&typeof tab!="undefined"&&tab=="i"&&typeof isub!="undefined"&&isub=="g"&&!window.__fvDrag&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))&&!(typeof bulk!="undefined"&&bulk))render()}catch(e){}}
+async function boot(){try{if(!OL||!OL.on||!OL.sb)return false;const on=await rpc("coin_on");CX.on=!!on;if(!on)return false;
+  if(!CX.ens){const r=await rpc("cx_ensure");CX.ens=!!(r&&r.ok)}
+  S.cxSv=1;try{save()}catch(e){}await poll(true);return true}catch(e){return false}}
+window.__cxBoot=boot;window.__cxPoll=poll;
+let bt=0;setInterval(()=>{if(!(OL&&OL.on))return;if(!CX.on&&Date.now()-bt>60000){bt=Date.now();boot();return}
+ if(!CX.on)return;const inC=typeof tab!="undefined"&&tab=="i"&&typeof isub!="undefined"&&isub=="g";if(inC||Date.now()-CX.at>30000)poll()},5000);
+setTimeout(()=>{bt=Date.now();boot()},4000);
+
+/* ---------- işlemler (sırayla) ---------- */
+function enq(f){CX.q=CX.q.then(f,f);return CX.q}
+function mirrorAdd(i,dq,dc,p){const s=S.cn[i];if(!s)return;s.q=Math.max(0,(s.q||0)+dq);s.c=Math.max(0,(s.c||0)+dc);if(p>0){s.p=p;s.h=(s.h||[]).concat([p]).slice(-48)}if(s.q*s.p<1){s.q=0;s.c=0}}
+function buy(i,amt,quiet){return enq(async()=>{const d=cdf(i);if(!(amt>=1000))return;if(amt>S.cash){if(!quiet)why("yetersiz");return}
+ CX.busy++;try{await sync();if(amt>S.cash){if(!quiet)why("yetersiz");return}
+  const r=await rpc("cx_buy",{p_sym:d.sym,p_amt:amt});if(!r||!r.ok){if(!quiet)why(r&&r.why);return}
+  S.cash=Math.max(0,S.cash-amt);adj(r.eff);S.cx.fee=(S.cx.fee||0)+(+r.fee||0);mirrorAdd(i,+r.q,amt,+r.p);
+  try{S.st.tr++;bump("trade")}catch(e){}try{lgAdd({d:S.day,t:"cn",i,k:"b",q:+r.q,amt,pl:0,tx:0,au:quiet?1:0})}catch(e){}
+  try{save()}catch(e){}if(!quiet)toast(Q("Alındı|Bought|Gekauft|Comprado|Куплено|Куплено|Acheté"))}catch(e){if(!quiet)why("net")}finally{CX.busy--;try{render()}catch(e){}setTimeout(()=>poll(true),600)}})}
+function sell(i,q,quiet){return enq(async()=>{const d=cdf(i),s=S.cn[i];if(!s||!(q>0))return;
+ CX.busy++;try{const r=await rpc("cx_sell",{p_sym:d.sym,p_q:q});if(!r||!r.ok){if(!quiet)why(r&&r.why);return}
+  S.cash+=+r.eff;adj(+r.eff);S.cx.tax=(S.cx.tax||0)+(+r.tax||0);S.cx.fee=(S.cx.fee||0)+(+r.fee||0);
+  const cb=s.q>0?s.c*(+r.q/s.q):0;mirrorAdd(i,-r.q,-cb,+r.p);
+  try{S.st.tr++;bump("trade")}catch(e){}try{lgAdd({d:S.day,t:"cn",i,k:"s",q:+r.q,amt:+r.eff,pl:(+r.pl||0)-(+r.tax||0),tx:+r.tax||0,au:quiet?1:0})}catch(e){}
+  try{save()}catch(e){}if(!quiet)toast(Q("Satıldı|Sold|Verkauft|Vendido|Продано|Продано|Vendu")+": +"+F(+r.eff))}catch(e){if(!quiet)why("net")}finally{CX.busy--;try{render()}catch(e){}setTimeout(()=>poll(true),600)}})}
+window.__cxBuy=buy;window.__cxSell=sell;
+const _cnBuy=window.cnBuy,_cnSell=window.cnSell,_cnBuyC=window.cnBuyC,_cnSellC=window.cnSellC,_cnMake=window.cnMake;
+window.cnBuy=function(i,amt){if(!live())return _cnBuy.apply(this,arguments);buy(i,amt)};
+window.cnSell=function(i,fr){if(!live())return _cnSell.apply(this,arguments);const s=S.cn[i];if(!s||s.q<=0)return;sell(i,fr>=1?s.q:s.q*fr)};
+window.cnBuyC=function(i,amt){if(!live())return _cnBuyC.apply(this,arguments);const s=S.cn[i],d=cdf(i);if(!s||!(amt>0)||amt>S.cash)return 0;const D=d.lq||1e8,a=amt*.997,q=(D/s.p)*a/(D+a);buy(i,amt,true);return q};
+window.cnSellC=function(i,q){if(!live())return _cnSellC.apply(this,arguments);const s=S.cn[i];if(!s)return 0;q=Math.min(q,s.q);if(!(q>0))return 0;const net=q*s.p*.99;sell(i,q,true);return net};
+const feeEst=()=>{let w=0;try{w=worth()}catch(e){}return Math.max(1e6,Math.round(w*.01))};
+window.cnMake=function(){if(!live())return _cnMake.apply(this,arguments);const m=typeof cmk!="undefined"?cmk:null;if(!m)return;
+ const n=(m.n||"").trim(),sy=(m.s||"").trim().toUpperCase();if(n.length<2)return why("ad");if(!/^[A-Z0-9]{3,5}$/.test(sy))return why("sembol");
+ if(S.cn.some((x,i)=>{try{return cdf(i).sym==sy}catch(e){return false}}))return why("sembol_var");
+ enq(async()=>{CX.busy++;try{await sync();const r=await rpc("cx_make",{p_name:n,p_sym:sy,p_ic:m.i||0,p_col:m.c||0});if(!r||!r.ok){why(r&&r.why);return}
+  S.cash=Math.max(0,S.cash+(+r.eff));adj(+r.eff);S.cx.fee=(S.cx.fee||0)+(+r.fee||0)*.4;cmk=null;cf="Benim coinlerim";cs=-1;try{save()}catch(e){}
+  toast(Q("Coin çıkarıldı!|Coin launched!|Coin gestartet!|¡Moneda lanzada!|Монета выпущена!|Монету випущено!|Coin lancé !"))}catch(e){why("net")}finally{CX.busy--;await poll(true);try{render()}catch(e){}}})};
+
+/* ---------- görünüm ---------- */
+if(!document.getElementById("cxcss")){const st=document.createElement("style");st.id="cxcss";st.textContent=`
+.cxv{display:block;font-size:11px;color:var(--mu);margin-top:1px}
+.cxby{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:8px;background:#23324a;color:#a9c4ff;margin-left:6px;vertical-align:1px}
+.cxlk{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:8px;background:#3a2a12;color:#f2c14e;margin-left:6px;vertical-align:1px}
+.cxlive{display:flex;align-items:center;gap:6px;font-size:12px;color:#7fe3b0;margin-top:8px}
+.cxlive i{width:8px;height:8px;border-radius:50%;background:#2fe0a0;box-shadow:0 0 0 0 #2fe0a088;animation:cxp 1.6s infinite}
+@keyframes cxp{0%{box-shadow:0 0 0 0 #2fe0a088}70%{box-shadow:0 0 0 7px #2fe0a000}100%{box-shadow:0 0 0 0 #2fe0a000}}`;document.head.appendChild(st)}
+function decor(){try{if(!live()||!CX.b||typeof tab=="undefined"||tab!="i"||typeof isub=="undefined"||isub!="g")return;const v=document.getElementById("v");if(!v)return;
+ const tb=v.querySelector(".tabs2.invtab");let head=tb?tb.nextElementSibling:null;if(head&&!head.classList.contains("cd"))head=null;if(head&&!head.querySelector(".cxlive")){const d=nt(document.createElement("div"));d.className="cxlive";
+  d.innerHTML=`<i></i><span>${Q("Canlı piyasa · herkes aynı fiyatı görür|Live market · everyone sees the same price|Live-Markt · alle sehen denselben Preis|Mercado en vivo · todos ven el mismo precio|Живой рынок · у всех одна цена|Живий ринок · у всіх одна ціна|Marché en direct · même prix pour tous")}</span>`;head.appendChild(d)}
+ v.querySelectorAll("[data-fk][data-ft='c']").forEach(r=>{const sym=r.dataset.fk;if(r.querySelector(".cxv"))return;const l=[...r.children].find(c=>c.tagName==="DIV"&&c.style.flex);if(!l)return;
+  const vol=CX.v[sym];if(vol!=null){const x=nt(document.createElement("span"));x.className="cxv";x.textContent=Q("Hacim 24 sa|Volume 24h|Volumen 24 Std.|Volumen 24 h|Объём 24 ч|Обсяг 24 год|Volume 24 h")+": "+F(vol);l.appendChild(x)}
+  if(CX.by[sym]&&!CX.me[sym]){const b=nt(document.createElement("span"));b.className="cxby";b.textContent=Q("Kurucu|Founder|Gründer|Fundador|Основатель|Засновник|Fondateur")+": "+CX.by[sym];const bb=l.querySelector("b");(bb||l).insertAdjacentElement("afterend",b)}
+  const lk=CX.lk[sym];if(CX.me[sym]&&lk>Date.now()){const b=nt(document.createElement("span"));b.className="cxlk";b.textContent=Q("Satış kilidi|Sell lock|Verkaufssperre|Bloqueo de venta|Блок продажи|Блок продажу|Verrou de vente")+" · "+Math.ceil((lk-Date.now())/36e5)+Q(" sa| h| Std.| h| ч| год| h");l.appendChild(b)}});
+ if(typeof cmk!="undefined"&&cmk){const inp=v.querySelector('input[maxlength="14"]');const f=inp&&inp.closest(".card,.cd");if(f){const ms=[...f.querySelectorAll(".mu")];const last=ms[ms.length-1];
+  if(last&&!last.dataset.cx){last.dataset.cx="1";nt(last);const fe=feeEst();
+   last.textContent=Q("Çıkarma ücreti servetinin %1'i (en az 1 milyon): ≈ {f}. Ücretin %60'ı kurucu payı olarak sana coin olarak verilir. Coinin tüm oyunculara açılır, herkes alıp satabilir. Kurucu 24 saat satamaz. En fazla 3 coin.|Launch fee is 1% of your net worth (min 1 million): ≈ {f}. 60% of it comes back to you as founder coins. Your coin is open to all players to trade. Founders can't sell for 24 hours. Max 3 coins.|Startgebühr 1 % deines Vermögens (mind. 1 Mio.): ≈ {f}. 60 % erhältst du als Gründer-Coins. Dein Coin ist für alle handelbar. Gründer können 24 Std. nicht verkaufen. Max. 3 Coins.|La tarifa es el 1 % de tu patrimonio (mín. 1 millón): ≈ {f}. El 60 % vuelve a ti como monedas de fundador. Tu moneda queda abierta a todos. El fundador no puede vender durante 24 h. Máx. 3.|Плата: 1% от состояния (мин. 1 млн): ≈ {f}. 60% вернётся тебе монетами основателя. Монетой торгуют все игроки. Основатель не может продавать 24 ч. Макс. 3.|Плата: 1% від статку (мін. 1 млн): ≈ {f}. 60% повернеться тобі монетами засновника. Монетою торгують усі гравці. Засновник не може продавати 24 год. Макс. 3.|Frais : 1 % de ta fortune (min. 1 million) : ≈ {f}. 60 % te reviennent en coins de fondateur. Ton coin est ouvert à tous. Le fondateur ne peut pas vendre pendant 24 h. 3 coins max.").replace("{f}",F(fe))}}}
+}catch(e){}}
+if(typeof render=="function"){const _r=render;render=function(){const x=_r.apply(this,arguments);decor();return x}}
+window.__cxDecor=decor;
 })();
 
 
