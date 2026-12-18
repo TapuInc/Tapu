@@ -8716,7 +8716,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261218110421";let UPD={st:"",v:""};
+const WEBVER="20261218124601";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -10870,9 +10870,11 @@ if(typeof vInv=="function"){const _v=vInv;vInv=function(v){_v.apply(this,argumen
  if(isub=="b")stkDecor(v);
  if(isub=="g"&&typeof cs!="undefined"&&cs>=0){const dv=[...v.querySelectorAll("div")].find(x=>/padding: 6px 0px 12px/.test(x.getAttribute("style")||""));if(dv)coinUI(dv,cs)}}catch(e){}}}
 /* ---------- 3) yama notları: çok dilli, sade; açılışta ve kazanç ekranından sonra ---------- */
-const PNK="2026-12-18r";
+const PNK="2026-12-18s";
 const N7=(...a)=>a;
 const NEW=[{v:"18.12",i:[
+ N7("Kazı ekranı sadeleşti: üstte kazıyı başlat, kazma ve çift hız; haftanın alanı, otomatik tozla, kalıntılar ve kazı alanları katlanır \"Diğer\" bölümünde.","The Dig screen is simpler: start digging, pickaxe and double speed on top; site of the week, auto-salvage, relics and sites are in a foldable \"More\" section.","Der Grabungsbildschirm ist aufgeräumt: Graben starten, Spitzhacke und doppeltes Tempo oben; Fundstätte der Woche, Auto-Zerlegen, Relikte und Grabungsorte im aufklappbaren Bereich „Mehr“.","La pantalla de Excavación es más sencilla: empezar, pico y doble velocidad arriba; zona de la semana, autodesguace, reliquias y zonas en la sección plegable «Más».","Экран раскопок проще: наверху запуск, кирка и двойная скорость; место недели, автораспыление, реликвии и места — в сворачиваемом разделе «Ещё».","Екран розкопок простіший: угорі запуск, кирка й подвійна швидкість; місце тижня, авторозпил, реліквії та місця — у розділі «Ще», що згортається.","L’écran de fouille est simplifié : lancer la fouille, pioche et double vitesse en haut ; site de la semaine, recyclage auto, reliques et sites dans la section repliable « Plus ».")
+]},{v:"18.12        ",i:[
  N7("Ana ekrandaki vinç yeniden çizildi: kafes kule, operatör kabini, karşı ağırlıklar ve bom üzerinde gidip gelen araba. Projeler listesindeki resimler artık Dünya haritasındaki izometrik arsa ve bina çizimiyle aynı.","The home-screen crane has been redrawn: lattice tower, operator cab, counterweights and a trolley moving along the jib. Pictures in the Projects list now match the isometric plot and building art of the World map.","Der Kran auf dem Startbildschirm wurde neu gezeichnet: Gitterturm, Führerkabine, Gegengewichte und eine Laufkatze am Ausleger. Die Bilder in der Projektliste passen jetzt zur isometrischen Grundstücks- und Gebäudegrafik der Weltkarte.","La grúa de la pantalla principal se ha redibujado: torre de celosía, cabina del operador, contrapesos y un carro que recorre la pluma. Las imágenes de la lista de Proyectos ahora coinciden con el dibujo isométrico de terrenos y edificios del mapa Mundo.","Кран на главном экране перерисован: решётчатая башня, кабина оператора, противовесы и тележка, движущаяся по стреле. Картинки в списке проектов теперь совпадают с изометрическими участками и зданиями карты мира.","Кран на головному екрані перемальовано: ґратчаста вежа, кабіна оператора, противаги й візок, що рухається стрілою. Зображення у списку проєктів тепер збігаються з ізометричними ділянками та будівлями мапи світу.","La grue de l’écran d’accueil a été redessinée : tour en treillis, cabine, contrepoids et un chariot qui se déplace sur la flèche. Les images de la liste des projets correspondent désormais aux terrains et bâtiments isométriques de la carte du Monde.")
 ]},{v:"18.12       ",i:[
  N7("Oyun daha akıcı açılıyor: yükleme ekranı takılmıyor, uzun süre uzak kaldıktan sonraki hesaplama daha az donduruyor.","The game opens more smoothly: the loading screen no longer stutters, and the catch-up after a long break freezes less.","Das Spiel startet flüssiger: Der Ladebildschirm ruckelt nicht mehr, und die Nachberechnung nach langer Pause friert weniger.","El juego abre con más fluidez: la pantalla de carga ya no se traba y el cálculo tras una larga ausencia congela menos.","Игра запускается плавнее: экран загрузки больше не подтормаживает, а пересчёт после долгого отсутствия меньше подвисает.","Гра запускається плавніше: екран завантаження більше не підвисає, а перерахунок після довгої відсутності менше гальмує.","Le jeu démarre plus fluidement : l’écran de chargement ne saccade plus et le rattrapage après une longue absence fige moins.")
@@ -12629,6 +12631,61 @@ const _pc=pcard;pcard=function(p,i,cp){const r=_pc.apply(this,arguments);try{if(
 /* ISO geç yüklenirse proje listesini bir kez yenile */
 let tries=0;const iv=setInterval(()=>{tries++;if(window.ISO&&ISO.draw){clearInterval(iv);try{if(typeof tab!="undefined"&&tab=="j")render()}catch(e){}}else if(tries>40)clearInterval(iv)},1000);
 window.__f1271=1;
+})();
+
+/* fix1272 (18.12): KAZI EKRANI SADE (Bilal: Koleksiyon çok karışık; ana ekranda kalsın: "Kazıyı başlat + süre", "Kazma + çift hız").
+   kzVDig sarılır, çizimden sonra öğeler taşınır (hiçbir işlev silinmez):
+   ÜSTTE: kazı sahnesi, alan adı satırı, vardiya düğmesi/süre, ilerleme çubuğu, verim satırı → Kazma → Çift hız.
+   "Diğer" (katlanır, durum hatırlanır): Haftanın alanı, Otomatik tozla, Toz/Bugün/Kazı süresi, Takılı kalıntılar, Kazı alanları, Son buluntular.
+   Kapalı başlıkta kısa özet (haftanın alanı + seçili alan). ⭐/♻ emojileri kaldırıldı. */
+(function(){
+if(typeof kzVDig!="function")return;
+const Q=s=>{const a=String(s).split("|");if(typeof FR!="undefined"&&FR&&a[6])return a[6];const i=["tr","en","de","es","ru","uk"].indexOf(typeof LNG!="undefined"?LNG:"tr");return a[i<0?1:i]||a[1]||a[0]};
+let OPEN=false;
+if(!document.getElementById("kzmcss")){const st=document.createElement("style");st.id="kzmcss";st.textContent=
+ "details.kzmore{margin:12px 0 4px;border:1px solid #ffffff14;border-radius:18px;background:#ffffff05}"+
+ "details.kzmore>summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;align-items:center;gap:10px}"+
+ "details.kzmore>summary::-webkit-details-marker{display:none}"+
+ "details.kzmore>summary .kzmt{flex:1;min-width:0}details.kzmore>summary b{display:block;font-size:14px}"+
+ "details.kzmore>summary .mu{display:block;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"+
+ "details.kzmore>summary svg{flex:none;transition:transform .2s}details.kzmore[open]>summary svg{transform:rotate(180deg)}"+
+ "details.kzmore>.kzmb{padding:0 8px 8px}details.kzmore>.kzmb>.cd,details.kzmore>.kzmb>.card{margin-top:8px}"+
+ ".kzmi{margin-top:0!important}";document.head.appendChild(st)}
+const _d=kzVDig;
+kzVDig=function(v,k){const host=(typeof $=="function"&&$("v"))||v;const before=new Set(host?[...host.children]:[]);
+ const r=_d.apply(this,arguments);
+ try{if(!host)return r;const nw=[...host.children].filter(x=>!before.has(x));if(nw.length<4)return r;
+  const main=nw[0];
+  const has=(c,re)=>re.test(c.textContent||"");
+  const relic=nw.find(c=>c!==main&&c.querySelector&&[...c.querySelectorAll("button")].some(b=>b.onclick&&/Gard|Wardrobe|Garderobe|Armario|Гардероб/.test(b.textContent))&&c.querySelector("b")&&/\/3/.test(c.querySelector("b").textContent));
+  const sites=nw.find(c=>c!==main&&c!==relic&&c.querySelectorAll(".row").length>=3);
+  const pick=nw.find(c=>c!==main&&c!==relic&&c!==sites&&/(Sv\.|Lv\.|St\.|Nv\.|Ур\.|Рів\.)\s*\d/.test((c.querySelector("b")||{}).textContent||""));
+  const boost=nw.find(c=>c!==main&&c!==relic&&c!==sites&&c!==pick&&c.querySelector("button")&&/(\d)\/4|Aktif|Active|Aktiv|Activo|Активно/.test(c.textContent||""));
+  const finds=nw.find(c=>c.querySelector&&c.querySelector(".kzlf"));
+  /* ana karttan taşınacaklar */
+  const wk=[...main.children].find(x=>x.tagName=="DIV"&&/^⭐/.test((x.textContent||"").trim()));
+  const as=[...main.children].find(x=>x.tagName=="BUTTON"&&/^♻/.test((x.textContent||"").trim()));
+  const kst=main.querySelector(".kzst");
+  if(wk)wk.textContent=wk.textContent.replace(/^⭐\s*/,"");
+  main.querySelectorAll("button").forEach(x=>{if(x.children.length===0&&/^⛏/.test(x.textContent||""))x.textContent=x.textContent.replace(/^⛏\uFE0F?\s*/,"")});
+  if(as)as.textContent=as.textContent.replace(/^♻\s*/,"");
+  /* Diğer bölümü */
+  const dt=document.createElement("details");dt.className="kzmore";dt.dataset.nt="1";if(OPEN)dt.open=true;dt.addEventListener("toggle",()=>{OPEN=dt.open});
+  const sm=document.createElement("summary");const tt=document.createElement("span");tt.className="kzmt";
+  const b=document.createElement("b");b.textContent=Q("Diğer|More|Mehr|Más|Ещё|Ще|Plus");
+  const mu=document.createElement("span");mu.className="mu";
+  let sum=[];try{sum.push(Q("Haftanın alanı|Site of the week|Fundstätte der Woche|Zona de la semana|Место недели|Місце тижня|Site de la semaine")+": "+kzL(KZ_SITE[kzWk()][0]));sum.push(Q("Kazı alanları|Sites|Grabungsorte|Zonas|Места раскопок|Місця розкопок|Sites"));sum.push(Q("Kalıntılar|Relics|Relikte|Reliquias|Реликвии|Реліквії|Reliques")+" "+k.eq.length+"/3")}catch(e){}
+  mu.textContent=sum.join(" · ");tt.appendChild(b);tt.appendChild(mu);sm.appendChild(tt);
+  sm.insertAdjacentHTML("beforeend",'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8fa3b8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>');
+  dt.appendChild(sm);const body=document.createElement("div");body.className="kzmb";dt.appendChild(body);
+  /* sıra: kazma, çift hız ana kartın hemen altına */
+  let anchor=main;[pick,boost].forEach(x=>{if(x){anchor.after(x);anchor=x}});
+  anchor.after(dt);
+  if(wk||as||kst){const c2=document.createElement("div");c2.className=main.className||"cd";c2.classList.add("kzmi");c2.style.cssText="padding:12px";[wk,as,kst].forEach(x=>{if(x)c2.appendChild(x)});if(wk)wk.style.marginTop="0";body.appendChild(c2)}
+  [relic,sites,finds].forEach(x=>{if(x)body.appendChild(x)});
+ }catch(e){try{console.warn("fix1272",e)}catch(x){}}
+ return r};
+window.__f1272=1;
 })();
 
 
