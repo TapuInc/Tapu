@@ -8728,7 +8728,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261218221200";let UPD={st:"",v:""};
+const WEBVER="20261218223533";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -11118,7 +11118,7 @@ window.__f1245=1;
    Sahiplik/para YOK: bütün arsalar sahipsiz. Her ilçenin 1. mahallesi = bugünkü ilanlar (parcels), "Burada proje kur" = bugünkü "Seç"
    (su=ldMk; go("ps")). Diğer mahalleler "Yakında". Bot arayüzü window.__dunya (BAGLANTI §10). Test: ol/bots/dunya1.js (+ DUNYA_ON=0). */
 (function(){
-const DV="547630bb"; // build_online.py paket sürümüyle değiştirir (önbellek)
+const DV="900e80f2"; // build_online.py paket sürümüyle değiştirir (önbellek)
 const K=(t,f)=>(window.FR&&f)?f:kzL(t);
 let ON=false,dw=false,HOST=null,PARK=null,LOAD=null,SUP=false,FAIL="";const STOP={};
 window.__dunyaOpen=false;
@@ -11462,7 +11462,7 @@ const sync=()=>window.CWX?CWX.sync(true):Promise.resolve(true);
 /* ilçe verisi (20 sn önbellek) */
 const DC={};
 G.dist=(i,d)=>{const k=i+"."+d;let o=DC[k];if(G.tapu()&&!CU()&&(!o||(!o.p&&Date.now()-o.t>20000))){o=o||(DC[k]={t:0,v:null});o.p=1;
- rpc("ar_district",{p_il:i,p_d:d}).then(v=>{const by={};(v&&v.plots||[]).forEach(p=>by[p.id]=p);v.by=by;o.v=v;o.t=Date.now();o.p=0;try{G.api&&G.api.svDone&&G.api.svDone(i,d)}catch(e){}})
+ rpc("ar_district",{p_il:i,p_d:d}).then(v=>{const sg=JSON.stringify(v||null),chg=sg!==o.sg;o.sg=sg;const by={};(v&&v.plots||[]).forEach(p=>by[p.id]=p);v.by=by;o.v=v;o.t=Date.now();o.p=0;if(chg)try{G.api&&G.api.svDone&&G.api.svDone(i,d)}catch(e){}})
   .catch(e=>{o.p=0;o.t=Date.now();window.__tapuErr=String(e&&e.stack||e)})}return o&&o.v};
 const stale=(i,d)=>{const o=DC[i+"."+d];if(o)o.t=0};
 
@@ -12747,6 +12747,33 @@ if(typeof vSetup=="function"){const _s2=vSetup;vSetup=function(v){_s2.apply(this
 /* ISO geç yüklenirse açık ekranı bir kez yenile */
 let n=0;const iv=setInterval(()=>{n++;if(window.ISO&&ISO.draw){clearInterval(iv);try{if(typeof tab!="undefined"&&(tab=="pd"||tab=="ps"||tab=="j"))render()}catch(e){}}else if(n>40)clearInterval(iv)},500);
 window.__f1274=1;
+})();
+
+/* fix1275 (19.12): Tapulu / kat karşılığı arsadaki projenin bilgisi sunucuya (h45 ar_pj):
+   tip, kat, evre (0-3), ilerleme, ad, daire / satılan, tahmini satış geliri, süre. Herkes haritada gerçek evreyi görür
+   (daireler satılırken bina "bitmiş" çizilir), arsa sahibi kat karşılığında payını ve tahmini kazancını görür.
+   15 sn'de bir, yalnız değişince gönderilir; proje bitince (finish, çivi dahil) hemen gönderilir ve Dünya haritası tazelenir.
+   Çevrimdışı hesap sürerken (__cuBusy) gönderilmez. Test: bots/kkpj.js */
+(function(){
+if(window.__f1275)return;window.__f1275=1;
+const CU=()=>{try{return !!(window.__cuBusy&&window.__cuBusy())}catch(e){return false}};
+const rpc=async(n,a)=>{const r=await olNet(OL.sb.rpc(n,a||{}),12000);if(!r||r.error)throw new Error("net");return r.data};
+const SIG={};let busy=false;
+const sum=a=>(a||[]).reduce((s,x)=>s+(+x||0),0);
+function info(p){const L=Math.max(1,+p.L||1),pr=Math.min(1,(+p.prog||0)/L),ph=(p.prog>=p.L||p.done)?3:Math.min(2,Math.floor(3*pr));
+ const u=sum(p.n),sd=Math.max(0,u-sum(p.left));let est=0;try{(p.n||[]).forEach((c,t)=>{est+=(+c||0)*uprice(p,t)})}catch(e){}
+ let nm="";try{nm=String(pname(p)).slice(0,40)}catch(e){}
+ return{t:p.bt||"",nf:p.nf|0,ph,pr:+pr.toFixed(3),nm,u,sd,est:isFinite(est)?Math.round(est):0,dur:Math.round(L)}}
+async function push(force){if(busy||CU())return;try{if(typeof OL==="undefined"||!OL.on||!OL.sb)return}catch(e){return}busy=true;let ch=false;
+ try{for(const p of S.pr||[]){if(!p.ar2||p.arF)continue;const x=info(p),sg=[x.ph,Math.round(x.pr*20),x.sd,x.t,x.nf].join("|");if(!force&&SIG[p.ar2]===sg)continue;
+  try{const r=await rpc("ar_pj",{p_id:p.ar2,p_info:x});if(r&&(r.ok||r.why==="senin_degil"||r.why==="proje_yok")){if(SIG[p.ar2]!==sg)ch=true;SIG[p.ar2]=sg}}catch(e){}}}
+ finally{busy=false}
+ if(ch){try{const a=window.__DGAME&&__DGAME.api;if(a&&a.refresh&&tab==="p")a.refresh()}catch(e){}}}
+setInterval(()=>{if(!document.hidden)push(false)},15000);setTimeout(()=>push(true),9000);
+if(typeof finish=="function"){const _f=finish;finish=function(p){const r=_f.apply(this,arguments);try{if(p&&p.ar2)setTimeout(()=>push(true),300)}catch(e){}return r}}
+/* Dünya ilçe görünümü açıkken 20 sn'de bir sunucu verisini tazele (yalnız değişirse yeniden çizilir, fix1249 sg) */
+setInterval(()=>{try{if(document.hidden||tab!=="p"||!document.getElementById("wiso"))return;const D=window.__DGAME,a=D&&D.api;if(!a||!a.state||!D.dist)return;const st=a.state();if(st.level==="ilce")D.dist(st.il,st.d)}catch(e){}},20000);
+window.__pjPush=push;window.__pjInfo=info;
 })();
 
 
