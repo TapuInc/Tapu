@@ -8728,7 +8728,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261218233251";let UPD={st:"",v:""};
+const WEBVER="20261218235438";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -12855,7 +12855,7 @@ const FRx=()=>typeof FR!="undefined"&&FR;
 const Q=s=>{const a=s.split("|");return FRx()?(a[6]||a[1]):kzL(a.slice(0,6).join("|"))};
 window.__fvSort=false;
 const HSV='<svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 8h14M5 12h14M5 16h14" stroke="#c9b8ee" stroke-width="2" stroke-linecap="round"/></svg>';
-function favOn(t){try{return t==="c"?(typeof cf!="undefined"&&cf==FVL()):(typeof sf!="undefined"&&sf==FVL())}catch(e){return false}}
+function okey(t){try{if(t==="c"){if(typeof cf=="undefined")return null;if(cf==FVL())return"c";if(cf=="Yükselenler"||cf=="Düşenler")return null;return"ca"}return(typeof sf!="undefined"&&sf==FVL())?"s":null}catch(e){return null}}
 function rowsOf(list){return [...list.children].filter(c=>c.dataset&&c.dataset.fk!==undefined)}
 function arrange(list,t){try{S.favo=S.favo||{};const ord=(S.favo[t]||[]).map(String);if(!ord.length)return;
  const rows=rowsOf(list);const pos=k=>{const i=ord.indexOf(String(k));return i<0?1e6:i};
@@ -12876,8 +12876,8 @@ window.FVB=function(r,t,k){const x=_FVB.apply(this,arguments);try{r.dataset.fk=S
 function pass(){try{
  const lists=new Set();document.querySelectorAll("#v [data-fk]").forEach(r=>{if(r.parentElement)lists.add(r.parentElement)});
  lists.forEach(list=>{const first=rowsOf(list)[0];if(!first)return;const t=first.dataset.ft;
-  if(!favOn(t)){return}
-  arrange(list,t);
+  const K=okey(t);if(!K){return}
+  arrange(list,K);
   const prev=list.previousElementSibling;if(prev&&prev.classList.contains("fvsb"))prev.remove();
   const bar=document.createElement("div");bar.className="fvsb";bar.dataset.nt="1";bar.style.cssText="display:flex;align-items:center;gap:8px;margin:2px 0 8px";
   const bt=document.createElement("button");bt.className=window.__fvSort?"go sm":"sm";bt.dataset.nt="1";
@@ -12887,7 +12887,7 @@ function pass(){try{
   list.parentNode.insertBefore(bar,list);
   rowsOf(list).forEach(r=>{const old=r.querySelector(".fvh");if(old)old.remove();
    if(window.__fvSort){r.onclick=null;r.style.cursor="default";const h=document.createElement("span");h.className="fvh";h.dataset.nt="1";h.innerHTML=HSV;
-    h.style.cssText="flex:none;touch-action:none;cursor:grab;padding:8px 2px 8px 10px;line-height:0";h.addEventListener("pointerdown",e=>startDrag(e,r,list,t));r.appendChild(h)}})})
+    h.style.cssText="flex:none;touch-action:none;cursor:grab;padding:8px 2px 8px 10px;line-height:0";h.addEventListener("pointerdown",e=>startDrag(e,r,list,K));r.appendChild(h)}})})
 }catch(e){}}
 if(typeof render=="function"){const _r=render;render=function(){if(window.__fvDrag)return;const x=_r.apply(this,arguments);pass();return x}}
 window.__fvPass=pass;
@@ -12920,6 +12920,8 @@ const WHY={yetersiz:"Kasa yetersiz|Not enough cash|Nicht genug Geld|Efectivo ins
  sembol:"Sembol 3-5 harf ya da rakam olmalı|Symbol must be 3-5 letters or digits|Symbol: 3-5 Zeichen|El símbolo debe tener 3-5 caracteres|Символ: 3-5 знаков|Символ: 3-5 знаків|Le symbole doit faire 3 à 5 caractères",
  yok_elde:"Bu coinden elinde yok|You don't hold this coin|Du hältst diesen Coin nicht|No tienes esta moneda|У тебя нет этой монеты|У тебе немає цієї монети|Tu n'as pas ce coin",
  cuzdan:"Kasa henüz eşitlenmedi, birazdan tekrar dene|Wallet not synced yet, try again shortly|Kasse noch nicht synchron, gleich nochmal|Caja aún no sincronizada, reintenta|Касса ещё не синхронизирована, попробуй позже|Каса ще не синхронізована, спробуй пізніше|Caisse pas encore synchronisée, réessaie",
+ ayni_cihaz:"Bu coin aynı telefondaki başka bir hesabın; işlem yapılamaz|This coin belongs to another account on the same phone; trading is blocked|Dieser Coin gehört einem anderen Konto auf demselben Handy; Handel gesperrt|Esta moneda es de otra cuenta en el mismo móvil; operación bloqueada|Эта монета принадлежит другому аккаунту на этом телефоне; сделка запрещена|Ця монета належить іншому акаунту на цьому телефоні; угода заборонена|Ce coin appartient à un autre compte sur le même téléphone ; opération bloquée",
+ derinlik:"Tutar bu coinin piyasası için çok büyük, daha küçük al|Amount too large for this coin's market, buy less|Betrag zu groß für diesen Markt, kauf weniger|Importe demasiado grande para esta moneda, compra menos|Сумма слишком велика для этой монеты, купи меньше|Сума завелика для цієї монети, купи менше|Montant trop élevé pour ce coin, achète moins",
  net:"Bağlantı yok, işlem yapılmadı|No connection, nothing was traded|Keine Verbindung, kein Handel|Sin conexión, no se operó|Нет связи, сделка не прошла|Немає зв'язку, угода не відбулася|Pas de connexion, aucune opération"};
 const why=w=>{try{toast(Q(WHY[w]||WHY.net))}catch(e){}};
 
@@ -13004,10 +13006,108 @@ function decor(){try{if(!live()||!CX.b||typeof tab=="undefined"||tab!="i"||typeo
   const vol=CX.v[sym];if(vol!=null){const x=nt(document.createElement("span"));x.className="cxv";x.textContent=Q("Hacim 24 sa|Volume 24h|Volumen 24 Std.|Volumen 24 h|Объём 24 ч|Обсяг 24 год|Volume 24 h")+": "+F(vol);l.appendChild(x)}
   if(CX.by[sym]&&!CX.me[sym]){const b=nt(document.createElement("span"));b.className="cxby";b.textContent=Q("Kurucu|Founder|Gründer|Fundador|Основатель|Засновник|Fondateur")+": "+CX.by[sym];const bb=l.querySelector("b");(bb||l).insertAdjacentElement("afterend",b)}
   const lk=CX.lk[sym];if(CX.me[sym]&&lk>Date.now()){const b=nt(document.createElement("span"));b.className="cxlk";b.textContent=Q("Satış kilidi|Sell lock|Verkaufssperre|Bloqueo de venta|Блок продажи|Блок продажу|Verrou de vente")+" · "+Math.ceil((lk-Date.now())/36e5)+Q(" sa| h| Std.| h| ч| год| h");l.appendChild(b)}});
- if(typeof cmk!="undefined"&&cmk){const inp=v.querySelector('input[maxlength="14"]');const f=inp&&inp.closest(".card,.cd");if(f){const ms=[...f.querySelectorAll(".mu")];const last=ms[ms.length-1];
-  if(last&&!last.dataset.cx){last.dataset.cx="1";nt(last);const fe=feeEst();
-   last.textContent=Q("Çıkarma ücreti servetinin %1'i (en az 1 milyon): ≈ {f}. Ücretin %60'ı kurucu payı olarak sana coin olarak verilir. Coinin tüm oyunculara açılır, herkes alıp satabilir. Kurucu 24 saat satamaz. En fazla 3 coin.|Launch fee is 1% of your net worth (min 1 million): ≈ {f}. 60% of it comes back to you as founder coins. Your coin is open to all players to trade. Founders can't sell for 24 hours. Max 3 coins.|Startgebühr 1 % deines Vermögens (mind. 1 Mio.): ≈ {f}. 60 % erhältst du als Gründer-Coins. Dein Coin ist für alle handelbar. Gründer können 24 Std. nicht verkaufen. Max. 3 Coins.|La tarifa es el 1 % de tu patrimonio (mín. 1 millón): ≈ {f}. El 60 % vuelve a ti como monedas de fundador. Tu moneda queda abierta a todos. El fundador no puede vender durante 24 h. Máx. 3.|Плата: 1% от состояния (мин. 1 млн): ≈ {f}. 60% вернётся тебе монетами основателя. Монетой торгуют все игроки. Основатель не может продавать 24 ч. Макс. 3.|Плата: 1% від статку (мін. 1 млн): ≈ {f}. 60% повернеться тобі монетами засновника. Монетою торгують усі гравці. Засновник не може продавати 24 год. Макс. 3.|Frais : 1 % de ta fortune (min. 1 million) : ≈ {f}. 60 % te reviennent en coins de fondateur. Ton coin est ouvert à tous. Le fondateur ne peut pas vendre pendant 24 h. 3 coins max.").replace("{f}",F(fe))}}}
+ if(typeof cmk!="undefined"&&cmk)makeForm(v);
 }catch(e){}}
+
+/* ---------- coin oluşturma ekranı (yeni) ---------- */
+const escH=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(k)=>Q(TX[k]);
+const TX={
+ title:"Yeni coin çıkar|Launch a new coin|Neuen Coin starten|Lanzar una moneda nueva|Выпустить новую монету|Випустити нову монету|Lancer un nouveau coin",
+ slots:"{n}/3 coin|{n}/3 coins|{n}/3 Coins|{n}/3 monedas|{n}/3 монет|{n}/3 монет|{n}/3 coins",
+ prev:"Önizleme|Preview|Vorschau|Vista previa|Предпросмотр|Попередній перегляд|Aperçu",
+ start:"Başlangıç fiyatı|Starting price|Startpreis|Precio inicial|Стартовая цена|Стартова ціна|Prix de départ",
+ rnd:"₺4–₺44 arası rastgele|random ₺4–₺44|zufällig ₺4–₺44|aleatorio ₺4–₺44|случайно ₺4–₺44|випадково ₺4–₺44|aléatoire ₺4–₺44",
+ name:"Coin adı|Coin name|Coin-Name|Nombre|Название|Назва|Nom du coin",
+ nameh:"2–14 karakter; harf, rakam, boşluk|2–14 characters; letters, digits, spaces|2–14 Zeichen; Buchstaben, Ziffern, Leerzeichen|2–14 caracteres; letras, dígitos, espacios|2–14 символов; буквы, цифры, пробел|2–14 символів; літери, цифри, пробіл|2–14 caractères ; lettres, chiffres, espaces",
+ sym:"Sembol|Symbol|Symbol|Símbolo|Символ|Символ|Symbole",
+ symok:"Uygun|Available|Verfügbar|Disponible|Свободен|Вільний|Disponible",
+ symtk:"Bu sembol alınmış|Already taken|Bereits vergeben|Ya existe|Уже занят|Уже зайнятий|Déjà pris",
+ symbad:"3–5 harf ya da rakam|3–5 letters or digits|3–5 Buchstaben oder Ziffern|3–5 letras o dígitos|3–5 букв или цифр|3–5 літер або цифр|3 à 5 lettres ou chiffres",
+ col:"Renk|Color|Farbe|Color|Цвет|Колір|Couleur",
+ ic:"Simge|Icon|Symbolbild|Icono|Значок|Значок|Icône",
+ cost:"Maliyet|Cost|Kosten|Coste|Стоимость|Вартість|Coût",
+ fee:"Çıkarma ücreti (servetinin %1'i, en az 1 Mn)|Launch fee (1% of net worth, min 1M)|Startgebühr (1 % des Vermögens, mind. 1 Mio.)|Tarifa (1 % del patrimonio, mín. 1 M)|Плата (1% состояния, мин. 1 млн)|Плата (1% статку, мін. 1 млн)|Frais (1 % de la fortune, min. 1 M)",
+ cash:"Kasan|Your cash|Deine Kasse|Tu efectivo|Твоя касса|Твоя каса|Ta caisse",
+ after:"Sonra kalan|Left after|Danach übrig|Te queda|Останется|Залишиться|Reste ensuite",
+ depth:"Piyasa derinliği|Market depth|Markttiefe|Profundidad|Глубина рынка|Глибина ринку|Profondeur",
+ how:"Nasıl çalışır|How it works|So funktioniert's|Cómo funciona|Как это работает|Як це працює|Comment ça marche",
+ r1:"Coinin tüm oyunculara açılır; herkes aynı canlı fiyatla alıp satar.|Your coin is open to every player; everyone trades at the same live price.|Dein Coin ist für alle offen; alle handeln zum selben Live-Preis.|Tu moneda queda abierta a todos; todos operan al mismo precio en vivo.|Монета открыта всем игрокам; все торгуют по одной живой цене.|Монета відкрита всім гравцям; усі торгують за однією живою ціною.|Ton coin est ouvert à tous ; chacun échange au même prix en direct.",
+ r2:"Ücretin tamamı coinin piyasa derinliğine gider: fiyat sağlam başlar. Bedava kurucu payı yok; istersen ilk alıcı sen ol.|The whole fee goes into the coin's market depth, so the price starts solid. No free founder coins; you can be the first buyer.|Die ganze Gebühr fließt in die Markttiefe, der Preis startet stabil. Keine Gratis-Gründercoins; du kannst der erste Käufer sein.|Toda la tarifa va a la profundidad del mercado: el precio empieza sólido. Sin monedas gratis para el fundador; puedes ser el primer comprador.|Вся плата идёт в глубину рынка — цена стартует устойчиво. Бесплатных монет основателю нет; можешь купить первым.|Уся плата йде в глибину ринку — ціна стартує стійко. Безкоштовних монет засновнику немає; можеш купити першим.|Tous les frais vont dans la profondeur du marché : le prix démarre solide. Pas de coins gratuits ; tu peux être le premier acheteur.",
+ r3:"Aynı telefondaki hesaplar birbirinin coininde işlem yapamaz.|Accounts on the same phone can't trade each other's coins.|Konten auf demselben Handy können ihre Coins nicht gegenseitig handeln.|Las cuentas del mismo móvil no pueden operar con sus monedas entre sí.|Аккаунты на одном телефоне не могут торговать монетами друг друга.|Акаунти на одному телефоні не можуть торгувати монетами один одного.|Les comptes d'un même téléphone ne peuvent pas échanger leurs coins.",
+ r4:"En fazla 3 coin, saatte 1 yeni coin. Prestijde elindeki coinler sıfırlanır, coinin piyasada kalır.|Max 3 coins, 1 new coin per hour. On prestige your holdings reset; your coin stays on the market.|Max. 3 Coins, 1 neuer pro Stunde. Beim Prestige verfallen Bestände, dein Coin bleibt am Markt.|Máx. 3 monedas, 1 nueva por hora. Con prestigio tus tenencias se reinician; tu moneda sigue en el mercado.|Макс. 3 монеты, 1 в час. При престиже твои монеты обнуляются, монета остаётся на рынке.|Макс. 3 монети, 1 на годину. При престижі твої монети обнуляються, монета лишається на ринку.|3 coins max, 1 nouveau par heure. Au prestige tes avoirs sont remis à zéro ; ton coin reste sur le marché.",
+ go:"Coini çıkar|Launch coin|Coin starten|Lanzar moneda|Выпустить|Випустити|Lancer le coin",
+ conf:"Onayla|Confirm|Bestätigen|Confirmar|Подтвердить|Підтвердити|Confirmer",
+ cancel:"Vazgeç|Cancel|Abbrechen|Cancelar|Отмена|Скасувати|Annuler",
+ full:"3 coin hakkını doldurdun|You've used all 3 coin slots|Alle 3 Coin-Plätze belegt|Has usado los 3 huecos|Все 3 слота заняты|Усі 3 слоти зайняті|Les 3 emplacements sont pris",
+ lack:"Kasa yetersiz|Not enough cash|Nicht genug Geld|Efectivo insuficiente|Недостаточно денег|Недостатньо грошей|Pas assez d'argent"};
+const ICK='<svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const RIC=["M3 12h18M12 3c3 3.3 3 14.7 0 18M12 3c-3 3.3-3 14.7 0 18M5 7.5h14M5 16.5h14","M4 18h16M7 15V9M12 15V5M17 15v-4","M8 3h8v18H8zM11 18h2","M12 3v4M12 17v4M4 12h3M17 12h3M7 7l2 2M15 15l2 2M17 7l-2 2M9 15l-2 2"];
+if(!document.getElementById("cxmcss")){const st=document.createElement("style");st.id="cxmcss";st.textContent=`
+.cxm{padding:14px 14px 16px!important}
+.cxm-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cxm-h b{font-size:17px}.cxm-h span{font-size:12px;padding:3px 9px;border-radius:10px;background:#1d2a3d;color:#9fb6d6}
+.cxm-pv{position:relative;border-radius:18px;padding:16px;overflow:hidden;display:flex;gap:14px;align-items:center;border:1px solid #ffffff1f}
+.cxm-pv .ig{flex:none;filter:drop-shadow(0 6px 14px #0008)}
+.cxm-pv .tx{flex:1;min-width:0}.cxm-pv .nm{font-size:20px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cxm-pv .sy{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;letter-spacing:.8px;padding:2px 8px;border-radius:8px;background:#0006;color:#fff}
+.cxm-pv .st{font-size:11.5px;color:#ffffffc0;margin-top:6px}
+.cxm-pv .tg{position:absolute;top:10px;right:12px;font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:#ffffffa8}
+.cxm-pv svg.sp{position:absolute;right:0;bottom:0;opacity:.22;pointer-events:none}
+.cxm-l{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 6px;font-size:12.5px;color:var(--mu)}
+.cxm-l em{font-style:normal;font-size:11.5px}
+.cxm input{width:100%;box-sizing:border-box}
+.cxm-st{display:flex;align-items:center;gap:5px;font-size:12px;margin-top:5px;min-height:16px}
+.cxm-st.ok{color:#2fe0a0}.cxm-st.no{color:#ff7a7a}
+.cxm-sw{display:flex;gap:9px;flex-wrap:wrap}
+.cxm-sw button{width:34px;height:34px;min-width:0;min-height:0;padding:0;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 2px #0003}
+.cxm-sw button.on{border-color:#fff;transform:scale(1.08)}
+.cxm-ic{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cxm-ic button{aspect-ratio:1;padding:0;min-width:0;min-height:0;width:100%;border-radius:12px;border:2px solid var(--bd);background:#0f1724;display:flex;align-items:center;justify-content:center}
+.cxm-ic button.on{border-color:#fff;background:#1b2638}
+.cxm-box{margin-top:14px;border-radius:14px;background:#0f1724;border:1px solid var(--bd);padding:10px 12px}
+.cxm-box .rw{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:5px 0}
+.cxm-box .rw span{color:var(--mu)}.cxm-box .rw b{white-space:nowrap;margin-left:10px}.cxm-box .rw b.bad{color:#ff7a7a}
+.cxm-box .rw+.rw{border-top:1px solid #ffffff0d}
+.cxm-hw{margin-top:12px}.cxm-hw summary{font-size:13px;font-weight:700;cursor:pointer;padding:4px 0}
+.cxm-hw .it{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.4;color:#c7d3e3;margin-top:9px}
+.cxm-hw .it svg{flex:none;margin-top:1px}
+.cxm-bt{display:flex;gap:8px;margin-top:14px}.cxm-bt .go{flex:1}
+.cxm-bt button:disabled{opacity:.45}`;document.head.appendChild(st)}
+let MF={c:0};
+function makeForm(v){const inp=v.querySelector('input[maxlength="14"]');const f=inp&&inp.closest(".card,.cd");if(!f||f.dataset.cxm)return;f.dataset.cxm="1";f.classList.add("cxm");nt(f);f.innerHTML="";
+ const m=cmk,mine=Object.values(CX.me).filter(Boolean).length,fe=feeEst(),taken=new Set(S.cn.map((x,i)=>{try{return cdf(i).sym}catch(e){return""}}));
+ const h=el("div","cxm-h",null,f);el("b",null,T("title"),h);el("span",null,T("slots").replace("{n}",mine),h);
+ const pv=el("div","cxm-pv",null,f);
+ el("div","mu",T("name"),f).className="cxm-l";const l1=f.lastChild;const c1=el("em",null,"",l1);
+ const i1=el("input",null,null,f);i1.type="text";i1.maxLength=14;i1.value=m.n||"";i1.placeholder="Tapu Coin";
+ el("div","mu",T("nameh"),f).style.cssText="font-size:11.5px;margin-top:4px";
+ el("div",null,T("sym"),f).className="cxm-l";const l2=f.lastChild;const c2=el("em",null,"",l2);
+ const i2=el("input",null,null,f);i2.type="text";i2.maxLength=5;i2.value=m.s||"";i2.placeholder="TAPU";i2.style.textTransform="uppercase";i2.style.letterSpacing="1px";
+ const st=el("div","cxm-st",null,f);
+ el("div",null,T("col"),f).className="cxm-l";const sw=el("div","cxm-sw",null,f);
+ el("div",null,T("ic"),f).className="cxm-l";const ig=el("div","cxm-ic",null,f);
+ const bx=el("div","cxm-box",null,f);
+ const hw=el("details","cxm-hw",null,f);hw.open=true;el("summary",null,T("how"),hw);
+ [["r1",0,"#7fd8ff"],["r2",1,"#2fe0a0"],["r3",2,"#f2c14e"],["r4",3,"#c9a6ff"]].forEach(([k,ix,c])=>{const it=el("div","it",null,hw);it.innerHTML=`<svg viewBox="0 0 24 24" width="20" height="20"><rect width="24" height="24" rx="7" fill="${c}22"/><path d="${RIC[ix]}" fill="none" stroke="${c}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" transform="translate(3 3) scale(.75)"/></svg><span>${escH(T(k))}</span>`});
+ const bt=el("div","cxm-bt",null,f);const go=el("button","go",T("go"),bt);const cn=el("button",null,T("cancel"),bt);cn.onclick=()=>{cmk=null;render()};
+ const okSym=()=>/^[A-Z0-9]{3,5}$/.test(m.s||"")&&!taken.has(m.s);const okName=()=>{const n=(m.n||"").trim();return n.length>=2&&n.length<=14&&/^[\p{L}\p{N} .'-]+$/u.test(n)};
+ const paint=()=>{const col=CNC[m.c||0];
+  pv.style.background=`linear-gradient(135deg,${col}e6,${col}55 55%,#0b111b 120%)`;
+  let sp="";const sd=hsh((m.n||"")+(m.s||""));let y=34;for(let k=0;k<=12;k++){y=Math.max(6,Math.min(40,y+((sd>>k)&3)*4-6));sp+=(k?"L":"M")+(k*15)+","+y}
+  pv.innerHTML=`<div class="tg">${escH(T("prev"))}</div><div class="ig">${cnIc(col,m.i||0,64)}</div><div class="tx"><div class="nm">${escH((m.n||"").trim()||"Tapu Coin")}</div><span class="sy">${escH(m.s||"TAPU")}</span><div class="st">${escH(T("start"))}: ${escH(T("rnd"))}</div></div><svg class="sp" viewBox="0 0 180 46" width="180" height="46"><path d="${sp}" fill="none" stroke="#fff" stroke-width="2"/></svg>`;
+  c1.textContent=((m.n||"").length)+"/14";c2.textContent=((m.s||"").length)+"/5";
+  const s=m.s||"";st.className="cxm-st "+(okSym()?"ok":s.length?"no":"");st.innerHTML=!s.length?"":okSym()?ICK+escH(T("symok")):escH(/^[A-Z0-9]{3,5}$/.test(s)?T("symtk"):T("symbad"));
+  sw.innerHTML="";CNC.forEach((c,j)=>{const b=el("button",j==(m.c||0)?"on":"",null,sw);b.style.background=c;b.onclick=()=>{m.c=j;MF.c=0;paint()}});
+  ig.innerHTML="";CNP.forEach((_,j)=>{const b=el("button",j==(m.i||0)?"on":"",null,ig);b.innerHTML=cnIc(col,j,26);b.onclick=()=>{m.i=j;MF.c=0;paint()}});
+  const lack=S.cash<fe;
+  bx.innerHTML=`<div class="rw"><span>${escH(T("fee"))}</span><b class="num">≈ ${F(fe)}</b></div><div class="rw"><span>${escH(T("cash"))}</span><b class="num">${F(S.cash)}</b></div><div class="rw"><span>${escH(T("after"))}</span><b class="num ${lack?"bad":""}">${lack?escH(T("lack")):"≈ "+F(S.cash-fe)}</b></div><div class="rw"><span>${escH(T("depth"))}</span><b class="num">≈ ${F(fe*10)}</b></div>`;
+  const can=okSym()&&okName()&&!lack&&mine<3;go.disabled=!can;
+  go.textContent=mine>=3?T("full"):MF.c&&Date.now()-MF.c<5000?T("conf")+" · "+F(fe):T("go")};
+ i1.oninput=()=>{m.n=i1.value;if(!m.sd){m.s=m.n.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,4);i2.value=m.s}MF.c=0;paint()};
+ i2.oninput=()=>{m.sd=1;m.s=i2.value.toUpperCase().replace(/[^A-Z0-9]/g,"");i2.value=m.s;MF.c=0;paint()};
+ go.onclick=()=>{if(go.disabled)return;if(!(MF.c&&Date.now()-MF.c<5000)){MF.c=Date.now();paint();setTimeout(()=>{if(MF.c&&Date.now()-MF.c>=5000){MF.c=0;try{paint()}catch(e){}}},5100);return}MF.c=0;cnMake()};
+ paint()}
 if(typeof render=="function"){const _r=render;render=function(){const x=_r.apply(this,arguments);decor();return x}}
 window.__cxDecor=decor;
 })();
