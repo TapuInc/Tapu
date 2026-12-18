@@ -1184,7 +1184,7 @@ function bzFactor(t){return BZ2.has(t)?bzFactor2(t):bzFactor0(t)}
 function bzArt(t){return BZ2.has(t)?bz2Art(t):bzArt0(t)}
 
 let bzPick=null,bzIl=-1;
-function vBz(v){const tb=el("div","tabs2",null,v);["Hepsi","Mega","Türkiye Turu","Ticari","Enerji","Tarım","Sanayi","Ulaşım","Teknoloji","Finans","Eğlence"].forEach(g=>{const b=el("button",bzf==g?"sel":"",g,tb);b.onclick=()=>{bzf=g;render()}});if(bzf=="Mega"){vMega(v);return}if(bzf=="Türkiye Turu"){vTz(v);return}
+function vBz(v){const tb=el("div","tabs2",null,v);["Hepsi","Mega","Ticari","Enerji","Tarım","Sanayi","Ulaşım","Teknoloji","Finans","Eğlence"].forEach(g=>{const b=el("button",bzf==g?"sel":"",g,tb);b.onclick=()=>{bzf=g;render()}});if(bzf=="Mega"){vMega(v);return}if(bzf=="Anıtlar"){if(window.vAn)vAn(v);return}if(bzf=="Türkiye Turu")bzf="Hepsi";
 let exp=0;S.bz.forEach(b=>{exp+=bzGross(b)*.78});const c=card(),r=el("div","g2",null,c);r.style.margin="0";let a=el("div",null,null,r);el("div","mu","Beklenen aylık net",a);el("b","num","~"+F(exp),a).style.cssText="font-size:18px;color:var(--gr)";a=el("div",null,null,r);el("div","mu","İşletme değeri",a);el("b","num",F(bzTotal()),a).style.fontSize="18px";
 el("div","mu","Mevsim: "+SEAS[season()]+" · Bir işletmeye dokunup üretimini yönet ya da müdüre bırak. Kâr her 30 günde kasaya geçer, siparişler teslimde ödenir. Mevsim, ekonomi ve piyasa fiyatları talebi değiştirir; arıza riski vardır.",c).style.marginTop="8px";
 if(bzPick){const d=bzById(bzPick);if(bzIl<0)bzIl=mapSel;const c2=card();el("b",null,"Nerede kuralım? · "+d.n,c2).style.fontSize="16px";const rcA=bzRecs(d),rcS=rcA.slice().sort((a,b)=>bzRS==0?b.y-a.y||b.net-a.net:bzRS==1?b.net-a.net:b.rb-a.rb),topM={};rcS.slice(0,5).forEach(r=>topM[r.i]=1);bzRecUI(c2,d,rcS);
@@ -8697,7 +8697,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261218072740";let UPD={st:"",v:""};
+const WEBVER="20261218080921";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -10851,9 +10851,11 @@ if(typeof vInv=="function"){const _v=vInv;vInv=function(v){_v.apply(this,argumen
  if(isub=="b")stkDecor(v);
  if(isub=="g"&&typeof cs!="undefined"&&cs>=0){const dv=[...v.querySelectorAll("div")].find(x=>/padding: 6px 0px 12px/.test(x.getAttribute("style")||""));if(dv)coinUI(dv,cs)}}catch(e){}}}
 /* ---------- 3) yama notları: çok dilli, sade; açılışta ve kazanç ekranından sonra ---------- */
-const PNK="2026-12-18k";
+const PNK="2026-12-18m";
 const N7=(...a)=>a;
 const NEW=[{v:"18.12",i:[
+ N7("TAPU Premium geldi: üst çubuktaki mor taç simgesine dokun. 30, 60 ya da 90 gün; her gün nakit, +1 proje yeri, %10 hızlı inşaat ve profilde premium çerçevesi. Fiyat ekonomiyle birlikte her gün güncellenir. Anıtlar geldi (İşletme > Anıtlar): 81 prestij ilçesinde ilçe başına tek anıt, P9 ve üstü alabilir. İlçe bonusu, günlük gelir, profil rozeti; aylık bakım ister, adını sen koyarsın. Türkiye Turu kaldırıldı.","TAPU Premium is here: tap the purple crown in the top bar. 30, 60 or 90 days; daily cash, +1 project slot, 10% faster construction and a premium frame on your profile. The price updates daily with the economy. Monuments are here (Business > Monuments): one per district in 81 prestige districts, available from P9. District bonus, daily income, profile badge; needs monthly upkeep, and you choose its name. Turkey Tour was removed.","TAPU Premium ist da: Tippe auf die lila Krone oben. 30, 60 oder 90 Tage; tägliches Geld, +1 Projektplatz, 10 % schnelleres Bauen und ein Premium-Rahmen im Profil. Der Preis folgt täglich der Wirtschaft. Denkmäler sind da (Unternehmen > Denkmäler): eins pro Bezirk in 81 Prestige-Bezirken, ab P9. Bezirksbonus, tägliches Einkommen, Profilabzeichen; monatliche Wartung, den Namen wählst du. Die Türkei-Tour wurde entfernt.","Llega TAPU Premium: toca la corona morada de la barra superior. 30, 60 o 90 días; efectivo diario, +1 espacio de proyecto, construcción un 10 % más rápida y marco premium en tu perfil. El precio se actualiza a diario con la economía. Llegan los Monumentos (Negocios > Monumentos): uno por distrito en 81 distritos de prestigio, desde P9. Bono de distrito, ingreso diario, insignia de perfil; mantenimiento mensual y tú eliges el nombre. Se retiró el Tour de Turquía.","Пришёл TAPU Premium: нажми фиолетовую корону в верхней панели. 30, 60 или 90 дней; деньги каждый день, +1 слот проекта, стройка на 10% быстрее и премиум-рамка в профиле. Цена обновляется каждый день вместе с экономикой. Пришли Памятники (Бизнес > Памятники): по одному в 81 престижном районе, с P9. Бонус района, ежедневный доход, значок в профиле; ежемесячное обслуживание, название выбираешь ты. Тур по Турции удалён.","Прийшов TAPU Premium: торкнись фіолетової корони у верхній панелі. 30, 60 або 90 днів; гроші щодня, +1 слот проєкту, будівництво на 10% швидше і преміум-рамка в профілі. Ціна щодня оновлюється разом з економікою. Прийшли Пам'ятники (Бізнес > Пам'ятники): по одному в 81 престижному районі, з P9. Бонус району, щоденний дохід, значок у профілі; щомісячне обслуговування, назву обираєш ти. Тур Туреччиною прибрано.","TAPU Premium est là : touche la couronne violette en haut. 30, 60 ou 90 jours ; argent quotidien, +1 emplacement de projet, construction 10 % plus rapide et cadre premium sur ton profil. Le prix suit l'économie chaque jour. Les Monuments sont là (Entreprises > Monuments) : un par quartier dans 81 quartiers de prestige, dès P9. Bonus de quartier, revenu quotidien, badge de profil ; entretien mensuel, et tu choisis le nom. Le Tour de Turquie a été retiré.")
+]},{v:"18.12  ",i:[
  N7("Yatırım > Hammadde: ×10, ×50, En fazla ve Hepsini sat düğmeleri (saatte malzeme başına en fazla 400 parti). Borsa ve Coin'de yıldızla favori ekle, Favoriler sekmesinden gör. Dünya: arsayı yıldızla favoriye ekle, sahibi ya da fiyatı değişince haber al (Arsalarım'da liste). Haftanın ilçesi: bu hafta orada başlattığın projelerde daire fiyatı %5 yüksek. Yama notunda artık yalnız son güncelleme görünür.","Investments > Raw materials: ×10, ×50, Max and Sell all buttons (up to 400 lots per material per hour). Star stocks and coins to add favorites; see them in the Favorites tab. World: star a plot to follow it and get notified when its owner or price changes (list in My plots). District of the week: projects you start there this week sell flats 5% higher. Patch notes now show only the latest update.","Investitionen > Rohstoffe: Tasten ×10, ×50, Max und Alles verkaufen (bis 400 Partien pro Material und Stunde). Aktien und Coins per Stern favorisieren, im Tab Favoriten sehen. Welt: Grundstück per Stern merken und bei Besitzer- oder Preisänderung benachrichtigt werden (Liste in Meine Grundstücke). Bezirk der Woche: Projekte, die du diese Woche dort startest, verkaufen 5 % teurer. Patchnotes zeigen nur noch das letzte Update.","Inversiones > Materias primas: botones ×10, ×50, Máx. y Vender todo (hasta 400 lotes por material y hora). Marca acciones y coins con estrella como favoritos y míralos en la pestaña Favoritos. Mundo: marca un terreno con estrella y recibe aviso si cambia de dueño o precio (lista en Mis terrenos). Distrito de la semana: los proyectos que empieces allí esta semana venden un 5 % más caro. Las notas de parche solo muestran la última actualización.","Инвестиции > Сырьё: кнопки ×10, ×50, Макс. и Продать всё (до 400 партий на материал в час). Отмечай акции и коины звёздочкой и смотри их во вкладке «Избранное». Мир: отметь участок звёздочкой и получай уведомления о смене владельца или цены (список в «Мои участки»). Район недели: проекты, начатые там на этой неделе, продают квартиры на 5% дороже. В заметках к патчу теперь только последнее обновление.","Інвестиції > Сировина: кнопки ×10, ×50, Макс. і Продати все (до 400 партій на матеріал за годину). Позначай акції й коїни зірочкою і дивись їх у вкладці «Обране». Світ: познач ділянку зірочкою й отримуй сповіщення про зміну власника чи ціни (список у «Мої ділянки»). Район тижня: проєкти, розпочаті там цього тижня, продають квартири на 5% дорожче. У нотатках до патча тепер лише останнє оновлення.","Investissements > Matières premières : boutons ×10, ×50, Max et Tout vendre (jusqu'à 400 lots par matériau et par heure). Mets une étoile aux actions et coins pour les retrouver dans l'onglet Favoris. Monde : mets une étoile sur un terrain pour être prévenu si son propriétaire ou son prix change (liste dans Mes terrains). Quartier de la semaine : les projets lancés là cette semaine vendent 5 % plus cher. Les notes de mise à jour n'affichent plus que la dernière."),
 ]},{v:"18.12 ",i:[
  N7("İmar ruhsatı: kırsalda 2, kasabada 4, şehirde 6, prestij ilçede 8 kata kadar ruhsat gerekmez. Fazlası için her kat inşaatın %2,5'i (en fazla %60) ödenir. Bina tipi seçilince kat sayısı ruhsatsız en fazla gelir.","Building permit: no permit needed up to 2 floors in rural, 4 in towns, 6 in cities, 8 in prestige districts. Each extra floor costs 2.5% of construction (max 60%). Choosing a building type now defaults to the most floors without a permit.","Baugenehmigung: bis 2 Stockwerke auf dem Land, 4 in Kleinstädten, 6 in Städten, 8 in Prestige-Bezirken ohne Genehmigung. Jedes weitere Stockwerk kostet 2,5 % der Baukosten (max. 60 %). Bei Wahl eines Gebäudetyps ist die Stockwerkzahl ohne Genehmigung voreingestellt.","Licencia de obra: sin licencia hasta 2 plantas en zona rural, 4 en pueblos, 6 en ciudades y 8 en distritos de prestigio. Cada planta extra cuesta el 2,5 % de la obra (máx. 60 %). Al elegir tipo de edificio se preselecciona el máximo sin licencia.","Разрешение на строительство: без него до 2 этажей в сельской местности, 4 в посёлках, 6 в городах, 8 в престижных районах. Каждый лишний этаж — 2,5% стоимости стройки (макс. 60%). При выборе типа здания по умолчанию — максимум без разрешения.","Дозвіл на будівництво: без нього до 2 поверхів у селі, 4 у містечках, 6 у містах, 8 у престижних районах. Кожен зайвий поверх — 2,5% вартості будівництва (макс. 60%). Під час вибору типу будівлі типово — максимум без дозволу.","Permis de construire : sans permis jusqu'à 2 étages en zone rurale, 4 en bourg, 6 en ville, 8 en quartier prestige. Chaque étage en plus coûte 2,5 % de la construction (max 60 %). En choisissant un type de bâtiment, le nombre d'étages par défaut est le maximum sans permis."),
@@ -12022,6 +12024,305 @@ function card(lv,il,d){try{const f=pick();if(!f||(lv!=="tr"&&!(lv==="ilce"&&il==
 (function hook(n){const G=window.__DGAME;if(G&&G.extra&&!G.extra.__hw){const _e=G.extra;G.extra=function(lv,il,d){window.__hwLast=[lv,il,d];const r=_e.apply(this,arguments);card(lv,il,d);return r};G.extra.__hw=1}
  if(n<120)setTimeout(()=>hook(n+1),1000)})(0);
 if(typeof render=="function"){const _r=render;render=function(){const x=_r.apply(this,arguments);try{if(window.__dunyaOpen&&typeof tab!="undefined"&&tab=="p"){const w=document.getElementById("wold");if(w&&!w.querySelector("#whw")&&window.__hwLast)card.apply(null,window.__hwLast)}}catch(e){}return x}}
+})();
+
+/* fix1266 (18.12, h41): PREMIUM + ANITLAR + Türkiye Turu kaldırıldı
+   1) Türkiye Turu: sekme yok (build sub), elinde hak kalan olursa bir kez ödenenin %70'i iade (işletme defterine gelir olarak yazılır), alım kapalı.
+   2) Premium: süre sunucuda (prem_get/prem_buy, gerçek zaman). 30/60/90 gün; fiyat = en zengin 10 oyuncunun ort. net değeri × %3 (sunucu, günde bir, ±%5).
+      Kazanç: günlük nakit damlası (sunucu, saatlik, cash_sync ile gelir), +1 proje yeri (slotMax), inşaat %10 hızlı (spd), profilde premium çerçevesi.
+      Üst çubukta #pmb rozeti: aktifken kalan gün, değilken parlayan küçük simge → premium ekranı.
+   3) Anıtlar: 81 prestij ilçesi, P9…P14 (sunucu an_mon). İşletme > "Anıtlar" sekmesi (vAn), Dünya ilçe görünümünde #wan kartı, ayrıntı penceresi.
+      Sahibinin o ilçede başlattığı projede daire fiyatı +%8 (calc/mkProj, p.anb). Gelir/bakım/haciz sunucuda (cron _an_tick).
+   4) Profil: pf_extra → premium çerçevesi + anıtlar. */
+(function(){
+const FRx=()=>typeof FR!="undefined"&&FR;
+const Q=s=>{const a=s.split("|");return FRx()?(a[6]||a[1]):kzL(a.slice(0,6).join("|"))};
+const nt=e=>{if(e)e.dataset.nt="1";return e};
+const on_=()=>typeof OL!="undefined"&&OL.on&&OL.sb;
+const rpc=async(n,a)=>{const r=await olNet(OL.sb.rpc(n,a||{}),12000);if(!r||r.error)throw new Error("net");return r.data};
+const adj=eff=>{if(typeof eff==="number"&&isFinite(eff)&&eff!==0&&typeof cwLast!="undefined"&&cwLast!=null){cwLast+=eff;S.cw=cwLast}};
+const sync=()=>window.CWX?CWX.sync(true):Promise.resolve(true);
+const cuBusy=()=>{try{return !!(window.__cuBusy&&window.__cuBusy())}catch(e){return false}};
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const WHY={yetersiz:"Kasa yetersiz|Not enough cash|Nicht genug Geld|Caja insuficiente|Недостаточно денег|Недостатньо грошей|Pas assez d'argent",
+ cuzdan:"Kasa sunucuyla eşitleniyor, birazdan tekrar dene|Syncing cash, try again shortly|Kasse wird synchronisiert, gleich erneut|Sincronizando caja, inténtalo enseguida|Касса синхронизируется, попробуй позже|Каса синхронізується, спробуй згодом|Synchronisation, réessaie bientôt",
+ hizli:"Çok hızlı, biraz bekle|Too fast, wait a moment|Zu schnell, kurz warten|Demasiado rápido, espera|Слишком быстро, подожди|Занадто швидко, зачекай|Trop rapide, attends",
+ prestij:"Bu anıt için prestij yetmiyor|Your prestige is too low for this monument|Prestige zu niedrig für dieses Denkmal|Prestigio insuficiente para este monumento|Мало престижа для этого памятника|Замало престижу для цього пам'ятника|Prestige insuffisant pour ce monument",
+ sahipli:"Bu anıtın sahibi var ve satışta değil|This monument is owned and not for sale|Dieses Denkmal gehört jemandem und ist nicht zu verkaufen|Este monumento tiene dueño y no está en venta|У памятника есть владелец, он не продаётся|Пам'ятник має власника і не продається|Ce monument a un propriétaire et n'est pas à vendre",
+ kilit:"Yeni alınan anıt 24 saat satılamaz|A new monument can't be sold for 24 hours|Neues Denkmal 24 Stunden unverkäuflich|Un monumento nuevo no se vende en 24 horas|Новый памятник нельзя продать 24 часа|Новий пам'ятник не можна продати 24 години|Un nouveau monument ne peut être vendu avant 24 h",
+ bakim:"Önce bakım borcunu öde|Pay the upkeep debt first|Zuerst die Wartungsschuld zahlen|Paga primero el mantenimiento|Сначала оплати обслуживание|Спершу сплати обслуговування|Paie d'abord l'entretien",
+ fiyat:"Fiyat izin verilen aralıkta değil|Price is outside the allowed range|Preis außerhalb des erlaubten Bereichs|Precio fuera del rango permitido|Цена вне допустимого диапазона|Ціна поза допустимим діапазоном|Prix hors de la fourchette autorisée",
+ ad:"Ad 3–24 harf olmalı (harf, rakam, boşluk)|Name must be 3–24 characters (letters, digits, spaces)|Name: 3–24 Zeichen (Buchstaben, Ziffern, Leerzeichen)|Nombre: 3–24 caracteres (letras, números, espacios)|Название: 3–24 символа (буквы, цифры, пробелы)|Назва: 3–24 символи (літери, цифри, пробіли)|Nom : 3 à 24 caractères (lettres, chiffres, espaces)",
+ ad_uygunsuz:"Bu ad uygun değil|This name isn't allowed|Dieser Name ist nicht erlaubt|Este nombre no está permitido|Это название недопустимо|Ця назва недопустима|Ce nom n'est pas autorisé",
+ net:"Bağlantı sorunu, tekrar dene|Connection problem, try again|Verbindungsproblem, erneut versuchen|Problema de conexión, reintenta|Проблема со связью, повтори|Проблема зі зв'язком, повтори|Problème de connexion, réessaie"};
+const why=k=>toast(Q(WHY[k]||WHY.net));
+
+/* ================= 1) TÜRKİYE TURU KALDIRILDI ================= */
+function tzOut(){try{if(S.tzOut||cuBusy()||S.pzc||typeof tzS!="function")return;const T=tzS(),ids=Object.keys(T.o||{});let g=0,n=0;
+ ids.forEach(id=>{const o=T.o[id];if(!o)return;const v=Math.max(0,(+o.paid||0)*.7);if(o.bk2&&S.bzk&&S.bzk[o.bk2]&&!S.bzk[o.bk2].L)S.bzk[o.bk2].e+=v;S.cash+=v;g+=v;n++;delete T.o[id]});
+ T.ev=[];S.tzOut={g:g,n:n,d:Date.now()};
+ if(n>0){const m=Q("Türkiye Turu kaldırıldı. Haklarının bedelinin %70'i kasana iade edildi|Turkey Tour was removed. 70% of what you paid was refunded|Die Türkei-Tour wurde entfernt. 70 % des Kaufpreises wurden erstattet|El Tour de Turquía se retiró. Se te devolvió el 70 % de lo pagado|Тур по Турции удалён. Возвращено 70% уплаченного|Тур Туреччиною прибрано. Повернуто 70% сплаченого|Le Tour de Turquie a été retiré. 70 % du prix payé t'a été remboursé")+": "+F(g);
+  try{news(m,"g")}catch(e){}toast(m)}
+ try{save()}catch(e){}}catch(e){}}
+setInterval(tzOut,4000);
+if(typeof tzBuy=="function")tzBuy=function(){toast(Q("Türkiye Turu kaldırıldı, yerine Anıtlar geldi|Turkey Tour was replaced by Monuments|Die Türkei-Tour wurde durch Denkmäler ersetzt|El Tour de Turquía fue reemplazado por Monumentos|Тур по Турции заменён Памятниками|Тур Туреччиною замінено Пам'ятниками|Le Tour de Turquie a été remplacé par les Monuments"))};
+
+/* ================= 2) PREMIUM ================= */
+const PM=()=>{if(!S.pm||typeof S.pm!="object")S.pm={u:0,off:0,p:null,dr:0,t:0};return S.pm};
+const now=()=>Date.now()+(+PM().off||0);
+const pmOn=()=>(+PM().u||0)>now();
+window.pmOn=pmOn;
+const pmLeft=()=>Math.max(0,(+PM().u||0)-now());
+async function pmFetch(){if(!on_())return;try{const d=await rpc("prem_get");if(!d)return;const P=PM();P.off=new Date(d.now).getTime()-Date.now();P.u=d.until?new Date(d.until).getTime():0;
+ P.p={30:+d.p30,60:+d.p60,90:+d.p90};P.dr=+d.drip||0;P.t=Date.now();paint()}catch(e){}}
+setTimeout(pmFetch,4500);setInterval(()=>{if(!document.hidden)pmFetch()},300000);
+window.__pmFetch=pmFetch;
+if(typeof spd=="function"){const _s=spd;spd=function(){return _s.apply(this,arguments)*(pmOn()?1.1:1)}}
+if(typeof slotMax=="function"){const _m=slotMax;slotMax=function(){return _m.apply(this,arguments)+(pmOn()?1:0)}}
+
+const PICO=(s,id)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" style="flex:none;display:block"><defs><linearGradient id="${id}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9d4ff"/><stop offset=".45" stop-color="#9b6bff"/><stop offset="1" stop-color="#4b23b8"/></linearGradient><linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4c2"/><stop offset="1" stop-color="#e8a923"/></linearGradient></defs><circle cx="12" cy="12" r="10.5" fill="url(#${id}a)" stroke="#2c1474" stroke-width=".9"/><path d="M6 15.6 7.1 9l3 2.6L12 7.2l1.9 4.4 3-2.6 1.1 6.6z" fill="url(#${id}b)" stroke="#7a4a06" stroke-width=".7" stroke-linejoin="round"/><rect x="6.2" y="15.9" width="11.6" height="1.9" rx=".6" fill="url(#${id}b)" stroke="#7a4a06" stroke-width=".6"/><circle cx="12" cy="7" r=".9" fill="#fff"/></svg>`;
+if(!document.getElementById("pmcss")){const st=document.createElement("style");st.id="pmcss";st.textContent=
+ "#pmb{flex:none;position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:2px;padding:1px 1px;border-radius:13px;background:linear-gradient(180deg,#2a1756,#170c33);border:1px solid #9b6bff77;cursor:pointer;-webkit-tap-highlight-color:transparent;margin-right:4px}"+
+ "#pmb.on{padding:1px 7px 1px 1px;border-color:#c9a6ff}#pmb b{font-size:11.5px;font-weight:800;color:#e9d4ff;line-height:1;white-space:nowrap}"+
+ "#pmb.off{animation:pmbp 2.8s ease-in-out infinite}#pmb.off:after{content:'';position:absolute;top:0;bottom:0;width:10px;left:-14px;background:linear-gradient(90deg,#fff0,#fffc,#fff0);transform:skewX(-20deg);animation:pmbs 3.6s ease-in-out infinite}"+
+ "@keyframes pmbp{0%,100%{box-shadow:0 0 0 0 #9b6bff00}50%{box-shadow:0 0 9px 2px #9b6bffaa}}@keyframes pmbs{0%,60%{left:-14px}85%,100%{left:36px}}"+
+ "#pmb.low b{color:#ffd76a}@media (prefers-reduced-motion:reduce){#pmb.off,#pmb.off:after{animation:none}#pmb.off{box-shadow:0 0 7px 1px #9b6bff88}}"+
+ ".pmk{border-radius:16px;overflow:hidden;margin:-2px -2px 10px}.pmrow{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #ffffff10;font-size:13.5px}.pmrow:last-child{border-bottom:0}"+
+ ".pmpk{display:flex;align-items:center;justify-content:space-between;width:100%;margin:6px 0;padding:11px 12px;border-radius:12px;background:#1b1433;border:1px solid #9b6bff55;color:#fff;font-size:14px}"+
+ ".pmpk.cf{background:#3a2470;border-color:#c9a6ff}.pmpk b{color:#e9d4ff}.pmpk:disabled{opacity:.45}"+
+ ".pfPrem{box-shadow:0 0 0 2px #9b6bff,0 0 14px 2px #9b6bff66 !important;border-radius:14px}.pfPremT{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:#e9d4ff;background:linear-gradient(90deg,#3a2470,#24124f);border:1px solid #9b6bff88;border-radius:20px;padding:2px 9px 2px 3px;margin:6px 0}";
+ document.head.appendChild(st)}
+function lbl(){const ms=pmLeft();if(ms<=0)return"";const d=Math.floor(ms/864e5);const dd=Math.ceil(ms/864e5);if(d>=1)return dd+Q("g|d|T|d|д|д|j");return Math.max(1,Math.ceil(ms/36e5))+Q("s|h|h|h|ч|г|h")}
+function paint(){try{const dn=document.getElementById("dn");if(!dn||!dn.parentNode)return;let b=document.getElementById("pmb");
+ if(!b){b=document.createElement("span");b.id="pmb";nt(b);b.setAttribute("role","button");b.innerHTML=PICO(20,"pmi")+"<b class=\"num\"></b>";b.onclick=e=>{e.stopPropagation();pmOpen()};
+  const pz=document.getElementById("pzb");dn.parentNode.insertBefore(b,pz||dn)}
+ const a=pmOn(),t=b.querySelector("b"),L=a?lbl():"";if(t.textContent!==L)t.textContent=L;t.style.display=a?"":"none";
+ b.classList.toggle("on",a);b.classList.toggle("off",!a);b.classList.toggle("low",a&&pmLeft()<3*864e5);
+ b.title=a?"Premium · "+L:Q("Premium al|Get Premium|Premium holen|Obtener Premium|Получить Premium|Отримати Premium|Obtenir Premium")}catch(e){}}
+window.pmPaint=paint;setInterval(()=>{if(!document.hidden)paint()},5000);
+if(typeof render=="function"){const _r=render;render=function(){const r=_r.apply(this,arguments);try{paint()}catch(e){}return r}}
+
+function banner(){return `<svg viewBox="0 0 320 120" width="100%" style="display:block"><defs><linearGradient id="pmbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b1666"/><stop offset=".6" stop-color="#170b3a"/><stop offset="1" stop-color="#0d0822"/></linearGradient><radialGradient id="pmgl" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="#b48cff" stop-opacity=".55"/><stop offset="1" stop-color="#b48cff" stop-opacity="0"/></radialGradient><linearGradient id="pmgd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6cf"/><stop offset=".5" stop-color="#f2c14e"/><stop offset="1" stop-color="#b9780e"/></linearGradient></defs>
+<rect width="320" height="120" fill="url(#pmbg)"/><circle cx="160" cy="54" r="70" fill="url(#pmgl)"/>
+${[[30,20],[60,90],[270,26],[292,84],[110,14],[214,100],[250,60],[70,50]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?1:1.6}" fill="#fff" opacity="${.35+.1*(i%4)}"/>`).join("")}
+<g transform="translate(160 54)"><path d="M-34 18-28-16-12-3 0-24 12-3 28-16 34 18z" fill="url(#pmgd)" stroke="#7a4a06" stroke-width="1.6" stroke-linejoin="round"/><rect x="-35" y="19" width="70" height="9" rx="3" fill="url(#pmgd)" stroke="#7a4a06" stroke-width="1.4"/>
+<circle cx="0" cy="-25" r="3.4" fill="#e9d4ff" stroke="#7a4a06"/><circle cx="-28" cy="-17" r="2.6" fill="#e9d4ff" stroke="#7a4a06"/><circle cx="28" cy="-17" r="2.6" fill="#e9d4ff" stroke="#7a4a06"/><path d="M-6 8 0 0 6 8 0 14z" fill="#9b6bff" stroke="#4b23b8"/></g>
+<text x="160" y="106" text-anchor="middle" font-size="17" font-weight="800" fill="#f3e8ff" letter-spacing="3">TAPU PREMIUM</text></svg>`}
+let pmCf=null;
+function pmOpen(){try{kzCss()}catch(e){}const[o,b]=kzModal();o.id="pmm";const draw=()=>{b.innerHTML="";const k=nt(el("div","pmk",null,b));k.innerHTML=banner();
+ const P=PM(),a=pmOn();const st=nt(el("div","cd",null,b));st.style.cssText="text-align:center;margin-bottom:8px;"+(a?"border-color:#9b6bff":"");
+ if(a){const end=new Date(P.u);st.innerHTML=`<b style="color:#e9d4ff;font-size:15px">${Q("Premium aktif|Premium active|Premium aktiv|Premium activo|Premium активен|Premium активний|Premium actif")}</b><div class="mu" style="font-size:12.5px;margin-top:3px">${Q("Kalan|Remaining|Verbleibend|Restante|Осталось|Залишилось|Restant")}: <b class="num">${lbl()}</b> · ${end.toLocaleDateString()}</div>`}
+ else st.innerHTML=`<b style="font-size:15px">${Q("Premium aktif değil|Premium is not active|Premium ist nicht aktiv|Premium no está activo|Premium не активен|Premium не активний|Premium n'est pas actif")}</b>`;
+ const ben=nt(el("div","cd",null,b));const dr=P.dr?F(P.dr):"…";
+ [["M4 12h16M12 4v16",Q("Her gün nakit|Daily cash|Tägliches Geld|Efectivo diario|Деньги каждый день|Гроші щодня|Argent quotidien")+" · ≈ "+dr],
+  ["M5 6h14v12H5zM9 10h6",Q("+1 proje yeri|+1 project slot|+1 Projektplatz|+1 espacio de proyecto|+1 слот проекта|+1 слот проєкту|+1 emplacement de projet")],
+  ["M13 3 5 14h6l-1 7 8-11h-6z",Q("İnşaat %10 daha hızlı|Construction 10% faster|Bau 10 % schneller|Construcción 10 % más rápida|Стройка на 10% быстрее|Будівництво на 10% швидше|Construction 10 % plus rapide")],
+  ["M12 3l2.6 5.4 5.9.9-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.3l5.9-.9z",Q("Profilinde premium çerçevesi|Premium frame on your profile|Premium-Rahmen im Profil|Marco premium en tu perfil|Премиум-рамка в профиле|Преміум-рамка в профілі|Cadre premium sur ton profil")]].forEach(([d,t])=>{
+  const r=el("div","pmrow",null,ben);r.innerHTML=`<svg viewBox="0 0 24 24" width="22" height="22" style="flex:none"><rect width="24" height="24" rx="7" fill="#2a1756"/><path d="${d}" fill="none" stroke="#c9a6ff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" transform="translate(2.4 2.4) scale(.8)"/></svg><span>${esc(t)}</span>`});
+ const pk=nt(el("div",null,null,b));pk.style.marginTop="6px";
+ const hd=el("div","mu",Q("Paket seç (süren varsa üstüne eklenir)|Choose a package (added on top of your remaining time)|Paket wählen (wird zur Restzeit addiert)|Elige un paquete (se suma a tu tiempo restante)|Выбери пакет (добавится к остатку)|Обери пакет (додасться до залишку)|Choisis une offre (ajoutée au temps restant)"),pk);hd.style.fontSize="12.5px";
+ [30,60,90].forEach(dy=>{const pr=P.p&&P.p[dy];const bt=el("button","pmpk"+(pmCf&&pmCf.d===dy&&Date.now()-pmCf.t<5000?" cf":""),null,pk);
+  const cf=pmCf&&pmCf.d===dy&&Date.now()-pmCf.t<5000;
+  bt.innerHTML=`<span>${dy} ${Q("gün|days|Tage|días|дней|днів|jours")}</span><b class="num">${cf?Q("Onayla|Confirm|Bestätigen|Confirmar|Подтвердить|Підтвердити|Confirmer")+" · ":""}${pr?F(pr):"…"}</b>`;
+  bt.disabled=!pr||!on_();bt.onclick=()=>pmBuy(dy,draw)});
+ const n1=el("div","mu",Q("Fiyat her gün ekonomiye göre güncellenir: en zengin 10 oyuncunun ortalama servetiyle birlikte artar ya da azalır.|The price updates daily with the economy: it rises or falls with the average wealth of the top 10 players.|Der Preis passt sich täglich der Wirtschaft an: Er steigt oder fällt mit dem Durchschnittsvermögen der Top 10.|El precio se actualiza a diario con la economía: sube o baja con la riqueza media del top 10.|Цена обновляется каждый день: растёт или падает вместе со средним богатством топ-10 игроков.|Ціна щодня оновлюється: зростає чи падає разом із середнім статком топ-10 гравців.|Le prix suit l'économie chaque jour : il monte ou baisse avec la fortune moyenne du top 10."),b);n1.style.cssText="font-size:11.5px;margin-top:8px";
+ const n2=el("div","mu",Q("Gerçek parayla satın alma yakında.|Buying with real money is coming soon.|Kauf mit echtem Geld folgt bald.|La compra con dinero real llegará pronto.|Покупка за реальные деньги скоро.|Покупка за реальні гроші незабаром.|L'achat en argent réel arrive bientôt."),b);n2.style.cssText="font-size:11.5px;margin-top:4px";
+ const bb=el("div","kzbt",null,b);const cl=el("button","sm",Q("Kapat|Close|Schließen|Cerrar|Закрыть|Закрити|Fermer"),bb);cl.onclick=()=>o.remove();[n1,n2,cl].forEach(nt)};
+ draw();pmFetch().then(()=>{if(document.body.contains(o))draw()})}
+window.pmOpen=pmOpen;
+let pmBusy=false;
+async function pmBuy(dy,draw){if(pmBusy)return;const P=PM(),pr=P.p&&P.p[dy];if(!pr)return;
+ if(!pmCf||pmCf.d!==dy||Date.now()-pmCf.t>5000){pmCf={d:dy,t:Date.now()};draw();return}pmCf=null;
+ if(S.cash<pr){why("yetersiz");draw();return}pmBusy=true;
+ try{if(!(await sync())){why("cuzdan");return}const r=await rpc("prem_buy",{p_days:dy});if(!r||!r.ok){why(r&&r.why);return}
+  S.cash=Math.max(0,S.cash-r.price);adj(r.eff);P.u=new Date(r.until).getTime();P.off=new Date(r.now).getTime()-Date.now();try{save()}catch(e){}
+  try{celebrate("TAPU Premium",Q("Kalan|Remaining|Verbleibend|Restante|Осталось|Залишилось|Restant")+": "+lbl())}catch(e){toast("Premium · "+lbl())}try{sfx("build")}catch(e){}
+  paint();try{render()}catch(e){}}catch(e){why("net")}finally{pmBusy=false;try{draw()}catch(e){}}}
+
+/* ================= 3) ANITLAR ================= */
+const TY={M:"Cam Kule|Glass Tower|Glasturm|Torre de Cristal|Стеклянная башня|Скляна вежа|Tour de verre",
+ E:"Mermer Kemer|Marble Arch|Marmorbogen|Arco de Mármol|Мраморная арка|Мармурова арка|Arc de marbre",
+ K:"Saat Kulesi|Clock Tower|Uhrturm|Torre del Reloj|Часовая башня|Годинникова вежа|Tour de l'horloge",
+ A:"Fener Anıtı|Lighthouse Monument|Leuchtturm-Denkmal|Monumento Faro|Памятник-маяк|Пам'ятник-маяк|Monument-phare",
+ I:"Zafer Sütunu|Victory Column|Siegessäule|Columna de la Victoria|Колонна Победы|Колона Перемоги|Colonne de la Victoire",
+ D:"Kale Burcu|Fortress Tower|Festungsturm|Torre de la Fortaleza|Крепостная башня|Фортечна вежа|Tour de la forteresse",
+ G:"Taş Kapı|Stone Gate|Steintor|Puerta de Piedra|Каменные ворота|Кам'яна брама|Porte de pierre"};
+const rg=il=>{try{return(IL[il]&&IL[il].r)||"I"}catch(e){return"I"}};
+const dN=(il,d)=>{try{return dsts(il)[d]||"?"}catch(e){return"?"}};
+const iN=il=>{try{return IL[il].n}catch(e){return"?"}};
+const mName=m=>m.nm||(dN(m.il,m.d)+" "+Q(TY[rg(m.il)]||TY.I));
+function hs(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rnd(seed){let x=seed||1;return()=>{x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;return(x%10000)/10000}}
+const ART={};
+/* bölgeye özel anıt çizimi; ilçe kimliğinden tohumla renk/boy/süs/gök değişir (her anıt farklı) */
+function art(id,il){const key=id+"|"+il;if(ART[key])return ART[key];const R=rnd(hs(id)+7),r=rg(il),u="a"+id.replace(/\W/g,"_");
+ const sky=[["#7cc4f2","#d9efff"],["#f59e6b","#ffd7a8"],["#1b2347","#4a3f7a"],["#9fd3ea","#f2f7ff"]][Math.floor(R()*4)],night=sky[0]=="#1b2347";
+ const acc=["#f2c14e","#e86a5a","#5fc9a8","#7aa7ff","#d68cff"][Math.floor(R()*5)],H=.85+R()*.3;
+ let g=`<defs><linearGradient id="${u}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient><linearGradient id="${u}m" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="240" height="150" fill="url(#${u}s)"/>`;
+ if(night)for(let i=0;i<14;i++)g+=`<circle cx="${(R()*240).toFixed(1)}" cy="${(R()*70).toFixed(1)}" r="${(R()*.9+.3).toFixed(2)}" fill="#fff" opacity="${(.4+R()*.5).toFixed(2)}"/>`;
+ else g+=`<circle cx="${30+R()*180}" cy="${22+R()*14}" r="11" fill="${sky[0]=="#f59e6b"?"#fff1c9":"#fffbe6"}" opacity=".9"/>`;
+ const win=night?"#ffe08a":"#bfe3ff",cx=120;
+ if(r=="M"){g+=`<path d="M0 118h240v32H0z" fill="${night?"#1d3557":"#3b7fb6"}"/><path d="M0 122h240" stroke="#fff" stroke-opacity=".25"/>`;
+  g+=`<path d="M0 104 60 92 120 100 180 90 240 102V120H0z" fill="${night?"#26304d":"#7c93a8"}"/>`;const h=78*H;
+  g+=`<path d="M${cx-14} 118V${118-h}l14-14 14 14V118z" fill="${night?"#334a72":"#9cc9e6"}" stroke="#20324d"/><path d="M${cx} ${104-h}V118" stroke="#fff" stroke-opacity=".5"/>`;
+  for(let y=118-h+8;y<114;y+=7)g+=`<path d="M${cx-12} ${y}h24" stroke="${win}" stroke-opacity=".7" stroke-width="1.6"/>`;
+  g+=`<path d="M${cx} ${104-h}v-${10+R()*8}" stroke="${acc}" stroke-width="2"/><rect x="${cx-14}" y="${118-h}" width="28" height="${h}" fill="url(#${u}m)"/>`;
+  g+=`<path d="M150 112q28-18 56 0M150 112V96M206 112V96" stroke="#c8d3de" stroke-width="1.6" fill="none"/>`}
+ else if(r=="E"){g+=`<path d="M0 112h240v38H0z" fill="${night?"#163a5c":"#2f8fc9"}"/><path d="M0 120h240v30H0z" fill="${night?"#a99c7f":"#efe3c6"}"/>`;const w=86,h=64*H,x=cx-w/2,y=120-h;
+  g+=`<path d="M${x} 120V${y+12}h${w}V120h-22v-${h*.5}a${w/2-22} ${w/2-22} 0 0 0-${w-44} 0V120z" fill="${night?"#d9d4ca":"#fbf8f1"}" stroke="#a79c86"/>`;
+  g+=`<rect x="${x-4}" y="${y}" width="${w+8}" height="13" fill="${night?"#e6e1d6":"#fff"}" stroke="#a79c86"/><path d="M${x+2} ${y+6}h${w-4}" stroke="${acc}" stroke-width="1.5"/>`;
+  for(let i=0;i<4;i++)g+=`<rect x="${x+3+i*(w-12)/3}" y="${y+14}" width="6" height="${h-14}" fill="#e8e2d4" stroke="#b5aa94" stroke-width=".6"/>`;
+  g+=`<path d="M${x+w/2-8} ${y-6}h16l-8-8z" fill="${acc}"/>`}
+ else if(r=="K"){g+=`<path d="M0 96 40 78 90 92 140 70 190 88 240 76V150H0z" fill="${night?"#1f3b2c":"#3f8f58"}"/><path d="M0 116 60 104 130 114 240 100V150H0z" fill="${night?"#244a35":"#57a86b"}"/>`;
+  const h=80*H;g+=`<rect x="${cx-12}" y="${116-h}" width="24" height="${h}" fill="${night?"#8c8476":"#c9bfac"}" stroke="#6f6656"/>`;
+  for(let y=116-h+30;y<114;y+=8)g+=`<path d="M${cx-12} ${y}h24" stroke="#6f6656" stroke-opacity=".5"/>`;
+  g+=`<circle cx="${cx}" cy="${116-h+16}" r="8.5" fill="#fffaf0" stroke="#5a4f40" stroke-width="1.4"/><path d="M${cx} ${116-h+16}v-5.5M${cx} ${116-h+16}l4 2" stroke="#2a241c" stroke-width="1.3" stroke-linecap="round"/>`;
+  g+=`<path d="M${cx-15} ${116-h}h30l-15-${16+R()*8}z" fill="${acc}" stroke="#5a2f22"/>`;
+  g+=`<path d="M0 84q60-10 120 0t120 0" stroke="#fff" stroke-opacity="${night?.08:.35}" stroke-width="10" fill="none"/>`}
+ else if(r=="A"){g+=`<path d="M0 106h240v44H0z" fill="${night?"#123a52":"#1aa0c8"}"/>`;const h=82*H;
+  g+=`<path d="M70 116q40-14 100 0V150H70z" fill="${night?"#6b5e48":"#e3c98f"}"/><path d="M${cx-11} 118 ${cx-7} ${118-h}h14l4 ${h}z" fill="#fff" stroke="#8a8a8a"/>`;
+  for(let i=1;i<4;i++)g+=`<path d="M${cx-10+i*.6} ${118-h*i/4}h${20-i*1.2}" stroke="${acc}" stroke-width="5"/>`;
+  g+=`<rect x="${cx-9}" y="${110-h}" width="18" height="9" fill="${win}" stroke="#555"/><path d="M${cx-10} ${110-h}h20l-10-9z" fill="#444"/>`;
+  if(night)g+=`<path d="M${cx} ${114-h}L240 ${90-h*.3}V${110-h*.1}z" fill="#ffe08a" opacity=".18"/>`;
+  g+=`<path d="M190 118c0-16 2-26 4-34M194 84c-10-2-16 4-18 8M194 84c10-2 16 4 18 8M194 84c-4-8-12-10-16-8M194 84c4-8 12-10 16-8" stroke="#2f6b3a" stroke-width="2.4" fill="none" stroke-linecap="round"/>`}
+ else if(r=="D"){g+=`<path d="M0 100 50 50 80 74 120 40 170 80 200 58 240 92V150H0z" fill="${night?"#3a3550":"#8a7f9a"}"/><path d="M40 62 50 50 60 60 55 62zM110 50 120 40 130 50 122 52z" fill="#fff" opacity=".85"/>`;
+  g+=`<path d="M0 124 70 108 170 112 240 120V150H0z" fill="${night?"#4a3e30":"#9c7f5c"}"/>`;const h=58*H,w=46;
+  g+=`<path d="M${cx-w/2} 120V${120-h}h${w}V120z" fill="${night?"#7d6a55":"#c2a27c"}" stroke="#6a5038"/>`;
+  for(let i=0;i<5;i++)g+=`<rect x="${cx-w/2+i*w/4.6-1}" y="${120-h-8}" width="7" height="9" fill="${night?"#7d6a55":"#c2a27c"}" stroke="#6a5038"/>`;
+  g+=`<path d="M${cx-6} 120v-14a6 6 0 0 1 12 0v14z" fill="#3a2a1c"/><rect x="${cx-14}" y="${120-h+12}" width="4" height="9" fill="${win}"/><rect x="${cx+10}" y="${120-h+12}" width="4" height="9" fill="${win}"/>`;
+  g+=`<path d="M${cx} ${120-h-8}v-18" stroke="#3a2a1c" stroke-width="1.5"/><path d="M${cx} ${120-h-26}h14l-3 4 3 4h-14z" fill="${acc}"/>`}
+ else if(r=="G"){g+=`<path d="M0 112 80 104 160 108 240 100V150H0z" fill="${night?"#5a4630":"#d9b57a"}"/>`;const w=78,h=66*H,x=cx-w/2,y=120-h;
+  g+=`<path d="M${x} 120V${y}h${w}V120h-22v-28a17 17 0 0 0-34 0v28z" fill="${night?"#9a7a52":"#e2c08a"}" stroke="#8a6638"/>`;
+  g+=`<path d="M${x+6} ${y}a${w/2-6} ${w/2.6} 0 0 1 ${w-12} 0" fill="${night?"#7f6a8f":"#5aa9b8"}" stroke="#3f6f7a"/>`;
+  for(let i=0;i<6;i++)g+=`<path d="M${x+4+i*(w-8)/5} ${y+10}v${h-14}" stroke="#a8844f" stroke-opacity=".5"/>`;
+  g+=`<path d="M${x+10} ${y+8}h${w-20}" stroke="${acc}" stroke-width="2"/><circle cx="${cx}" cy="${y-w/2.6+4}" r="3" fill="${acc}"/>`}
+ else{g+=`<path d="M0 108 120 100 240 108V150H0z" fill="${night?"#6b5a3a":"#c9b071"}"/><path d="M0 124 240 118V150H0z" fill="${night?"#5a4a30":"#b39654"}"/>`;const h=86*H;
+  g+=`<rect x="${cx-26}" y="114" width="52" height="8" fill="#a39a8a"/><rect x="${cx-18}" y="106" width="36" height="9" fill="#bdb4a3"/>`;
+  g+=`<path d="M${cx-8} 106 ${cx-5} ${106-h}h10l3 ${h}z" fill="${night?"#bfb7a6":"#e8e1d2"}" stroke="#8f8676"/>`;
+  for(let y=106-h+12;y<104;y+=12)g+=`<path d="M${cx-7} ${y}h14" stroke="#8f8676" stroke-opacity=".45"/>`;
+  g+=`<path d="M${cx-6} ${106-h}l6-12 6 12z" fill="${acc}" stroke="#7a5a10"/><circle cx="${cx}" cy="${94-h}" r="2.5" fill="#fff6c8"/>`}
+ g+=`<rect width="240" height="150" fill="#000" opacity="${night?.06:0}"/>`;
+ return ART[key]=`<svg viewBox="0 0 240 150" width="100%" preserveAspectRatio="xMidYMid slice" style="display:block">${g}</svg>`}
+window.__anArt=art;
+
+let AN=null,anT=0,anBusy=false,anF="all",anCf=null;
+async function anLoad(force){if(!on_())return AN;if(!force&&AN&&Date.now()-anT<60000)return AN;if(anBusy)return AN;anBusy=true;
+ try{const d=await rpc("an_list");if(d&&d.list){AN=d;anT=Date.now();S.anMine=d.list.filter(m=>m.mine&&m.act).map(m=>m.il+"."+m.d)}}catch(e){}finally{anBusy=false}return AN}
+window.__anLoad=anLoad;
+setTimeout(()=>anLoad(),6500);setInterval(()=>{if(!document.hidden)anLoad(true)},600000);
+/* sahibinin ilçesinde proje fiyatı +%8 */
+const ANB=1.08;
+const anHit=c=>{try{return !!(c&&Array.isArray(S.anMine)&&S.anMine.includes(c.il+"."+c.d))}catch(e){return false}};
+if(typeof calc=="function"){const _c=calc;calc=function(c){if(!anHit(c))return _c.apply(this,arguments);const d=P[c.i],nd=d.slice();nd[4]=d[4]*ANB;P[c.i]=nd;try{return _c.apply(this,arguments)}finally{P[c.i]=d}}}
+if(typeof mkProj=="function"){const _m=mkProj;mkProj=function(c){const n=S.pr.length,h=anHit(c),r=_m.apply(this,arguments);try{if(h&&S.pr.length>n){const p=S.pr[S.pr.length-1];p.pm=(p.pm||1)*ANB;p.anb=1}}catch(e){}return r}}
+
+if(!document.getElementById("ancss")){const st=document.createElement("style");st.id="ancss";st.textContent=
+ ".anr{display:flex;gap:10px;align-items:center;padding:8px;margin:6px 0;border-radius:12px;background:#161d27;border:1px solid #ffffff12;cursor:pointer}"+
+ ".anr .th{width:74px;height:46px;border-radius:9px;overflow:hidden;flex:none}.anr .tx{flex:1;min-width:0}.anr .tx b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"+
+ ".anr .tx span{font-size:11.5px;color:#8b98a8}.ant{font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:9px;background:#3a2c0c;color:#ffd76a;border:1px solid #c99a2e66}"+
+ ".anr.mine{border-color:#2fe0a066;background:linear-gradient(90deg,#2fe0a012,#161d27)}.anr.lk{opacity:.7}.anpr{font-size:12.5px;font-weight:700;text-align:right;white-space:nowrap}"+
+ ".anchips{display:flex;gap:6px;overflow-x:auto;margin:8px 0}.anchips button{flex:none}.anbig{border-radius:14px;overflow:hidden;margin-bottom:10px;aspect-ratio:8/5}"+
+ ".ankv{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px solid #ffffff0d}.ankv:last-child{border-bottom:0}"+
+ ".anbt{width:100%;margin-top:8px}.anbt.cf{background:#2fe0a0;color:#06261b}";document.head.appendChild(st)}
+const T_={t:"Anıtlar|Monuments|Denkmäler|Monumentos|Памятники|Пам'ятники|Monuments",
+ own:"Sahibi|Owner|Besitzer|Dueño|Владелец|Власник|Propriétaire",free:"Sahipsiz|Unowned|Frei|Sin dueño|Без владельца|Без власника|Libre",
+ sale:"Satılık|For sale|Zu verkaufen|En venta|Продаётся|Продається|À vendre",mine:"Benim|Mine|Meine|Míos|Мои|Мої|Les miens",all:"Hepsi|All|Alle|Todos|Все|Усі|Tous",
+ buy:"Satın al|Buy|Kaufen|Comprar|Купить|Купити|Acheter",cf:"Onayla|Confirm|Bestätigen|Confirmar|Подтвердить|Підтвердити|Confirmer",
+ need:"Gereken prestij|Required prestige|Benötigtes Prestige|Prestigio requerido|Нужный престиж|Потрібний престиж|Prestige requis",
+ val:"Bedel|Price|Preis|Precio|Цена|Ціна|Prix",inc:"Günlük gelir|Daily income|Tägliches Einkommen|Ingreso diario|Доход в день|Дохід за день|Revenu quotidien",
+ bk:"Aylık bakım|Monthly upkeep|Monatliche Wartung|Mantenimiento mensual|Обслуживание в месяц|Обслуговування на місяць|Entretien mensuel",
+ bon:"İlçe bonusu|District bonus|Bezirksbonus|Bono del distrito|Бонус района|Бонус району|Bonus du quartier",
+ bonT:"Bu ilçede başlattığın projelerde daire fiyatı +%8|+8% flat price on projects you start in this district|+8 % Wohnungspreis bei Projekten in diesem Bezirk|+8 % al precio de pisos en proyectos de este distrito|+8% к цене квартир в проектах этого района|+8% до ціни квартир у проєктах цього району|+8 % sur le prix des logements des projets lancés ici",
+ info:"Prestij ilçelerinde, ilçe başına tek bir anıt var. P9 ve üstü oyuncular alabilir. Anıt sahibine ilçe bonusu, günlük gelir, profilde rozet ve sıralamada yer kazandırır; her ay bakım ister. Prestij yapınca anıt seninle kalır.|There is one monument per prestige district. Players at P9+ can buy them. A monument gives its owner a district bonus, daily income, a profile badge and a spot in the ranking; it needs monthly upkeep. It stays with you when you prestige.|In jedem Prestige-Bezirk gibt es ein Denkmal. Ab P9 kaufbar. Es bringt Bezirksbonus, tägliches Einkommen, ein Profilabzeichen und einen Ranglistenplatz; monatliche Wartung nötig. Bleibt beim Prestige erhalten.|Hay un monumento por distrito de prestigio. Se compra desde P9. Da bono de distrito, ingreso diario, insignia de perfil y puesto en el ranking; requiere mantenimiento mensual. Se queda contigo al hacer prestigio.|В каждом престижном районе один памятник. Покупка с P9. Даёт бонус района, ежедневный доход, значок в профиле и место в рейтинге; требует ежемесячного обслуживания. Остаётся при престиже.|У кожному престижному районі один пам'ятник. Купівля з P9. Дає бонус району, щоденний дохід, значок у профілі й місце в рейтингу; потребує щомісячного обслуговування. Лишається при престижі.|Un monument par quartier de prestige. Achat dès P9. Il apporte un bonus de quartier, un revenu quotidien, un badge de profil et une place au classement ; entretien mensuel. Il reste avec toi au prestige.",
+ rank:"Anıt sahipleri|Monument owners|Denkmalbesitzer|Dueños de monumentos|Владельцы памятников|Власники пам'ятників|Propriétaires de monuments",
+ none:"Henüz kimsenin anıtı yok|Nobody owns a monument yet|Noch niemand besitzt ein Denkmal|Nadie tiene monumentos aún|Пока ни у кого нет памятников|Поки ні в кого немає пам'ятників|Personne n'a encore de monument",
+ you:"Sen|You|Du|Tú|Ты|Ти|Toi",name:"Ad ver|Name it|Benennen|Ponerle nombre|Назвать|Назвати|Nommer",rename:"Adını değiştir|Rename|Umbenennen|Renombrar|Переименовать|Перейменувати|Renommer",
+ ask:"Satışa çıkar|List for sale|Zum Verkauf stellen|Poner a la venta|Выставить на продажу|Виставити на продаж|Mettre en vente",unask:"İlanı kaldır|Remove listing|Angebot entfernen|Quitar anuncio|Снять с продажи|Зняти з продажу|Retirer l'annonce",
+ sys:"Sisteme sat (%50)|Sell to system (50%)|An das System verkaufen (50 %)|Vender al sistema (50 %)|Продать системе (50%)|Продати системі (50%)|Vendre au système (50 %)",
+ pay:"Bakımı öde|Pay upkeep|Wartung zahlen|Pagar mantenimiento|Оплатить обслуживание|Сплатити обслуговування|Payer l'entretien",
+ due:"Sonraki bakım|Next upkeep|Nächste Wartung|Próximo mantenimiento|Следующее обслуживание|Наступне обслуговування|Prochain entretien",
+ unpaid:"Bakım ödenmedi: bonus ve gelir durdu. 14 gün içinde ödenmezse anıt sisteme döner.|Upkeep unpaid: bonus and income stopped. If not paid within 14 days the monument returns to the system.|Wartung unbezahlt: Bonus und Einkommen gestoppt. Nach 14 Tagen fällt das Denkmal an das System.|Mantenimiento impago: bono e ingresos detenidos. Si no pagas en 14 días, vuelve al sistema.|Обслуживание не оплачено: бонус и доход остановлены. Через 14 дней памятник вернётся системе.|Обслуговування не сплачено: бонус і дохід зупинено. Через 14 днів пам'ятник повернеться системі.|Entretien impayé : bonus et revenu stoppés. Sans paiement sous 14 jours, le monument retourne au système.",
+ nmFree:"İlk ad bedava, sonraki değişiklikler ücretli|First name is free, later changes cost money|Erster Name gratis, spätere Änderungen kosten|El primer nombre es gratis, los cambios cuestan|Первое название бесплатно, потом платно|Перша назва безкоштовна, далі платно|Premier nom gratuit, les changements sont payants",
+ save:"Kaydet|Save|Speichern|Guardar|Сохранить|Зберегти|Enregistrer",close:"Kapat|Close|Schließen|Cerrar|Закрыть|Закрити|Fermer",
+ go:"Anıta bak|View monument|Denkmal ansehen|Ver monumento|Открыть памятник|Відкрити пам'ятник|Voir le monument",
+ here:"Bu ilçenin anıtı|This district's monument|Denkmal dieses Bezirks|Monumento de este distrito|Памятник этого района|Пам'ятник цього району|Monument de ce quartier",
+ bought:"Anıt artık senin!|The monument is yours!|Das Denkmal gehört dir!|¡El monumento es tuyo!|Памятник твой!|Пам'ятник твій!|Le monument est à toi !",
+ lk:"24 saat kilitli|Locked for 24 h|24 Std. gesperrt|Bloqueado 24 h|Заблокирован 24 ч|Заблоковано 24 год|Bloqué 24 h"};
+const t_=k=>Q(T_[k]);
+function card_(){return document.createElement("div")}
+function vAn(v){const h=nt(el("div","cd",null,v));h.style.cssText="background:linear-gradient(135deg,#1c2330,#2a2410);border-color:#f2c14e44";
+ nt(el("b",null,t_("t"),h)).style.fontSize="18px";const ix=nt(el("div","mu",t_("info"),h));ix.style.cssText="font-size:12.5px;margin-top:4px";
+ const box=nt(el("div",null,null,v));
+ const draw=()=>{box.innerHTML="";if(!on_()){el("div","mu","—",box);return}if(!AN){nt(el("div","mu","…",box));return}
+  const L=AN.list,pz=+AN.pz||0;
+  const own={};L.forEach(m=>{if(m.o){const k=m.on||"?";own[k]=own[k]||{n:0,v:0,me:m.mine};own[k].n++;own[k].v+=+m.b}});
+  const rk=nt(el("div","cd",null,box));nt(el("b",null,t_("rank"),rk)).style.fontSize="14px";const ar=Object.entries(own).sort((a,b)=>b[1].v-a[1].v).slice(0,5);
+  if(!ar.length)nt(el("div","mu",t_("none"),rk)).style.fontSize="12.5px";
+  ar.forEach(([n,x],i)=>{const r=nt(el("div","ankv",null,rk));r.innerHTML=`<span>${i+1}. ${esc(x.me?t_("you"):n)}</span><b class="num">${x.n} · ${F(x.v)}</b>`});
+  const ch=nt(el("div","anchips",null,box));[["all","all"],["free","free"],["sale","sale"],["mine","mine"]].forEach(([k,l])=>{const b=el("button",anF==k?"go sm":"sm",t_(l),ch);nt(b);b.onclick=()=>{anF=k;draw()}});
+  const pzl=nt(el("div","mu",t_("need")+": P9–P14 · "+Q("Senin prestijin|Your prestige|Dein Prestige|Tu prestigio|Твой престиж|Твій престиж|Ton prestige")+": P"+pz,box));pzl.style.fontSize="12px";
+  L.filter(m=>anF=="all"||(anF=="free"&&!m.o)||(anF=="sale"&&m.o&&m.ask&&!m.mine)||(anF=="mine"&&m.mine)).forEach(m=>{
+   const r=nt(el("div","anr"+(m.mine?" mine":"")+(pz<m.t&&!m.mine?" lk":""),null,box));
+   const pr=m.mine?t_("mine"):m.o?(m.ask?F(m.ask):esc(m.on||"?")):F(m.b);
+   r.innerHTML=`<div class="th">${art(m.id,m.il)}</div><div class="tx"><b>${esc(mName(m))}</b><span>${esc(iN(m.il))} · ${esc(dN(m.il,m.d))}</span></div><div class="anpr"><span class="ant">P${m.t}</span><div style="margin-top:4px;${m.o&&!m.ask&&!m.mine?"color:#8b98a8":""}">${pr}</div>${m.o&&m.ask&&!m.mine?`<div style="font-size:10.5px;color:#2fe0a0">${t_("sale")}</div>`:""}</div>`;
+   r.onclick=()=>anOpen(m.id)})};
+ draw();anLoad().then(()=>{if(document.body.contains(box))draw()})}
+window.vAn=vAn;
+
+async function act(n,a,ok){try{if(n!=="an_ask"&&n!=="an_sell_sys"){if(!(await sync())){why("cuzdan");return null}}const r=await rpc(n,a);if(!r||!r.ok){why(r&&r.why);return null}
+ if(typeof r.eff==="number"&&r.eff!==0){S.cash=Math.max(0,S.cash+r.eff);adj(r.eff)}try{save()}catch(e){}if(ok)ok(r);await anLoad(true);try{render()}catch(e){}return r}catch(e){why("net");return null}}
+function anOpen(id){try{kzCss()}catch(e){}const[o,b]=kzModal();o.id="anm";
+ const draw=()=>{const m=AN&&AN.list.find(x=>x.id===id);b.innerHTML="";if(!m){o.remove();return}const pz=+AN.pz||0,two=k=>anCf&&anCf.k===k&&anCf.id===id&&Date.now()-anCf.t<5000;
+  const big=nt(el("div","anbig",null,b));big.innerHTML=art(m.id,m.il);
+  const hd=nt(el("div",null,null,b));hd.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:17px">${esc(mName(m))}</b><span class="ant">P${m.t}</span></div><div class="mu" style="font-size:12.5px;margin:2px 0 8px">${esc(iN(m.il))} · ${esc(dN(m.il,m.d))} · ${esc(Q(TY[rg(m.il)]||TY.I))}</div>`;
+  const kv=nt(el("div","cd",null,b));const row=(k,v,c)=>{const r=el("div","ankv",null,kv);r.innerHTML=`<span class="mu">${k}</span><b class="num"${c?` style="color:${c}"`:""}>${v}</b>`};
+  row(t_("own"),m.o?esc(m.mine?t_("you"):(m.on||"?")):t_("free"),m.mine?"#2fe0a0":null);
+  row(t_("val"),F(m.b));if(m.o&&m.ask)row(t_("sale"),F(m.ask),"#2fe0a0");
+  row(t_("inc"),"≈ "+F(m.b*.0003));row(t_("bk"),F(m.b*.01));row(t_("bon"),"+8%","#f2c14e");
+  nt(el("div","mu",t_("bonT"),kv)).style.cssText="font-size:11.5px;margin-top:4px";
+  if(m.mine&&m.due)row(t_("due"),new Date(m.due).toLocaleDateString());
+  if(m.mine&&m.up){const w=nt(el("div","cd",t_("unpaid"),b));w.style.cssText="border-color:#e86a5a;color:#ffb4a8;font-size:12.5px"}
+  const btn=(txt,cls,fn)=>{const x=el("button","anbt "+(cls||""),txt,b);nt(x);x.onclick=fn;return x};
+  if(!m.mine&&(!m.o||m.ask)){const pr=m.o?m.ask:m.b;const k="buy";
+   if(pz<m.t){const x=btn(t_("need")+": P"+m.t,"",()=>{});x.disabled=true}
+   else{const x=btn((two(k)?t_("cf")+" · ":t_("buy")+" · ")+F(pr),two(k)?"cf go":"go",async()=>{if(!two(k)){anCf={k,id,t:Date.now()};draw();return}anCf=null;if(S.cash<pr){why("yetersiz");return}x.disabled=true;
+     const r=await act("an_buy",{p_id:id},()=>{try{celebrate(t_("bought"),mName(m))}catch(e){toast(t_("bought"))}try{sfx("build")}catch(e){}});if(document.body.contains(o))draw()});if(S.cash<pr)x.disabled=true}}
+  if(m.mine){
+   if(m.up)btn(t_("pay")+" · "+F(m.b*.01),"go",async()=>{await act("an_pay",{p_id:id});if(document.body.contains(o))draw()});
+   const nw=nt(el("div","cd",null,b));nw.style.marginTop="8px";const inp=el("input",null,null,nw);inp.maxLength=24;inp.value=m.nm||"";inp.placeholder=mName(m);inp.style.cssText="width:100%;box-sizing:border-box;padding:9px;border-radius:10px;border:1px solid #ffffff22;background:#0f141b;color:#fff;font-size:14px";
+   const nh=nt(el("div","mu",t_("nmFree")+(m.nm?" · "+F(m.b*.002):""),nw));nh.style.cssText="font-size:11.5px;margin-top:4px";
+   const sb=el("button","sm",m.nm?t_("rename"):t_("name"),nw);nt(sb);sb.style.cssText="width:100%;margin-top:6px";sb.onclick=async()=>{const v=inp.value.trim();if(!v||v===m.nm)return;sb.disabled=true;await act("an_name",{p_id:id,p_name:v});if(document.body.contains(o))draw()};
+   const locked=m.lk&&new Date(m.lk).getTime()>now();
+   if(m.ask)btn(t_("unask"),"",async()=>{await act("an_ask",{p_id:id,p_price:0});if(document.body.contains(o))draw()});
+   else{const sw=nt(el("div","row",null,b));sw.style.cssText="gap:6px;margin-top:8px;flex-wrap:wrap";const lb=nt(el("div","mu",t_("ask")+(locked?" · "+t_("lk"):""),sw));lb.style.cssText="width:100%;font-size:12.5px";
+    [1,1.5,2,3].forEach(f=>{const x=el("button","sm","×"+f+" · "+F(m.b*f),sw);nt(x);x.style.flex="1";x.disabled=!!locked||!!m.up;x.onclick=async()=>{await act("an_ask",{p_id:id,p_price:Math.round(m.b*f)});if(document.body.contains(o))draw()}})}
+   const k="sys";const sx=btn(two(k)?t_("cf")+" · +"+F(m.b*.5):t_("sys"),two(k)?"cf":"",async()=>{if(!two(k)){anCf={k,id,t:Date.now()};draw();return}anCf=null;await act("an_sell_sys",{p_id:id},r=>toast("+"+F(r.eff)));o.remove()});sx.disabled=!!locked}
+  const bb=el("div","kzbt",null,b);const cl=el("button","sm",t_("close"),bb);nt(cl);cl.onclick=()=>o.remove()};
+ draw();anLoad(true).then(()=>{if(document.body.contains(o))draw()})}
+window.anOpen=anOpen;
+
+/* İşletme sekmesine "Anıtlar" düğmesi (Türkiye Turu'nun yerinde) */
+if(typeof vBz=="function"){const _v=vBz;vBz=function(v){const r=_v.apply(this,arguments);try{const tb=v.querySelector(".tabs2");if(tb&&!tb.querySelector(".anTab")){const b=document.createElement("button");b.className=(bzf=="Anıtlar"?"sel ":"")+"anTab";nt(b);b.textContent=t_("t");
+ b.onclick=()=>{bzf="Anıtlar";render()};const ref=tb.children[2]||null;tb.insertBefore(b,ref)}}catch(e){}return r}}
+
+/* Dünya: prestij ilçesinde anıt kartı */
+function dCard(lv,il,d){try{if(lv!=="ilce"||!AN)return;const m=AN.list.find(x=>x.il===il&&x.d===d);if(!m)return;const w=document.getElementById("wold");if(!w||w.querySelector("#wan"))return;
+ const c=document.createElement("div");c.className="cd";c.id="wan";nt(c);c.style.cssText="display:flex;gap:10px;align-items:center;border-color:#f2c14e55;cursor:pointer";
+ c.innerHTML=`<div style="width:92px;height:58px;border-radius:10px;overflow:hidden;flex:none">${art(m.id,m.il)}</div><div style="flex:1;min-width:0"><div class="mu" style="font-size:11.5px">${t_("here")} · <span class="ant">P${m.t}</span></div><b style="font-size:14px">${esc(mName(m))}</b><div class="mu" style="font-size:12px">${m.o?t_("own")+": "+esc(m.mine?t_("you"):(m.on||"?")):t_("free")+" · "+F(m.b)}</div></div>`;
+ c.onclick=()=>anOpen(m.id);const hw=w.querySelector("#whw");w.insertBefore(c,hw?hw.nextSibling:w.firstChild)}catch(e){}}
+(function hook(n){const G=window.__DGAME;if(G&&G.extra&&!G.extra.__an){const _e=G.extra;G.extra=function(lv,il,d){window.__anLast=[lv,il,d];const r=_e.apply(this,arguments);dCard(lv,il,d);if(!AN)anLoad().then(()=>dCard(lv,il,d));return r};G.extra.__an=1}
+ if(n<120)setTimeout(()=>hook(n+1),1000)})(0);
+
+/* ================= 4) PROFİL ================= */
+if(typeof openProf=="function"){const _op=openProf;openProf=function(n,me){_op.apply(this,arguments);try{if(!on_())return;const nm=me?(S.name||""):n;if(!nm)return;let k=0;
+ const iv=setInterval(()=>{if(++k>40){clearInterval(iv);return}const sh=document.querySelector(".pfs");if(!sh||!sh.firstElementChild)return;clearInterval(iv);
+  rpc("pf_extra",{p_name:nm}).then(x=>{if(!x||!document.body.contains(sh)||sh.querySelector(".pfX"))return;const box=document.createElement("div");box.className="pfX";nt(box);
+   if(x.prem){sh.firstElementChild.classList.add("pfPrem");const t=document.createElement("div");t.className="pfPremT";t.innerHTML=PICO(18,"pfp")+"Premium";box.appendChild(t)}
+   const A=x.an||[];if(A.length){const c=document.createElement("div");c.className="cd";c.style.cssText="margin:6px 0;border-color:#f2c14e55";
+    c.innerHTML=`<b style="font-size:13px;color:#f2c14e">${t_("t")} · ${A.length}</b>`+A.map(m=>`<div style="display:flex;gap:8px;align-items:center;margin-top:6px"><div style="width:54px;height:34px;border-radius:7px;overflow:hidden;flex:none">${art(m.id,m.il)}</div><span style="font-size:12.5px">${esc(mName(m))}<br><span class="mu">${esc(iN(m.il))} · P${m.t}</span></span></div>`).join("");box.appendChild(c)}
+   if(box.children.length)sh.firstElementChild.after(box)}).catch(()=>{})},150)}catch(e){}}}
+
+window.__f1266=1;
 })();
 
 
