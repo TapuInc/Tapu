@@ -8728,7 +8728,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261219103251";let UPD={st:"",v:""};
+const WEBVER="20261219104735";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -13317,9 +13317,11 @@ function mkLive(st){const L=st.live;L.innerHTML="";st.anims.forEach(a=>{try{a.ca
  const an=(e,kf,o)=>{try{const a=e.animate(kf,o);st.anims.push(a);if(!st.vis)a.pause();return a}catch(x){return null}};
  const put=(svg,vw,vh,ox,oy,f)=>{const z=s*(f||1),d=document.createElement("div");d.className="c3v";d.innerHTML='<svg viewBox="'+(-ox)+' '+(-oy)+' '+vw+' '+vh+'" width="'+(vw*z).toFixed(1)+'" height="'+(vh*z).toFixed(1)+'" style="margin:'+(-oy*z).toFixed(1)+'px 0 0 '+(-ox*z).toFixed(1)+'px">'+svg+'</svg>';L.appendChild(d);return d};
  /* araçlar: ön cadde (V=VM, U ekseni) ve sağ ön cadde (U=UM, V ekseni), çift yön, sağdan trafik */
- const lanes=[];const off=.05;
- lanes.push({ax:"u",dir:1,a:[-0.75,VM+off],b:[UM+.85,VM+off]},{ax:"u",dir:-1,a:[UM+.85,VM-off],b:[-0.75,VM-off]},
-  {ax:"v",dir:1,a:[UM-off,-0.75],b:[UM-off,VM+.85]},{ax:"v",dir:-1,a:[UM+off,VM+.85],b:[UM+off,-0.75]});
+ const lanes=[];
+ /* ön caddeler maket plakasının kenarında yarım genişlik: şerit merkezleri VM−0,028 / VM−0,072 (plaka dışı yeşil alan) */
+ const U0=-G/2+.04,V0=-G/2+.04,U1=UM-.06,V1=VM-.06,o1=.028,o2=.072;
+ lanes.push({ax:"u",dir:1,a:[U0,VM-o1],b:[U1,VM-o1]},{ax:"u",dir:-1,a:[U1,VM-o2],b:[U0,VM-o2]},
+  {ax:"v",dir:1,a:[UM-o2,V0],b:[UM-o2,V1]},{ax:"v",dir:-1,a:[UM-o1,V1],b:[UM-o1,V0]});
  const TY=["car","car","car","suv","taxi","van","car","bus","truck","suv"];
  const per=lite?2:(night?2:3);
  lanes.forEach((ln,li)=>{for(let q=0;q<per;q++){const ty=TY[Math.floor(R()*TY.length)],col=ty=="taxi"?"#f2c230":ty=="bus"?(R()<.5?"#e8ecef":"#2f7fd0"):CC[Math.floor(R()*CC.length)];
