@@ -8728,7 +8728,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261219104735";let UPD={st:"",v:""};
+const WEBVER="20261219110008";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -11118,7 +11118,7 @@ window.__f1245=1;
    Sahiplik/para YOK: bütün arsalar sahipsiz. Her ilçenin 1. mahallesi = bugünkü ilanlar (parcels), "Burada proje kur" = bugünkü "Seç"
    (su=ldMk; go("ps")). Diğer mahalleler "Yakında". Bot arayüzü window.__dunya (BAGLANTI §10). Test: ol/bots/dunya1.js (+ DUNYA_ON=0). */
 (function(){
-const DV="ab9bf2d4"; // build_online.py paket sürümüyle değiştirir (önbellek)
+const DV="8de96ed7"; // build_online.py paket sürümüyle değiştirir (önbellek)
 const K=(t,f)=>(window.FR&&f)?f:kzL(t);
 let ON=false,dw=false,HOST=null,PARK=null,LOAD=null,SUP=false,FAIL="";const STOP={};
 window.__dunyaOpen=false;
@@ -13258,7 +13258,7 @@ function build(){const pr=S.pr.slice(-6),b0=S.pr.length-pr.length,plots=[],meta=
  const key=[reg,P,sea,plots.map(x=>x._k).join(",")].join("|");
  return{key,plots,meta,reg,P,sea}}
 function render2(B){if(CACHE.has(B.key))return CACHE.get(B.key);
- const h=ISO.district({plots:B.plots.map(p=>{const o=Object.assign({},p);delete o._k;return o}),cols:COLS,reg:B.reg,sea:B.sea,night:B.P==2,ph:B.P,seed:"home",pxw:360,nogate:1,nocars:1,novig:1,k:K});
+ const h=ISO.district({plots:B.plots.map(p=>{const o=Object.assign({},p,{calm:1});delete o._k;return o}),cols:COLS,reg:B.reg,sea:B.sea,night:B.P==2,ph:B.P,seed:"home",pxw:360,nogate:1,nocars:1,novig:1,k:K});
  const m=h.match(/<svg[^>]*class="isod"[\s\S]*?<\/svg>/);if(!m)return null;let sv=m[0];
  const cells=[];sv.replace(/<g transform="translate\(([-\d.]+),([-\d.]+)\) scale\([\d.]+\)" data-cx="[-\d.]+" data-cy="[-\d.]+"[^>]*?data-i="(\d+)"/g,(a,x,y,i)=>{cells[+i]=[+x,+y];return a});
  const cs=cells.filter(Boolean);if(cs.length<6)return null;
@@ -13315,7 +13315,7 @@ function mkLive(st){const L=st.live;L.innerHTML="";st.anims.forEach(a=>{try{a.ca
  if(CALM())return;
  const night=st.B.P==2,eve=st.B.P==1,lite=LITE(),R=rnd(97+st.B.P*13+st.B.sea);
  const an=(e,kf,o)=>{try{const a=e.animate(kf,o);st.anims.push(a);if(!st.vis)a.pause();return a}catch(x){return null}};
- const put=(svg,vw,vh,ox,oy,f)=>{const z=s*(f||1),d=document.createElement("div");d.className="c3v";d.innerHTML='<svg viewBox="'+(-ox)+' '+(-oy)+' '+vw+' '+vh+'" width="'+(vw*z).toFixed(1)+'" height="'+(vh*z).toFixed(1)+'" style="margin:'+(-oy*z).toFixed(1)+'px 0 0 '+(-ox*z).toFixed(1)+'px">'+svg+'</svg>';L.appendChild(d);return d};
+ const put=(svg,vw,vh,ox,oy,f)=>{const z=s*(f||1),d=document.createElement("div");d.className="c3v";d.innerHTML='<svg viewBox="'+(-ox)+' '+(-oy)+' '+vw+' '+vh+'" width="'+(vw*z).toFixed(1)+'" height="'+(vh*z).toFixed(1)+'" style="width:'+(vw*z).toFixed(1)+'px;height:'+(vh*z).toFixed(1)+'px;margin:'+(-oy*z).toFixed(1)+'px 0 0 '+(-ox*z).toFixed(1)+'px">'+svg+'</svg>';L.appendChild(d);return d};
  /* araçlar: ön cadde (V=VM, U ekseni) ve sağ ön cadde (U=UM, V ekseni), çift yön, sağdan trafik */
  const lanes=[];
  /* ön caddeler maket plakasının kenarında yarım genişlik: şerit merkezleri VM−0,028 / VM−0,072 (plaka dışı yeşil alan) */
@@ -13325,7 +13325,7 @@ function mkLive(st){const L=st.live;L.innerHTML="";st.anims.forEach(a=>{try{a.ca
  const TY=["car","car","car","suv","taxi","van","car","bus","truck","suv"];
  const per=lite?2:(night?2:3);
  lanes.forEach((ln,li)=>{for(let q=0;q<per;q++){const ty=TY[Math.floor(R()*TY.length)],col=ty=="taxi"?"#f2c230":ty=="bus"?(R()<.5?"#e8ecef":"#2f7fd0"):CC[Math.floor(R()*CC.length)];
-  const sp=sprite(ty,ln.ax,ln.dir,col,night||eve&&R()<.5);const d=put(sp.s,sp.w,sp.h,sp.w/2,sp.h*.62,1.55);
+  const sp=sprite(ty,ln.ax,ln.dir,col,night||eve&&R()<.5);const d=put(sp.s,sp.w,sp.h,sp.w/2,sp.h*.62,1.15);
   const A=SC(ln.a[0],ln.a[1],-TK),B2=SC(ln.b[0],ln.b[1],-TK),x0=X(A),y0=Y(A),x1=X(B2),y1=Y(B2),len=Math.hypot(x1-x0,y1-y0)/s,
    v=(ty=="bus"||ty=="truck"?6.5:8.5)*(.85+R()*.3),dur=len/v*1000,dl=-(q/per+R()*.25/per)*dur;
   const at=f=>"translate("+(x0+(x1-x0)*f).toFixed(1)+"px,"+(y0+(y1-y0)*f).toFixed(1)+"px)";
@@ -13335,7 +13335,7 @@ function mkLive(st){const L=st.live;L.innerHTML="";st.anims.forEach(a=>{try{a.ca
  const np=lite?3:night?2:6;
  for(let q=0;q<np;q++){const fr=R()<.6,ax=fr?"u":"v";const kv=VM-G/2+.045+R()*.02,ku=UM-G/2+.045+R()*.02;
   const a=fr?[-0.05+R()*.3,kv]:[ku,-0.05+R()*.3],b=fr?[UM-G/2-.05,kv]:[ku,VM-G/2-.05];let aa=a,bb=b;if(R()<.5){aa=b;bb=a}
-  const d=put(personSvg(PC[Math.floor(R()*PC.length)],HR[Math.floor(R()*HR.length)]),4,7,2,5.6,1.5);
+  const d=put(personSvg(PC[Math.floor(R()*PC.length)],HR[Math.floor(R()*HR.length)]),4,7,2,5.6,.95);
   const A=SC(aa[0],aa[1],0),B2=SC(bb[0],bb[1],0),x0=X(A),y0=Y(A),x1=X(B2),y1=Y(B2),len=Math.hypot(x1-x0,y1-y0)/s,dur=len/1.6*1000;
   const at=f=>"translate("+(x0+(x1-x0)*f).toFixed(1)+"px,"+(y0+(y1-y0)*f).toFixed(1)+"px)";
   an(d,[{transform:at(0),opacity:0},{transform:at(.04),opacity:1,offset:.04},{transform:at(.96),opacity:1,offset:.96},{transform:at(1),opacity:0}],{duration:dur,iterations:Infinity,delay:-R()*dur,easing:"linear"});
@@ -13375,7 +13375,8 @@ if(!document.getElementById("c3css")){const st=document.createElement("style");s
 .c3i.on{opacity:1}
 .c3l{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .c3v,.c3sp,.c3b,.c3cl{position:absolute;left:0;top:0;will-change:transform,opacity;pointer-events:none}
-.c3v svg{display:block;overflow:visible}
+.c3v{width:0;height:0;overflow:visible}
+.c3v svg{display:block;overflow:visible;max-width:none!important;max-height:none!important;flex:none}
 .c3sp{width:3px;height:3px;margin:-1.5px 0 0 -1.5px;border-radius:50%;background:#fff8d0;box-shadow:0 0 4px 2px #ffd36a,0 0 10px 4px #ff9a3c88;opacity:0}
 .c3cl{border-radius:50%;background:radial-gradient(closest-side,#0a1320 0%,#0a132000 100%);opacity:.12}
 .c3h{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
