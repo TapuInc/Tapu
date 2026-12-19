@@ -8731,7 +8731,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261219162028";let UPD={st:"",v:""};
+const WEBVER="20261219162649";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -13439,7 +13439,7 @@ const FRx=()=>typeof FR!="undefined"&&FR;
 const T=(s,f)=>FRx()&&f?f:kzL(s);
 const tx=(tag,cls,t,p)=>{const e=el(tag,cls,t,p);e.dataset.nt="1";return e};
 let MV="b",CAT="all",Q="",OPEN=null,CONF=null;
-const D={k0:[],k1:[],m0:[],m1:[],pend:0,t:0,busy:0,sig:""};
+const D={k0:[],k1:[],m0:[],m1:[],pend:0,t:0,busy:0,sig:"",h:{},ht:0};
 const now=()=>Date.now();
 /* ---------- çizimler: çimento torbası, inşaat demiri destesi ---------- */
 let UID=0;
@@ -13473,9 +13473,25 @@ function online(){return !!(window.PZX&&PZX.on())}
 async function load(force){if(D.busy)return;if(!force&&now()-D.t<10000)return;D.busy=1;
 const sf=(p,d)=>Promise.resolve().then(p).catch(()=>d);const kok=typeof KZB!="undefined"&&KZB.ok();
 const r=await Promise.all([sf(()=>window.PZX&&PZX.sync(true)),kok?sf(()=>KZB.browse(-1,0,0),D.k0):[],kok?sf(()=>KZB.browse(-1,0,1),D.k1):[],kok?sf(()=>KZB.mineL(0),D.m0):[],kok?sf(()=>KZB.mineL(1),D.m1):[],kok?sf(()=>KZB.pend(),D.pend):0]);
+if(now()-D.ht>60000||force){D.ht=now();sf(async()=>{let h=window.__mkHist;if(!h&&typeof OL!="undefined"&&OL.on&&OL.sb){const x=await olNet(OL.sb.rpc("mk_hist"),12000);if(x&&!x.error)h=x.data}if(h){D.h=histMap(h);D.sig="";refresh()}})}
 D.k0=r[1]||[];D.k1=r[2]||[];D.m0=r[3]||[];D.m1=r[4]||[];D.pend=+r[5]||0;D.t=now();D.busy=0;refresh()}
 function sigNow(){const P=window.PZD||{off:[],mine:[]};return[P.off.map(x=>x.id).join(","),P.mine.map(x=>x.id+x.st).join(","),TRO.filter(o=>o.kind!="buy").map(o=>o.id).join(","),D.k0.map(x=>x.id).join(","),D.k1.map(x=>x.id).join(","),D.m0.length,D.m1.length,D.pend,S.mat.c.q,S.mat.s.q].join("|")}
 function refresh(){if(tab!="mk"||!ON())return;const s=sigNow();if(s==D.sig)return;D.sig=s;const ae=document.activeElement;if(ae&&ae.id=="mkxq")return void(D.sig="");if(document.getElementById("mkxo"))sheetRedraw();if(!document.querySelector(".kzm,.mkxsell"))render()}
+function histMap(h){const M={};const put=(k,u,t)=>{(M[k]=M[k]||[]).push({u,t:t*1000})};(h.m||[]).forEach(x=>{if(x.q>0)put("m:"+x.w,x.p/x.q,x.t)});(h.k||[]).forEach(x=>{try{const e=kzFromRow(x.i,0);put("k:"+(x.k?"gr":"kz")+":"+kzXName(e)+":"+e.r,+x.p,x.t)}catch(er){}});for(const k in M)M[k].sort((a,b)=>a.t-b.t);return M}
+function histOf(key){const L=D.h[key]||[];if(!L.length)return null;const avg=L.reduce((a,x)=>a+x.u,0)/L.length;return{L,avg,last:L[L.length-1],n:L.length,lo:Math.min(...L.map(x=>x.u)),hi:Math.max(...L.map(x=>x.u))}}
+const ago=t=>{const m=Math.max(1,Math.round((now()-t)/60000));return m<60?m+" "+T("dk önce|min ago|Min. her|min atrás|мин назад|хв тому","min"):m<1440?Math.round(m/60)+" "+T("sa önce|h ago|Std. her|h atrás|ч назад|год тому","h"):Math.round(m/1440)+" "+T("gün önce|d ago|T. her|d atrás|дн. назад|дн. тому","j")};
+function spark(H,fair){const L=H.L.slice(-30),w=300,h=70,pad=6,vals=L.map(x=>x.u).concat(fair?[fair]:[]),lo=Math.min(...vals),hi=Math.max(...vals),rg=hi-lo||hi*.1||1;const X=i=>L.length<2?w/2:pad+i*(w-2*pad)/(L.length-1),Y=v=>h-pad-(v-lo)/rg*(h-2*pad);
+const pts=L.map((x,i)=>X(i).toFixed(1)+","+Y(x.u).toFixed(1)).join(" ");let s='<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" style="width:100%;height:70px;display:block"><defs><linearGradient id="mkxsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fe0a0" stop-opacity=".35"/><stop offset="1" stop-color="#2fe0a0" stop-opacity="0"/></linearGradient></defs>';
+if(fair)s+='<line x1="0" x2="'+w+'" y1="'+Y(fair).toFixed(1)+'" y2="'+Y(fair).toFixed(1)+'" stroke="#8fa0b8" stroke-dasharray="4 4" stroke-width="1" opacity=".55"/>';
+s+='<line x1="0" x2="'+w+'" y1="'+Y(H.avg).toFixed(1)+'" y2="'+Y(H.avg).toFixed(1)+'" stroke="#ffd27a" stroke-width="1.2" opacity=".8"/>';
+if(L.length>1)s+='<polygon points="'+X(0)+','+h+' '+pts+' '+X(L.length-1)+','+h+'" fill="url(#mkxsg)"/><polyline points="'+pts+'" fill="none" stroke="#2fe0a0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
+L.forEach((x,i)=>{s+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(x.u).toFixed(1)+'" r="'+(i==L.length-1?3.6:2)+'" fill="#2fe0a0"/>'});return s+'</svg>'}
+function histBox(g,p){const H=histOf(g.key);tx("div","mkxlab",T("Fiyat geçmişi · son 7 gün|Price history · last 7 days|Preisverlauf · 7 Tage|Historial de precios · 7 días|История цен · 7 дней|Історія цін · 7 днів","Historique des prix · 7 jours")+(g.unit?" · "+T("parti başı|per lot|pro Posten|por lote|за партию|за партію","par lot"):""),p);
+if(!H){tx("div","mu",T("Son 7 günde bu üründen satış olmadı. Fiyat için piyasa değerine bak.|No sales of this product in the last 7 days. Use the market value as a guide.|Keine Verkäufe in den letzten 7 Tagen. Orientiere dich am Marktwert.|Sin ventas en 7 días. Guíate por el valor de mercado.|За 7 дней продаж не было. Ориентируйся на рыночную цену.|За 7 днів продажів не було. Орієнтуйся на ринкову ціну.","Aucune vente en 7 jours. Référez-vous à la valeur marché."),p).style.cssText="font-size:12.5px;padding:6px 2px";return}
+const kv=el("div","kv",null,p);[[T("Ortalama|Average|Durchschnitt|Promedio|Средняя|Середня","Moyenne"),F(H.avg),"#ffd27a"],[T("Son satış|Last sale|Letzter Verkauf|Última venta|Последняя|Остання","Dernière vente"),F(H.last.u)],[T("Satış|Sales|Verkäufe|Ventas|Продаж|Продажів","Ventes"),String(H.n)]].forEach(a=>{const d=el("div",null,null,kv);tx("span",null,a[0],d);const b=tx("b","num",a[1],d);if(a[2])b.style.color=a[2]});
+const ch=el("div","mkxch2",null,p);ch.innerHTML=spark(H,g.fair);const lg=el("div","mkxlg",null,p);[["#2fe0a0",T("Satışlar|Sales|Verkäufe|Ventas|Продажи|Продажі","Ventes")],["#ffd27a",T("Ortalama|Average|Durchschnitt|Promedio|Средняя|Середня","Moyenne")]].concat(g.fair?[["#8fa0b8",T("Piyasa değeri|Market value|Marktwert|Valor de mercado|Рыночная цена|Ринкова ціна","Valeur marché")]]:[]).forEach(a=>{const s2=el("span",null,null,lg);el("i",null,null,s2).style.background=a[0];tx("span",null,a[1],s2)});
+tx("div","mu",T("En düşük|Lowest|Tiefst|Mínimo|Мин.|Мін.","Min")+" "+F(H.lo)+" · "+T("En yüksek|Highest|Höchst|Máximo|Макс.|Макс.","Max")+" "+F(H.hi),p).style.cssText="font-size:11.5px;margin:4px 2px 0";
+const rl=el("div",null,null,p);rl.style.marginTop="6px";H.L.slice(-5).reverse().forEach(x=>{const r=el("div","mkxhr",null,rl);tx("span","mu",ago(x.t),r);tx("b","num",F(x.u),r)})}
 /* ---------- gruplar ---------- */
 function groups(){const G=new Map(),P=window.PZD||{off:[]},t=now();
 const add=(key,base,of)=>{let g=G.get(key);if(!g){g=Object.assign({key,offers:[]},base);G.set(key,g)}if(of)g.offers.push(of);return g};
@@ -13529,12 +13545,13 @@ function css(){if(document.getElementById("mkxcss"))return;const s=document.crea
 .mkxbb{width:100%;padding:13px;font-size:14.5px;margin-top:12px}.mkxbb.sec{background:#ffffff12;color:var(--fg)}
 .mkxch{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}.mkxch button{flex:1;min-width:48px;border:1px solid var(--bd);background:#ffffff08;color:var(--fg);border-radius:11px;padding:9px 6px;font-weight:700;font-size:13px;transform:none!important}.mkxch button.on{border-color:#2fe0a0;background:#2fe0a01f;color:#2fe0a0}.mkxch button:disabled{opacity:.35}
 .mkxsum{border:1px solid var(--bd);border-radius:13px;padding:10px 12px;margin-top:10px;background:#ffffff06;font-size:13px}.mkxsum div{display:flex;justify-content:space-between;padding:2px 0}.mkxsum div b{font-size:13.5px}.mkxsum .tot b{color:#2fe0a0;font-size:15px}
+.mkxch2{border:1px solid var(--bd);border-radius:13px;background:#ffffff05;padding:6px 4px;margin-top:6px}.mkxlg{display:flex;gap:12px;flex-wrap:wrap;margin:6px 2px 0;font-size:11px;color:var(--mu,#8fa0b8)}.mkxlg>span{display:flex;align-items:center;gap:5px}.mkxlg i{width:10px;height:3px;border-radius:2px;display:inline-block}.mkxhr{display:flex;justify-content:space-between;font-size:12.5px;padding:5px 2px;border-bottom:1px solid #ffffff0d}.mkxhr:last-child{border-bottom:0}
 .mkxlab{font-size:12px;font-weight:700;color:var(--mu,#8fa0b8);margin:12px 2px 2px}
 `;document.head.appendChild(s)}
 /* ---------- yardımcılar ---------- */
 function artBox(g,cls){const a=el("div","mkxa"+(g.big?" big":"")+(cls?" "+cls:""));a.style.setProperty("--rc",(g.rc||"#2fe0a0")+"40");const i=document.createElement("div");i.className="mkxi";i.innerHTML=g.art();a.appendChild(i);return a}
 const unitP=o=>o.price/(o.q||1);
-function dealTag(g,o,p){if(!g.fair||!o)return;const r=unitP(o)/g.fair;if(r<.93)tx("span","mkxtg g",T("Ucuz|Cheap|Günstig|Barato|Дёшево|Дешево","Bon prix"),p);else if(r>1.12)tx("span","mkxtg r",T("Pahalı|Pricey|Teuer|Caro|Дорого|Дорого","Cher"),p)}
+function dealTag(g,o,p){const H=histOf(g.key),ref=H&&H.n>=3?H.avg:g.fair;if(!ref||!o)return;const r=unitP(o)/ref;if(r<.93)tx("span","mkxtg g",T("Ucuz|Cheap|Günstig|Barato|Дёшево|Дешево","Bon prix"),p);else if(r>1.12)tx("span","mkxtg r",T("Pahalı|Pricey|Teuer|Caro|Дорого|Дорого","Cher"),p)}
 const leftT=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return s>=60?Math.ceil(s/60)+" "+T("dk|min|Min.|min|мин|хв","min"):s+" "+T("sn|s|s|s|с|с","s")};
 function mineCount(){const P=window.PZD||{mine:[]};return P.mine.filter(m=>m.st=="open").length+D.m0.length+D.m1.length}
 /* ---------- ana görünüm ---------- */
@@ -13571,7 +13588,7 @@ g.offers.forEach(of=>{const r=el("div","mkxo2",null,ls);const m=el("div","m",nul
 const pp=el("div","p",null,r);tx("b","num",F(of.price),pp);dealTag(g,of,pp);
 const ok=CONF==of.id;const b=tx("button",ok?"ok":"",ok?T("Onayla|Confirm|Bestätigen|Confirmar|Подтвердить|Підтвердити","Confirmer"):T("Al|Buy|Kaufen|Comprar|Купить|Купити","Acheter"),r);b.disabled=S.cash<of.price;
 b.onclick=async()=>{if(CONF!=of.id){CONF=of.id;sheetRedraw();setTimeout(()=>{if(CONF==of.id){CONF=null;sheetRedraw()}},4000);return}CONF=null;b.disabled=true;try{await of.go(b)}catch(e){}D.t=0;D.sig="";await load(true);sheetRedraw()}});
-if(S.cash<(g.best?g.best.price:0))tx("div","mu",T("Kasan en ucuz ilana yetmiyor.|Your cash is not enough for the cheapest listing.|Dein Geld reicht nicht.|No te alcanza la caja.|Не хватает денег.|Не вистачає коштів.","Caisse insuffisante."),p).style.cssText="font-size:12px;margin-top:6px";
+histBox(g,p);if(S.cash<(g.best?g.best.price:0))tx("div","mu",T("Kasan en ucuz ilana yetmiyor.|Your cash is not enough for the cheapest listing.|Dein Geld reicht nicht.|No te alcanza la caja.|Не хватает денег.|Не вистачає коштів.","Caisse insuffisante."),p).style.cssText="font-size:12px;margin-top:6px";
 const own=g.unit?S.mat[g.w].q:ownedOf(g).length;if(own>0){const sb2=tx("button","mkxbb sec",T("Sende de var · Satışa çıkar|You have some · List for sale|Du hast welche · Anbieten|Tienes · Poner a la venta|Есть у тебя · Выставить|Маєш · Виставити","Vous en avez · Mettre en vente"),p);sb2.onclick=()=>{closeSheet();if(g.unit)sellMat(g.w);else{const e=ownedOf(g)[0];if(e)kzSellDlg(e)}}}
 if(st)p.scrollTop=st}
 function ownedOf(g){try{if(g.cat=="lux"){const id=g.key.slice(2);return(S.au&&S.au.own||[]).filter(o=>String(o.id)==id)}if(g.cat=="kz"){const k=kzS();return k.inv.filter(e=>!e.k&&!k.eq.includes(e.u)&&kzXName(e)==g.name&&e.r==g.e.r)}if(g.cat=="gr"){const s=grS();return s.inv.filter(e=>!e.k&&s.eq[e.sl]!=e.u&&grNm(e)==g.name&&e.r==g.e.r).map(e=>Object.assign({g:1},e))}}catch(er){}return[]}
