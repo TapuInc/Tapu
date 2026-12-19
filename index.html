@@ -8728,7 +8728,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261219000604";let UPD={st:"",v:""};
+const WEBVER="20261219103251";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -10882,9 +10882,9 @@ if(typeof vInv=="function"){const _v=vInv;vInv=function(v){_v.apply(this,argumen
  if(isub=="b")stkDecor(v);
  if(isub=="g"&&typeof cs!="undefined"&&cs>=0){const dv=[...v.querySelectorAll("div")].find(x=>/padding: 6px 0px 12px/.test(x.getAttribute("style")||""));if(dv)coinUI(dv,cs)}}catch(e){}}}
 /* ---------- 3) yama notları: çok dilli, sade; açılışta ve kazanç ekranından sonra ---------- */
-const PNK="2026-12-19c";
+const PNK="2026-12-19d";
 const N7=(...a)=>a;
-const NEW=[{v:"19.12",i:[N7("Coin piyasası artık ortak: herkes aynı canlı fiyatı ve 24 saatlik hacmi görür, oyuncuların çıkardığı coinleri alıp satabilirsin. Elindeki coinler yeni piyasaya taşındı.","The coin market is now shared: everyone sees the same live price and 24h volume, and you can trade coins launched by other players. Your coins were moved to the new market.","Der Coin-Markt ist jetzt gemeinsam: Alle sehen denselben Live-Preis und das 24-Std.-Volumen, und du kannst Coins anderer Spieler handeln. Deine Coins wurden übertragen.","El mercado de monedas ahora es compartido: todos ven el mismo precio en vivo y el volumen de 24 h, y puedes operar con monedas de otros jugadores. Tus monedas se han trasladado.","Рынок монет теперь общий: у всех одна живая цена и объём за 24 ч, можно торговать монетами других игроков. Твои монеты перенесены.","Ринок монет тепер спільний: у всіх одна жива ціна й обсяг за 24 год, можна торгувати монетами інших гравців. Твої монети перенесено.","Le marché des coins est désormais commun : même prix en direct et volume 24 h pour tous, et tu peux échanger les coins des autres joueurs. Tes coins ont été transférés."),N7("Yeni coin çıkarma ekranı: önizleme, sembol kontrolü ve maliyet özeti. Ücret servetinin %1'i ve tamamı coinin piyasasına gider.","New coin launch screen: preview, symbol check and cost summary. The fee is 1% of your net worth and all of it goes into the coin's market.","Neuer Coin-Startbildschirm: Vorschau, Symbolprüfung und Kostenübersicht. Die Gebühr beträgt 1 % deines Vermögens und fließt komplett in den Markt.","Nueva pantalla para lanzar monedas: vista previa, comprobación del símbolo y resumen de costes. La tarifa es el 1 % de tu patrimonio y va entera al mercado.","Новый экран выпуска монет: предпросмотр, проверка символа и итог стоимости. Плата 1% состояния и целиком идёт в рынок монеты.","Новий екран випуску монет: попередній перегляд, перевірка символу та підсумок вартості. Плата 1% статку й повністю йде в ринок монети.","Nouvel écran de lancement : aperçu, vérification du symbole et récapitulatif. Les frais sont de 1 % de ta fortune et vont entièrement dans le marché du coin."),N7("Coin listesinin tamamında Sıralama: sağdaki tutamaçtan tutup coinleri yukarı aşağı taşı.","Reorder the whole coin list: hold the handle on the right and drag coins up or down.","Ganze Coin-Liste sortieren: am Griff rechts halten und nach oben oder unten ziehen.","Ordena toda la lista de monedas: mantén el control de la derecha y arrastra arriba o abajo.","Сортировка всего списка монет: удерживай ручку справа и тяни вверх или вниз.","Сортування всього списку монет: утримуй ручку праворуч і тягни вгору або вниз.","Réordonne toute la liste des coins : maintiens la poignée à droite et glisse vers le haut ou le bas.")]},{v:"19.12",i:[N7("Favorilerde sıralama: Borsa ve Coin'de Favoriler listesinde 'Sıralama'ya bas, sağdaki tutamaçtan tutup yukarı aşağı sürükle.","Favorites ordering: in the Stocks and Coins Favorites list, tap Reorder, then hold the handle on the right and drag up or down.","Favoriten sortieren: In der Favoritenliste bei Aktien und Coins auf Reihenfolge tippen, dann am Griff rechts nach oben oder unten ziehen.","Orden de favoritos: en la lista de Favoritos de Bolsa y Monedas pulsa Ordenar y arrastra el control de la derecha hacia arriba o abajo.","Порядок избранного: в списке Избранное в Бирже и Монетах нажми «Порядок» и перетащи ручку справа вверх или вниз.","Порядок обраного: у списку Обране в Біржі та Монетах натисни «Порядок» і перетягни ручку праворуч угору або вниз.","Ordre des favoris : dans la liste Favoris de la Bourse et des Coins, touche Ordre puis glisse la poignée à droite vers le haut ou le bas.")]},{v:"19.12",i:[N7("Premium haftalık sandık yenilendi: içindekini önceden görürsün, açılışta animasyon var ve çıkan ödüller tek tek gösterilir.","The weekly premium chest has been redone: you see what is inside beforehand, there is an opening animation, and the rewards appear one by one.","Die wöchentliche Premium-Truhe wurde überarbeitet: Du siehst den Inhalt vorab, es gibt eine Öffnungsanimation und die Belohnungen erscheinen nacheinander.","El cofre premium semanal se ha renovado: ves su contenido antes de abrirlo, hay una animación al abrirlo y las recompensas aparecen una a una.","Еженедельный премиум-сундук обновлён: содержимое видно заранее, есть анимация открытия, а награды появляются по очереди.","Щотижневу преміум-скриню оновлено: вміст видно заздалегідь, є анімація відкриття, а нагороди з'являються по черзі.","Le coffre premium hebdo a été refait : tu vois son contenu avant l'ouverture, il y a une animation à l'ouverture et les récompenses apparaissent une à une.")]},{v:"18.12",i:[N7("Mimari stiller artık binada görünüyor: bant ve kemerli pencereler, cumba, kepenk, balkon ve teras, baca, tente, sarmaşık, garaj. Hisse listesinde yıldız coin listesindeki gibi solda.","Architectural styles now show on the building: ribbon and arched windows, bay windows, shutters, balconies and terraces, chimneys, awnings, vines, garages. The star in the stock list is now on the left, like coins.","Architekturstile sind jetzt am Gebäude sichtbar: Fensterbänder, Bögen, Erker, Fensterläden, Balkone, Kamine, Markisen. Der Stern in der Aktienliste steht jetzt links wie bei Coins.","Los estilos arquitectónicos ya se ven en el edificio: ventanas corridas y en arco, miradores, contraventanas, balcones, chimeneas, toldos. La estrella en la lista de acciones está a la izquierda, como en monedas.","Архитектурные стили теперь видны на здании: ленточные и арочные окна, эркеры, ставни, балконы, трубы, навесы. Звезда в списке акций теперь слева, как у монет.","Архітектурні стилі тепер видно на будівлі: стрічкові та арочні вікна, еркери, віконниці, балкони, димарі, навіси. Зірка в списку акцій тепер ліворуч, як у монет.","Les styles architecturaux se voient sur le bâtiment : fenêtres en bandeau et en arc, oriels, volets, balcons, cheminées, auvents. L'étoile de la liste des actions est à gauche, comme pour les cryptos.")]},{v:"18.12",i:[N7("Tasarım ekranı yenilendi: stil, cephe, renk, çatı ve donanım seçenekleri izometrik resimli. Yeni: Önerilen bina (bölgeye en uygun tasarımı tek dokunuşla seçer) ve Önce / Sonra görünümü.","Design screen refreshed: style, facade, colour, roof and amenity options now have isometric pictures. New: Recommended (picks the best design for the region in one tap) and Before / After view.","Gestaltungsbildschirm erneuert: alle Optionen mit isometrischen Bildern. Neu: Empfohlen (beste Gestaltung für die Region) und Vorher / Nachher.","Pantalla de diseño renovada: todas las opciones con imágenes isométricas. Nuevo: Recomendado (el mejor diseño para la región) y vista Antes / Después.","Экран дизайна обновлён: все варианты с изометрическими картинками. Новое: «Рекомендуемое» (лучший дизайн для региона) и вид «До / После».","Екран дизайну оновлено: усі варіанти з ізометричними зображеннями. Нове: «Рекомендоване» (найкращий дизайн для регіону) і вигляд «До / Після».","Écran de design renouvelé : toutes les options avec images isométriques. Nouveau : Recommandé (le meilleur design pour la région) et vue Avant / Après.")]},{v:"18.12",i:[N7("Bina tipi düzeltildi: tip seçince kâr tahmini artık doğru (bonuslar kaybolmuyordu). Her tipin kartında tahmini kâr yazıyor; Villa ve Gökdelen satışta, Otel ve AVM kirada daha kârlı. Fazla kat daire sayısını artırır.","Building type fixed: the profit estimate is now correct when you pick a type. Each type shows its estimated profit; Villa and Skyscraper earn more on sales, Hotel and Mall on rent. Extra floors add more units.","Gebäudetyp korrigiert: Die Gewinnschätzung stimmt jetzt. Jeder Typ zeigt seinen Gewinn; Villa und Wolkenkratzer lohnen beim Verkauf, Hotel und Einkaufszentrum bei Miete.","Tipo de edificio corregido: la estimación de beneficio ya es correcta. Cada tipo muestra su beneficio; Villa y Rascacielos rinden más en venta, Hotel y Centro comercial en alquiler.","Тип здания исправлен: прогноз прибыли теперь верный. У каждого типа видна прибыль; вилла и небоскрёб выгоднее на продаже, отель и ТЦ — в аренде.","Тип будівлі виправлено: прогноз прибутку тепер правильний. У кожного типу видно прибуток; вілла й хмарочос вигідніші на продажу, готель і ТЦ — в оренді.","Type de bâtiment corrigé : l'estimation du profit est juste. Chaque type affiche son profit ; Villa et Gratte-ciel rapportent plus à la vente, Hôtel et Centre commercial en location."),N7("Proje görselleri artık izometrik: proje detayı ve Tasarım önizlemesi Dünya haritasındaki çizimle aynı, inşaat evresi de görünüyor.","Project pictures are now isometric: project details and the Design preview match the World map, including the construction stage.","Projektbilder sind jetzt isometrisch, wie auf der Weltkarte, inklusive Bauphase.","Las imágenes de proyecto ahora son isométricas, como en el mapa del Mundo, con la fase de obra.","Картинки проектов теперь изометрические, как на карте Мира, со стадией стройки.","Зображення проєктів тепер ізометричні, як на мапі Світу, зі стадією будівництва.","Les images de projet sont maintenant isométriques, comme sur la carte du Monde, avec l'étape du chantier.")]},{v:"18.12",i:[N7("Ortak projelere 4 büyük proje geldi: Liman Kenti (Prestij 4), Finans Merkezi (P6), Havalimanı Şehri (P8) ve Yeni Başkent (P10). Arsalar → Ortak bölümünden aç.","4 big joint projects added: Harbour City (Prestige 4), Financial Center (P6), Airport City (P8) and New Capital (P10). Open them in Plots → Joint.","4 große Gemeinschaftsprojekte: Hafenstadt (Prestige 4), Finanzzentrum (P6), Flughafenstadt (P8) und Neue Hauptstadt (P10).","4 grandes proyectos conjuntos: Ciudad Portuaria (Prestigio 4), Centro Financiero (P6), Ciudad Aeropuerto (P8) y Nueva Capital (P10).","4 больших совместных проекта: Портовый город (престиж 4), Финансовый центр (P6), Город-аэропорт (P8) и Новая столица (P10).","4 великі спільні проєкти: Портове місто (престиж 4), Фінансовий центр (P6), Місто-аеропорт (P8) і Нова столиця (P10).","4 grands projets communs : Ville portuaire (Prestige 4), Centre financier (P6), Ville aéroportuaire (P8) et Nouvelle capitale (P10).")]},{v:"18.12",i:[N7("Gizlilik Politikası ve Kullanım Şartları güncellendi: KVKK aydınlatma, iletişim bilgileri ve abonelik koşulları eklendi. Ayarlar → Gizlilik ve hesap silme bölümünden okuyabilirsin.","Privacy Policy and Terms of Use updated: KVKK notice, contact details and subscription terms added. Read them in Settings → Privacy and account deletion.","Datenschutzerklärung und Nutzungsbedingungen aktualisiert: KVKK-Hinweis, Kontaktdaten und Abo-Bedingungen ergänzt. Zu lesen unter Einstellungen → Datenschutz und Konto löschen.","Política de privacidad y condiciones de uso actualizadas: aviso KVKK, datos de contacto y condiciones de suscripción. Léelas en Ajustes → Privacidad y eliminar cuenta.","Политика конфиденциальности и условия использования обновлены: уведомление KVKK, контактные данные и условия подписки. Читайте в Настройки → Конфиденциальность и удаление аккаунта.","Політику конфіденційності та умови використання оновлено: повідомлення KVKK, контакти й умови підписки. Читайте в Налаштування → Конфіденційність і видалення акаунта.","Politique de confidentialité et conditions d’utilisation mises à jour : avis KVKK, coordonnées et conditions d’abonnement. À lire dans Paramètres → Confidentialité et suppression du compte.")]},{v:"18.12",i:[
+const NEW=[{v:"19.12",i:[N7("Ana ekrandaki şehir maketi yenilendi: projelerin Dünya haritasındaki binalarla aynı görünüyor; caddelerde araçlar, kaldırımlarda insanlar, inşaatlarda kaynak ışıkları var. Gece, gündüz ve mevsimler maketin kendisinde.","The city model on the home screen is new: your projects look like the buildings on the World map, with cars on the streets, people on the sidewalks and welding sparks on sites. Day, night and seasons show on the model itself.","Das Stadtmodell auf dem Startbildschirm ist neu: Deine Projekte sehen aus wie auf der Weltkarte, mit Autos, Fußgängern und Schweißfunken. Tag, Nacht und Jahreszeiten zeigt das Modell selbst.","La maqueta de la ciudad en la pantalla de inicio es nueva: tus proyectos se ven como en el mapa del Mundo, con coches, peatones y chispas de soldadura. Día, noche y estaciones se ven en la propia maqueta.","Макет города на главном экране обновлён: проекты выглядят как здания на карте Мира, по улицам ездят машины, по тротуарам ходят люди, на стройках искры сварки. День, ночь и сезоны видны на самом макете.","Макет міста на головному екрані оновлено: проєкти виглядають як будівлі на мапі Світу, вулицями їздять авто, тротуарами ходять люди, на будовах іскри зварювання. День, ніч і сезони видно на самому макеті.","La maquette de la ville sur l'accueil est nouvelle : tes projets ressemblent aux bâtiments de la carte du Monde, avec voitures, piétons et étincelles de soudure. Jour, nuit et saisons s'affichent sur la maquette."),N7("Kendi coinini çıkarmak artık Premium ayrıcalığı. Çıkarma ekranı detaylandı: slogan, karakter (Sakin / Dengeli / Hareketli), 12 renk ve 12 simge.","Launching your own coin is now a Premium perk. The launch screen has more options: slogan, character (Calm / Balanced / Wild), 12 colours and 12 icons.","Einen eigenen Coin zu starten ist jetzt ein Premium-Vorteil. Mehr Optionen: Slogan, Charakter (Ruhig / Ausgewogen / Wild), 12 Farben und 12 Symbole.","Lanzar tu propia moneda ahora es una ventaja Premium. Más opciones: eslogan, carácter (Tranquila / Equilibrada / Movida), 12 colores y 12 iconos.","Выпуск своей монеты теперь привилегия Premium. Больше настроек: слоган, характер (Спокойная / Сбалансированная / Бурная), 12 цветов и 12 значков.","Випуск своєї монети тепер привілей Premium. Більше налаштувань: гасло, характер (Спокійна / Збалансована / Бурхлива), 12 кольорів і 12 значків.","Lancer ton propre coin est désormais un avantage Premium. Plus d'options : slogan, caractère (Calme / Équilibré / Agité), 12 couleurs et 12 icônes."),N7("Coin piyasası daha adil: tek bir işlem fiyatı en fazla %50 oynatabilir, net değerde coinler 'hepsini satsan eline geçecek' tutarla sayılır, yeni coinlerde yüzde yerine 'Yeni' yazar. Prestijde yalnız senin payın sıfırlanır; coinin ve diğer oyuncuların payı kalır.","The coin market is fairer: one trade can move the price by at most 50%, coins count toward net worth at what you'd get selling them all, and new coins show 'New' instead of a percentage. On prestige only your own holdings reset; the coin and other players' holdings stay.","Der Coin-Markt ist fairer: Ein Trade bewegt den Preis höchstens um 50 %, Coins zählen mit dem Erlös bei Komplettverkauf zum Vermögen, neue Coins zeigen 'Neu'. Beim Prestige verfallen nur deine Bestände.","El mercado es más justo: una operación mueve el precio como máximo un 50 %, las monedas cuentan por lo que recibirías vendiéndolo todo y las nuevas muestran 'Nueva'. Con prestigio solo se reinician tus tenencias.","Рынок монет честнее: одна сделка двигает цену максимум на 50%, монеты входят в состояние по сумме при продаже всего, у новых монет пишется «Новая». При престиже обнуляются только твои монеты.","Ринок монет чесніший: одна угода рухає ціну максимум на 50%, монети входять у статок за сумою при продажу всього, у нових монет пишеться «Нова». При престижі обнуляються лише твої монети.","Le marché est plus juste : une opération bouge le prix de 50 % max, les coins comptent au prix de vente totale et les nouveaux affichent « Nouveau ». Au prestige seuls tes avoirs sont remis à zéro.")]},{v:"19.12",i:[N7("Coin piyasası artık ortak: herkes aynı canlı fiyatı ve 24 saatlik hacmi görür, oyuncuların çıkardığı coinleri alıp satabilirsin. Elindeki coinler yeni piyasaya taşındı.","The coin market is now shared: everyone sees the same live price and 24h volume, and you can trade coins launched by other players. Your coins were moved to the new market.","Der Coin-Markt ist jetzt gemeinsam: Alle sehen denselben Live-Preis und das 24-Std.-Volumen, und du kannst Coins anderer Spieler handeln. Deine Coins wurden übertragen.","El mercado de monedas ahora es compartido: todos ven el mismo precio en vivo y el volumen de 24 h, y puedes operar con monedas de otros jugadores. Tus monedas se han trasladado.","Рынок монет теперь общий: у всех одна живая цена и объём за 24 ч, можно торговать монетами других игроков. Твои монеты перенесены.","Ринок монет тепер спільний: у всіх одна жива ціна й обсяг за 24 год, можна торгувати монетами інших гравців. Твої монети перенесено.","Le marché des coins est désormais commun : même prix en direct et volume 24 h pour tous, et tu peux échanger les coins des autres joueurs. Tes coins ont été transférés."),N7("Yeni coin çıkarma ekranı: önizleme, sembol kontrolü ve maliyet özeti. Ücret servetinin %1'i ve tamamı coinin piyasasına gider.","New coin launch screen: preview, symbol check and cost summary. The fee is 1% of your net worth and all of it goes into the coin's market.","Neuer Coin-Startbildschirm: Vorschau, Symbolprüfung und Kostenübersicht. Die Gebühr beträgt 1 % deines Vermögens und fließt komplett in den Markt.","Nueva pantalla para lanzar monedas: vista previa, comprobación del símbolo y resumen de costes. La tarifa es el 1 % de tu patrimonio y va entera al mercado.","Новый экран выпуска монет: предпросмотр, проверка символа и итог стоимости. Плата 1% состояния и целиком идёт в рынок монеты.","Новий екран випуску монет: попередній перегляд, перевірка символу та підсумок вартості. Плата 1% статку й повністю йде в ринок монети.","Nouvel écran de lancement : aperçu, vérification du symbole et récapitulatif. Les frais sont de 1 % de ta fortune et vont entièrement dans le marché du coin."),N7("Coin listesinin tamamında Sıralama: sağdaki tutamaçtan tutup coinleri yukarı aşağı taşı.","Reorder the whole coin list: hold the handle on the right and drag coins up or down.","Ganze Coin-Liste sortieren: am Griff rechts halten und nach oben oder unten ziehen.","Ordena toda la lista de monedas: mantén el control de la derecha y arrastra arriba o abajo.","Сортировка всего списка монет: удерживай ручку справа и тяни вверх или вниз.","Сортування всього списку монет: утримуй ручку праворуч і тягни вгору або вниз.","Réordonne toute la liste des coins : maintiens la poignée à droite et glisse vers le haut ou le bas.")]},{v:"19.12",i:[N7("Favorilerde sıralama: Borsa ve Coin'de Favoriler listesinde 'Sıralama'ya bas, sağdaki tutamaçtan tutup yukarı aşağı sürükle.","Favorites ordering: in the Stocks and Coins Favorites list, tap Reorder, then hold the handle on the right and drag up or down.","Favoriten sortieren: In der Favoritenliste bei Aktien und Coins auf Reihenfolge tippen, dann am Griff rechts nach oben oder unten ziehen.","Orden de favoritos: en la lista de Favoritos de Bolsa y Monedas pulsa Ordenar y arrastra el control de la derecha hacia arriba o abajo.","Порядок избранного: в списке Избранное в Бирже и Монетах нажми «Порядок» и перетащи ручку справа вверх или вниз.","Порядок обраного: у списку Обране в Біржі та Монетах натисни «Порядок» і перетягни ручку праворуч угору або вниз.","Ordre des favoris : dans la liste Favoris de la Bourse et des Coins, touche Ordre puis glisse la poignée à droite vers le haut ou le bas.")]},{v:"19.12",i:[N7("Premium haftalık sandık yenilendi: içindekini önceden görürsün, açılışta animasyon var ve çıkan ödüller tek tek gösterilir.","The weekly premium chest has been redone: you see what is inside beforehand, there is an opening animation, and the rewards appear one by one.","Die wöchentliche Premium-Truhe wurde überarbeitet: Du siehst den Inhalt vorab, es gibt eine Öffnungsanimation und die Belohnungen erscheinen nacheinander.","El cofre premium semanal se ha renovado: ves su contenido antes de abrirlo, hay una animación al abrirlo y las recompensas aparecen una a una.","Еженедельный премиум-сундук обновлён: содержимое видно заранее, есть анимация открытия, а награды появляются по очереди.","Щотижневу преміум-скриню оновлено: вміст видно заздалегідь, є анімація відкриття, а нагороди з'являються по черзі.","Le coffre premium hebdo a été refait : tu vois son contenu avant l'ouverture, il y a une animation à l'ouverture et les récompenses apparaissent une à une.")]},{v:"18.12",i:[N7("Mimari stiller artık binada görünüyor: bant ve kemerli pencereler, cumba, kepenk, balkon ve teras, baca, tente, sarmaşık, garaj. Hisse listesinde yıldız coin listesindeki gibi solda.","Architectural styles now show on the building: ribbon and arched windows, bay windows, shutters, balconies and terraces, chimneys, awnings, vines, garages. The star in the stock list is now on the left, like coins.","Architekturstile sind jetzt am Gebäude sichtbar: Fensterbänder, Bögen, Erker, Fensterläden, Balkone, Kamine, Markisen. Der Stern in der Aktienliste steht jetzt links wie bei Coins.","Los estilos arquitectónicos ya se ven en el edificio: ventanas corridas y en arco, miradores, contraventanas, balcones, chimeneas, toldos. La estrella en la lista de acciones está a la izquierda, como en monedas.","Архитектурные стили теперь видны на здании: ленточные и арочные окна, эркеры, ставни, балконы, трубы, навесы. Звезда в списке акций теперь слева, как у монет.","Архітектурні стилі тепер видно на будівлі: стрічкові та арочні вікна, еркери, віконниці, балкони, димарі, навіси. Зірка в списку акцій тепер ліворуч, як у монет.","Les styles architecturaux se voient sur le bâtiment : fenêtres en bandeau et en arc, oriels, volets, balcons, cheminées, auvents. L'étoile de la liste des actions est à gauche, comme pour les cryptos.")]},{v:"18.12",i:[N7("Tasarım ekranı yenilendi: stil, cephe, renk, çatı ve donanım seçenekleri izometrik resimli. Yeni: Önerilen bina (bölgeye en uygun tasarımı tek dokunuşla seçer) ve Önce / Sonra görünümü.","Design screen refreshed: style, facade, colour, roof and amenity options now have isometric pictures. New: Recommended (picks the best design for the region in one tap) and Before / After view.","Gestaltungsbildschirm erneuert: alle Optionen mit isometrischen Bildern. Neu: Empfohlen (beste Gestaltung für die Region) und Vorher / Nachher.","Pantalla de diseño renovada: todas las opciones con imágenes isométricas. Nuevo: Recomendado (el mejor diseño para la región) y vista Antes / Después.","Экран дизайна обновлён: все варианты с изометрическими картинками. Новое: «Рекомендуемое» (лучший дизайн для региона) и вид «До / После».","Екран дизайну оновлено: усі варіанти з ізометричними зображеннями. Нове: «Рекомендоване» (найкращий дизайн для регіону) і вигляд «До / Після».","Écran de design renouvelé : toutes les options avec images isométriques. Nouveau : Recommandé (le meilleur design pour la région) et vue Avant / Après.")]},{v:"18.12",i:[N7("Bina tipi düzeltildi: tip seçince kâr tahmini artık doğru (bonuslar kaybolmuyordu). Her tipin kartında tahmini kâr yazıyor; Villa ve Gökdelen satışta, Otel ve AVM kirada daha kârlı. Fazla kat daire sayısını artırır.","Building type fixed: the profit estimate is now correct when you pick a type. Each type shows its estimated profit; Villa and Skyscraper earn more on sales, Hotel and Mall on rent. Extra floors add more units.","Gebäudetyp korrigiert: Die Gewinnschätzung stimmt jetzt. Jeder Typ zeigt seinen Gewinn; Villa und Wolkenkratzer lohnen beim Verkauf, Hotel und Einkaufszentrum bei Miete.","Tipo de edificio corregido: la estimación de beneficio ya es correcta. Cada tipo muestra su beneficio; Villa y Rascacielos rinden más en venta, Hotel y Centro comercial en alquiler.","Тип здания исправлен: прогноз прибыли теперь верный. У каждого типа видна прибыль; вилла и небоскрёб выгоднее на продаже, отель и ТЦ — в аренде.","Тип будівлі виправлено: прогноз прибутку тепер правильний. У кожного типу видно прибуток; вілла й хмарочос вигідніші на продажу, готель і ТЦ — в оренді.","Type de bâtiment corrigé : l'estimation du profit est juste. Chaque type affiche son profit ; Villa et Gratte-ciel rapportent plus à la vente, Hôtel et Centre commercial en location."),N7("Proje görselleri artık izometrik: proje detayı ve Tasarım önizlemesi Dünya haritasındaki çizimle aynı, inşaat evresi de görünüyor.","Project pictures are now isometric: project details and the Design preview match the World map, including the construction stage.","Projektbilder sind jetzt isometrisch, wie auf der Weltkarte, inklusive Bauphase.","Las imágenes de proyecto ahora son isométricas, como en el mapa del Mundo, con la fase de obra.","Картинки проектов теперь изометрические, как на карте Мира, со стадией стройки.","Зображення проєктів тепер ізометричні, як на мапі Світу, зі стадією будівництва.","Les images de projet sont maintenant isométriques, comme sur la carte du Monde, avec l'étape du chantier.")]},{v:"18.12",i:[N7("Ortak projelere 4 büyük proje geldi: Liman Kenti (Prestij 4), Finans Merkezi (P6), Havalimanı Şehri (P8) ve Yeni Başkent (P10). Arsalar → Ortak bölümünden aç.","4 big joint projects added: Harbour City (Prestige 4), Financial Center (P6), Airport City (P8) and New Capital (P10). Open them in Plots → Joint.","4 große Gemeinschaftsprojekte: Hafenstadt (Prestige 4), Finanzzentrum (P6), Flughafenstadt (P8) und Neue Hauptstadt (P10).","4 grandes proyectos conjuntos: Ciudad Portuaria (Prestigio 4), Centro Financiero (P6), Ciudad Aeropuerto (P8) y Nueva Capital (P10).","4 больших совместных проекта: Портовый город (престиж 4), Финансовый центр (P6), Город-аэропорт (P8) и Новая столица (P10).","4 великі спільні проєкти: Портове місто (престиж 4), Фінансовий центр (P6), Місто-аеропорт (P8) і Нова столиця (P10).","4 grands projets communs : Ville portuaire (Prestige 4), Centre financier (P6), Ville aéroportuaire (P8) et Nouvelle capitale (P10).")]},{v:"18.12",i:[N7("Gizlilik Politikası ve Kullanım Şartları güncellendi: KVKK aydınlatma, iletişim bilgileri ve abonelik koşulları eklendi. Ayarlar → Gizlilik ve hesap silme bölümünden okuyabilirsin.","Privacy Policy and Terms of Use updated: KVKK notice, contact details and subscription terms added. Read them in Settings → Privacy and account deletion.","Datenschutzerklärung und Nutzungsbedingungen aktualisiert: KVKK-Hinweis, Kontaktdaten und Abo-Bedingungen ergänzt. Zu lesen unter Einstellungen → Datenschutz und Konto löschen.","Política de privacidad y condiciones de uso actualizadas: aviso KVKK, datos de contacto y condiciones de suscripción. Léelas en Ajustes → Privacidad y eliminar cuenta.","Политика конфиденциальности и условия использования обновлены: уведомление KVKK, контактные данные и условия подписки. Читайте в Настройки → Конфиденциальность и удаление аккаунта.","Політику конфіденційності та умови використання оновлено: повідомлення KVKK, контакти й умови підписки. Читайте в Налаштування → Конфіденційність і видалення акаунта.","Politique de confidentialité et conditions d’utilisation mises à jour : avis KVKK, coordonnées et conditions d’abonnement. À lire dans Paramètres → Confidentialité et suppression du compte.")]},{v:"18.12",i:[
  N7("Kazı ekranı sadeleşti: üstte kazıyı başlat, kazma ve çift hız; haftanın alanı, otomatik tozla, kalıntılar ve kazı alanları katlanır \"Diğer\" bölümünde.","The Dig screen is simpler: start digging, pickaxe and double speed on top; site of the week, auto-salvage, relics and sites are in a foldable \"More\" section.","Der Grabungsbildschirm ist aufgeräumt: Graben starten, Spitzhacke und doppeltes Tempo oben; Fundstätte der Woche, Auto-Zerlegen, Relikte und Grabungsorte im aufklappbaren Bereich „Mehr“.","La pantalla de Excavación es más sencilla: empezar, pico y doble velocidad arriba; zona de la semana, autodesguace, reliquias y zonas en la sección plegable «Más».","Экран раскопок проще: наверху запуск, кирка и двойная скорость; место недели, автораспыление, реликвии и места — в сворачиваемом разделе «Ещё».","Екран розкопок простіший: угорі запуск, кирка й подвійна швидкість; місце тижня, авторозпил, реліквії та місця — у розділі «Ще», що згортається.","L’écran de fouille est simplifié : lancer la fouille, pioche et double vitesse en haut ; site de la semaine, recyclage auto, reliques et sites dans la section repliable « Plus ».")
 ]},{v:"18.12        ",i:[
  N7("Ana ekrandaki vinç yeniden çizildi: kafes kule, operatör kabini, karşı ağırlıklar ve bom üzerinde gidip gelen araba. Projeler listesindeki resimler artık Dünya haritasındaki izometrik arsa ve bina çizimiyle aynı.","The home-screen crane has been redrawn: lattice tower, operator cab, counterweights and a trolley moving along the jib. Pictures in the Projects list now match the isometric plot and building art of the World map.","Der Kran auf dem Startbildschirm wurde neu gezeichnet: Gitterturm, Führerkabine, Gegengewichte und eine Laufkatze am Ausleger. Die Bilder in der Projektliste passen jetzt zur isometrischen Grundstücks- und Gebäudegrafik der Weltkarte.","La grúa de la pantalla principal se ha redibujado: torre de celosía, cabina del operador, contrapesos y un carro que recorre la pluma. Las imágenes de la lista de Proyectos ahora coinciden con el dibujo isométrico de terrenos y edificios del mapa Mundo.","Кран на главном экране перерисован: решётчатая башня, кабина оператора, противовесы и тележка, движущаяся по стреле. Картинки в списке проектов теперь совпадают с изометрическими участками и зданиями карты мира.","Кран на головному екрані перемальовано: ґратчаста вежа, кабіна оператора, противаги й візок, що рухається стрілою. Зображення у списку проєктів тепер збігаються з ізометричними ділянками та будівлями мапи світу.","La grue de l’écran d’accueil a été redessinée : tour en treillis, cabine, contrepoids et un chariot qui se déplace sur la flèche. Les images de la liste des projets correspondent désormais aux terrains et bâtiments isométriques de la carte du Monde.")
@@ -11118,7 +11118,7 @@ window.__f1245=1;
    Sahiplik/para YOK: bütün arsalar sahipsiz. Her ilçenin 1. mahallesi = bugünkü ilanlar (parcels), "Burada proje kur" = bugünkü "Seç"
    (su=ldMk; go("ps")). Diğer mahalleler "Yakında". Bot arayüzü window.__dunya (BAGLANTI §10). Test: ol/bots/dunya1.js (+ DUNYA_ON=0). */
 (function(){
-const DV="900e80f2"; // build_online.py paket sürümüyle değiştirir (önbellek)
+const DV="ab9bf2d4"; // build_online.py paket sürümüyle değiştirir (önbellek)
 const K=(t,f)=>(window.FR&&f)?f:kzL(t);
 let ON=false,dw=false,HOST=null,PARK=null,LOAD=null,SUP=false,FAIL="";const STOP={};
 window.__dunyaOpen=false;
@@ -12172,6 +12172,7 @@ function pmOpen(){try{kzCss()}catch(e){}const[o,b]=kzModal();o.id="pmm";const dr
   ["M12 6v6l4 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z",Q("Oyun kapalıyken 12 saat ilerleme (normalde 6)|12 hours of offline progress (normally 6)|12 Std. Offline-Fortschritt (sonst 6)|12 h de progreso sin conexión (normal 6)|12 ч прогресса офлайн (обычно 6)|12 год прогресу офлайн (зазвичай 6)|12 h de progression hors ligne (6 sinon)")],
   ["M4 20l7-7M14 4l6 6-4 4-6-6zM9 15l-3-3",Q("Kazı alanında aynı anda 2 kazı|2 digs at once at the dig site|2 Grabungen gleichzeitig|2 excavaciones a la vez|2 раскопки одновременно|2 розкопки одночасно|2 fouilles en même temps")],
   ["M4 9h16v11H4zM4 9l2-5h12l2 5M12 9v11",Q("Her hafta sandık: 50 elmas, 2 kıyafet sandığı, 3 altın çivi|Weekly chest: 50 diamonds, 2 clothing chests, 3 golden nails|Wöchentliche Truhe: 50 Diamanten, 2 Kleidungstruhen, 3 Goldnägel|Cofre semanal: 50 diamantes, 2 cofres de ropa, 3 clavos de oro|Еженедельный сундук: 50 алмазов, 2 сундука одежды, 3 золотых гвоздя|Щотижнева скриня: 50 діамантів, 2 скрині одягу, 3 золоті цвяхи|Coffre hebdo : 50 diamants, 2 coffres de vêtements, 3 clous d'or")],
+  ["M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 8.5h3.5a2 2 0 0 1 0 4H9.5zM9.5 12.5h4a2 2 0 0 1 0 4h-4zM11 7v2M11 16v2",Q("Kendi coinini çıkar: adı, sembolü, sloganı ve karakteri senin; herkes canlı piyasada alıp satar|Launch your own coin: your name, symbol, slogan and character; everyone trades it live|Eigenen Coin starten: Name, Symbol, Slogan und Charakter von dir; alle handeln ihn live|Lanza tu propia moneda: nombre, símbolo, eslogan y carácter tuyos; todos la operan en vivo|Выпусти свою монету: название, символ, слоган и характер твои; все торгуют ею вживую|Випусти свою монету: назва, символ, гасло й характер твої; усі торгують нею наживо|Lance ton propre coin : nom, symbole, slogan et caractère à toi ; tout le monde l'échange en direct")],
   ["M12 3l2.6 5.4 5.9.9-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.3l5.9-.9z",Q("Profilinde premium çerçevesi|Premium frame on your profile|Premium-Rahmen im Profil|Marco premium en tu perfil|Премиум-рамка в профиле|Преміум-рамка в профілі|Cadre premium sur ton profil")]].forEach(([d,t])=>{
   const r=el("div","pmrow",null,ben);r.innerHTML=`<svg viewBox="0 0 24 24" width="22" height="22" style="flex:none"><rect width="24" height="24" rx="7" fill="#2a1756"/><path d="${d}" fill="none" stroke="#c9a6ff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" transform="translate(2.4 2.4) scale(.8)"/></svg><span style="flex:1;text-align:left">${esc(t)}</span>`});
  if(a){const cc=nt(el("div","cd",null,b));cc.style.cssText="display:flex;align-items:center;gap:10px;border-color:#f2c14e66";cc.innerHTML=`<svg viewBox="0 0 48 40" width="46" height="38" style="flex:none"><rect x="4" y="16" width="40" height="20" rx="3" fill="#8a4fd8" stroke="#3a1a78"/><path d="M4 16q20-16 40 0" fill="#a777f0" stroke="#3a1a78"/><rect x="21" y="14" width="6" height="10" rx="1.5" fill="#f2c14e" stroke="#7a4a06"/><path d="M4 24h40" stroke="#f2c14e" stroke-width="2"/></svg>`;
@@ -12922,7 +12923,11 @@ const WHY={yetersiz:"Kasa yetersiz|Not enough cash|Nicht genug Geld|Efectivo ins
  cuzdan:"Kasa henüz eşitlenmedi, birazdan tekrar dene|Wallet not synced yet, try again shortly|Kasse noch nicht synchron, gleich nochmal|Caja aún no sincronizada, reintenta|Касса ещё не синхронизирована, попробуй позже|Каса ще не синхронізована, спробуй пізніше|Caisse pas encore synchronisée, réessaie",
  ayni_cihaz:"Bu coin aynı telefondaki başka bir hesabın; işlem yapılamaz|This coin belongs to another account on the same phone; trading is blocked|Dieser Coin gehört einem anderen Konto auf demselben Handy; Handel gesperrt|Esta moneda es de otra cuenta en el mismo móvil; operación bloqueada|Эта монета принадлежит другому аккаунту на этом телефоне; сделка запрещена|Ця монета належить іншому акаунту на цьому телефоні; угода заборонена|Ce coin appartient à un autre compte sur le même téléphone ; opération bloquée",
  derinlik:"Tutar bu coinin piyasası için çok büyük, daha küçük al|Amount too large for this coin's market, buy less|Betrag zu groß für diesen Markt, kauf weniger|Importe demasiado grande para esta moneda, compra menos|Сумма слишком велика для этой монеты, купи меньше|Сума завелика для цієї монети, купи менше|Montant trop élevé pour ce coin, achète moins",
+ premium:"Kendi coinini çıkarmak için Premium gerekli|You need Premium to launch your own coin|Für einen eigenen Coin brauchst du Premium|Necesitas Premium para lanzar tu moneda|Чтобы выпустить монету, нужен Premium|Щоб випустити монету, потрібен Premium|Il faut Premium pour lancer ton coin",
+ slogan:"Slogan en fazla 40 karakter, özel işaret yok|Slogan: max 40 characters, no special symbols|Slogan: max. 40 Zeichen, keine Sonderzeichen|Eslogan: máx. 40 caracteres, sin símbolos|Слоган: до 40 символов, без спецзнаков|Гасло: до 40 символів, без спецзнаків|Slogan : 40 caractères max, sans symboles",
  net:"Bağlantı yok, işlem yapılmadı|No connection, nothing was traded|Keine Verbindung, kein Handel|Sin conexión, no se operó|Нет связи, сделка не прошла|Немає зв'язку, угода не відбулася|Pas de connexion, aucune opération"};
+const ETK={b:"Tek işlem fiyatı en fazla %50 oynatabilir: {x} alındı|One trade can move the price by at most 50%: bought {x}|Ein Trade bewegt den Preis höchstens um 50 %: {x} gekauft|Una operación mueve el precio como máximo un 50 %: comprado {x}|Одна сделка двигает цену не более чем на 50%: куплено на {x}|Одна угода рухає ціну не більше ніж на 50%: куплено на {x}|Une opération bouge le prix de 50 % max : acheté {x}",
+ s:"Tek işlemde satılabilenin tamamı satıldı; kalan için tekrar sat|Sold the most allowed in one trade; sell again for the rest|Maximal erlaubte Menge verkauft; für den Rest erneut verkaufen|Vendido el máximo por operación; vende otra vez el resto|Продан максимум за одну сделку; продай остаток ещё раз|Продано максимум за одну угоду; продай залишок ще раз|Maximum vendu en une opération ; revends pour le reste"};
 const why=w=>{try{toast(Q(WHY[w]||WHY.net))}catch(e){}};
 
 /* ---------- yerel motoru durdur ---------- */
@@ -12941,6 +12946,9 @@ function apply(b){if(!b||!Array.isArray(b.coins))return;CX.b=b;CX.at=Date.now();
  for(let k=0;k<CN.length;k++)if(!arr[k]){const a=CN[k];arr[k]={p:a[3],pp:a[3],q:0,c:0,h:[a[3]],k:1}}
  pl.forEach(c=>arr.push({p:+c.p,pp:+c.p24||+c.p,q:mine[c.s]?+mine[c.s].q:0,c:mine[c.s]?+mine[c.s].c:0,h:(c.h||[]).map(Number).slice(-48),k:1,
   d:{sym:c.s,n:c.n,th:c.th==null?12:c.th,p0:+c.p,sg:+c.sg||.07,b:+c.b||1.3,lq:+c.d||1e8,ic:+c.ic||0,col:CNC[(+c.col||0)%CNC.length],own:c.me?1:0,by:c.by||""}}));
+ const age=c=>c&&c.at?Date.now()-new Date(c.at).getTime():9e15;
+ b.coins.forEach(c=>{let k=-1;if(!c.own)k=c.o;else{k=CN.length+pl.indexOf(c)}const s=arr[k];if(!s)return;s.D=+c.d||0;s.at=c.at||null;s.ds=c.ds||"";s.sgk=c.sgk==null?1:+c.sgk;
+  if(c.own&&age(c)<864e5){s.pp=s.p;s.nw=1}else s.nw=0});
  S.cn=arr;CX.v={};CX.by={};CX.lk={};CX.me={};
  b.coins.forEach(c=>{CX.v[c.s]=+c.v||0;if(c.own){CX.by[c.s]=c.by||"";CX.lk[c.s]=c.lk?new Date(c.lk).getTime():0;CX.me[c.s]=!!c.me}});
  S.cx=S.cx||{m:0,tax:0,fee:0,mk:0};S.cx.m=+b.m||0;S.cx.mk=pl.filter(c=>c.me).length;
@@ -12976,12 +12984,16 @@ function enq(f){CX.q=CX.q.then(f,f);return CX.q}
 function mirrorAdd(i,dq,dc,p){const s=S.cn[i];if(!s)return;s.q=Math.max(0,(s.q||0)+dq);s.c=Math.max(0,(s.c||0)+dc);if(p>0){s.p=p;s.h=(s.h||[]).concat([p]).slice(-48)}if(s.q*s.p<1){s.q=0;s.c=0}}
 function buy(i,amt,quiet){return enq(async()=>{const d=cdf(i);if(!(amt>=1000))return;if(amt>S.cash){if(!quiet)why("yetersiz");return}
  CX.busy++;try{await sync();if(amt>S.cash){if(!quiet)why("yetersiz");return}
-  const r=await rpc("cx_buy",{p_sym:d.sym,p_amt:amt});if(!r||!r.ok){if(!quiet)why(r&&r.why);return}
+  let r=await rpc("cx_buy",{p_sym:d.sym,p_amt:amt});
+  if(r&&!r.ok&&r.why==="etki"&&+r.max>=1000){const mx=Math.floor(+r.max);if(!quiet)toast(Q(ETK.b).replace("{x}",F(mx)));amt=mx;r=await rpc("cx_buy",{p_sym:d.sym,p_amt:amt})}
+  if(!r||!r.ok){if(!quiet)why(r&&r.why);return}
   S.cash=Math.max(0,S.cash-amt);adj(r.eff);S.cx.fee=(S.cx.fee||0)+(+r.fee||0);mirrorAdd(i,+r.q,amt,+r.p);
   try{S.st.tr++;bump("trade")}catch(e){}try{lgAdd({d:S.day,t:"cn",i,k:"b",q:+r.q,amt,pl:0,tx:0,au:quiet?1:0})}catch(e){}
   try{save()}catch(e){}if(!quiet)toast(Q("Alındı|Bought|Gekauft|Comprado|Куплено|Куплено|Acheté"))}catch(e){if(!quiet)why("net")}finally{CX.busy--;try{render()}catch(e){}setTimeout(()=>poll(true),600)}})}
 function sell(i,q,quiet){return enq(async()=>{const d=cdf(i),s=S.cn[i];if(!s||!(q>0))return;
- CX.busy++;try{const r=await rpc("cx_sell",{p_sym:d.sym,p_q:q});if(!r||!r.ok){if(!quiet)why(r&&r.why);return}
+ CX.busy++;try{let r=await rpc("cx_sell",{p_sym:d.sym,p_q:q});
+  if(r&&!r.ok&&r.why==="etki"&&+r.max>0){q=+r.max*.995;r=await rpc("cx_sell",{p_sym:d.sym,p_q:q});if(r&&r.ok&&!quiet)setTimeout(()=>toast(Q(ETK.s)),900)}
+  if(!r||!r.ok){if(!quiet)why(r&&r.why);return}
   S.cash+=+r.eff;adj(+r.eff);S.cx.tax=(S.cx.tax||0)+(+r.tax||0);S.cx.fee=(S.cx.fee||0)+(+r.fee||0);
   const cb=s.q>0?s.c*(+r.q/s.q):0;mirrorAdd(i,-r.q,-cb,+r.p);
   try{S.st.tr++;bump("trade")}catch(e){}try{lgAdd({d:S.day,t:"cn",i,k:"s",q:+r.q,amt:+r.eff,pl:(+r.pl||0)-(+r.tax||0),tx:+r.tax||0,au:quiet?1:0})}catch(e){}
@@ -12990,13 +13002,23 @@ window.__cxBuy=buy;window.__cxSell=sell;
 const _cnBuy=window.cnBuy,_cnSell=window.cnSell,_cnBuyC=window.cnBuyC,_cnSellC=window.cnSellC,_cnMake=window.cnMake;
 window.cnBuy=function(i,amt){if(!live())return _cnBuy.apply(this,arguments);buy(i,amt)};
 window.cnSell=function(i,fr){if(!live())return _cnSell.apply(this,arguments);const s=S.cn[i];if(!s||s.q<=0)return;sell(i,fr>=1?s.q:s.q*fr)};
-window.cnBuyC=function(i,amt){if(!live())return _cnBuyC.apply(this,arguments);const s=S.cn[i],d=cdf(i);if(!s||!(amt>0)||amt>S.cash)return 0;const D=d.lq||1e8,a=amt*.997,q=(D/s.p)*a/(D+a);buy(i,amt,true);return q};
-window.cnSellC=function(i,q){if(!live())return _cnSellC.apply(this,arguments);const s=S.cn[i];if(!s)return 0;q=Math.min(q,s.q);if(!(q>0))return 0;const net=q*s.p*.99;sell(i,q,true);return net};
+window.cnBuyC=function(i,amt){if(!live())return _cnBuyC.apply(this,arguments);const s=S.cn[i],d=cdf(i);if(!s||!(amt>0)||amt>S.cash)return 0;const D=s.D||d.lq||1e8,a=amt*.997,q=(D/s.p)*a/(D+a);buy(i,amt,true);return q};
+window.cnSellC=function(i,q){if(!live())return _cnSellC.apply(this,arguments);const s=S.cn[i];if(!s)return 0;q=Math.min(q,s.q);if(!(q>0))return 0;const D=s.D||1e15,net=q*s.p*D/(D+q*s.p)*.997;sell(i,q,true);return net};
+const pmA=()=>{try{return typeof pmOn=="function"&&pmOn()}catch(e){return false}};
+/* net değer: coin "hepsini satsan eline geçecek" tutarla (pompalama net değeri şişirmesin) */
+const liq=s=>{const v=(s.q||0)*(s.p||0);if(!(v>0))return 0;const D=+s.D||0;return D>0?v*D/(D+v)*.997:v*.997};
+window.__cxLiq=liq;
+if(typeof cnv=="function"){const _cv=cnv;cnv=function(){if(!live())return _cv.apply(this,arguments);return S.cn.reduce((a,s)=>a+liq(s),0)}}
+if(typeof pPos=="function"){const _pp=pPos;pPos=function(par,key){const n0=par&&par.children.length;const x=_pp.apply(this,arguments);
+ try{if(live()&&String(key).slice(0,3)==="cn:"){const i=+String(key).slice(3),s=S.cn[i];const bx=par.children[n0];if(s&&s.q>0&&bx){const gr=bx.querySelector('div[style*="grid-template-columns"]');
+  if(gr&&gr.lastElementChild){const b=gr.lastElementChild.querySelector("b");const tx=typeof cnTax=="function"?cnTax(s,1):0;if(b)b.textContent=F(Math.max(0,liq(s)-tx));
+   const v=s.q*s.p,lv=liq(s),im=v>0?1-lv/v/.997:0;if(im>.02){const e=nt(el("div","mu",null,bx));e.style.cssText="font-size:11.5px;margin-top:8px;color:#f2c14e";
+    e.textContent=Q("Fiyat etkisi: hepsini satarsan fiyat düşer, ekrandaki değerin yaklaşık %{p}'i kadar az eline geçer.|Price impact: selling it all lowers the price; you'd get about {p}% less than the shown value.|Preiseffekt: Alles verkaufen senkt den Preis; du bekämest etwa {p} % weniger.|Impacto en el precio: vender todo baja el precio; recibirías un {p} % menos.|Влияние на цену: продав всё, получишь примерно на {p}% меньше.|Вплив на ціну: продавши все, отримаєш приблизно на {p}% менше.|Impact sur le prix : tout vendre fait baisser le prix ; tu recevrais environ {p} % de moins.").replace("{p}",Math.round(im*100))}}}}}catch(e){}return x}}
 const feeEst=()=>{let w=0;try{w=worth()}catch(e){}return Math.max(1e6,Math.round(w*.01))};
-window.cnMake=function(){if(!live())return _cnMake.apply(this,arguments);const m=typeof cmk!="undefined"?cmk:null;if(!m)return;
+window.cnMake=function(){if(!live())return _cnMake.apply(this,arguments);const m=typeof cmk!="undefined"?cmk:null;if(!m)return;if(!pmA())return why("premium");
  const n=(m.n||"").trim(),sy=(m.s||"").trim().toUpperCase();if(n.length<2)return why("ad");if(!/^[A-Z0-9]{3,5}$/.test(sy))return why("sembol");
  if(S.cn.some((x,i)=>{try{return cdf(i).sym==sy}catch(e){return false}}))return why("sembol_var");
- enq(async()=>{CX.busy++;try{await sync();const r=await rpc("cx_make",{p_name:n,p_sym:sy,p_ic:m.i||0,p_col:m.c||0});if(!r||!r.ok){why(r&&r.why);return}
+ enq(async()=>{CX.busy++;try{await sync();const r=await rpc("cx_make",{p_name:n,p_sym:sy,p_ic:m.i||0,p_col:m.c||0,p_ds:(m.ds||"").trim()||null,p_sg:m.k==null?1:m.k});if(!r||!r.ok){why(r&&r.why);return}
   S.cash=Math.max(0,S.cash+(+r.eff));adj(+r.eff);S.cx.fee=(S.cx.fee||0)+(+r.fee||0)*.4;cmk=null;cf="Benim coinlerim";cs=-1;try{save()}catch(e){}
   toast(Q("Coin çıkarıldı!|Coin launched!|Coin gestartet!|¡Moneda lanzada!|Монета выпущена!|Монету випущено!|Coin lancé !"))}catch(e){why("net")}finally{CX.busy--;await poll(true);try{render()}catch(e){}}})};
 
@@ -13015,6 +13037,7 @@ function decor(){try{if(!live()||!CX.b||typeof tab=="undefined"||tab!="i"||typeo
   const vol=CX.v[sym];if(vol!=null){const x=nt(document.createElement("span"));x.className="cxv";x.textContent=Q("Hacim 24 sa|Volume 24h|Volumen 24 Std.|Volumen 24 h|Объём 24 ч|Обсяг 24 год|Volume 24 h")+": "+F(vol);l.appendChild(x)}
   if(CX.by[sym]&&!CX.me[sym]){const b=nt(document.createElement("span"));b.className="cxby";b.textContent=Q("Kurucu|Founder|Gründer|Fundador|Основатель|Засновник|Fondateur")+": "+CX.by[sym];const bb=l.querySelector("b");(bb||l).insertAdjacentElement("afterend",b)}
   const lk=CX.lk[sym];if(CX.me[sym]&&lk>Date.now()){const b=nt(document.createElement("span"));b.className="cxlk";b.textContent=Q("Satış kilidi|Sell lock|Verkaufssperre|Bloqueo de venta|Блок продажи|Блок продажу|Verrou de vente")+" · "+Math.ceil((lk-Date.now())/36e5)+Q(" sa| h| Std.| h| ч| год| h");l.appendChild(b)}});
+ try{rowDecor(v)}catch(e){}
  if(typeof cmk!="undefined"&&cmk)makeForm(v);
 }catch(e){}}
 
@@ -13025,56 +13048,88 @@ const TX={
  title:"Yeni coin çıkar|Launch a new coin|Neuen Coin starten|Lanzar una moneda nueva|Выпустить новую монету|Випустити нову монету|Lancer un nouveau coin",
  slots:"{n}/3 coin|{n}/3 coins|{n}/3 Coins|{n}/3 monedas|{n}/3 монет|{n}/3 монет|{n}/3 coins",
  prev:"Önizleme|Preview|Vorschau|Vista previa|Предпросмотр|Попередній перегляд|Aperçu",
- start:"Başlangıç fiyatı|Starting price|Startpreis|Precio inicial|Стартовая цена|Стартова ціна|Prix de départ",
- rnd:"₺4–₺44 arası rastgele|random ₺4–₺44|zufällig ₺4–₺44|aleatorio ₺4–₺44|случайно ₺4–₺44|випадково ₺4–₺44|aléatoire ₺4–₺44",
+ rnd:"İlk fiyat ₺4–₺44 arası rastgele|Starting price random ₺4–₺44|Startpreis zufällig ₺4–₺44|Precio inicial aleatorio ₺4–₺44|Стартовая цена случайно ₺4–₺44|Стартова ціна випадково ₺4–₺44|Prix de départ aléatoire ₺4–₺44",
+ s1:"1 · Kimlik|1 · Identity|1 · Identität|1 · Identidad|1 · Личность|1 · Особистість|1 · Identité",
+ s2:"2 · Karakter|2 · Character|2 · Charakter|2 · Carácter|2 · Характер|2 · Характер|2 · Caractère",
+ s3:"3 · Görünüm|3 · Look|3 · Aussehen|3 · Aspecto|3 · Внешний вид|3 · Вигляд|3 · Apparence",
+ s4:"4 · Maliyet|4 · Cost|4 · Kosten|4 · Coste|4 · Стоимость|4 · Вартість|4 · Coût",
  name:"Coin adı|Coin name|Coin-Name|Nombre|Название|Назва|Nom du coin",
  nameh:"2–14 karakter; harf, rakam, boşluk|2–14 characters; letters, digits, spaces|2–14 Zeichen; Buchstaben, Ziffern, Leerzeichen|2–14 caracteres; letras, dígitos, espacios|2–14 символов; буквы, цифры, пробел|2–14 символів; літери, цифри, пробіл|2–14 caractères ; lettres, chiffres, espaces",
  sym:"Sembol|Symbol|Symbol|Símbolo|Символ|Символ|Symbole",
  symok:"Uygun|Available|Verfügbar|Disponible|Свободен|Вільний|Disponible",
  symtk:"Bu sembol alınmış|Already taken|Bereits vergeben|Ya existe|Уже занят|Уже зайнятий|Déjà pris",
  symbad:"3–5 harf ya da rakam|3–5 letters or digits|3–5 Buchstaben oder Ziffern|3–5 letras o dígitos|3–5 букв или цифр|3–5 літер або цифр|3 à 5 lettres ou chiffres",
+ slg:"Slogan (isteğe bağlı)|Slogan (optional)|Slogan (optional)|Eslogan (opcional)|Слоган (необязательно)|Гасло (необов'язково)|Slogan (facultatif)",
+ slgp:"Şehrin en sağlam coini|The city's most solid coin|Der solideste Coin der Stadt|La moneda más sólida de la ciudad|Самая надёжная монета города|Найнадійніша монета міста|Le coin le plus solide de la ville",
+ slgh:"Diğer oyuncular coinine dokununca görür.|Other players see it when they open your coin.|Andere Spieler sehen ihn beim Öffnen deines Coins.|Los demás lo ven al abrir tu moneda.|Другие игроки видят его, открыв монету.|Інші гравці бачать його, відкривши монету.|Les autres joueurs le voient en ouvrant ton coin.",
+ k0:"Sakin|Calm|Ruhig|Tranquila|Спокойная|Спокійна|Calme",
+ k1:"Dengeli|Balanced|Ausgewogen|Equilibrada|Сбалансированная|Збалансована|Équilibré",
+ k2:"Hareketli|Wild|Wild|Movida|Бурная|Бурхлива|Agité",
+ k0d:"Küçük dalgalanma, haberlerden az etkilenir. Uzun vadeli yatırımcıya uygun.|Small swings, barely moved by news. Good for long-term holders.|Kleine Schwankungen, kaum von News bewegt. Gut für Langfristige.|Oscilaciones pequeñas, poco afectada por noticias. Para largo plazo.|Малые колебания, новости почти не влияют. Для долгосрочных.|Малі коливання, новини майже не впливають. Для довгострокових.|Petites variations, peu sensible aux nouvelles. Pour le long terme.",
+ k1d:"Orta dalgalanma. Çoğu oyuncu coini böyle.|Medium swings. Most player coins are like this.|Mittlere Schwankungen. Die meisten Spieler-Coins sind so.|Oscilaciones medias. La mayoría de monedas son así.|Средние колебания. Большинство монет игроков такие.|Середні коливання. Більшість монет гравців такі.|Variations moyennes. La plupart des coins de joueurs.",
+ k2d:"Büyük iniş çıkışlar, haberler sert vurur. Risk de kazanç da büyük.|Big ups and downs, news hits hard. High risk, high reward.|Große Auf und Abs, News schlagen hart ein. Hohes Risiko.|Grandes subidas y bajadas, las noticias pegan fuerte. Alto riesgo.|Большие взлёты и падения, новости бьют сильно. Высокий риск.|Великі злети й падіння, новини б'ють сильно. Високий ризик.|Grands hauts et bas, les nouvelles frappent fort. Risque élevé.",
  col:"Renk|Color|Farbe|Color|Цвет|Колір|Couleur",
  ic:"Simge|Icon|Symbolbild|Icono|Значок|Значок|Icône",
- cost:"Maliyet|Cost|Kosten|Coste|Стоимость|Вартість|Coût",
  fee:"Çıkarma ücreti (servetinin %1'i, en az 1 Mn)|Launch fee (1% of net worth, min 1M)|Startgebühr (1 % des Vermögens, mind. 1 Mio.)|Tarifa (1 % del patrimonio, mín. 1 M)|Плата (1% состояния, мин. 1 млн)|Плата (1% статку, мін. 1 млн)|Frais (1 % de la fortune, min. 1 M)",
  cash:"Kasan|Your cash|Deine Kasse|Tu efectivo|Твоя касса|Твоя каса|Ta caisse",
  after:"Sonra kalan|Left after|Danach übrig|Te queda|Останется|Залишиться|Reste ensuite",
- depth:"Piyasa derinliği|Market depth|Markttiefe|Profundidad|Глубина рынка|Глибина ринку|Profondeur",
- how:"Nasıl çalışır|How it works|So funktioniert's|Cómo funciona|Как это работает|Як це працює|Comment ça marche",
+ depth:"Piyasa derinliği (ücret × 10)|Market depth (fee × 10)|Markttiefe (Gebühr × 10)|Profundidad (tarifa × 10)|Глубина рынка (плата × 10)|Глибина ринку (плата × 10)|Profondeur (frais × 10)",
+ move:"Tek işlemle en fazla|Most one trade can move it|Max. Bewegung pro Trade|Máximo por operación|Максимум за одну сделку|Максимум за одну угоду|Maximum par opération",
+ how:"Kurallar|Rules|Regeln|Reglas|Правила|Правила|Règles",
+ r0:"Kendi coinini yalnız Premium üyeler çıkarabilir. Premium biterse coinin piyasada kalır.|Only Premium members can launch a coin. If Premium ends, your coin stays on the market.|Nur Premium-Mitglieder können Coins starten. Endet Premium, bleibt dein Coin am Markt.|Solo los miembros Premium pueden lanzar monedas. Si termina, tu moneda sigue en el mercado.|Выпускать монеты могут только Premium-игроки. Если Premium закончится, монета останется.|Випускати монети можуть лише Premium-гравці. Якщо Premium закінчиться, монета залишиться.|Seuls les membres Premium peuvent lancer un coin. Si Premium expire, ton coin reste.",
  r1:"Coinin tüm oyunculara açılır; herkes aynı canlı fiyatla alıp satar.|Your coin is open to every player; everyone trades at the same live price.|Dein Coin ist für alle offen; alle handeln zum selben Live-Preis.|Tu moneda queda abierta a todos; todos operan al mismo precio en vivo.|Монета открыта всем игрокам; все торгуют по одной живой цене.|Монета відкрита всім гравцям; усі торгують за однією живою ціною.|Ton coin est ouvert à tous ; chacun échange au même prix en direct.",
- r2:"Ücretin tamamı coinin piyasa derinliğine gider: fiyat sağlam başlar. Bedava kurucu payı yok; istersen ilk alıcı sen ol.|The whole fee goes into the coin's market depth, so the price starts solid. No free founder coins; you can be the first buyer.|Die ganze Gebühr fließt in die Markttiefe, der Preis startet stabil. Keine Gratis-Gründercoins; du kannst der erste Käufer sein.|Toda la tarifa va a la profundidad del mercado: el precio empieza sólido. Sin monedas gratis para el fundador; puedes ser el primer comprador.|Вся плата идёт в глубину рынка — цена стартует устойчиво. Бесплатных монет основателю нет; можешь купить первым.|Уся плата йде в глибину ринку — ціна стартує стійко. Безкоштовних монет засновнику немає; можеш купити першим.|Tous les frais vont dans la profondeur du marché : le prix démarre solide. Pas de coins gratuits ; tu peux être le premier acheteur.",
- r3:"Aynı telefondaki hesaplar birbirinin coininde işlem yapamaz.|Accounts on the same phone can't trade each other's coins.|Konten auf demselben Handy können ihre Coins nicht gegenseitig handeln.|Las cuentas del mismo móvil no pueden operar con sus monedas entre sí.|Аккаунты на одном телефоне не могут торговать монетами друг друга.|Акаунти на одному телефоні не можуть торгувати монетами один одного.|Les comptes d'un même téléphone ne peuvent pas échanger leurs coins.",
- r4:"En fazla 3 coin, saatte 1 yeni coin. Prestijde elindeki coinler sıfırlanır, coinin piyasada kalır.|Max 3 coins, 1 new coin per hour. On prestige your holdings reset; your coin stays on the market.|Max. 3 Coins, 1 neuer pro Stunde. Beim Prestige verfallen Bestände, dein Coin bleibt am Markt.|Máx. 3 monedas, 1 nueva por hora. Con prestigio tus tenencias se reinician; tu moneda sigue en el mercado.|Макс. 3 монеты, 1 в час. При престиже твои монеты обнуляются, монета остаётся на рынке.|Макс. 3 монети, 1 на годину. При престижі твої монети обнуляються, монета лишається на ринку.|3 coins max, 1 nouveau par heure. Au prestige tes avoirs sont remis à zéro ; ton coin reste sur le marché.",
+ r2:"Ücretin tamamı coinin piyasa derinliğine gider. Bedava kurucu payı yok; istersen ilk alıcı sen ol.|The whole fee goes into the coin's market depth. No free founder coins; you can be the first buyer.|Die ganze Gebühr fließt in die Markttiefe. Keine Gratis-Gründercoins; du kannst zuerst kaufen.|Toda la tarifa va a la profundidad del mercado. Sin monedas gratis; puedes comprar primero.|Вся плата идёт в глубину рынка. Бесплатных монет нет; можешь купить первым.|Уся плата йде в глибину ринку. Безкоштовних монет немає; можеш купити першим.|Tous les frais vont dans la profondeur du marché. Pas de coins gratuits ; tu peux acheter en premier.",
+ r3:"Tek bir alım ya da satış fiyatı en fazla %50 oynatabilir. Büyük işlemler parça parça yapılır.|A single buy or sell can move the price by at most 50%. Big trades go in parts.|Ein einzelner Kauf oder Verkauf bewegt den Preis höchstens um 50 %. Große Trades in Teilen.|Una sola compra o venta mueve el precio como máximo un 50 %. Las grandes, por partes.|Одна покупка или продажа двигает цену максимум на 50%. Крупные сделки — частями.|Одна купівля чи продаж рухає ціну максимум на 50%. Великі угоди — частинами.|Un seul achat ou vente bouge le prix de 50 % max. Les gros ordres se font en plusieurs fois.",
+ r4:"Coinler net değerine 'hepsini satsan eline geçecek' tutarla eklenir; fiyatı şişirmek servetini büyütmez.|Coins count toward net worth at what you'd get selling them all, so pumping the price doesn't grow your fortune.|Coins zählen zum Vermögen mit dem Erlös bei Komplettverkauf; Hochtreiben bringt nichts.|Las monedas cuentan en tu patrimonio por lo que recibirías vendiéndolo todo; inflar el precio no sirve.|Монеты входят в состояние по сумме при продаже всего; разгон цены не помогает.|Монети входять у статок за сумою при продажу всього; розгін ціни не допомагає.|Les coins comptent dans ta fortune au prix de vente totale ; gonfler le prix ne sert à rien.",
+ r5:"Prestijde yalnız senin elindeki coinler sıfırlanır. Coinin piyasada kalır, diğer oyuncuların payı da kalır.|On prestige only your own holdings reset. Your coin stays on the market, and other players keep theirs.|Beim Prestige verfallen nur deine Bestände. Dein Coin bleibt, andere behalten ihre Anteile.|Con prestigio solo se reinician tus tenencias. Tu moneda sigue y los demás conservan las suyas.|При престиже обнуляются только твои монеты. Монета остаётся, у других игроков доли сохраняются.|При престижі обнуляються лише твої монети. Монета залишається, частки інших гравців зберігаються.|Au prestige seuls tes avoirs sont remis à zéro. Ton coin reste, les autres gardent leurs parts.",
+ r6:"En fazla 3 coin, saatte 1 yeni coin. Aynı telefondaki hesaplar birbirinin coininde işlem yapamaz.|Max 3 coins, 1 new coin per hour. Accounts on the same phone can't trade each other's coins.|Max. 3 Coins, 1 pro Stunde. Konten auf demselben Handy können ihre Coins nicht handeln.|Máx. 3 monedas, 1 por hora. Las cuentas del mismo móvil no operan entre sí.|Макс. 3 монеты, 1 в час. Аккаунты на одном телефоне не торгуют монетами друг друга.|Макс. 3 монети, 1 на годину. Акаунти на одному телефоні не торгують монетами один одного.|3 coins max, 1 par heure. Les comptes d'un même téléphone ne s'échangent pas leurs coins.",
  go:"Coini çıkar|Launch coin|Coin starten|Lanzar moneda|Выпустить|Випустити|Lancer le coin",
  conf:"Onayla|Confirm|Bestätigen|Confirmar|Подтвердить|Підтвердити|Confirmer",
  cancel:"Vazgeç|Cancel|Abbrechen|Cancelar|Отмена|Скасувати|Annuler",
  full:"3 coin hakkını doldurdun|You've used all 3 coin slots|Alle 3 Coin-Plätze belegt|Has usado los 3 huecos|Все 3 слота заняты|Усі 3 слоти зайняті|Les 3 emplacements sont pris",
- lack:"Kasa yetersiz|Not enough cash|Nicht genug Geld|Efectivo insuficiente|Недостаточно денег|Недостатньо грошей|Pas assez d'argent"};
+ lack:"Kasa yetersiz|Not enough cash|Nicht genug Geld|Efectivo insuficiente|Недостаточно денег|Недостатньо грошей|Pas assez d'argent",
+ lkT:"Kendi coinini çıkar|Launch your own coin|Eigenen Coin starten|Lanza tu propia moneda|Выпусти свою монету|Випусти свою монету|Lance ton propre coin",
+ lkD:"Coin çıkarmak Premium ayrıcalığıdır. Adını, sembolünü, sloganını, karakterini ve görünümünü sen seç; tüm oyuncular canlı piyasada alıp satsın.|Launching a coin is a Premium perk. Pick its name, symbol, slogan, character and look; every player trades it on the live market.|Einen Coin zu starten ist ein Premium-Vorteil. Wähle Name, Symbol, Slogan, Charakter und Aussehen; alle handeln ihn live.|Lanzar una moneda es una ventaja Premium. Elige nombre, símbolo, eslogan, carácter y aspecto; todos la operan en vivo.|Выпуск монеты — привилегия Premium. Выбери название, символ, слоган, характер и вид; все игроки торгуют ею вживую.|Випуск монети — привілей Premium. Обери назву, символ, гасло, характер і вигляд; усі гравці торгують нею наживо.|Lancer un coin est un avantage Premium. Choisis nom, symbole, slogan, caractère et apparence ; tout le monde l'échange en direct.",
+ lkB:"Premium'u gör|See Premium|Premium ansehen|Ver Premium|Открыть Premium|Відкрити Premium|Voir Premium"};
 const ICK='<svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const RIC=["M3 12h18M12 3c3 3.3 3 14.7 0 18M12 3c-3 3.3-3 14.7 0 18M5 7.5h14M5 16.5h14","M4 18h16M7 15V9M12 15V5M17 15v-4","M8 3h8v18H8zM11 18h2","M12 3v4M12 17v4M4 12h3M17 12h3M7 7l2 2M15 15l2 2M17 7l-2 2M9 15l-2 2"];
+const PMI='<svg viewBox="0 0 24 24" width="13" height="13" style="vertical-align:-2px"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z" fill="currentColor"/></svg>';
+const RIC=["M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z","M3 12h18M12 3c3 3.3 3 14.7 0 18M12 3c-3 3.3-3 14.7 0 18","M4 18h16M7 15V9M12 15V5M17 15v-4","M3 12h4l3-7 4 14 3-7h4","M4 20h16M6 20V9l6-5 6 5v11","M12 3v4M12 17v4M4 12h3M17 12h3M7 7l2 2M15 15l2 2M17 7l-2 2M9 15l-2 2","M8 3h8v18H8zM11 18h2"];
+/* 5 yeni simge + 5 yeni renk (sunucu 0..11) */
+try{if(CNP.length<12)CNP.push("M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z","M12 2c3.5 2.5 5 6.5 4.5 11l2.5 3-3 1.5-1.5-2h-5l-1.5 2-3-1.5 2.5-3C7 8.5 8.5 4.5 12 2zM10.5 19h3L12 22z","M4 21V10l8-6 8 6v11h-6v-6h-4v6z","M7 4h10l4 5-9 12L3 9z","M12 20.5S3.5 15 3.5 9A4.5 4.5 0 0 1 12 6.6 4.5 4.5 0 0 1 20.5 9c0 6-8.5 11.5-8.5 11.5z");
+ if(CNC.length<12)CNC.push("#ff7ab6","#8bd450","#c8ccd8","#b08968","#5b6cff")}catch(e){}
 if(!document.getElementById("cxmcss")){const st=document.createElement("style");st.id="cxmcss";st.textContent=`
 .cxm{padding:14px 14px 16px!important}
-.cxm-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.cxm-h b{font-size:17px}.cxm-h span{font-size:12px;padding:3px 9px;border-radius:10px;background:#1d2a3d;color:#9fb6d6}
-.cxm-pv{position:relative;border-radius:18px;padding:16px;overflow:hidden;display:flex;gap:14px;align-items:center;border:1px solid #ffffff1f}
+.cxm-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.cxm-h b{font-size:17px;flex:1}.cxm-h .sl{font-size:12px;padding:3px 9px;border-radius:10px;background:#1d2a3d;color:#9fb6d6}
+.cxpm{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:9px;background:linear-gradient(135deg,#6d3cff,#b07bff);color:#fff;letter-spacing:.3px}
+.cxm-pv{position:relative;border-radius:18px;padding:16px;overflow:hidden;display:flex;gap:14px;align-items:center;border:1px solid #ffffff1f;min-height:96px}
 .cxm-pv .ig{flex:none;filter:drop-shadow(0 6px 14px #0008)}
-.cxm-pv .tx{flex:1;min-width:0}.cxm-pv .nm{font-size:20px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cxm-pv .tx{flex:1;min-width:0;position:relative;z-index:1}.cxm-pv .nm{font-size:20px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cxm-pv .sy{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;letter-spacing:.8px;padding:2px 8px;border-radius:8px;background:#0006;color:#fff}
-.cxm-pv .st{font-size:11.5px;color:#ffffffc0;margin-top:6px}
+.cxm-pv .kc{display:inline-block;margin:4px 0 0 6px;font-size:11px;padding:2px 8px;border-radius:8px;background:#ffffff24;color:#fff}
+.cxm-pv .sg{font-size:12px;color:#ffffffd8;margin-top:6px;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cxm-pv .st{font-size:11px;color:#ffffffa8;margin-top:4px}
 .cxm-pv .tg{position:absolute;top:10px;right:12px;font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:#ffffffa8}
-.cxm-pv svg.sp{position:absolute;right:0;bottom:0;opacity:.22;pointer-events:none}
-.cxm-l{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 6px;font-size:12.5px;color:var(--mu)}
+.cxm-pv svg.sp{position:absolute;right:0;top:0;opacity:.16;pointer-events:none}
+.cxm-sec{margin:16px 0 2px;font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#8fa3bf}
+.cxm-l{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 6px;font-size:12.5px;color:var(--mu)}
 .cxm-l em{font-style:normal;font-size:11.5px}
 .cxm input{width:100%;box-sizing:border-box}
+.cxm-hn{font-size:11.5px;margin-top:4px;color:var(--mu)}
 .cxm-st{display:flex;align-items:center;gap:5px;font-size:12px;margin-top:5px;min-height:16px}
 .cxm-st.ok{color:#2fe0a0}.cxm-st.no{color:#ff7a7a}
-.cxm-sw{display:flex;gap:9px;flex-wrap:wrap}
-.cxm-sw button{width:34px;height:34px;min-width:0;min-height:0;padding:0;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 2px #0003}
-.cxm-sw button.on{border-color:#fff;transform:scale(1.08)}
-.cxm-ic{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cxm-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.cxm-k button{min-width:0;min-height:0;padding:9px 8px 8px;border-radius:14px;border:2px solid var(--bd);background:#0f1724;text-align:left;display:flex;flex-direction:column;gap:4px;color:var(--tx)}
+.cxm-k button.on{border-color:#2fe0a0;background:#11241f}
+.cxm-k b{font-size:13px}.cxm-k svg{width:100%;height:26px}
+.cxm-kd{font-size:12px;line-height:1.4;color:#c7d3e3;margin-top:8px;min-height:34px}
+.cxm-sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.cxm-sw button{aspect-ratio:1;width:100%;min-width:0;min-height:0;padding:0;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 2px #0003}
+.cxm-sw button.on{border-color:#fff}
+.cxm-ic{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .cxm-ic button{aspect-ratio:1;padding:0;min-width:0;min-height:0;width:100%;border-radius:12px;border:2px solid var(--bd);background:#0f1724;display:flex;align-items:center;justify-content:center}
 .cxm-ic button.on{border-color:#fff;background:#1b2638}
-.cxm-box{margin-top:14px;border-radius:14px;background:#0f1724;border:1px solid var(--bd);padding:10px 12px}
+.cxm-box{margin-top:8px;border-radius:14px;background:#0f1724;border:1px solid var(--bd);padding:10px 12px}
 .cxm-box .rw{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:5px 0}
 .cxm-box .rw span{color:var(--mu)}.cxm-box .rw b{white-space:nowrap;margin-left:10px}.cxm-box .rw b.bad{color:#ff7a7a}
 .cxm-box .rw+.rw{border-top:1px solid #ffffff0d}
@@ -13082,43 +13137,279 @@ if(!document.getElementById("cxmcss")){const st=document.createElement("style");
 .cxm-hw .it{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.4;color:#c7d3e3;margin-top:9px}
 .cxm-hw .it svg{flex:none;margin-top:1px}
 .cxm-bt{display:flex;gap:8px;margin-top:14px}.cxm-bt .go{flex:1}
-.cxm-bt button:disabled{opacity:.45}`;document.head.appendChild(st)}
+.cxm-bt button:disabled{opacity:.45}
+.cxm-lk{text-align:center;padding:6px 4px 2px}
+.cxm-lk .ib{width:64px;height:64px;margin:4px auto 10px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#3a1d86,#7b4dff);box-shadow:0 10px 26px #6d3cff55}
+.cxm-lk b{font-size:17px;display:block}.cxm-lk p{font-size:13px;line-height:1.45;color:#c7d3e3;margin:8px 0 12px}
+.cxnew{background:#173a5c!important;color:#8fd0ff!important}
+.cxinfo{margin:4px 0 8px;padding:10px 12px;border-radius:12px;background:#0f1724;border:1px solid var(--bd);font-size:12.5px}
+.cxinfo .sg{font-style:italic;color:#e3ebf6;margin-bottom:6px}
+.cxinfo .rw{display:flex;justify-content:space-between;padding:3px 0;color:var(--mu)}.cxinfo .rw b{color:var(--tx);font-weight:600}
+.cxmkb{display:flex!important;align-items:center;justify-content:center;gap:8px}`;document.head.appendChild(st)}
+const KSG=[.04,.07,.11];
+function spark(seed,amp,w,h){let y=h/2,p="";for(let k=0;k<=16;k++){const r=((hsh(seed+":"+k)%1000)/1000-.5);y=Math.max(3,Math.min(h-3,y*.7+h/2*.3+r*amp*h*2.2));p+=(k?"L":"M")+(k*w/16).toFixed(1)+","+y.toFixed(1)}return p}
 let MF={c:0};
+function lockForm(f){const w=el("div","cxm-lk",null,f);w.innerHTML=`<div class="ib"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z" fill="#fff"/></svg></div><b>${escH(T("lkT"))}</b><span class="cxpm" style="margin-top:6px">${PMI}Premium</span><p>${escH(T("lkD"))}</p>`;
+ const bt=el("div","cxm-bt",null,f);const g=el("button","go",T("lkB"),bt);g.onclick=()=>{try{pmOpen()}catch(e){}};const c=el("button",null,T("cancel"),bt);c.onclick=()=>{cmk=null;render()}}
 function makeForm(v){const inp=v.querySelector('input[maxlength="14"]');const f=inp&&inp.closest(".card,.cd");if(!f||f.dataset.cxm)return;f.dataset.cxm="1";f.classList.add("cxm");nt(f);f.innerHTML="";
- const m=cmk,mine=Object.values(CX.me).filter(Boolean).length,fe=feeEst(),taken=new Set(S.cn.map((x,i)=>{try{return cdf(i).sym}catch(e){return""}}));
- const h=el("div","cxm-h",null,f);el("b",null,T("title"),h);el("span",null,T("slots").replace("{n}",mine),h);
+ if(!pmA()){lockForm(f);return}
+ const m=cmk;if(m.k==null)m.k=1;const mine=Object.values(CX.me).filter(Boolean).length,fe=feeEst(),taken=new Set(S.cn.map((x,i)=>{try{return cdf(i).sym}catch(e){return""}}));
+ const h=el("div","cxm-h",null,f);el("b",null,T("title"),h);const pm=el("span","cxpm",null,h);pm.innerHTML=PMI+"Premium";el("span","sl",T("slots").replace("{n}",mine),h);
  const pv=el("div","cxm-pv",null,f);
- el("div","mu",T("name"),f).className="cxm-l";const l1=f.lastChild;const c1=el("em",null,"",l1);
+ el("div","cxm-sec",T("s1"),f);
+ el("div",null,T("name"),f).className="cxm-l";const c1=el("em",null,"",f.lastChild);
  const i1=el("input",null,null,f);i1.type="text";i1.maxLength=14;i1.value=m.n||"";i1.placeholder="Tapu Coin";
- el("div","mu",T("nameh"),f).style.cssText="font-size:11.5px;margin-top:4px";
- el("div",null,T("sym"),f).className="cxm-l";const l2=f.lastChild;const c2=el("em",null,"",l2);
+ el("div","cxm-hn",T("nameh"),f);
+ el("div",null,T("sym"),f).className="cxm-l";const c2=el("em",null,"",f.lastChild);
  const i2=el("input",null,null,f);i2.type="text";i2.maxLength=5;i2.value=m.s||"";i2.placeholder="TAPU";i2.style.textTransform="uppercase";i2.style.letterSpacing="1px";
  const st=el("div","cxm-st",null,f);
+ el("div",null,T("slg"),f).className="cxm-l";const c3=el("em",null,"",f.lastChild);
+ const i3=el("input",null,null,f);i3.type="text";i3.maxLength=40;i3.value=m.ds||"";i3.placeholder=T("slgp");
+ el("div","cxm-hn",T("slgh"),f);
+ el("div","cxm-sec",T("s2"),f);const kg=el("div","cxm-k",null,f);const kd=el("div","cxm-kd",null,f);
+ el("div","cxm-sec",T("s3"),f);
  el("div",null,T("col"),f).className="cxm-l";const sw=el("div","cxm-sw",null,f);
  el("div",null,T("ic"),f).className="cxm-l";const ig=el("div","cxm-ic",null,f);
- const bx=el("div","cxm-box",null,f);
- const hw=el("details","cxm-hw",null,f);hw.open=true;el("summary",null,T("how"),hw);
- [["r1",0,"#7fd8ff"],["r2",1,"#2fe0a0"],["r3",2,"#f2c14e"],["r4",3,"#c9a6ff"]].forEach(([k,ix,c])=>{const it=el("div","it",null,hw);it.innerHTML=`<svg viewBox="0 0 24 24" width="20" height="20"><rect width="24" height="24" rx="7" fill="${c}22"/><path d="${RIC[ix]}" fill="none" stroke="${c}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" transform="translate(3 3) scale(.75)"/></svg><span>${escH(T(k))}</span>`});
+ el("div","cxm-sec",T("s4"),f);const bx=el("div","cxm-box",null,f);
+ const hw=el("details","cxm-hw",null,f);el("summary",null,T("how"),hw);
+ [["r0",0,"#c9a6ff"],["r1",1,"#7fd8ff"],["r2",2,"#2fe0a0"],["r3",3,"#f2c14e"],["r4",4,"#ff9f7a"],["r5",5,"#8bd450"],["r6",6,"#9fb6d6"]].forEach(([k,ix,c])=>{const it=el("div","it",null,hw);it.innerHTML=`<svg viewBox="0 0 24 24" width="20" height="20"><rect width="24" height="24" rx="7" fill="${c}22"/><path d="${RIC[ix]}" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(3 3) scale(.75)"/></svg><span>${escH(T(k))}</span>`});
  const bt=el("div","cxm-bt",null,f);const go=el("button","go",T("go"),bt);const cn=el("button",null,T("cancel"),bt);cn.onclick=()=>{cmk=null;render()};
  const okSym=()=>/^[A-Z0-9]{3,5}$/.test(m.s||"")&&!taken.has(m.s);const okName=()=>{const n=(m.n||"").trim();return n.length>=2&&n.length<=14&&/^[\p{L}\p{N} .'-]+$/u.test(n)};
- const paint=()=>{const col=CNC[m.c||0];
+ const okSlg=()=>!/[<>{}\\]/.test(m.ds||"")&&(m.ds||"").length<=40;
+ const paint=()=>{const col=CNC[m.c||0],K=m.k==null?1:m.k;
   pv.style.background=`linear-gradient(135deg,${col}e6,${col}55 55%,#0b111b 120%)`;
-  let sp="";const sd=hsh((m.n||"")+(m.s||""));let y=34;for(let k=0;k<=12;k++){y=Math.max(6,Math.min(40,y+((sd>>k)&3)*4-6));sp+=(k?"L":"M")+(k*15)+","+y}
-  pv.innerHTML=`<div class="tg">${escH(T("prev"))}</div><div class="ig">${cnIc(col,m.i||0,64)}</div><div class="tx"><div class="nm">${escH((m.n||"").trim()||"Tapu Coin")}</div><span class="sy">${escH(m.s||"TAPU")}</span><div class="st">${escH(T("start"))}: ${escH(T("rnd"))}</div></div><svg class="sp" viewBox="0 0 180 46" width="180" height="46"><path d="${sp}" fill="none" stroke="#fff" stroke-width="2"/></svg>`;
-  c1.textContent=((m.n||"").length)+"/14";c2.textContent=((m.s||"").length)+"/5";
+  const sp=spark((m.n||"")+(m.s||""),KSG[K]*3.2,180,46);
+  pv.innerHTML=`<div class="tg">${escH(T("prev"))}</div><div class="ig">${cnIc(col,m.i||0,64)}</div><div class="tx"><div class="nm">${escH((m.n||"").trim()||"Tapu Coin")}</div><span class="sy">${escH(m.s||"TAPU")}</span><span class="kc">${escH(T("k"+K))}</span>${(m.ds||"").trim()?`<div class="sg">“${escH(m.ds.trim())}”</div>`:""}<div class="st">${escH(T("rnd"))}</div></div><svg class="sp" viewBox="0 0 180 46" width="180" height="46"><path d="${sp}" fill="none" stroke="#fff" stroke-width="2"/></svg>`;
+  c1.textContent=((m.n||"").length)+"/14";c2.textContent=((m.s||"").length)+"/5";c3.textContent=((m.ds||"").length)+"/40";
   const s=m.s||"";st.className="cxm-st "+(okSym()?"ok":s.length?"no":"");st.innerHTML=!s.length?"":okSym()?ICK+escH(T("symok")):escH(/^[A-Z0-9]{3,5}$/.test(s)?T("symtk"):T("symbad"));
+  kg.innerHTML="";[0,1,2].forEach(j=>{const b=el("button",j==K?"on":"",null,kg);b.innerHTML=`<b>${escH(T("k"+j))}</b><svg viewBox="0 0 100 26" preserveAspectRatio="none"><path d="${spark("k"+j,KSG[j]*3.4,100,26)}" fill="none" stroke="${j==K?"#2fe0a0":"#6d819c"}" stroke-width="2" stroke-linejoin="round"/></svg>`;b.onclick=()=>{m.k=j;MF.c=0;paint()}});
+  kd.textContent=T("k"+K+"d");
   sw.innerHTML="";CNC.forEach((c,j)=>{const b=el("button",j==(m.c||0)?"on":"",null,sw);b.style.background=c;b.onclick=()=>{m.c=j;MF.c=0;paint()}});
   ig.innerHTML="";CNP.forEach((_,j)=>{const b=el("button",j==(m.i||0)?"on":"",null,ig);b.innerHTML=cnIc(col,j,26);b.onclick=()=>{m.i=j;MF.c=0;paint()}});
   const lack=S.cash<fe;
-  bx.innerHTML=`<div class="rw"><span>${escH(T("fee"))}</span><b class="num">≈ ${F(fe)}</b></div><div class="rw"><span>${escH(T("cash"))}</span><b class="num">${F(S.cash)}</b></div><div class="rw"><span>${escH(T("after"))}</span><b class="num ${lack?"bad":""}">${lack?escH(T("lack")):"≈ "+F(S.cash-fe)}</b></div><div class="rw"><span>${escH(T("depth"))}</span><b class="num">≈ ${F(fe*10)}</b></div>`;
-  const can=okSym()&&okName()&&!lack&&mine<3;go.disabled=!can;
+  bx.innerHTML=`<div class="rw"><span>${escH(T("fee"))}</span><b class="num">≈ ${F(fe)}</b></div><div class="rw"><span>${escH(T("cash"))}</span><b class="num">${F(S.cash)}</b></div><div class="rw"><span>${escH(T("after"))}</span><b class="num ${lack?"bad":""}">${lack?escH(T("lack")):"≈ "+F(S.cash-fe)}</b></div><div class="rw"><span>${escH(T("depth"))}</span><b class="num">≈ ${F(fe*10)}</b></div><div class="rw"><span>${escH(T("move"))}</span><b class="num">±%50</b></div>`;
+  const can=okSym()&&okName()&&okSlg()&&!lack&&mine<3;go.disabled=!can;
   go.textContent=mine>=3?T("full"):MF.c&&Date.now()-MF.c<5000?T("conf")+" · "+F(fe):T("go")};
  i1.oninput=()=>{m.n=i1.value;if(!m.sd){m.s=m.n.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,4);i2.value=m.s}MF.c=0;paint()};
  i2.oninput=()=>{m.sd=1;m.s=i2.value.toUpperCase().replace(/[^A-Z0-9]/g,"");i2.value=m.s;MF.c=0;paint()};
+ i3.oninput=()=>{m.ds=i3.value.replace(/[<>{}\\]/g,"");if(m.ds!==i3.value)i3.value=m.ds;MF.c=0;paint()};
  go.onclick=()=>{if(go.disabled)return;if(!(MF.c&&Date.now()-MF.c<5000)){MF.c=Date.now();paint();setTimeout(()=>{if(MF.c&&Date.now()-MF.c>=5000){MF.c=0;try{paint()}catch(e){}}},5100);return}MF.c=0;cnMake()};
  paint()}
+/* liste: yeni coin etiketi, ayrıntıda coin kartı, çıkar düğmesinde Premium rozeti */
+const KNM=k=>T("k"+(k==null?1:k));
+const IFX={by:"Kurucu|Founder|Gründer|Fundador|Основатель|Засновник|Fondateur",ch:"Karakter|Character|Charakter|Carácter|Характер|Характер|Caractère",at:"Çıkış|Launched|Gestartet|Lanzada|Выпущена|Випущена|Lancé",dp:"Piyasa derinliği|Market depth|Markttiefe|Profundidad|Глубина рынка|Глибина ринку|Profondeur",
+ nw:"Yeni|New|Neu|Nueva|Новая|Нова|Nouveau",nwh:"24 saatten yeni: değişim yüzdesi 1 gün dolunca görünür|Under 24h old: change % shows after 1 day|Jünger als 24 Std.: Änderung erscheint nach 1 Tag|Menos de 24 h: el % aparece tras 1 día|Моложе 24 ч: % изменения появится через сутки|Молодша за 24 год: % зміни з'явиться через добу|Moins de 24 h : la variation s'affiche après 1 jour"};
+function rowDecor(v){v.querySelectorAll("[data-fk][data-ft='c']").forEach(r=>{const i=symIdx(r.dataset.fk),s=S.cn[i];if(!s)return;
+  if(s.nw){const ch=r.lastElementChild&&r.lastElementChild.querySelector(".chip");if(ch&&!ch.classList.contains("cxnew")){ch.classList.remove("r");ch.classList.add("cxnew");ch.textContent=Q(IFX.nw);nt(ch)}}
+  if(typeof cs!="undefined"&&cs===i){const dv=r.nextElementSibling;let d;try{d=cdf(i)}catch(e){}if(dv&&d&&d.by!==undefined&&!dv.querySelector(".cxinfo")){const b=nt(el("div","cxinfo",null,null));
+   const dt=s.at?new Date(s.at):null;b.innerHTML=(s.ds?`<div class="sg">“${escH(s.ds)}”</div>`:"")+
+    `<div class="rw"><span>${escH(Q(IFX.by))}</span><b>${escH(d.by||"—")}</b></div><div class="rw"><span>${escH(Q(IFX.ch))}</span><b>${escH(KNM(s.sgk))}</b></div>`+
+    (dt?`<div class="rw"><span>${escH(Q(IFX.at))}</span><b>${dt.toLocaleDateString()} ${String(dt.getHours()).padStart(2,"0")}:${String(dt.getMinutes()).padStart(2,"0")}</b></div>`:"")+
+    `<div class="rw"><span>${escH(Q(IFX.dp))}</span><b>${F(s.D||0)}</b></div>`+(s.nw?`<div class="rw" style="color:#8fd0ff">${escH(Q(IFX.nwh))}</div>`:"");
+   dv.insertBefore(b,dv.firstChild)}}});
+ const mk=[...v.querySelectorAll("button.go")].find(b=>b.style.width==="100%"&&!b.closest(".cxm"));
+ if(mk&&!mk.querySelector(".cxpm")){mk.classList.add("cxmkb");const t=el("span","cxpm",null,mk);t.innerHTML=PMI+"Premium";nt(t)}}
 if(typeof render=="function"){const _r=render;render=function(){const x=_r.apply(this,arguments);decor();return x}}
 window.__cxDecor=decor;
+})();
+
+/* fix1280 (19.12): ANA EKRAN CANLI ŞEHİR MAKETİ — Dünya'nın izometrik motoruyla (ISO.district).
+   Bilal: "ana ekrandaki canlı şehir maketini 3D modellere ve temaya uygun, canlı, araçlara ve çevreye önem ver, akıcı olsun".
+   - Maket: son 6 proje gerçek tip/kat/tasarım/inşaat evresiyle (fix1271'deki eşleme), boş yerde "Yeni proje" arsası, kalan yerler komşu binalar.
+     Bölge = son projenin ili, mevsim = season(), gündüz/akşam/gece/şafak = ph() (ISO kendi ışıklarını çizer).
+   - Akıcılık: maket bir kez SVG olarak üretilir ve <img> (blob) olarak gösterilir: DOM'da binlerce öğe yok, her karede yeniden boyanmaz.
+     SMIL animasyonları ayıklanır. Canlılık ayrı katmanda: araçlar, yayalar, kaynak kıvılcımı, kuşlar, bulut gölgeleri — hepsi
+     Web Animations (transform/opacity, GPU). Ekran dışındayken durur. prefers-reduced-motion → hareket yok.
+   - Araçlar yalnız öndeki caddelerde (binaların önünde kalır; arkadaki yollarda bina önünden geçiyormuş gibi görünürdü).
+   - Yeniden çizim yalnız anahtar değişince (evre, mevsim, bölge, proje evresi); geçiş yumuşak.
+   - Eski sahneye dönmek: window.__scOld=1. ISO yüklenmeden önce eski sahne görünür. */
+(function(){
+if(typeof sceneUp!="function")return;
+const FRx=()=>typeof FR!="undefined"&&FR;
+const Q=s=>{const a=s.split("|");return FRx()?(a[6]||a[1]):kzL(a.slice(0,6).join("|"))};
+const CALM=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}};
+const LITE=()=>{try{return (navigator.hardwareConcurrency||8)<=4}catch(e){return false}};
+const REGN={Akdeniz:"akdeniz",Ege:"ege",Marmara:"marmara",Karadeniz:"karadeniz","İç Anadolu":"ic","Doğu Anadolu":"dogu","Güneydoğu":"guneydogu"};
+function regOf(il,pf,e){try{const o=IL[il];if(!o)return"sehir";if(o.n=="Nevşehir"&&pf<2)return"kapadokya";if(pf===3)return e=="sea"?"prestij":"sehir";if(pf===2&&["İstanbul","Ankara","İzmir"].includes(o.n))return"sehir";return REGN[RG[o.r]]||"ic"}catch(x){return"sehir"}}
+const K=.36,G=.2,COLS=3,ROWS=2,TK=18*K;
+const SC=(U,V,z)=>[190*K+(U-V)*150*K,112*K+(U+V)*75*K-(z||0)];
+const UM=COLS*(1+G)-G/2,VM=ROWS*(1+G)-G/2;
+const ok=()=>!!(window.ISO&&ISO.district&&ISO.DP)&&!window.__scOld;
+
+/* ---------- proje → bina ---------- */
+function phOf(p){if(p.prog>=p.L)return 3;const r=p.prog/p.L;return r<.16?0:r<.52?1:2}
+function plotOf(p,ph){let id="pj."+(p.pid||p.pk2||p.i),feat=null;
+ try{if(p.ar2){const q=String(p.ar2).split(".");id=q.length===3?q[0]+"."+q[1]+".0."+q[2]:p.ar2}else if(p.il!=null&&p.d!=null&&typeof parcels=="function"){const ls=parcels(p.il,p.d).filter(x=>!String(x.key).startsWith("dn."));const k=ls.findIndex(x=>x.key===p.pk);if(k>=0){id=p.il+"."+p.d+".0."+k;feat=ls[k].e}}}catch(x){}
+ if(feat==="sea")feat=null;
+ let t="konut",nf=4;try{const o=window.__btOpts&&__btOpts(p);if(o){t=p.bt&&o.al[p.bt]?p.bt:((p.i===6||p.i===7||p.i===5)&&o.al.villa?"villa":o.t0);nf=t==="ciftlik"?1:Math.max(1,Math.min(o.al[t],(p.nf|0)||Math.min(o.al[t],o.B)))}}catch(x){}
+ let R=null;try{if(typeof dzRes=="function"){const z=p.dz||(p.il!=null&&typeof dzAuto=="function"?dzAuto(p.il,p.pk&&p.pk.sd!=null?p.pk.sd:p.i*7+3):null);if(z)R=dzRes(z)}}catch(x){}
+ const St=R&&R.st||{},co=R&&ISO.DP[R.co]?R.co:Object.keys(ISO.DP)[(p.i||0)%Object.keys(ISO.DP).length],fc=R?R.fc:"paint",rf=R?R.rf:"flat",ex=R?R.ex.slice(0,4):[];
+ return{id,feat,own:{st:"yok"},bld:{t,nf,fc,rf,pi:0,ph,co,ex,mine:1,win:St.win,bal:St.bal,f:St.f||[]},_k:[id,t,nf,ph,co,fc,rf,ex.join(",")].join("/")}}
+const FILL=[{t:"konut",nf:5,co:2},{t:"konut",nf:3,co:4},{t:"otel",nf:6,co:1},{t:"konut",nf:7,co:3},{t:"villa",nf:2,co:0},{t:"kule",nf:12,co:5}];
+function fillerOf(n){const f=FILL[n%FILL.length],ks=Object.keys(ISO.DP);return{id:"home.f"+n,own:{st:"yok"},bld:{t:f.t,nf:f.nf,fc:"paint",rf:n%2?"hip":"flat",pi:n%4,ph:3,co:ks[f.co%ks.length],ex:[]},_k:"f"+n}}
+
+/* ---------- maket görüntüsü ---------- */
+const CACHE=new Map();
+function build(){const pr=S.pr.slice(-6),b0=S.pr.length-pr.length,plots=[],meta=[];
+ pr.forEach((p,k)=>{const ph=phOf(p);const o=plotOf(p,ph);plots.push(o);meta.push({kind:"p",idx:b0+k,p})});
+ let add=-1;for(let n=pr.length;n<6;n++){if(add<0){add=n;plots.push({id:"home.new",own:{st:"bos"},_k:"new"});meta.push({kind:"n"})}else{plots.push(fillerOf(n));meta.push({kind:"f"})}}
+ const last=pr.length?pr[pr.length-1]:null;let pf=1;try{if(last)pf=dprof(last.il,last.d)}catch(x){}
+ const reg=last?regOf(last.il,pf,null):"sehir",P=typeof ph=="function"?ph():0,sea=typeof season=="function"?season():1;
+ const key=[reg,P,sea,plots.map(x=>x._k).join(",")].join("|");
+ return{key,plots,meta,reg,P,sea}}
+function render2(B){if(CACHE.has(B.key))return CACHE.get(B.key);
+ const h=ISO.district({plots:B.plots.map(p=>{const o=Object.assign({},p);delete o._k;return o}),cols:COLS,reg:B.reg,sea:B.sea,night:B.P==2,ph:B.P,seed:"home",pxw:360,nogate:1,nocars:1,novig:1,k:K});
+ const m=h.match(/<svg[^>]*class="isod"[\s\S]*?<\/svg>/);if(!m)return null;let sv=m[0];
+ const cells=[];sv.replace(/<g transform="translate\(([-\d.]+),([-\d.]+)\) scale\([\d.]+\)" data-cx="[-\d.]+" data-cy="[-\d.]+"[^>]*?data-i="(\d+)"/g,(a,x,y,i)=>{cells[+i]=[+x,+y];return a});
+ const cs=cells.filter(Boolean);if(cs.length<6)return null;
+ const cx=cs.map(c=>c[0]+190*K),cy=cs.map(c=>c[1]+187*K);
+ let x0=Math.min(...cx)-190*K*.98,x1=Math.max(...cx)+190*K*.98,y0=Math.min(...cy)-215*K,y1=Math.max(...cy)+128*K;
+ let w=x1-x0,hh=y1-y0;const A=360/226;if(w/hh<A){const nw=hh*A;x0-=(nw-w)/2;w=nw}else{const nh=w/A;y0-=(nh-hh)*.72;hh=nh}
+ const vb=[x0,y0,w,hh];
+ sv=sv.replace(/viewBox="[^"]*"/,'viewBox="'+vb.map(v=>v.toFixed(1)).join(" ")+'" preserveAspectRatio="xMidYMid slice"').replace(/\swidth="100%"/,' width="720" height="452"')
+  .replace(/<animate(Motion|Transform)?\b[^>]*\/>/g,"").replace(/<animate(Motion|Transform)?\b[^>]*>[\s\S]*?<\/animate(Motion|Transform)?>/g,"");
+ let wx="";const i1=h.lastIndexOf("</svg>");if(i1>0){wx=h.slice(i1+6).replace(/<\/div>\s*$/,"");if(!/class="wxo/.test(wx))wx=""}
+ const url=URL.createObjectURL(new Blob([sv],{type:"image/svg+xml"}));
+ const r={url,vb,cells,wx};CACHE.set(B.key,r);
+ if(CACHE.size>6){const k0=CACHE.keys().next().value;try{URL.revokeObjectURL(CACHE.get(k0).url)}catch(e){}CACHE.delete(k0)}
+ return r}
+
+/* ---------- araç / yaya çizimleri (izometrik kutu) ---------- */
+const SS=150*K;const PJ=(u,v,z)=>[(u-v)*SS,(u+v)*SS/2-(z||0)];
+const pt=a=>a.map(p=>p[0].toFixed(2)+","+p[1].toFixed(2)).join(" ");
+function sh(c,f){const n=parseInt(c.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;r=Math.min(255,r*f|0);g=Math.min(255,g*f|0);b=Math.min(255,b*f|0);return"#"+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1)}
+function box(u0,v0,du,dv,z0,h,c,glass){const u1=u0+du,v1=v0+dv,z1=z0+h;let s="";
+ s+='<polygon points="'+pt([PJ(u1,v0,z0),PJ(u1,v1,z0),PJ(u1,v1,z1),PJ(u1,v0,z1)])+'" fill="'+(glass||sh(c,.86))+'"/>';
+ s+='<polygon points="'+pt([PJ(u0,v1,z0),PJ(u1,v1,z0),PJ(u1,v1,z1),PJ(u0,v1,z1)])+'" fill="'+(glass?sh(glass,.8):sh(c,.68))+'"/>';
+ s+='<polygon points="'+pt([PJ(u0,v0,z1),PJ(u1,v0,z1),PJ(u1,v1,z1),PJ(u0,v1,z1)])+'" fill="'+sh(c,1.12)+'"/>';return s}
+const VT={car:{L:.07,W:.036,h:1.5,ch:1.25,cl:.55},taxi:{L:.07,W:.036,h:1.5,ch:1.25,cl:.55},suv:{L:.078,W:.04,h:1.9,ch:1.5,cl:.6},bus:{L:.17,W:.046,h:4.2,ch:0,cl:0},truck:{L:.14,W:.044,h:2,ch:1.4,cl:.24,box:3.6},van:{L:.09,W:.04,h:3,ch:0,cl:0}};
+const SPR=new Map();
+function sprite(type,ax,dir,col,night){const key=[type,ax,dir,col,night].join("|");if(SPR.has(key))return SPR.get(key);
+ const T=VT[type],L=T.L*1.25,W=T.W*1.25,du=ax=="u"?L:W,dv=ax=="u"?W:L,u0=-du/2,v0=-dv/2,sc=1.25;let s="";
+ s+='<ellipse cx="0" cy="'+(1*sc).toFixed(2)+'" rx="'+((du+dv)*SS*.62).toFixed(2)+'" ry="'+((du+dv)*SS*.24).toFixed(2)+'" fill="#000" fill-opacity=".32"/>';
+ const gl="#28384a";
+ if(type=="truck"){const cabL=L*.28,fw=dir>0;const cu0=ax=="u"?(fw?u0+du-cabL:u0):u0,cv0=ax=="v"?(fw?v0+dv-cabL:v0):v0,cdu=ax=="u"?cabL:du,cdv=ax=="v"?cabL:dv;
+  const bu0=ax=="u"?(fw?u0:u0+cabL):u0,bv0=ax=="v"?(fw?v0:v0+cabL):v0,bdu=ax=="u"?du-cabL:du,bdv=ax=="v"?dv-cabL:dv;
+  const A=()=>box(bu0,bv0,bdu,bdv,.5*sc,T.box*sc,"#e9edf2"),Bx=()=>box(cu0,cv0,cdu,cdv,.5*sc,T.h*sc,col)+box(cu0+cdu*.08,cv0+cdv*.08,cdu*.84,cdv*.84,(T.h+.5)*sc,T.ch*sc,col,gl);
+  s+=(ax=="u"?(fw?A()+Bx():Bx()+A()):(fw?A()+Bx():Bx()+A()))}
+ else{s+=box(u0,v0,du,dv,.5*sc,T.h*sc,col);
+  if(type=="bus"){const zz=(T.h*.45)*sc;s+='<polygon points="'+pt(ax=="u"?[PJ(u0+du*.04,v0+dv,zz),PJ(u0+du*.96,v0+dv,zz),PJ(u0+du*.96,v0+dv,zz+1.3*sc),PJ(u0+du*.04,v0+dv,zz+1.3*sc)]:[PJ(u0+du,v0+dv*.04,zz),PJ(u0+du,v0+dv*.96,zz),PJ(u0+du,v0+dv*.96,zz+1.3*sc),PJ(u0+du,v0+dv*.04,zz+1.3*sc)])+'" fill="'+gl+'" fill-opacity=".9"/>'}
+  else if(type=="van"){const zz=(T.h*.55)*sc;s+='<polygon points="'+pt(ax=="u"?[PJ(dir>0?u0+du*.72:u0+du*.02,v0+dv,zz),PJ(dir>0?u0+du*.98:u0+du*.28,v0+dv,zz),PJ(dir>0?u0+du*.98:u0+du*.28,v0+dv,zz+1*sc),PJ(dir>0?u0+du*.72:u0+du*.02,v0+dv,zz+1*sc)]:[PJ(u0+du,dir>0?v0+dv*.72:v0+dv*.02,zz),PJ(u0+du,dir>0?v0+dv*.98:v0+dv*.28,zz),PJ(u0+du,dir>0?v0+dv*.98:v0+dv*.28,zz+1*sc),PJ(u0+du,dir>0?v0+dv*.72:v0+dv*.02,zz+1*sc)])+'" fill="'+gl+'"/>'}
+  else{const ci=T.cl,cu=ax=="u"?du*ci:du*.86,cv=ax=="v"?dv*ci:dv*.86,cu0=ax=="u"?u0+du*(1-ci)/2+(dir>0?-du*.04:du*.04):u0+du*.07,cv0=ax=="v"?v0+dv*(1-ci)/2+(dir>0?-dv*.04:dv*.04):v0+dv*.07;
+   s+=box(cu0,cv0,cu,cv,(T.h+.5)*sc,T.ch*sc,col,gl);s+='<polygon points="'+pt([PJ(cu0,cv0,(T.h+.5+T.ch)*sc),PJ(cu0+cu,cv0,(T.h+.5+T.ch)*sc),PJ(cu0+cu,cv0+cv,(T.h+.5+T.ch)*sc),PJ(cu0,cv0+cv,(T.h+.5+T.ch)*sc)])+'" fill="'+sh(col,1.1)+'"/>';
+   if(type=="taxi"){const m=PJ(cu0+cu/2,cv0+cv/2,(T.h+.5+T.ch)*sc);s+='<rect x="'+(m[0]-1.1).toFixed(2)+'" y="'+(m[1]-1.5).toFixed(2)+'" width="2.2" height="1.1" rx=".3" fill="#fff6c8"/>'}}}
+ /* ön / arka ışıklar: görünen yüz +u ya da +v; yön + ise ön, − ise arka */
+ const fz=(T.h*.45)*sc,front=dir>0,lc=front?(night?"#fff3c2":"#f4f1e2"):"#e0392f";
+ const lp=ax=="u"?[PJ(u0+du,v0+dv*.2,fz),PJ(u0+du,v0+dv*.8,fz)]:[PJ(u0+du*.2,v0+dv,fz),PJ(u0+du*.8,v0+dv,fz)];
+ lp.forEach(q=>{s+='<circle cx="'+q[0].toFixed(2)+'" cy="'+q[1].toFixed(2)+'" r=".55" fill="'+lc+'"/>'});
+ if(night){if(front){const f=ax=="u"?PJ(u0+du+.05,0,0):PJ(0,v0+dv+.05,0);s='<ellipse cx="'+f[0].toFixed(2)+'" cy="'+f[1].toFixed(2)+'" rx="5.5" ry="2.6" fill="#ffe9a8" fill-opacity=".38"/>'+s}
+  else{const f=ax=="u"?PJ(-du/2-.03,0,0):PJ(0,-dv/2-.03,0);s='<ellipse cx="'+f[0].toFixed(2)+'" cy="'+f[1].toFixed(2)+'" rx="3" ry="1.4" fill="#ff4a3a" fill-opacity=".3"/>'+s}}
+ const r={s,w:28,h:20};SPR.set(key,r);return r}
+function personSvg(col,hair){return '<ellipse cx="0" cy=".3" rx="1.4" ry=".5" fill="#000" fill-opacity=".3"/><rect x="-.55" y="-1.9" width="1.1" height="1.9" fill="#394152"/><rect x="-.85" y="-4.1" width="1.7" height="2.3" rx=".4" fill="'+col+'"/><circle cx="0" cy="-4.9" r=".85" fill="#e6b794"/><path d="M-.85 -5.1a.85 .85 0 0 1 1.7 0z" fill="'+hair+'"/>'}
+
+/* ---------- canlı katman ---------- */
+const CC=["#d9534a","#3b82c4","#e8ecef","#2b2f36","#9aa3ad","#2fa37f","#c9a36a","#7f77dd","#1e4f8f","#b7412e"];
+function rnd(sd){let s=sd>>>0||1;return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function mkLive(st){const L=st.live;L.innerHTML="";st.anims.forEach(a=>{try{a.cancel()}catch(e){}});st.anims=[];
+ const W=st.box.clientWidth||360,vb=st.img.vb,s=W/vb[2],X=p=>(p[0]-vb[0])*s,Y=p=>(p[1]-vb[1])*s;st.s=s;
+ if(CALM())return;
+ const night=st.B.P==2,eve=st.B.P==1,lite=LITE(),R=rnd(97+st.B.P*13+st.B.sea);
+ const an=(e,kf,o)=>{try{const a=e.animate(kf,o);st.anims.push(a);if(!st.vis)a.pause();return a}catch(x){return null}};
+ const put=(svg,vw,vh,ox,oy,f)=>{const z=s*(f||1),d=document.createElement("div");d.className="c3v";d.innerHTML='<svg viewBox="'+(-ox)+' '+(-oy)+' '+vw+' '+vh+'" width="'+(vw*z).toFixed(1)+'" height="'+(vh*z).toFixed(1)+'" style="margin:'+(-oy*z).toFixed(1)+'px 0 0 '+(-ox*z).toFixed(1)+'px">'+svg+'</svg>';L.appendChild(d);return d};
+ /* araçlar: ön cadde (V=VM, U ekseni) ve sağ ön cadde (U=UM, V ekseni), çift yön, sağdan trafik */
+ const lanes=[];const off=.05;
+ lanes.push({ax:"u",dir:1,a:[-0.75,VM+off],b:[UM+.85,VM+off]},{ax:"u",dir:-1,a:[UM+.85,VM-off],b:[-0.75,VM-off]},
+  {ax:"v",dir:1,a:[UM-off,-0.75],b:[UM-off,VM+.85]},{ax:"v",dir:-1,a:[UM+off,VM+.85],b:[UM+off,-0.75]});
+ const TY=["car","car","car","suv","taxi","van","car","bus","truck","suv"];
+ const per=lite?2:(night?2:3);
+ lanes.forEach((ln,li)=>{for(let q=0;q<per;q++){const ty=TY[Math.floor(R()*TY.length)],col=ty=="taxi"?"#f2c230":ty=="bus"?(R()<.5?"#e8ecef":"#2f7fd0"):CC[Math.floor(R()*CC.length)];
+  const sp=sprite(ty,ln.ax,ln.dir,col,night||eve&&R()<.5);const d=put(sp.s,sp.w,sp.h,sp.w/2,sp.h*.62,1.55);
+  const A=SC(ln.a[0],ln.a[1],-TK),B2=SC(ln.b[0],ln.b[1],-TK),x0=X(A),y0=Y(A),x1=X(B2),y1=Y(B2),len=Math.hypot(x1-x0,y1-y0)/s,
+   v=(ty=="bus"||ty=="truck"?6.5:8.5)*(.85+R()*.3),dur=len/v*1000,dl=-(q/per+R()*.25/per)*dur;
+  const at=f=>"translate("+(x0+(x1-x0)*f).toFixed(1)+"px,"+(y0+(y1-y0)*f).toFixed(1)+"px)";
+  an(d,[{transform:at(0),opacity:0},{transform:at(.05),opacity:1,offset:.05},{transform:at(.95),opacity:1,offset:.95},{transform:at(1),opacity:0}],{duration:dur,iterations:Infinity,delay:dl,easing:"linear"})}});
+ /* yayalar: ön sıra arsaların kaldırımında */
+ const PC=["#2f8f6b","#d9453a","#3b6fc2","#e0a93a","#8a5fc9","#e8ecef","#2b2f36"],HR=["#3b2a22","#1d1d22","#a0522d","#caa24a"];
+ const np=lite?3:night?2:6;
+ for(let q=0;q<np;q++){const fr=R()<.6,ax=fr?"u":"v";const kv=VM-G/2+.045+R()*.02,ku=UM-G/2+.045+R()*.02;
+  const a=fr?[-0.05+R()*.3,kv]:[ku,-0.05+R()*.3],b=fr?[UM-G/2-.05,kv]:[ku,VM-G/2-.05];let aa=a,bb=b;if(R()<.5){aa=b;bb=a}
+  const d=put(personSvg(PC[Math.floor(R()*PC.length)],HR[Math.floor(R()*HR.length)]),4,7,2,5.6,1.5);
+  const A=SC(aa[0],aa[1],0),B2=SC(bb[0],bb[1],0),x0=X(A),y0=Y(A),x1=X(B2),y1=Y(B2),len=Math.hypot(x1-x0,y1-y0)/s,dur=len/1.6*1000;
+  const at=f=>"translate("+(x0+(x1-x0)*f).toFixed(1)+"px,"+(y0+(y1-y0)*f).toFixed(1)+"px)";
+  an(d,[{transform:at(0),opacity:0},{transform:at(.04),opacity:1,offset:.04},{transform:at(.96),opacity:1,offset:.96},{transform:at(1),opacity:0}],{duration:dur,iterations:Infinity,delay:-R()*dur,easing:"linear"});
+  const legs=d.firstElementChild;an(legs,[{transform:"translateY(0)"},{transform:"translateY(-.6px)"},{transform:"translateY(0)"}],{duration:420,iterations:Infinity,delay:-R()*420})}
+ /* inşaatlarda kaynak kıvılcımı */
+ st.B.meta.forEach((m,i)=>{if(m.kind!="p")return;const ph=phOf(m.p);if(ph>=3||ph==0)return;const c=st.img.cells[i];if(!c)return;
+  const nf=(st.B.plots[i].bld||{}).nf||4,top=Math.min(170,9*Math.max(2,nf)*(ph==1?.55:.85)+10);
+  for(let q=0;q<(lite?1:2);q++){const ox=(R()-.5)*40,oy=-(.3+R()*.6)*top;const x=X([c[0]+190*K+ox*K,c[1]+187*K+oy*K]),y=Y([c[0]+190*K+ox*K,c[1]+187*K+oy*K]);
+   const d=document.createElement("div");d.className="c3sp";d.style.transform="translate("+x.toFixed(1)+"px,"+y.toFixed(1)+"px)";L.appendChild(d);
+   an(d,[{opacity:0},{opacity:0,offset:.7},{opacity:1,offset:.72},{opacity:.2,offset:.76},{opacity:1,offset:.79},{opacity:0,offset:.86},{opacity:0}],{duration:2400+R()*2600,iterations:Infinity,delay:-R()*4000})}});
+ /* gökyüzü: kuşlar (gündüz/şafak), bulut gölgeleri (gündüz/akşam) */
+ const H=st.box.clientHeight||W*226/360;
+ if(!night){const fl=document.createElement("div");fl.className="c3b";fl.innerHTML='<svg viewBox="0 0 30 12" width="30" height="12"><path d="M2 6q3-3 6 0q3-3 6 0M14 3q2-2 4 0q2-2 4 0M18 9q2-2 4 0q2-2 4 0" fill="none" stroke="'+(eve?"#3a2a24":"#2a3440")+'" stroke-width="1.1" stroke-linecap="round"/></svg>';L.appendChild(fl);
+  an(fl,[{transform:"translate("+(-40)+"px,"+(H*.2)+"px)",opacity:0},{opacity:.85,offset:.08},{opacity:.85,offset:.3},{transform:"translate("+(W+40)+"px,"+(H*.05)+"px)",opacity:0,offset:.38},{transform:"translate("+(W+40)+"px,"+(H*.05)+"px)",opacity:0}],{duration:52000,iterations:Infinity,delay:-R()*20000});
+  const wing=fl.firstElementChild;an(wing,[{transform:"scaleY(1)"},{transform:"scaleY(.55)"},{transform:"scaleY(1)"}],{duration:700,iterations:Infinity})}
+ if(st.B.P==0||eve){for(let q=0;q<(lite?1:2);q++){const c=document.createElement("div");c.className="c3cl";c.style.width=(W*.75).toFixed(0)+"px";c.style.height=(W*.32).toFixed(0)+"px";L.appendChild(c);
+  const y0=H*(.1+q*.38)+R()*H*.1;an(c,[{transform:"translate("+(-W*.8).toFixed(0)+"px,"+y0.toFixed(0)+"px)"},{transform:"translate("+(W*1.05).toFixed(0)+"px,"+(y0+H*.12).toFixed(0)+"px)"}],{duration:70000+R()*30000,iterations:Infinity,delay:-R()*90000})}}}
+
+/* ---------- etkileşim + ilerleme çipleri ---------- */
+function mkHit(st){const H=st.hit,vb=st.img.vb;H.setAttribute("viewBox",vb.map(v=>v.toFixed(1)).join(" "));H.innerHTML="";st.pills=[];
+ const AD=st.box.querySelector(".c3add");if(AD)AD.remove();
+ st.B.meta.forEach((m,i)=>{const c=st.img.cells[i];if(!c)return;const q=(u,v)=>[c[0]+K*(190+(u-v)*150),c[1]+K*(112+(u+v)*75)];
+  if(m.kind=="f")return;const pg=document.createElementNS("http://www.w3.org/2000/svg","polygon");pg.setAttribute("points",pt([q(-.06,-.06),q(1.06,-.06),q(1.06,1.06),q(-.06,1.06)]));pg.setAttribute("fill","transparent");pg.style.cursor="pointer";pg.style.pointerEvents="all";
+  if(m.kind=="p")pg.addEventListener("click",()=>{pdi=m.idx;go("pd")});else pg.addEventListener("click",()=>go("p"));H.appendChild(pg);
+  const pc=(p,o)=>[((p[0]-vb[0])/vb[2]*100).toFixed(2)+"%",((p[1]-vb[1])/vb[3]*100).toFixed(2)+"%"];
+  if(m.kind=="n"){const a=document.createElement("div");a.className="c3add";a.dataset.nt="1";const ps=pc(q(.5,.5));a.style.left=ps[0];a.style.top=ps[1];
+   a.innerHTML='<i><svg viewBox="0 0 24 24" width="11" height="11"><path d="M12 5v14M5 12h14" stroke="#05261b" stroke-width="3.2" stroke-linecap="round"/></svg></i><span>'+Q("Yeni proje|New project|Neues Projekt|Nuevo proyecto|Новый проект|Новий проєкт|Nouveau projet")+'</span>';
+   a.onclick=()=>go("p");st.box.appendChild(a)}
+  else if(phOf(m.p)<3){const e=document.createElement("div");e.className="c3pc";e.dataset.nt="1";const ps=pc(q(1.02,1.02));e.style.left=ps[0];e.style.top=ps[1];st.box.appendChild(e);st.pills.push({e,p:m.p})}});
+ pills(st)}
+function pills(st){(st.pills||[]).forEach(x=>{const p=x.p,v=Math.min(99,Math.floor(p.prog/p.L*100))+"%";if(x.e.textContent!==v)x.e.textContent=v})}
+
+/* ---------- sahne ---------- */
+if(!document.getElementById("c3css")){const st=document.createElement("style");st.id="c3css";st.textContent=`
+.c3w{position:absolute;inset:0;overflow:hidden;contain:strict}
+.c3i{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.c3i.on{opacity:1}
+.c3l{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.c3v,.c3sp,.c3b,.c3cl{position:absolute;left:0;top:0;will-change:transform,opacity;pointer-events:none}
+.c3v svg{display:block;overflow:visible}
+.c3sp{width:3px;height:3px;margin:-1.5px 0 0 -1.5px;border-radius:50%;background:#fff8d0;box-shadow:0 0 4px 2px #ffd36a,0 0 10px 4px #ff9a3c88;opacity:0}
+.c3cl{border-radius:50%;background:radial-gradient(closest-side,#0a1320 0%,#0a132000 100%);opacity:.12}
+.c3h{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.c3sky{position:absolute;left:0;right:0;top:0;height:34%;pointer-events:none;transition:background 1.2s}
+.c3add{position:absolute;transform:translate(-50%,-60%);display:flex;align-items:center;gap:4px;padding:2px 8px 2px 2px;border-radius:12px;background:#0b1413d9;border:1px solid #2fe0a0b0;color:#e8fff6;font-size:10px;font-weight:700;white-space:nowrap;cursor:pointer;box-shadow:0 4px 12px #0007;z-index:2}
+.c3add i{display:flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:#2fe0a0;animation:c3pu 1.8s ease-in-out infinite}
+@keyframes c3pu{0%,100%{transform:scale(1);box-shadow:0 0 0 0 #2fe0a088}50%{transform:scale(1.08);box-shadow:0 0 0 5px #2fe0a000}}
+.c3pc{position:absolute;transform:translate(-50%,-50%);padding:0 5px;border-radius:7px;background:#0b1413c8;border:1px solid #f2b63280;color:#ffd98a;font-size:9px;line-height:14px;font-weight:800;font-variant-numeric:tabular-nums;pointer-events:none;z-index:2}
+@media (prefers-reduced-motion:reduce){.c3add i{animation:none}}`;document.head.appendChild(st)}
+const SKY=["linear-gradient(#7fb3e0cc,#7fb3e000)","linear-gradient(#e0735acc,#e0735a00)","linear-gradient(#060a1ccc,#060a1c00)","linear-gradient(#e99aa0bb,#e99aa000)"];
+let ST=null,pend=0;
+function vis(st,v){if(st.vis===v)return;st.vis=v;st.anims.forEach(a=>{try{v?a.play():a.pause()}catch(e){}})}
+function mount(){const sv=R.sv,sc=sv.parentElement;sv.textContent="";if(sc){sc.style.filter="none";sc.style.background="#0e1620"}
+ const box=document.createElement("div");box.className="c3w";box.dataset.nt="1";
+ box.innerHTML='<div class="c3l"></div><div class="c3sky"></div><svg class="c3h" preserveAspectRatio="xMidYMid slice"></svg>';sv.appendChild(box);
+ const st={sv,box,live:box.querySelector(".c3l"),hit:box.querySelector(".c3h"),sky:box.querySelector(".c3sky"),anims:[],vis:true,key:null,img:null,B:null,W:0};
+ try{st.io=new IntersectionObserver(es=>es.forEach(e=>vis(st,e.isIntersecting&&!document.hidden)),{threshold:.05});st.io.observe(box)}catch(e){}
+ try{st.ro=new ResizeObserver(()=>{const w=box.clientWidth;if(st.img&&Math.abs(w-st.W)>2){st.W=w;mkLive(st)}});st.ro.observe(box)}catch(e){}
+ return st}
+function show(st,B,img){const im=document.createElement("img");im.className="c3i";im.alt="";im.decoding="async";im.draggable=false;
+ const done=()=>{if(!st.box.isConnected)return;const old=[...st.box.querySelectorAll("img.c3i")];st.box.insertBefore(im,st.live);requestAnimationFrame(()=>requestAnimationFrame(()=>{im.classList.add("on");setTimeout(()=>old.forEach(o=>o.remove()),950)}));
+  st.B=B;st.img=img;st.key=B.key;st.W=st.box.clientWidth;st.sky.style.background=SKY[B.P]||SKY[0];st.sky.style.opacity=B.reg=="sehir"||B.reg=="prestij"?".55":".8";
+  st.box.querySelectorAll(".wxo").forEach(w=>w.remove());if(img.wx&&!CALM()){const t=document.createElement("div");t.innerHTML=img.wx;const w=t.firstElementChild;if(w){w.style.zIndex="1";st.box.insertBefore(w,st.sky)}}
+  mkLive(st);mkHit(st)};
+ im.onload=done;im.onerror=()=>{window.__scOld=1;try{R.sk="";_su()}catch(e){}};im.src=img.url;if(im.decode)im.decode().then(()=>{}).catch(()=>{})}
+const _su=sceneUp;
+sceneUp=function(){if(!R.sv||!ok())return _su.apply(this,arguments);
+ try{if(!ST||ST.sv!==R.sv||!ST.box.isConnected){if(ST){try{ST.io&&ST.io.disconnect();ST.ro&&ST.ro.disconnect()}catch(e){}ST.anims.forEach(a=>{try{a.cancel()}catch(e){}})}ST=mount()}
+  const sc=R.sv.parentElement;if(sc&&sc.style.filter!=="none")sc.style.filter="none";
+  pills(ST);
+  const B=build();if(B.key===ST.key||pend===B.key)return;
+  pend=B.key;const st=ST;const go2=()=>{try{if(st!==ST){pend=0;return}const img=render2(B);pend=0;if(!img){window.__scOld=1;R.sk="";_su();return}show(st,B,img)}catch(e){pend=0;window.__scOld=1;try{R.sk="";_su()}catch(x){}}};
+  if(!st.key)go2();else(window.requestIdleCallback||setTimeout)(go2,{timeout:600})}
+ catch(e){window.__scOld=1;try{R.sk="";_su()}catch(x){}}};
+document.addEventListener("visibilitychange",()=>{if(ST)vis(ST,!document.hidden)});
+window.__c3=()=>ST;
 })();
 
 
