@@ -6542,6 +6542,9 @@ const tb2=el("div","tabs2",null,c3);TPM.forEach((p,i)=>{const b=el("button",tpi=
 const pr=nice(tcFair(tpw,1)*(1+TPM[tpi]));el("div","mu","Elinde "+S.mat[tpw].q+" parti · piyasa "+F(tcFair(tpw,1)),c3);const lb=el("button","go","1 parti sat · "+F(pr),c3);lb.style.cssText="width:100%;margin-top:8px";lb.disabled=S.mat[tpw].q<1;lb.onclick=put;
 el("div","mu","Fiyat piyasanın altındaysa hızlı satılır. 5 dakika içinde satılmazsa mal iade edilir.",c3).style.marginTop="8px";
 const mine=PZ.mine.filter(m=>m.st=="open");if(mine.length){el("h2",null,"İlanlarım",v);mine.forEach(m=>{const c4=card("cp row"),l=el("div",null,null,c4);el("b",null,m.q+" parti "+(m.w=="c"?"çimento":"demir")+" · "+F(m.pr),l).style.cssText="display:block;font-size:13px";el("span","mu",Math.max(0,Math.ceil((m.end-Date.now())/1000))+" sn kaldı",l);const b=el("button","sm","İptal",c4);b.onclick=()=>cancel(m)})}};
+async function putQ(k,q,pr){q=Math.max(1,Math.min(5,q|0));pr=Math.round(pr);if(!on()){toast(T("Pazar yalnızca çevrimiçi çalışır|The market works only online|Der Markt funktioniert nur online|El mercado solo funciona en línea|Рынок работает только онлайн|Ринок працює лише онлайн"));return false}if(S.mat[k].q<q){toast(T("Stokun yetersiz|Not enough stock|Nicht genug Bestand|Stock insuficiente|Недостаточно запаса|Недостатньо запасу"));return false}if(PZ.pend.put)return false;PZ.pend.put=1;window.MWD&&await MWD.sync(true);if(S.mat[k].q<q){delete PZ.pend.put;toast(T("Stokun yetersiz|Not enough stock|Nicht genug Bestand|Stock insuficiente|Недостаточно запаса|Недостатньо запасу"));return false}S.mat[k].q-=q;let ok=true;
+try{await rpc("kz_pz_put",{p_w:k,p_q:q,p_price:pr});window.MWD&&MWD.adj(k,-q);toast(T("İlan yayınlandı|Listing posted|Angebot online|Anuncio publicado|Объявление размещено|Оголошення розміщено"))}catch(e){S.mat[k].q+=q;toast(errT(e));ok=false}save();delete PZ.pend.put;PZ.t=0;await sync(true);return ok}
+window.PZX={on,sync,buy,cancel,put:putQ};
 window.PZD=PZ;
 })();
 
@@ -8728,7 +8731,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261219110835";let UPD={st:"",v:""};
+const WEBVER="20261219155008";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -13420,6 +13423,200 @@ sceneUp=function(){if(!R.sv)return _su.apply(this,arguments);
  catch(e){window.__scOld=1;try{R.sk="";_su()}catch(x){}}};
 document.addEventListener("visibilitychange",()=>{if(ST)vis(ST,!document.hidden)});
 window.__c3=()=>ST;
+})();
+
+/* fix1281 (19.12): TEK PAZAR (Bilal: Albion marketi gibi; her şey tek yerde, her ürünün resmi olsun, şimdilik yalnız satış ilanı).
+   Alt menüde "Pazar" sekmesi = tab "mk" (eski Koleksiyon Pazar'ının anahtarı; kazı/gardırop "Pazar" düğmesi de buraya gelir).
+   Satın al: arama + kategori çipleri, ürünler resimli kutucuk (gruplu: en ucuz fiyat + ilan sayısı); dokununca ürün sayfası (#mkxo),
+   ilanlar ucuzdan pahalıya, Al iki dokunuş. Kaynaklar: hammadde = pazar.js sunucu ilanları (PZD.off) + bot satış teklifleri (TRO sell),
+   araç/lüks = TRO item, kazı/gardırop = kz_list (KZB.browse kind 0/1). Sat: elindeki satılabilirler (hammadde PZX.put 1–5 parti,
+   kazı/gardırop kzSellDlg). İlanlarım: hammadde ilanları (PZX.cancel) + kz ilanları (kzMkCancel) + kazanç kutusu (KZB.claim).
+   Sunucu değişikliği YOK. Sohbet'teki "Pazar" düğmesi buraya yönlendirir. Kapatma: window.__pzOld=1. Test: bots/f1281.js. */
+(function(){
+/* ŞİMDİLİK YALNIZ YÖNETİCİ (Bilal önce kendi görsün). Herkese açmak: ON() içindeki yönetici şartını kaldır. */
+const ON=()=>!window.__pzOld&&(window.__pzAll||(typeof OL!="undefined"&&OL&&OL.prof&&OL.prof.is_admin));
+const FRx=()=>typeof FR!="undefined"&&FR;
+const T=(s,f)=>FRx()&&f?f:kzL(s);
+const tx=(tag,cls,t,p)=>{const e=el(tag,cls,t,p);e.dataset.nt="1";return e};
+let MV="b",CAT="all",Q="",OPEN=null,CONF=null;
+const D={k0:[],k1:[],m0:[],m1:[],pend:0,t:0,busy:0,sig:""};
+const now=()=>Date.now();
+/* ---------- çizimler: çimento torbası, inşaat demiri destesi ---------- */
+let UID=0;
+function matArt(k){const u="mx"+(++UID);
+if(k=="c")return '<svg viewBox="0 0 64 64"><defs><linearGradient id="'+u+'a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6e1d4"/><stop offset=".55" stop-color="#c9c2b0"/><stop offset="1" stop-color="#9a927f"/></linearGradient><linearGradient id="'+u+'b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0b548"/><stop offset="1" stop-color="#c07818"/></linearGradient><radialGradient id="'+u+'c" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#d8d3c8"/><stop offset="1" stop-color="#d8d3c8" stop-opacity="0"/></radialGradient></defs>'+
+'<ellipse cx="32" cy="57" rx="23" ry="3.4" fill="#000" opacity=".3"/><ellipse cx="51" cy="55" rx="9" ry="3" fill="url(#'+u+'c)"/>'+
+'<path d="M14 17 Q11.5 35 13 52.5 Q32 57 51 52.5 Q52.5 35 50 17 Q32 13.5 14 17Z" fill="url(#'+u+'a)"/>'+
+'<path d="M14 17 Q32 10.5 50 17 L48.5 12.2 Q32 7.4 15.5 12.2Z" fill="#b5ad99"/><path d="M15.5 12.2 Q32 7.4 48.5 12.2" stroke="#d9d3c4" stroke-width=".8" fill="none"/>'+
+'<path d="M15 16 Q32 11.6 49 16" stroke="#8a8270" stroke-width=".9" stroke-dasharray="1.6 1.6" fill="none"/>'+
+'<path d="M13.4 28.5 Q32 31.8 50.6 28.5 L50.8 41.5 Q32 44.8 13.2 41.5Z" fill="url(#'+u+'b)"/>'+
+'<path d="M13.4 28.5 Q32 31.8 50.6 28.5" stroke="#fff3cf" stroke-width=".8" fill="none" opacity=".7"/>'+
+'<path d="M25.5 39.2 L32 31.6 L38.5 39.2Z" fill="#fff" opacity=".92"/><path d="M29.4 39.2 L32 36 L34.6 39.2Z" fill="#c07818"/>'+
+'<path d="M15.5 45.5 Q32 48.8 48.5 45.5" stroke="#8d8573" stroke-width="1.1" fill="none" opacity=".55"/><path d="M15.5 48.5 Q28 51 40 49.6" stroke="#8d8573" stroke-width="1.1" fill="none" opacity=".4"/>'+
+'<path d="M15.6 19 Q14 34 15 50" stroke="#fff" stroke-width="2.2" fill="none" opacity=".28" stroke-linecap="round"/>'+
+'<circle cx="47" cy="54" r="1.1" fill="#cfc9bb"/><circle cx="53" cy="53.6" r=".8" fill="#cfc9bb"/><circle cx="55.5" cy="55.4" r=".6" fill="#cfc9bb"/></svg>';
+const bar=(y,x0,x1)=>'<rect x="'+x0+'" y="'+(y-2.6)+'" width="'+(x1-x0)+'" height="5.2" rx="2.6" fill="url(#'+u+'m)"/><rect x="'+x0+'" y="'+(y-2.6)+'" width="'+(x1-x0)+'" height="5.2" rx="2.6" fill="url(#'+u+'p)" opacity=".55"/><circle cx="'+x0+'" cy="'+y+'" r="2.6" fill="#aeb6bd"/><circle cx="'+x0+'" cy="'+y+'" r="1.9" fill="#959da4"/><path d="M'+(x0-1.6)+' '+y+'h3.2M'+x0+' '+(y-1.6)+'v3.2" stroke="#7a8289" stroke-width=".5"/>';
+return '<svg viewBox="0 0 64 64"><defs><linearGradient id="'+u+'m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f979e"/><stop offset=".35" stop-color="#c4cbd1"/><stop offset="1" stop-color="#454b51"/></linearGradient><pattern id="'+u+'p" width="3" height="6" patternUnits="userSpaceOnUse" patternTransform="skewX(-30)"><rect width="1.1" height="6" fill="#2c3136"/></pattern><linearGradient id="'+u+'r" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b5652a" stop-opacity="0"/><stop offset="1" stop-color="#b5652a" stop-opacity=".35"/></linearGradient></defs>'+
+'<ellipse cx="33" cy="55" rx="26" ry="3.6" fill="#000" opacity=".3"/><g transform="rotate(-24 32 34)">'+bar(45.2,5,59)+bar(39.8,3,58)+bar(34.6,6,60)+bar(29.4,9,57)+
+'<rect x="4" y="27" width="57" height="21" fill="url(#'+u+'r)" opacity=".5" rx="3"/>'+
+'<rect x="19" y="25.6" width="3" height="23" rx="1.2" fill="#c89a5a"/><rect x="19.6" y="25.6" width=".9" height="23" fill="#f0d39a" opacity=".8"/>'+
+'<rect x="45" y="25.6" width="3" height="23" rx="1.2" fill="#c89a5a"/><rect x="45.6" y="25.6" width=".9" height="23" fill="#f0d39a" opacity=".8"/></g></svg>'}
+window.__matArt=matArt;
+/* ---------- kategoriler ---------- */
+const CATS=[["all","Tümü|All|Alle|Todo|Все|Усі","Tout"],["ham","Hammadde|Materials|Rohstoffe|Materiales|Сырьё|Сировина","Matériaux"],["lux","Araç ve lüks|Vehicles & luxury|Fahrzeuge & Luxus|Vehículos y lujo|Транспорт и люкс|Транспорт і люкс","Véhicules et luxe"],["kz","Kazı eşyası|Dig finds|Fundstücke|Hallazgos|Находки|Знахідки","Trouvailles"],["gr","Gardırop|Wardrobe|Garderobe|Armario|Гардероб|Гардероб","Garde-robe"]];
+const WNM=w=>w=="c"?T("Çimento|Cement|Zement|Cemento|Цемент|Цемент","Ciment"):T("İnşaat demiri|Rebar|Baustahl|Varilla|Арматура|Арматура","Fer à béton");
+const LOTW=()=>T("parti|lot|Posten|lote|партия|партія","lot");
+const CATNM={car:"Araba|Car|Auto|Coche|Авто|Авто",watch:"Saat|Watch|Uhr|Reloj|Часы|Годинник",plane:"Uçak|Plane|Flugzeug|Avión|Самолёт|Літак",yacht:"Yat|Yacht|Yacht|Yate|Яхта|Яхта",moto:"Motosiklet|Motorcycle|Motorrad|Moto|Мотоцикл|Мотоцикл",jewel:"Mücevher|Jewel|Schmuck|Joya|Украшение|Прикраса",art:"Sanat eseri|Artwork|Kunstwerk|Obra de arte|Картина|Картина",weapon:"Koleksiyon silahı|Collector weapon|Sammlerwaffe|Arma de colección|Коллекционное оружие|Колекційна зброя"};
+const catNm=c=>CATNM[c]?kzL(CATNM[c]):(typeof CATN!="undefined"&&CATN[c])||c;
+/* ---------- veri ---------- */
+function online(){return !!(window.PZX&&PZX.on())}
+async function load(force){if(D.busy)return;if(!force&&now()-D.t<10000)return;D.busy=1;
+const sf=(p,d)=>Promise.resolve().then(p).catch(()=>d);const kok=typeof KZB!="undefined"&&KZB.ok();
+const r=await Promise.all([sf(()=>window.PZX&&PZX.sync(true)),kok?sf(()=>KZB.browse(-1,0,0),D.k0):[],kok?sf(()=>KZB.browse(-1,0,1),D.k1):[],kok?sf(()=>KZB.mineL(0),D.m0):[],kok?sf(()=>KZB.mineL(1),D.m1):[],kok?sf(()=>KZB.pend(),D.pend):0]);
+D.k0=r[1]||[];D.k1=r[2]||[];D.m0=r[3]||[];D.m1=r[4]||[];D.pend=+r[5]||0;D.t=now();D.busy=0;refresh()}
+function sigNow(){const P=window.PZD||{off:[],mine:[]};return[P.off.map(x=>x.id).join(","),P.mine.map(x=>x.id+x.st).join(","),TRO.filter(o=>o.kind!="buy").map(o=>o.id).join(","),D.k0.map(x=>x.id).join(","),D.k1.map(x=>x.id).join(","),D.m0.length,D.m1.length,D.pend,S.mat.c.q,S.mat.s.q].join("|")}
+function refresh(){if(tab!="mk"||!ON())return;const s=sigNow();if(s==D.sig)return;D.sig=s;const ae=document.activeElement;if(ae&&ae.id=="mkxq")return void(D.sig="");if(document.getElementById("mkxo"))sheetRedraw();if(!document.querySelector(".kzm,.mkxsell"))render()}
+/* ---------- gruplar ---------- */
+function groups(){const G=new Map(),P=window.PZD||{off:[]},t=now();
+const add=(key,base,of)=>{let g=G.get(key);if(!g){g=Object.assign({key,offers:[]},base);G.set(key,g)}if(of)g.offers.push(of);return g};
+["c","s"].forEach(w=>{const fair=tcFair(w,1);const g=add("m:"+w,{cat:"ham",name:WNM(w),sub:T("Hammadde|Raw material|Rohstoff|Materia prima|Сырьё|Сировина","Matière première"),rc:w=="c"?"#e0a640":"#9fb0bf",art:()=>matArt(w),fair,unit:1,w,own:S.mat[w].q});
+P.off.filter(x=>!x.mine&&x.w==w&&x.end>t).forEach(x=>g.offers.push({id:"s"+x.id,seller:x.n,price:+x.pr,q:+x.q,exp:x.end,go:b=>PZX.buy({id:x.id,pr:+x.pr},b)}));
+TRO.filter(o=>o.kind=="sell"&&o.w==w&&o.exp>t).forEach(o=>g.offers.push({id:"t"+o.id,seller:o.b,price:+o.pr,q:+o.q,exp:o.exp,go:()=>tcAccept(o.id)}))});
+TRO.filter(o=>o.kind=="item"&&o.exp>t).forEach(o=>{const it=itemById(o.w);if(!it)return;add("i:"+it.id,{cat:"lux",name:it.n,sub:catNm(it.cat),rc:"#ffd27a",art:()=>artOf(it),fair:itemVal(it),big:1},{id:"t"+o.id,seller:o.b,price:+o.pr,q:1,exp:o.exp,go:()=>tcAccept(o.id)})});
+[[D.k0,"kz"],[D.k1,"gr"]].forEach(([rows,cat])=>rows.forEach(x=>{let e;try{e=kzFromRow(x.item,x.id)}catch(er){return}if(x.seller==(typeof OL!="undefined"&&OL.uid))return;
+const nm=kzXName(e);add("k:"+cat+":"+nm+":"+e.r,{cat,name:nm,sub:kzXRn(e),rc:kzXRc(e),art:()=>kzXArt(e,96),fair:kzXFv(e),e},{id:"k"+x.id,seller:x.seller_name,price:+x.price,q:1,lvl:e.l|0,go:()=>kzMkBuy(x,e)})}));
+const A=[...G.values()];A.forEach(g=>{g.offers.sort((a,b)=>a.price/(a.q||1)-b.price/(b.q||1));g.best=g.offers[0];g.n=g.offers.length});
+const CO={ham:0,lux:1,kz:2,gr:3};A.sort((a,b)=>(b.n>0)-(a.n>0)||CO[a.cat]-CO[b.cat]||((a.best?a.best.price:0)-(b.best?b.best.price:0)));return A}
+function match(g){if(CAT!="all"&&g.cat!=CAT)return false;if(!Q)return true;const q=Q.toLocaleLowerCase();return(g.name+" "+g.sub).toLocaleLowerCase().includes(q)}
+/* ---------- CSS ---------- */
+function css(){if(document.getElementById("mkxcss"))return;const s=document.createElement("style");s.id="mkxcss";s.textContent=`
+.mkxh{display:flex;align-items:flex-end;gap:10px;margin:2px 2px 10px}.mkxh b{font-size:22px;letter-spacing:.2px;flex:1}.mkxh .mkxk{font-size:12px;color:var(--mu,#8fa0b8);text-align:right}.mkxh .mkxk b{display:block;font-size:14px;color:#2fe0a0}
+.mkxs{display:flex;background:#ffffff0a;border:1px solid var(--bd);border-radius:14px;padding:3px;gap:3px;margin-bottom:10px}.mkxs button{flex:1;border:0;background:none;color:var(--fg);padding:9px 4px;border-radius:11px;font-weight:600;font-size:13.5px;position:relative;transform:none!important}.mkxs button.on{background:#2fe0a0;color:#06251a}.mkxs i{font-style:normal;display:inline-block;min-width:17px;padding:0 5px;margin-left:5px;border-radius:9px;background:#ff5d6c;color:#fff;font-size:11px;line-height:17px}
+.mkxq{width:100%;box-sizing:border-box;padding:11px 12px 11px 36px;border-radius:13px;border:1px solid var(--bd);background:#ffffff0d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238fa0b8' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E") no-repeat 11px 50%/17px;color:var(--fg);font-size:14px;outline:none}
+.mkxc{display:flex;gap:7px;overflow-x:auto;padding:9px 1px 10px;scrollbar-width:none}.mkxc::-webkit-scrollbar{display:none}.mkxc button{flex:none;border:1px solid var(--bd);background:#ffffff08;color:var(--fg);padding:7px 13px;border-radius:20px;font-size:12.5px;font-weight:600;transform:none!important}.mkxc button.on{background:#2fe0a01f;border-color:#2fe0a0;color:#2fe0a0}.mkxc button span{opacity:.6;margin-left:5px;font-weight:500}
+.mkxg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mkxt{display:flex;flex-direction:column;position:relative;border:1px solid var(--bd);border-radius:16px;background:linear-gradient(180deg,#ffffff0e,#ffffff04);padding:7px 7px 10px;cursor:pointer;min-width:0;transition:transform .12s}.mkxt:active{transform:scale(.97)}
+.mkxt.off{opacity:.55}
+.mkxa{height:108px;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 46%,var(--rc,#2fe0a0) 0,transparent 68%),linear-gradient(180deg,#152238,#0b1322);position:relative}
+.mkxa:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,#0b1322cc 0,transparent 0);}
+.mkxa>svg,.mkxa .mkxi>svg{width:84px;height:84px;max-width:none;filter:drop-shadow(0 6px 8px #0008)}
+.mkxa .mkxi{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.mkxa.big .mkxi>svg{width:132px;height:auto;max-height:100px}
+.mkxa .kza{transform:scale(.88)}
+.mkxn{position:absolute;top:12px;right:12px;background:#0b1322e6;border:1px solid #ffffff22;border-radius:10px;font-size:10.5px;font-weight:700;padding:2px 7px;color:#dfe8f5;z-index:1}
+.mkxr0{position:absolute;top:12px;left:12px;width:8px;height:8px;border-radius:50%;z-index:1;box-shadow:0 0 6px currentColor}
+.mkxt .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700;font-size:13px;line-height:1.25;margin:8px 3px 1px}
+.mkxt .sb{display:block;font-size:11px;margin:0 3px!important;padding:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mkxt .pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 4px;margin:auto 3px 0;padding-top:6px}.mkxt .pr b{font-size:14.5px;color:#2fe0a0}.mkxt .pr span{font-size:10.5px;color:var(--mu,#8fa0b8)}
+.mkxtg{display:inline-block;font-size:10px;font-weight:700;border-radius:7px;padding:1px 6px;margin-left:auto}.mkxa>.mkxtg{position:absolute;left:10px;bottom:9px;z-index:1;font-size:10.5px;padding:2px 8px;background:#0b1322e6!important;border:1px solid currentColor}.mkxtg.g{background:#2fe0a024;color:#2fe0a0}.mkxtg.r{background:#ff5d6c22;color:#ff8a95}
+.mkxe{padding:26px 14px;text-align:center;border:1px dashed var(--bd);border-radius:16px;font-size:13px}
+.mkxl{display:flex;align-items:center;gap:10px;border:1px solid var(--bd);border-radius:14px;padding:8px;margin-bottom:8px;background:#ffffff06}.mkxl .mkxa{width:60px;height:60px;flex:none;border-radius:11px}.mkxl .mkxa>svg,.mkxl .mkxa .mkxi>svg{width:50px;height:50px}.mkxl .mkxa.big .mkxi>svg{width:58px}.mkxl .mkxa .kza{transform:scale(.55)}
+.mkxl .m{flex:1;min-width:0}.mkxl .m b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mkxl .m span{display:block;font-size:11.5px;color:var(--mu,#8fa0b8)}
+.mkxl .r{text-align:right;flex:none}.mkxl .r b{display:block;font-size:14px}
+.mkxbx{display:flex;align-items:center;gap:10px;border-radius:14px;padding:11px 12px;margin-bottom:10px;background:linear-gradient(135deg,#ffd27a26,#ffd27a08);border:1px solid #ffd27a55}.mkxbx b{flex:1;font-size:13.5px}
+.mkxsec{font-size:11.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--mu,#8fa0b8);margin:14px 3px 8px}
+.mkxsh{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.mkxsh button{display:flex;align-items:center;gap:9px;border:1px solid var(--bd);background:#ffffff07;color:var(--fg);border-radius:14px;padding:10px;text-align:left;font-size:12.5px;font-weight:600;transform:none!important}.mkxsh button svg{flex:none;width:30px;height:30px}.mkxsh button span{display:block;font-weight:400;font-size:11px;color:var(--mu,#8fa0b8)}
+#mkxo{position:fixed;inset:0;z-index:9000;background:#03060ccc;display:flex;align-items:flex-end;animation:mkxf .18s ease-out}
+@keyframes mkxf{from{opacity:0}}@keyframes mkxu{from{transform:translateY(40px);opacity:.4}}
+.mkxp{width:100%;max-height:90vh;overflow:auto;background:#0f1728;border-top:1px solid #ffffff1f;border-radius:22px 22px 0 0;padding:10px 14px calc(18px + env(safe-area-inset-bottom));box-sizing:border-box;animation:mkxu .22s ease-out}
+.mkxp .gr{width:42px;height:4px;border-radius:3px;background:#ffffff33;margin:0 auto 10px}
+.mkxp .hero{height:190px;border-radius:18px;margin-bottom:12px}.mkxp .hero>svg,.mkxp .hero .mkxi>svg{width:150px;height:150px}.mkxp .hero.big .mkxi>svg{width:250px;height:auto;max-height:180px}.mkxp .hero .kza{transform:scale(1.45)}
+.mkxp .tt{display:flex;align-items:flex-start;gap:10px}.mkxp .tt b{flex:1;font-size:19px;line-height:1.25}.mkxp .x{border:0;background:#ffffff14;color:var(--fg);width:34px;height:34px;min-height:0;padding:0;line-height:34px;border-radius:50%;font-size:18px;flex:none;transform:none!important}
+.mkxp .kv{display:flex;gap:8px;margin:10px 0 4px}.mkxp .kv div{flex:1;border:1px solid var(--bd);border-radius:12px;padding:8px 10px;background:#ffffff06}.mkxp .kv span{display:block;font-size:11px;color:var(--mu,#8fa0b8)}.mkxp .kv b{font-size:14.5px}
+.mkxo2{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid #ffffff12}.mkxo2:last-child{border-bottom:0}.mkxo2 .m{flex:1;min-width:0}.mkxo2 .m b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mkxo2 .m span{font-size:11.5px;color:var(--mu,#8fa0b8)}
+.mkxo2 .p{text-align:right}.mkxo2 .p b{display:block;font-size:14.5px}.mkxo2 .p span{font-size:10.5px;color:var(--mu,#8fa0b8)}
+.mkxo2 button,.mkxbb{border:0;border-radius:11px;padding:9px 14px;font-weight:700;font-size:13px;background:#2fe0a0;color:#06251a;flex:none;min-width:64px;transform:none!important}.mkxo2 button.ok{background:#ffd27a;color:#3a2600}.mkxo2 button:disabled,.mkxbb:disabled{background:#ffffff1a;color:#ffffff66}
+.mkxbb{width:100%;padding:13px;font-size:14.5px;margin-top:12px}.mkxbb.sec{background:#ffffff12;color:var(--fg)}
+.mkxch{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}.mkxch button{flex:1;min-width:48px;border:1px solid var(--bd);background:#ffffff08;color:var(--fg);border-radius:11px;padding:9px 6px;font-weight:700;font-size:13px;transform:none!important}.mkxch button.on{border-color:#2fe0a0;background:#2fe0a01f;color:#2fe0a0}.mkxch button:disabled{opacity:.35}
+.mkxsum{border:1px solid var(--bd);border-radius:13px;padding:10px 12px;margin-top:10px;background:#ffffff06;font-size:13px}.mkxsum div{display:flex;justify-content:space-between;padding:2px 0}.mkxsum div b{font-size:13.5px}.mkxsum .tot b{color:#2fe0a0;font-size:15px}
+.mkxlab{font-size:12px;font-weight:700;color:var(--mu,#8fa0b8);margin:12px 2px 2px}
+`;document.head.appendChild(s)}
+/* ---------- yardımcılar ---------- */
+function artBox(g,cls){const a=el("div","mkxa"+(g.big?" big":"")+(cls?" "+cls:""));a.style.setProperty("--rc",(g.rc||"#2fe0a0")+"40");const i=document.createElement("div");i.className="mkxi";i.innerHTML=g.art();a.appendChild(i);return a}
+const unitP=o=>o.price/(o.q||1);
+function dealTag(g,o,p){if(!g.fair||!o)return;const r=unitP(o)/g.fair;if(r<.93)tx("span","mkxtg g",T("Ucuz|Cheap|Günstig|Barato|Дёшево|Дешево","Bon prix"),p);else if(r>1.12)tx("span","mkxtg r",T("Pahalı|Pricey|Teuer|Caro|Дорого|Дорого","Cher"),p)}
+const leftT=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return s>=60?Math.ceil(s/60)+" "+T("dk|min|Min.|min|мин|хв","min"):s+" "+T("sn|s|s|s|с|с","s")};
+function mineCount(){const P=window.PZD||{mine:[]};return P.mine.filter(m=>m.st=="open").length+D.m0.length+D.m1.length}
+/* ---------- ana görünüm ---------- */
+function draw(v){css();load();const h=el("div","mkxh",null,v);tx("b",null,T("Pazar|Market|Markt|Mercado|Рынок|Ринок","Marché"),h);const k=tx("div","mkxk",T("Kasa|Cash|Kasse|Caja|Касса|Каса","Caisse"),h);tx("b","num",F(S.cash),k);
+const sg=el("div","mkxs",null,v);[["b","Satın al|Buy|Kaufen|Comprar|Купить|Купити","Acheter"],["s","Sat|Sell|Verkaufen|Vender|Продать|Продати","Vendre"],["m","İlanlarım|My listings|Meine Angebote|Mis anuncios|Мои лоты|Мої лоти","Mes annonces"]].forEach(a=>{const b=tx("button",MV==a[0]?"on":"",T(a[1],a[2]),sg);if(a[0]=="m"){const n=mineCount()+(D.pend>0?1:0);if(n)tx("i",null,String(n),b)}b.onclick=()=>{MV=a[0];render();scrollTo(0,0)}});
+if(MV=="b")vBuy(v);else if(MV=="s")vSell(v);else vMine(v)}
+function vBuy(v){const qi=el("input","mkxq",null,v);qi.id="mkxq";qi.type="search";qi.placeholder=T("Ürün ara…|Search products…|Produkte suchen…|Buscar productos…|Поиск товаров…|Пошук товарів…","Rechercher…");qi.value=Q;
+const all=groups();const cb=el("div","mkxc",null,v);CATS.forEach(c=>{const n=all.filter(g=>(c[0]=="all"||g.cat==c[0])&&g.n>0).reduce((a,g)=>a+g.n,0);const b=tx("button",CAT==c[0]?"on":"",T(c[1],c[2]),cb);if(n)tx("span",null,String(n),b);b.onclick=()=>{CAT=c[0];render()}});
+const gd=el("div",null,null,v);const fill=()=>{gd.textContent="";const L=all.filter(match);if(!L.length){tx("div","mkxe mu",Q?T("Aramana uygun ürün yok.|No products match your search.|Keine passenden Produkte.|Ningún producto coincide.|Ничего не найдено.|Нічого не знайдено.","Aucun produit trouvé."):T("Bu kategoride şu an ilan yok. Yeni ilanlar geliyor…|No listings in this category right now. New ones are coming…|Gerade keine Angebote in dieser Kategorie…|No hay anuncios en esta categoría ahora…|Сейчас в этой категории нет лотов…|Зараз у цій категорії немає лотів…","Aucune annonce pour l'instant…"),gd);return}
+const g2=el("div","mkxg",null,gd);L.forEach(g=>tile(g,g2))};fill();
+qi.oninput=()=>{Q=qi.value.trim();fill()};
+if(!online()&&!(typeof KZB!="undefined"&&KZB.ok()))tx("div","mu",T("Oyuncu ilanları yalnızca çevrimiçi oyunda görünür.|Player listings appear only in the online game.|Spielerangebote nur im Online-Spiel.|Los anuncios solo aparecen en línea.|Лоты игроков видны только онлайн.|Лоти гравців видно лише онлайн.","Annonces visibles en ligne uniquement."),v).style.cssText="font-size:12px;margin-top:10px";
+shortcuts(v)}
+function tile(g,p){const t=el("div","mkxt"+(g.n?"":" off"),null,p);const a=artBox(g);t.appendChild(a);
+if(g.n)tx("div","mkxn",T("{n} ilan|{n} for sale|{n} im Angebot|{n} en venta|{n} в продаже|{n} у продажу","{n} en vente").replace("{n}",g.n),a);if(g.cat=="kz"||g.cat=="gr"){const d=el("i","mkxr0",null,a);d.style.background=g.rc;d.style.color=g.rc}
+tx("div","nm",g.name,t);const sb=tx("span","sb mu",g.sub,t);if(g.cat=="kz"||g.cat=="gr")sb.style.color=g.rc;
+const pr=el("div","pr",null,t);if(g.best){tx("b","num",F(g.unit?unitP(g.best):g.best.price),pr);if(g.unit)tx("span",null,"/ "+LOTW(),pr);dealTag(g,g.best,a)}else tx("span",null,T("Şu an ilan yok|No listings now|Keine Angebote|Sin anuncios|Нет лотов|Немає лотів","Aucune annonce"),pr);
+t.onclick=()=>openSheet(g.key)}
+function shortcuts(v){tx("div","mkxsec",T("Diğer pazarlar|Other markets|Weitere Märkte|Otros mercados|Другие рынки|Інші ринки","Autres marchés"),v);const w=el("div","mkxsh",null,v);
+const ic=(c,d)=>'<svg viewBox="0 0 30 30"><rect width="30" height="30" rx="9" fill="'+c+'22"/><path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+[[ic("#ffd27a","M8 21l7-7M13 10l4-4 5 5-4 4zM11 12l5 5M7 23h9"),"Müzayede|Auction|Auktion|Subasta|Аукцион|Аукціон","Enchères","Canlı açık artırma|Live bidding|Live-Bieten|Puja en vivo|Живые торги|Живі торги","Enchères en direct",()=>go("au")],
+[ic("#5cc8ff","M6 23V12l9-5 9 5v11M11 23v-6h8v6"),"Arsa ve tapu|Land & deeds|Grundstücke|Terrenos|Участки|Ділянки","Terrains","Dünya haritasında|On the world map|Auf der Weltkarte|En el mapa|На карте мира|На мапі світу","Sur la carte",()=>go("p")]].forEach(a=>{const b=el("button",null,null,w);b.insertAdjacentHTML("beforeend",a[0]);const d=el("div",null,null,b);tx("b",null,T(a[1],a[2]),d);tx("span",null,T(a[3],a[4]),d);b.onclick=a[5]})}
+/* ---------- ürün sayfası ---------- */
+function closeSheet(){const o=document.getElementById("mkxo");if(o)o.remove();OPEN=null;CONF=null}
+function openSheet(key){OPEN=key;CONF=null;let o=document.getElementById("mkxo");if(!o){o=document.createElement("div");o.id="mkxo";o.onclick=e=>{if(e.target===o)closeSheet()};document.body.appendChild(o)}sheetRedraw();load(true)}
+function sheetRedraw(){const o=document.getElementById("mkxo");if(!o||!OPEN)return;const st=o.firstChild?o.firstChild.scrollTop:0;o.textContent="";const p=el("div","mkxp",null,o);el("div","gr",null,p);
+const g=groups().find(x=>x.key==OPEN);if(!g){tx("div","mkxe mu",T("Bu ürün için ilan kalmadı.|No listings left for this product.|Keine Angebote mehr.|No quedan anuncios.|Лотов больше нет.|Лотів більше немає.","Plus d'annonces."),p);const c=tx("button","mkxbb sec",T("Kapat|Close|Schließen|Cerrar|Закрыть|Закрити","Fermer"),p);c.onclick=closeSheet;return}
+p.appendChild(artBox(g,"hero"));const tt=el("div","tt",null,p);tx("b",null,g.name,tt);const x=el("button","x","×",tt);x.onclick=closeSheet;const sb=tx("span","mu",g.sub,p);sb.style.cssText="display:block;font-size:12.5px;margin-top:2px";if(g.cat=="kz"||g.cat=="gr")sb.style.color=g.rc;
+const kv=el("div","kv",null,p);const k1=el("div",null,null,kv);tx("span",null,T("Piyasa değeri|Market value|Marktwert|Valor de mercado|Рыночная цена|Ринкова ціна","Valeur marché")+(g.unit?" / "+LOTW():""),k1);tx("b","num",F(g.fair||0),k1);
+const k2=el("div",null,null,kv);tx("span",null,T("Sende|You own|Du hast|Tienes|У тебя|У тебе","Possédé"),k2);tx("b","num",g.unit?S.mat[g.w].q+" "+LOTW():String(ownedOf(g).length),k2);
+tx("div","mkxlab",T("Satış ilanları · ucuzdan pahalıya|Listings · cheapest first|Angebote · günstigste zuerst|Anuncios · más baratos primero|Лоты · сначала дешёвые|Лоти · спершу дешеві","Annonces · les moins chères d'abord"),p);
+const ls=el("div",null,null,p);if(!g.offers.length)tx("div","mu",T("Şu an satan yok. Biraz sonra tekrar bak.|Nobody is selling right now. Check back soon.|Gerade verkauft niemand.|Nadie vende ahora.|Сейчас никто не продаёт.|Зараз ніхто не продає.","Personne ne vend pour l'instant."),ls).style.cssText="font-size:12.5px;padding:10px 2px";
+g.offers.forEach(of=>{const r=el("div","mkxo2",null,ls);const m=el("div","m",null,r);tx("b",null,of.seller||"—",m);const sub=[];if(g.unit)sub.push(of.q+" "+LOTW()+" · "+F(unitP(of))+" / "+LOTW());if(of.lvl)sub.push(T("Seviye|Level|Stufe|Nivel|Уровень|Рівень","Niveau")+" "+of.lvl);if(of.exp)sub.push(leftT(of.exp-now()));tx("span",null,sub.join(" · "),m);
+const pp=el("div","p",null,r);tx("b","num",F(of.price),pp);dealTag(g,of,pp);
+const ok=CONF==of.id;const b=tx("button",ok?"ok":"",ok?T("Onayla|Confirm|Bestätigen|Confirmar|Подтвердить|Підтвердити","Confirmer"):T("Al|Buy|Kaufen|Comprar|Купить|Купити","Acheter"),r);b.disabled=S.cash<of.price;
+b.onclick=async()=>{if(CONF!=of.id){CONF=of.id;sheetRedraw();setTimeout(()=>{if(CONF==of.id){CONF=null;sheetRedraw()}},4000);return}CONF=null;b.disabled=true;try{await of.go(b)}catch(e){}D.t=0;D.sig="";await load(true);sheetRedraw()}});
+if(S.cash<(g.best?g.best.price:0))tx("div","mu",T("Kasan en ucuz ilana yetmiyor.|Your cash is not enough for the cheapest listing.|Dein Geld reicht nicht.|No te alcanza la caja.|Не хватает денег.|Не вистачає коштів.","Caisse insuffisante."),p).style.cssText="font-size:12px;margin-top:6px";
+const own=g.unit?S.mat[g.w].q:ownedOf(g).length;if(own>0){const sb2=tx("button","mkxbb sec",T("Sende de var · Satışa çıkar|You have some · List for sale|Du hast welche · Anbieten|Tienes · Poner a la venta|Есть у тебя · Выставить|Маєш · Виставити","Vous en avez · Mettre en vente"),p);sb2.onclick=()=>{closeSheet();if(g.unit)sellMat(g.w);else{const e=ownedOf(g)[0];if(e)kzSellDlg(e)}}}
+if(st)p.scrollTop=st}
+function ownedOf(g){try{if(g.cat=="lux"){const id=g.key.slice(2);return(S.au&&S.au.own||[]).filter(o=>String(o.id)==id)}if(g.cat=="kz"){const k=kzS();return k.inv.filter(e=>!e.k&&!k.eq.includes(e.u)&&kzXName(e)==g.name&&e.r==g.e.r)}if(g.cat=="gr"){const s=grS();return s.inv.filter(e=>!e.k&&s.eq[e.sl]!=e.u&&grNm(e)==g.name&&e.r==g.e.r).map(e=>Object.assign({g:1},e))}}catch(er){}return[]}
+/* ---------- sat ---------- */
+function sellables(){const L=[];["c","s"].forEach(w=>{if(S.mat[w].q>0)L.push({cat:"ham",key:"m:"+w,name:WNM(w),sub:S.mat[w].q+" "+LOTW(),rc:w=="c"?"#e0a640":"#9fb0bf",art:()=>matArt(w),w,n:S.mat[w].q,go:()=>sellMat(w)})});
+try{const k=kzS(),M=new Map();k.inv.filter(e=>!e.k&&!k.eq.includes(e.u)).forEach(e=>{const key="kz:"+kzXName(e)+":"+e.r;let g=M.get(key);if(!g){g={cat:"kz",key,name:kzXName(e),sub:kzXRn(e),rc:kzXRc(e),art:()=>kzXArt(e,96),n:0,r:e.r,items:[]};M.set(key,g)}g.n++;g.items.push(e)});
+const s=grS();s.inv.filter(e=>!e.k&&s.eq[e.sl]!=e.u).forEach(e0=>{const e=Object.assign({g:1},e0);const key="gr:"+grNm(e)+":"+e.r;let g=M.get(key);if(!g){g={cat:"gr",key,name:grNm(e),sub:kzXRn(e),rc:kzXRc(e),art:()=>kzXArt(e,96),n:0,r:e.r,items:[]};M.set(key,g)}g.n++;g.items.push(e)});
+[...M.values()].sort((a,b)=>b.r-a.r).forEach(g=>{g.go=()=>kzSellDlg(g.items[0]);L.push(g)})}catch(er){}return L}
+function vSell(v){const all=groups();const L=sellables();const cb=el("div","mkxc",null,v);CATS.forEach(c=>{const n=L.filter(g=>c[0]=="all"||g.cat==c[0]).length;if(c[0]=="lux")return;const b=tx("button",CAT==c[0]||(CAT=="lux"&&c[0]=="all")?"on":"",T(c[1],c[2]),cb);if(n)tx("span",null,String(n),b);b.onclick=()=>{CAT=c[0];render()}});
+const F2=L.filter(g=>CAT=="all"||CAT=="lux"||g.cat==CAT);tx("div","mu",T("Satmak istediğine dokun. Hammaddede fiyatı ve miktarı sen seçersin; eşyalarda izin verilen fiyat aralığı gösterilir.|Tap what you want to sell. For materials you set price and amount; for items the allowed price range is shown.|Tippe auf das, was du verkaufen willst.|Toca lo que quieras vender.|Нажми на то, что хочешь продать.|Торкнися того, що хочеш продати.","Touchez ce que vous voulez vendre."),v).style.cssText="font-size:12px;margin:0 2px 10px";
+if(!F2.length)return void tx("div","mkxe mu",T("Satabileceğin bir şey yok. Hammadde al, kazı yap ya da gardıroptan kıyafet çıkar.|Nothing to sell. Buy materials, dig, or get outfits.|Nichts zu verkaufen.|Nada que vender.|Нечего продавать.|Нічого продавати.","Rien à vendre."),v);
+const g2=el("div","mkxg",null,v);F2.forEach(g=>{const t=el("div","mkxt",null,g2);const a=artBox(g);t.appendChild(a);tx("div","mkxn","×"+g.n,a);if(g.cat!="ham"){const d=el("i","mkxr0",null,a);d.style.background=g.rc;d.style.color=g.rc}tx("div","nm",g.name,t);const s=tx("span","sb mu",g.sub,t);if(g.cat!="ham")s.style.color=g.rc;
+const mk=all.find(x=>x.key==g.key||(x.cat==g.cat&&x.name==g.name&&x.e&&x.e.r==g.r));const pr=el("div","pr",null,t);if(mk&&mk.best){tx("span",null,T("Pazarda|On market|Im Markt|En mercado|На рынке|На ринку","Marché"),pr);tx("b","num",F(mk.unit?unitP(mk.best):mk.best.price),pr)}else tx("span",null,T("Pazarda rakip yok|No competition|Keine Konkurrenz|Sin competencia|Нет конкурентов|Немає конкурентів","Aucun concurrent"),pr);t.onclick=g.go})}
+let SM={w:"c",q:1,i:1};const TPC=[-.1,-.05,0,.05,.1];
+function sellMat(w){css();SM={w,q:1,i:2};let o=document.getElementById("mkxo");if(!o){o=document.createElement("div");o.id="mkxo";o.onclick=e=>{if(e.target===o)closeSheet()};document.body.appendChild(o)}OPEN=null;smDraw()}
+function smDraw(){const o=document.getElementById("mkxo");if(!o)return;o.textContent="";const p=el("div","mkxp mkxsell",null,o);el("div","gr",null,p);const w=SM.w,g={art:()=>matArt(w),rc:w=="c"?"#e0a640":"#9fb0bf"};
+p.appendChild(artBox(g,"hero"));const tt=el("div","tt",null,p);tx("b",null,WNM(w)+" · "+T("satışa çıkar|list for sale|anbieten|poner en venta|выставить|виставити","mettre en vente"),tt);const x=el("button","x","×",tt);x.onclick=closeSheet;
+const have=S.mat[w].q,fair=tcFair(w,1),P=window.PZD||{off:[],mine:[]};const best=P.off.filter(x=>!x.mine&&x.w==w&&x.end>now()).map(x=>x.pr/x.q).sort((a,b)=>a-b)[0];
+const kv=el("div","kv",null,p);[[T("Elinde|You have|Du hast|Tienes|У тебя|У тебе","Possédé"),have+" "+LOTW()],[T("Piyasa / parti|Market / lot|Markt / Posten|Mercado / lote|Рынок / партия|Ринок / партія","Marché / lot"),F(fair)],[T("En ucuz ilan|Cheapest|Günstigstes|Más barato|Дешевле всего|Найдешевше","Moins cher"),best?F(best):"—"]].forEach(a=>{const d=el("div",null,null,kv);tx("span",null,a[0],d);tx("b","num",a[1],d)});
+tx("div","mkxlab",T("Miktar|Amount|Menge|Cantidad|Количество|Кількість","Quantité"),p);const qc=el("div","mkxch",null,p);[1,2,3,4,5].forEach(n=>{const b=tx("button",SM.q==n?"on":"",n+" "+LOTW(),qc);b.disabled=n>have;b.onclick=()=>{SM.q=n;smDraw()}});
+tx("div","mkxlab",T("Fiyat (piyasaya göre)|Price (vs. market)|Preis (zum Markt)|Precio (vs. mercado)|Цена (к рынку)|Ціна (до ринку)","Prix (vs marché)"),p);const pc=el("div","mkxch",null,p);TPC.forEach((v,i)=>{const b=tx("button",SM.i==i?"on":"",(v>0?"+":v<0?"−":"±")+Math.abs(Math.round(v*100))+"%",pc);b.onclick=()=>{SM.i=i;smDraw()}});
+const unit=nice(fair*(1+TPC[SM.i])),tot=unit*SM.q;const sm=el("div","mkxsum",null,p);[[T("Parti başı|Per lot|Pro Posten|Por lote|За партию|За партію","Par lot"),F(unit)],[T("Alıcı öder|Buyer pays|Käufer zahlt|Paga el comprador|Платит покупатель|Платить покупець","L'acheteur paie"),F(tot)],[T("Komisyon %2|Fee 2%|Gebühr 2%|Comisión 2%|Комиссия 2%|Комісія 2%","Commission 2 %"),"−"+F(tot*.02)]].forEach(a=>{const d=el("div",null,null,sm);tx("span",null,a[0],d);tx("b","num",a[1],d)});const tl=el("div","tot",null,sm);tx("span",null,T("Eline geçer|You receive|Du erhältst|Recibes|Получишь|Отримаєш","Vous recevez"),tl);tx("b","num",F(tot*.98),tl);
+tx("div","mu",T("Ucuz fiyat hızlı satılır. İlan 5 dakika sürer; satılmazsa mal geri gelir. En fazla 6 ilan.|Lower prices sell faster. Listings last 5 minutes; unsold goods come back. Up to 6 listings.|Günstig verkauft schneller. 5 Minuten Laufzeit, max. 6 Angebote.|Más barato se vende antes. 5 minutos, máx. 6 anuncios.|Дешевле — быстрее. 5 минут, максимум 6 лотов.|Дешевше — швидше. 5 хвилин, максимум 6 лотів.","Moins cher = plus rapide. 5 min, 6 annonces max."),p).style.cssText="font-size:11.5px;margin-top:8px";
+const go_=tx("button","mkxbb",T("İlanı yayınla|Post listing|Angebot einstellen|Publicar anuncio|Разместить|Розмістити","Publier")+" · "+F(tot),p);go_.disabled=SM.q>have||!online();go_.onclick=async()=>{go_.disabled=true;const ok=await PZX.put(w,SM.q,tot);if(ok){closeSheet();MV="m";render()}else smDraw()}}
+/* ---------- ilanlarım ---------- */
+function vMine(v){const P=window.PZD||{mine:[]};
+if(D.pend>0){const bx=el("div","mkxbx",null,v);tx("b",null,T("Satış kazancın hazır|Your sales earnings are ready|Deine Verkaufserlöse sind bereit|Tus ganancias están listas|Выручка готова|Виручка готова","Vos gains sont prêts")+" · "+F(D.pend),bx);const b=tx("button","mkxbb",T("Al|Collect|Abholen|Cobrar|Забрать|Забрати","Récupérer"),bx);b.style.cssText="width:auto;margin:0;padding:9px 16px";b.onclick=async()=>{b.disabled=true;try{const g=await KZB.claim();if(g>0){gain(g);save();try{kzSync()}catch(e){}celebrate(T("Satış geliri|Sales income|Verkaufserlös|Ingresos|Выручка|Виручка","Revenus"),"+"+F(g))}}catch(er){toast(kzErr(er))}D.pend=0;D.t=0;load(true);render()}}
+const rows=[];P.mine.filter(m=>m.st=="open").forEach(m=>rows.push({g:{art:()=>matArt(m.w),rc:m.w=="c"?"#e0a640":"#9fb0bf"},name:m.q+" "+LOTW()+" "+WNM(m.w).toLocaleLowerCase(),sub:leftT(m.end-now())+" "+T("kaldı|left|übrig|restante|осталось|залишилось","restant"),price:m.pr,cancel:()=>PZX.cancel(m)}));
+[[D.m0,0],[D.m1,1]].forEach(([L,kind])=>L.forEach(x=>{let e;try{e=kzFromRow(x.item,x.id)}catch(er){return}rows.push({g:{art:()=>kzXArt(e,96),rc:kzXRc(e)},name:kzXName(e),sub:kzXRn(e),rc:kzXRc(e),price:x.price,cancel:()=>kzMkCancel(x)})}));
+if(!rows.length){tx("div","mkxe mu",T("Açık ilanın yok. “Sat” sekmesinden bir şey satışa çıkarabilirsin.|You have no open listings. Use “Sell” to list something.|Keine offenen Angebote.|No tienes anuncios abiertos.|Нет открытых лотов.|Немає відкритих лотів.","Aucune annonce ouverte."),v);const b=tx("button","mkxbb",T("Bir şey sat|Sell something|Etwas verkaufen|Vender algo|Продать что-нибудь|Продати щось","Vendre"),v);b.onclick=()=>{MV="s";render()};return}
+tx("div","mkxsec",T("Satıştakiler|On sale|Im Verkauf|En venta|В продаже|У продажу","En vente")+" · "+rows.length,v);
+rows.forEach(r=>{const c=el("div","mkxl",null,v);c.appendChild(artBox(r.g));const m=el("div","m",null,c);tx("b",null,r.name,m);const s=tx("span",null,r.sub,m);if(r.rc)s.style.color=r.rc;const rr=el("div","r",null,c);tx("b","num",F(r.price),rr);const b=tx("button","sm",T("Geri çek|Withdraw|Zurückziehen|Retirar|Снять|Зняти","Retirer"),rr);b.style.marginTop="4px";b.onclick=async()=>{b.disabled=true;try{await r.cancel()}catch(e){}D.t=0;await load(true);render()}});
+tx("div","mu",T("Hammadde satılınca para kendiliğinden kasana gelir. Eşya satışlarının kazancı yukarıdaki kutuda toplanır.|Material sales go straight to your cash. Item sale earnings collect in the box above.|Rohstofferlöse gehen direkt in die Kasse; Gegenstandserlöse sammeln sich oben.|Los materiales van directo a tu caja; los objetos, a la caja de arriba.|Деньги за сырьё сразу в кассу, за предметы — в ящик выше.|Гроші за сировину одразу в касу, за предмети — у скриньку вище.","Matériaux : direct en caisse. Objets : dans la boîte ci-dessus."),v).style.cssText="font-size:11.5px;margin-top:6px"}
+/* ---------- bağlantılar ---------- */
+try{if(typeof GTIPS!="undefined")delete GTIPS.mk}catch(e){}
+{const st=document.createElement("style");st.textContent="#nv button span{white-space:nowrap;letter-spacing:-.2px}#nv.n8 button span{font-size:10px}";document.head.appendChild(st)}
+try{if(typeof NSH!="undefined")NSH["Pazar"]=Object.assign(NSH["Pazar"]||{},{ru:"Рынок",uk:"Ринок"})}catch(e){}
+IC.mk="M3.5 9.5L5 4h14l1.5 5.5M3.5 9.5a2.8 2.8 0 005.6 0 2.8 2.8 0 005.8 0 2.8 2.8 0 005.6 0M5 12.6V20h14v-7.4M10 20v-4.5h4V20";
+if(!TB.some(a=>a[0]=="mk")){const i=TB.findIndex(a=>a[0]=="i");TB.splice(i+1,0,["mk","Pazar"])}
+try{Object.defineProperty(NAVMAP,"mk",{get:()=>ON()?"mk":"m",configurable:true})}catch(e){NAVMAP.mk="mk"}
+{const _rn=rnav;rnav=function(){_rn.apply(this,arguments);try{const n=document.getElementById('nv');if(!ON()){const j=TB.filter(a=>unl(a[0])).findIndex(a=>a[0]=='mk');if(j>=0&&n.children[j])n.children[j].remove()}n.classList.toggle('n8',n.children.length>=8)}catch(e){}}}
+const _vmk=vMk;vMk=function(v){if(!ON())return _vmk.apply(this,arguments);draw(v)};
+const _go=go;go=function(t){const from=typeof tab!="undefined"?tab:"";if(t!="mk"||!ON())closeSheet();else if(from=="kz"){CAT="kz";MV="b"}else if(from=="gr"){CAT="gr";MV="b"}return _go.apply(this,arguments)};
+const _vc=vChat;vChat=function(v){if(ON()&&chv=="p")chv="s";_vc.apply(this,arguments);if(!ON())return;try{const tb=v.querySelector(".tabs2");const b=tb&&tb.children[1];if(b){b.onclick=e=>{e.stopPropagation();go("mk")}}}catch(e){}};
+setInterval(()=>{try{if(tab=="mk"&&ON()&&!document.hidden){if(now()-D.t>=10000)load();else refresh()}}catch(e){}},2000);
 })();
 
 
