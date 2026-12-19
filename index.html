@@ -8728,7 +8728,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261219110008";let UPD={st:"",v:""};
+const WEBVER="20261219110835";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -11185,7 +11185,7 @@ if(typeof ldArt=="function"){const _ld=ldArt;ldArt=function(par,i,e,sd,pf){if(!w
   const ph=Math.floor(S.day/6)%4,a=el("div","lda",null,par);let bb=null;
   try{if(tab=="ps"&&su&&window.__btOpts){const o=__btOpts(su);if(o){const t=su.bt&&o.al[su.bt]?su.bt:o.t0,nf=t==="ciftlik"?1:Math.max(1,Math.min(o.al[t],(su.bt===t&&su.nf)|0||o.al[t]));bb={t,nf,fc:"paint",rf:"flat",pi:0,ph:3,co:Object.keys(ISO.DP)[0],ex:[],mine:1}}}}catch(x){bb=null}a.dataset.nt="1";a.innerHTML=ISO.draw({id:id,reg:regOf(il,pf,e),feat:e,sea:season(),night:ph===2,ph:ph,own:{st:"bos"},bld:bb,thumb:tab=="ps"?0:1});const sv=a.querySelector("svg");if(sv)sv.setAttribute("preserveAspectRatio","xMidYMid slice");return a}
  catch(x){return _ld.apply(this,arguments)}}}
-setTimeout(isoLoad,3000);
+setTimeout(isoLoad,200);
 
 function js(u){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=()=>{s.remove();no(new Error(u))};document.head.appendChild(s)})}
 function load(){if(LOAD)return LOAD;FAIL="";const b="dunya/",q="?v="+DV;
@@ -13371,6 +13371,8 @@ function pills(st){(st.pills||[]).forEach(x=>{const p=x.p,v=Math.min(99,Math.flo
 /* ---------- sahne ---------- */
 if(!document.getElementById("c3css")){const st=document.createElement("style");st.id="c3css";st.textContent=`
 .c3w{position:absolute;inset:0;overflow:hidden;contain:strict}
+.c3wt{position:absolute;inset:0;background:linear-gradient(115deg,#13202c 30%,#1b2d3b 50%,#13202c 70%);background-size:300% 100%;animation:c3sh 1.4s linear infinite}
+@keyframes c3sh{from{background-position:100% 0}to{background-position:0 0}}
 .c3i{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;opacity:0;transition:opacity .9s ease}
 .c3i.on{opacity:1}
 .c3l{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -13403,7 +13405,12 @@ function show(st,B,img){const im=document.createElement("img");im.className="c3i
   mkLive(st);mkHit(st)};
  im.onload=done;im.onerror=()=>{window.__scOld=1;try{R.sk="";_su()}catch(e){}};im.src=img.url;if(im.decode)im.decode().then(()=>{}).catch(()=>{})}
 const _su=sceneUp;
-sceneUp=function(){if(!R.sv||!ok())return _su.apply(this,arguments);
+const T0=Date.now();
+/* ISO gelene kadar (en fazla 10 sn) eski maket yerine sade bekleme görünümü; gelmezse eski maket */
+function wait(){const sv=R.sv;if(sv.querySelector(".c3wt"))return;sv.textContent="";const sc=sv.parentElement;if(sc){sc.style.filter="none";sc.style.background="#0e1620"}
+ const d=document.createElement("div");d.className="c3wt";d.dataset.nt="1";sv.appendChild(d)}
+sceneUp=function(){if(!R.sv)return _su.apply(this,arguments);
+ if(!ok()){if(!window.__scOld&&Date.now()-T0<10000){wait();return}if(R.sv.querySelector(".c3wt")){R.sv.textContent="";R.sk=""}return _su.apply(this,arguments)}
  try{if(!ST||ST.sv!==R.sv||!ST.box.isConnected){if(ST){try{ST.io&&ST.io.disconnect();ST.ro&&ST.ro.disconnect()}catch(e){}ST.anims.forEach(a=>{try{a.cancel()}catch(e){}})}ST=mount()}
   const sc=R.sv.parentElement;if(sc&&sc.style.filter!=="none")sc.style.filter="none";
   pills(ST);
