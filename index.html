@@ -8731,7 +8731,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261219155008";let UPD={st:"",v:""};
+const WEBVER="20261219162028";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -13617,6 +13617,27 @@ const _vmk=vMk;vMk=function(v){if(!ON())return _vmk.apply(this,arguments);draw(v
 const _go=go;go=function(t){const from=typeof tab!="undefined"?tab:"";if(t!="mk"||!ON())closeSheet();else if(from=="kz"){CAT="kz";MV="b"}else if(from=="gr"){CAT="gr";MV="b"}return _go.apply(this,arguments)};
 const _vc=vChat;vChat=function(v){if(ON()&&chv=="p")chv="s";_vc.apply(this,arguments);if(!ON())return;try{const tb=v.querySelector(".tabs2");const b=tb&&tb.children[1];if(b){b.onclick=e=>{e.stopPropagation();go("mk")}}}catch(e){}};
 setInterval(()=>{try{if(tab=="mk"&&ON()&&!document.hidden){if(now()-D.t>=10000)load();else refresh()}}catch(e){}},2000);
+})();
+
+/* fix1282 (19.12): GOOGLE PLAY UYUMU — şans kutusu olasılıkları. Elmas gerçek parayla alınabildiği için elmasla açılan
+   rastgele ödüllü kutularda çıkma oranları oyunda görünmeli. Oranlar sunucudaki gem_box ile AYNI: nakit %50, elmas %22,
+   geçici bonus %25, büyük ikramiye %3 (büyük kutu: elmas 30–90; küçük: 5–17). gem_box değişirse ODDS'u da güncelle.
+   Dükkân > Güçlendirmeler'de her kutu kartının altına "Olasılıklar" bağlantısı (tabB sarılı). */
+(function(){
+const FRx=()=>typeof FR!="undefined"&&FR;const T=(s,f)=>FRx()&&f?f:kzL(s);
+function odds(big){const B=typeof BUFS!="undefined"?BUFS:[];return[
+[50,T("Nakit|Cash|Bargeld|Efectivo|Наличные|Готівка","Argent"),big?T("Net değerinin %1–4'ü (en az 2 milyon)|1–4% of your net worth (at least 2 million)|1–4 % deines Vermögens (mind. 2 Mio.)|1–4 % de tu patrimonio (mín. 2 millones)|1–4% капитала (мин. 2 млн)|1–4% капіталу (мін. 2 млн)","1–4 % de votre valeur nette (min. 2 millions)"):T("Net değerinin %0,2–0,8'i (en az 300 bin)|0.2–0.8% of your net worth (at least 300k)|0,2–0,8 % deines Vermögens (mind. 300 Tsd.)|0,2–0,8 % de tu patrimonio (mín. 300 mil)|0,2–0,8% капитала (мин. 300 тыс.)|0,2–0,8% капіталу (мін. 300 тис.)","0,2–0,8 % de votre valeur nette (min. 300 k)")],
+[22,T("Elmas|Diamonds|Diamanten|Diamantes|Алмазы|Діаманти","Diamants"),big?"30–90":"5–17"],
+[25,T("Geçici bonus|Temporary boost|Temporärer Bonus|Bonus temporal|Временный бонус|Тимчасовий бонус","Bonus temporaire"),T("Eşit olasılıkla biri:|One of these, equally likely:|Einer davon, gleich wahrscheinlich:|Uno de estos, misma probabilidad:|Один из них, с равной вероятностью:|Один із них, з однаковою ймовірністю:","Un parmi ceux-ci, chances égales :")+" "+B.map(b=>b.n).join(", ")],
+[3,T("Büyük ikramiye|Jackpot|Jackpot|Premio mayor|Джекпот|Джекпот","Jackpot"),big?T("Net değerinin %8'i (en az 10 milyon)|8% of your net worth (at least 10 million)|8 % deines Vermögens (mind. 10 Mio.)|8 % de tu patrimonio (mín. 10 millones)|8% капитала (мин. 10 млн)|8% капіталу (мін. 10 млн)","8 % de votre valeur nette (min. 10 millions)"):T("Net değerinin %2'si (en az 1,5 milyon)|2% of your net worth (at least 1.5 million)|2 % deines Vermögens (mind. 1,5 Mio.)|2 % de tu patrimonio (mín. 1,5 millones)|2% капитала (мин. 1,5 млн)|2% капіталу (мін. 1,5 млн)","2 % de votre valeur nette (min. 1,5 million)")]]}
+function show(i){try{kzCss()}catch(e){}const[o,b]=kzModal();b.dataset.nt="1";b.style.maxWidth="360px";const big=i==0;
+const h=el("b",null,(BOX[i]&&BOX[i].n||"")+" · "+T("Olasılıklar|Odds|Wahrscheinlichkeiten|Probabilidades|Вероятности|Ймовірності","Probabilités"),b);h.style.cssText="display:block;font-size:16px;margin-bottom:10px";
+odds(big).forEach(r=>{const row=el("div",null,null,b);row.style.cssText="display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #ffffff14";const p=el("b","num","%"+r[0],row);p.style.cssText="flex:none;width:44px;font-size:15px;color:#2fe0a0";if(LNG!="tr")p.textContent=r[0]+"%";const m=el("div",null,null,row);m.style.cssText="flex:1;min-width:0;text-align:left";el("b",null,r[1],m).style.cssText="display:block;font-size:13.5px";el("span","mu",r[2],m).style.cssText="display:block;font-size:12px;margin-top:2px"});
+const n=el("div","mu",T("Her açılış birbirinden bağımsızdır; oranlar sunucuda belirlenir.|Each opening is independent; odds are set on the server.|Jede Öffnung ist unabhängig; die Chancen legt der Server fest.|Cada apertura es independiente; el servidor fija las probabilidades.|Каждое открытие независимо; шансы задаёт сервер.|Кожне відкриття незалежне; шанси визначає сервер.","Chaque ouverture est indépendante ; les probabilités sont fixées par le serveur."),b);n.style.cssText="font-size:11.5px;margin-top:10px";
+const c=el("button","sm",T("Kapat|Close|Schließen|Cerrar|Закрыть|Закрити","Fermer"),b);c.style.cssText="width:100%;margin-top:12px";c.onclick=()=>o.remove()}
+window.__boxOdds=show;window.__boxOddsData=odds;
+function mark(v){try{[...v.querySelectorAll(".shb")].forEach(e=>{if(e.querySelector(".bxod"))return;const t=e.querySelector("b");if(!t)return;const i=BOX.findIndex(x=>x.n==t.textContent||t.dataset.k==x.n);if(i<0)return;const a=el("button","bxod",T("Olasılıklar|Odds|Chancen|Probabilidades|Шансы|Шанси","Probabilités"),e);a.dataset.nt="1";a.style.cssText="display:block;margin:6px auto 0;background:none;border:0;padding:2px 6px;min-height:0;color:var(--mu,#8fa0b8);font-size:11.5px;text-decoration:underline;transform:none";a.onclick=ev=>{ev.stopPropagation();show(i)}})}catch(e){}}
+const _vs=vShop;vShop=function(v){_vs.apply(this,arguments);mark(v)};
 })();
 
 
