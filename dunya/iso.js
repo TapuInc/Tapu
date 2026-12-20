@@ -92,6 +92,9 @@ function house(u,v,d,h,st){let s=shadow(u+d/2,v+d/2,d*120);const w=st.w,rf=st.r;
  const L=(a0,a1,z0,z1,f)=>poly([P(u+a0*d,v+d,z0),P(u+a1*d,v+d,z0),P(u+a1*d,v+d,z1),P(u+a0*d,v+d,z1)],f),Rr=(a0,a1,z0,z1,f)=>poly([P(u+d,v+a0*d,z0),P(u+d,v+a1*d,z0),P(u+d,v+a1*d,z1),P(u+d,v+a0*d,z1)],f);
  const lit=ONW(.7);s+=L(.15,.38,h*.32,h*.72,lit?'!#ffd77a':st.g)+Rr(.2,.45,h*.32,h*.72,lit?'!#e8be5e':sh(st.g,.8))+L(.6,.82,0,h*.62,st.dr||'#5b3b24')+Rr(.6,.82,h*.32,h*.72,ONW(.5)?'!#e8be5e':sh(st.g,.8));
  if(st.sh)s+=L(.12,.41,h*.3,h*.74,st.sh,.5);
+ if(st.fw){/* yarı ahşap (Fachwerk): iki görünen yüzde koyu kiriş ızgarası */const c=st.fw,wd=.9,FL=(a0,z0,a1,z1)=>ln(P(u+a0*d,v+d,z0),P(u+a1*d,v+d,z1),c,wd),FR=(a0,z0,a1,z1)=>ln(P(u+d,v+a0*d,z0),P(u+d,v+a1*d,z1),c,wd);
+  for(const F of [FL,FR]){s+=F(0,h*.5,1,h*.5)+F(0,h*.97,1,h*.97)+F(0,h*.03,1,h*.03);[.02,.5,.98].forEach(a=>s+=F(a,0,a,h));s+=F(.02,h*.5,.26,h*.97)+F(.98,h*.5,.74,h*.97)+F(.5,h*.03,.3,h*.5)+F(.5,h*.03,.7,h*.5)}}
+ if(st.bal){/* alp evi: üst katta ahşap balkon şeridi */s+=L(-.04,1.04,h*.52,h*.6,st.bal)+Rr(-.04,1.04,h*.52,h*.6,sh(st.bal,.82));for(let a=0;a<=1;a+=.125){s+=ln(P(u+a*d,v+d,h*.6),P(u+a*d,v+d,h*.7),st.bal,.7)+ln(P(u+d,v+a*d,h*.6),P(u+d,v+a*d,h*.7),sh(st.bal,.82),.7)}s+=L(-.04,1.04,h*.69,h*.72,st.bal)+Rr(-.04,1.04,h*.69,h*.72,sh(st.bal,.82))}
  const sn=SEA==3&&REG.snow;
  if(st.flat){s+=poly([P(u,v,h),P(u+d,v,h),P(u+d,v+d,h),P(u,v+d,h)],sn?SNOW:st.w[2])+poly([P(u,v+d,h),P(u+d,v+d,h),P(u+d,v+d,h+1.6),P(u,v+d,h+1.6)],sh(w[0],.9))}
  else{const o=.015,Ap=P(u+d/2,v+d/2,h+d*44),Dd=P(u-o,v+d+o,h),Cc=P(u+d+o,v+d+o,h),Bb=P(u+d+o,v-o,h);s+=poly([Dd,Cc,Ap],sn?SNOW:rf[0])+poly([Cc,Bb,Ap],sn?'#d7e0e7':rf[1])}
@@ -116,6 +119,12 @@ const HS={
  karpaty:{w:['#9c7048','#7a5636','#ad8058'],r:['#4a4038','#3a322b'],g:'#e9dcb2',ch:1},
  chornomor:{w:['#f4ecd8','#d9cfb8','#fbf5e6'],r:['#c9683f','#a8532f'],g:'#3f7fbf'},
  kyiv:{w:['#ebdfc6','#c9bca0','#f4ead6'],r:['#5e6a5a','#4b5648'],g:'#7aa3c7'},
+ kueste:{w:['#b5573f','#94452f','#c4644a'],r:['#6e6450','#57503f'],g:'#e9dcb2',ch:1,dr:'#2f4a5e'},
+ norddt:{w:['#a9533b','#8a432e','#b8604a'],r:['#3f4650','#30363e'],g:'#e9dcb2',ch:1},
+ mitteldt:{w:['#f4efe2','#d6cfbe','#fbf8f0'],r:['#9a4330','#7c3526'],g:'#e9dcb2',ch:1,fw:'#4a3324'},
+ rhein:{w:['#efe2c2','#d2c4a2','#f6ecd2'],r:['#4b525c','#3b4149'],g:'#6d8aa3',ch:1,fw:'#5a3a26'},
+ alpen:{w:['#f6f3ec','#dcd6ca','#fdfbf6'],r:['#6a4a32','#553b28'],g:'#e9dcb2',ch:1,bal:'#7a5232'},
+ deustadt:{w:['#e8dcc4','#c8baa0','#f2e8d4'],r:['#5a5f68','#484c54'],g:'#7aa3c7'},
  sehir:{w:['#dfe4ea','#b6bfca','#eef1f5'],r:['#5c6672','#4a535e'],g:'#7aa3c7'},
  prestij:{w:['#fbfaf7','#e2e0da','#ffffff'],r:['#3f4954','#323a43'],g:'#6fa6cf',flat:1}};
 
@@ -349,6 +358,32 @@ chornomor:{snow:0,g:['#7fb05a','#a9b45a','#b0a058','#b9c7b0'],side:['#a8865a','#
 kyiv:{snow:1,g:['#6fa65a','#5f9a50','#9a9452','#e9eef2'],side:['#8a8478','#736e64'],sky:['#86a9c4','#d4e1ea'],
  f(b){REGS.sehir.f(b);if(R()>.4){const[u,v]=spot([.1,.45,.5,.85],.1);add(u+v+.1,domes(u,v,1.3,'#d9b24a'))}}},
 budapest:{snow:1,g:['#6fa65a','#5f9a50','#9a9452','#e9eef2'],side:['#8a8478','#736e64'],sky:['#86a9c4','#d4e1ea'],
+ f(b){REGS.sehir.f(b)}},
+/* ---- Almanya (20.12): kıyı, kuzey ovası, orta tepeler (Fachwerk), Ren bağları, Alpler, büyükşehir ---- */
+kueste:{snow:1,g:['#6fa25a','#8aa65a','#9a9a5a','#e6edf2'],side:['#9a8460','#7f6a4a'],sky:['#86b4d8','#d8e8f2'],
+ f(b){water(.78);if(!NOSEA){F+=flat(.66,.04,.78,.96,SEA==3?'#d9d6cc':'#eadfb4');for(let i=0;i<2;i++){const v=.2+i*.45+R()*.1;add(1.72+v,sail(.88,v,1))}}
+  for(let i=0;i<5;i++){const v=.08+i*.19+R()*.04;add(.62+v,reed(.62,v,1))}edge(4,(u,v)=>R()>.5?pine(u,v,.9):birch(u,v,.85),.06);
+  if(R()>.45){const[u,v]=spot([.1,.4,.5,.85],.1);add(u+v,windmill(u,v,.9))}
+  if(!b&&DECOH){const[u,v]=[.12,.1];add(u+v+.12,house(u,v,.12,12,HS.kueste));PL.push([u+.06,v+.06,.12])}path(SEA==3?'#d2d6da':'#cdbf96')}},
+norddt:{snow:1,g:['#78ad58','#8fb25a','#a09a58','#eef3f7'],side:['#9c7c50','#826540'],sky:['#8cbbe0','#dcebf4'],
+ f(b){const fc=[['#a9cf68','#86ad4f'],['#e3c552','#c4a33c'],['#8a6a45','#6f5236'],['#eef3f7','#d9e1e8']][SEA];
+  fieldRows(.06,.62,.94,.96,fc[0],fc[1],8,1);const[wu,wv]=spot([.6,.92,.1,.5],.1);add(wu+wv,windmill(wu,wv,1));
+  edge(5,(u,v)=>R()>.5?deciduous(u,v,.9):birch(u,v,.9),.06);if(R()>.6){const[u,v]=spot([.1,.45,.55,.85],.1);add(u+v+.1,church(u,v,1,'#b5573f'))}
+  if(!b&&DECOH){const[u,v]=[.1,.1];add(u+v+.13,house(u,v,.13,12,HS.norddt));PL.push([u+.06,v+.06,.13])}
+  if(SEA==1)for(let i=0;i<2;i++){const u=.1+R()*.8,v=.7+R()*.22;add(u+v,bale(u,v,1))}path('#c4b48a')}},
+mitteldt:{snow:1,g:['#62a050','#529446','#95883e','#e9eef2'],side:['#6a4f35','#56402a'],sky:['#8aaac2','#d2dfe8'],
+ f(b){BK+=backdrop('#5a8a58','#4a7a4a',44,26,SEA==3);edge(8,(u,v)=>R()>.45?spruce(u,v,.95+R()*.2):deciduous(u,v,.95),.06);
+  if(R()>.45){const[u,v]=spot([.55,.9,.55,.9],.1);add(u+v+.1,church(u,v,.95,'#f2ece0'))}
+  if(!b&&DECOH){const[u,v]=[.12,.1];add(u+v+.13,house(u,v,.13,15,HS.mitteldt));PL.push([u+.06,v+.06,.13])}path(SEA==3?'#c9d3da':'#8a6c4a')}},
+rhein:{snow:1,g:['#7aac5a','#6aa050','#a49452','#eef3f7'],side:['#9c7c50','#826540'],sky:['#8db8da','#d8e8f2'],
+ f(b){BK+=backdrop('#6f9a62','#5f8a54',40,24,SEA==3);vines(.6,.06,.94,.42,6);PL.push([.77,.24,.22]);
+  edge(5,(u,v)=>R()>.3?deciduous(u,v,.9):poplar(u,v,.9),.06);if(R()>.4){const[u,v]=spot([.1,.4,.55,.85],.1);add(u+v+.1,church(u,v,1,'#efe2c2'))}
+  if(!b&&DECOH){const[u,v]=[.1,.1];add(u+v+.13,house(u,v,.13,14,HS.rhein));PL.push([u+.06,v+.06,.13])}path('#c9ae7c')}},
+alpen:{snow:1,g:['#5a9a4c','#4a8e44','#8f7a40','#eef3f7'],side:['#6a4f35','#56402a'],sky:['#7fb0d8','#dceaf4'],
+ f(b){BK+=backdrop('#6a8aa0','#56768c',86,44,true);for(let i=0;i<3;i++){const dx=-90+i*90+(R()-.5)*30;BK+=el(X0+dx,Y0+Math.abs(dx)/2-6,54,6,'#ffffff',.3)}
+  edge(9,(u,v)=>R()>.25?spruce(u,v,1+R()*.3):deciduous(u,v,.9),.06);if(R()>.45){const[u,v]=spot([.55,.9,.55,.9],.1);add(u+v+.1,church(u,v,.95,'#f6f3ec'))}
+  if(!b&&DECOH){const[u,v]=[.12,.1];add(u+v+.13,house(u,v,.13,14,HS.alpen));PL.push([u+.06,v+.06,.13])}path(SEA==3?'#d6dde2':'#7a5c3e')}},
+deustadt:{snow:1,g:['#6fa65a','#5f9a50','#9a9452','#e9eef2'],side:['#8a8478','#736e64'],sky:['#86a9c4','#d4e1ea'],
  f(b){REGS.sehir.f(b)}},
 prestij:{snow:0,g:['#5fae5f','#4f9f55','#7f9a52','#5a8a58'],side:['#a8865a','#8c6c45'],sky:['#6fa8d6','#cfe6f4'],
  f(b){water(.8);if(!NOSEA){F+=flat(.62,.42,.8,.58,'#c9c2b0');for(let i=0;i<4;i++)F+=ln(P(.62,.43+i*.04),P(.8,.43+i*.04),'#a39b88',.8);add(1.75,boat(.9,.5,1,1))}
@@ -594,7 +629,7 @@ function farHouse(u,v,Rq,pal){const du=.14+Rq()*.07,dv=.12+Rq()*.07,h=9+Rq()*8,w
  return box(u,v,du,dv,h,sh(wl,.95),sh(wl,.78),sh(wl,1.08))+poly([P(u-.01,v-.01,h),P(u+du+.01,v-.01,h),P(u+du/2+.01,v+dv/2,h+7),P(u+du/2-.01,v+dv/2,h+7)],'#b5523a',0)+
   poly([P(u+du+.01,v-.01,h),P(u+du+.01,v+dv+.01,h),P(u+du/2,v+dv/2,h+7)],'#9a4430')+poly([P(u-.01,v+dv+.01,h),P(u+du+.01,v+dv+.01,h),P(u+du/2,v+dv/2,h+7)],'#c4614a')}
 function ftree(u,v,s,col){const[x,y]=P(u,v,0);return el(x,y,5*s,1.8*s,'#000000',.22)+rc(x-.9*s,y-7*s,1.8*s,7*s,'#6a4a30')+el(x,y-11*s,5.2*s,5.6*s,col)+el(x-1.5*s,y-12.5*s,3*s,3*s,sh(col,1.18),.7)}
-const CITYR={sehir:1,prestij:1,budapest:1,kyiv:1};
+const CITYR={sehir:1,prestij:1,budapest:1,kyiv:1,deustadt:1};
 function groundBase(g,reg,rk,seed,lite){const id='igr'+(++SKN),hz=Y0-14,hc=hzC(),city=!!CITYR[rk],N=NATR[rk]||NATR.ic;
  const c0=NIGHT?'#16221a':mix(g,hc,.4),c1=NIGHT?'#0d1710':sh(g,.78);
  const Rq=rng(hash('gb|'+rk+'|'+seed));
@@ -682,6 +717,12 @@ const NATR={
  karpaty:{hl:['#4a7050','#3a6044',70,40,2],tr:[['spruce',7],['dec',3]],dn:24,mist:1},
  chornomor:{hl:['#7d9bb5','#6a89a4',40,24,1],tr:[['poplar',4],['dec',4],['pine',2]],dn:12},
  kyiv:{sky:1,tr:[['dec',8],['birch',2]],dn:6},
+ kueste:{hl:['#7d9bb5','#6a89a4',20,14,0],tr:[['pine',4],['birch',3],['dec',3]],dn:10},
+ norddt:{hl:['#9ab878','#86a866',14,10,0],tr:[['dec',6],['birch',4]],dn:6,field:1},
+ mitteldt:{hl:['#5a8a58','#4a7a4a',44,26,0],tr:[['spruce',5],['dec',5]],dn:20,mist:1},
+ rhein:{hl:['#86a872','#739962',36,22,0],tr:[['dec',8],['poplar',2]],dn:12},
+ alpen:{hl:['#6a8aa0','#56768c',86,44,2],tr:[['spruce',8],['dec',2]],dn:24,mist:1},
+ deustadt:{sky:1,tr:[['dec',10]],dn:6},
  prestij:{sky:1,tr:[['palm',6],['bush',4]],dn:8}};
 /* ---------- mahalle çevresi: aynı ızgarada devam eden komşu sokaklar ---------- */
 const TREEF={palm:(u,v,s)=>palm(u,v,s),citrus:(u,v,s)=>citrus(u,v,s),pine:(u,v,s)=>pine(u,v,s),olive:(u,v,s)=>olive(u,v,s),dec:(u,v,s)=>deciduous(u,v,s),spruce:(u,v,s)=>spruce(u,v,s),poplar:(u,v,s)=>poplar(u,v,s),pist:(u,v,s)=>pistachio(u,v,s),birch:(u,v,s)=>birch(u,v,s)};
