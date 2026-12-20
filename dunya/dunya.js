@@ -1027,7 +1027,7 @@ $("wq").addEventListener("input",search);$("wq").addEventListener("keydown",e=>{
 
 /* ---- dokunma ---- */
 const ptrs=new Map();let drag=null,pinch=null;
-function zoomAt(f,px,py){if(V.mode==="g"){V.k=Math.max(.7,Math.min(4,V.k*f));if(V.k>=3.2&&V.level==="world"){goTR();return}}else{const s1=Math.max(.15,Math.min(60,F.s*f)),r=s1/F.s;F.x=px-(px-F.x)*r;F.y=py-(py-F.y)*r;F.s=s1}dirty=true}
+function zoomAt(f,px,py){if(V.mode==="g"){V.k=Math.max(.7,Math.min(6,V.k*f))}else{const s1=Math.max(.15,Math.min(60,F.s*f)),r=s1/F.s;F.x=px-(px-F.x)*r;F.y=py-(py-F.y)*r;F.s=s1}dirty=true}
 cv.style.touchAction="pan-y";
 cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);lastTouch=performance.now();if(anim)anim.skip();
  if(ptrs.size===1)drag={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,rot:V.rot.slice(),moved:0};else if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),mx:(a[0]+b[0])/2,my:(a[1]+b[1])/2};drag=null}});
