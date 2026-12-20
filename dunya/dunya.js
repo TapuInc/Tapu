@@ -64,7 +64,7 @@ function resize(){DPRF=DPR=Math.min(2,devicePixelRatio||1);if(!cv.clientWidth)re
 
 let SFC=null;function selFeat(){if(!V.sel)return null;if(!SFC||SFC.id!==V.sel)SFC={id:V.sel,f:COUNTRIES.find(c=>c.id===V.sel)||null};return SFC.f}
 const CEN={};function selCtr(){const id=V.sel;if(!id)return null;if(id===TRID)return META.trc;if(id===HUID&&XU.HU&&XU.HU.ctr)return XU.HU.ctr;const f=selFeat();return f?(CEN[id]||(CEN[id]=d3.geoCentroid(f))):null}
-function selName(){const id=V.sel;return id===TRID?"Türkiye":id===HUID?ccName("HU"):((WORLD&&WORLD.names[id])||"")}
+function selName(){const id=V.sel;if(WLG()!=="tr"&&WORLD&&WORLD.nm&&WORLD.nm[id])return cName(id);return id===TRID?"Türkiye":id===HUID?ccName("HU"):((WORLD&&WORLD.names[id])||"")}
 const selOpen=()=>V.sel===TRID||(V.sel===HUID&&!!XU.HU&&HUON());
 function cCol(id){const h=hsh(id),q=h%6;return `hsl(${72+q*10} ${16+(q*3)%9}% ${22+(q*5)%7}%)`}
 const vec=p=>{const l=p[0]*Math.PI/180,f=p[1]*Math.PI/180,c=Math.cos(f);return[c*Math.cos(l),c*Math.sin(l),Math.sin(f)]};
@@ -100,7 +100,7 @@ function frameGlobe(){const g=gclock(),sun=sunPos(g),anti=[sun[0]+180,-sun[1]];s
  const L=(p,sp,s2,a0)=>{const v=p.v||(p.v=vec(p));const ds=v[0]*SV[0]+v[1]*SV[1]+v[2]*SV[2];if(ds>.0349)return;if(v[0]*CV[0]+v[1]*CV[1]+v[2]*CV[2]<.0707)return;const xy=proj(p);if(!xy)return;cx.globalAlpha=Math.min(1,(-Math.asin(ds)*57.3+2)/10)*a0;cx.drawImage(sp,xy[0]-s2,xy[1]-s2,s2*2,s2*2)};
  const st=MOV?6:1;for(let i=0;i<LIGHTS.length;i+=st){const p=LIGHTS[i];L(p,spG,sz*(MOV?1.25:1),p[2]*.75)}for(let i=0;i<META.lights.length;i+=MOV?8:1)L(META.lights[i],spT,sz*.8,.5);
  cx.globalAlpha=1;cx.globalCompositeOperation="source-over";
- if(V.k>.6&&SF){const sc=selCtr();if(sc&&d3.geoDistance(sc,[-V.rot[0],-V.rot[1]])<1.4)label(selName(),proj(sc),12,"#e9fff6")}}
+ if(V.level==="world"&&WORLD.nm&&WORLD.fl&&!window.__noClb)ctryLabels(SF);else if(V.k>.6&&SF){const sc=selCtr();if(sc&&d3.geoDistance(sc,[-V.rot[0],-V.rot[1]])<1.4)label(selName(),proj(sc),12,"#e9fff6")}}
 
 /* düz harita: sabit katman (iller/ilçeler). Hareket halinde bir kez resme çizilir, kaydırma/yakınlaşma o resimle yapılır (telefonda donma yok); durunca tam kalite. */
 function flatBase(D0,s,ox,oy,w,h){cx.setTransform(D0,0,0,D0,0,0);cx.fillStyle="#0e1d25";cx.fillRect(0,0,w,h);
@@ -135,6 +135,36 @@ function frameFlat(){const g=gclock(),sun=sunPos(g),s=F.s,sel=V.il;
  else for(let i=0;i<FL.ilC.length;i++){const w=FL.ilW[i]*s;if(w>40)label(META.il[i].n,sc(FL.ilC[i]),Math.min(13,8.5+w/35),"#f2f5fa")}}
 let ZN=[];function zones(){const b=cv.getBoundingClientRect();ZN=[...document.querySelectorAll("#wph,#wmap .zb,#wbc")].map(e=>e.getBoundingClientRect()).filter(r=>r.width).map(r=>[r.left-b.left-4,r.top-b.top-4,r.right-b.left+4,r.bottom-b.top+4])}
 function label(t,xy,size,col){if(!xy)return;cx.font=`600 ${size}px "IBM Plex Sans",system-ui,sans-serif`;const hw=cx.measureText(t).width/2+3,hh=size*.6+2;if(xy[0]-hw<2||xy[0]+hw>W-2||xy[1]-hh<2||xy[1]+hh>H-2)return;for(const z of ZN)if(xy[0]+hw>z[0]&&xy[0]-hw<z[2]&&xy[1]+hh>z[1]&&xy[1]-hh<z[3])return;cx.textAlign="center";cx.textBaseline="middle";cx.lineJoin="round";cx.lineWidth=3.2;cx.strokeStyle="rgba(10,15,22,.9)";cx.strokeText(t,xy[0],xy[1]);cx.fillStyle=col;cx.fillText(t,xy[0],xy[1])}
+/* KÜRE ÜLKE ETİKETLERİ (bayrak + ad, 7 dil). En iri ülke önce; ekrandaki boyutu yetmeyen, çakışan, arayüzün altında kalan ya da kenara taşan çizilmez → yakınlaştıkça küçük ülkeler çıkar, karışıklık olmaz.
+   Seçili ülke her zaman; oyuna açık ülkeler (Türkiye, Macaristan) önceliklidir. Bayrak: world.json `fl` (SVG, dunya/build_bayrak.js), ad: `nm`. */
+const LNI=["tr","en","de","es","ru","uk","fr"],FLC={},TWC={};let CLB=null;
+const cName=id=>{const n=WORLD&&WORLD.nm&&WORLD.nm[id];return n?(n[Math.max(0,LNI.indexOf(WLG()))]||n[0]):((WORLD&&WORLD.names[id])||"")};
+function clbInit(){CLB=[];for(const f of COUNTRIES){if(!f.id||!WORLD.nm[f.id])continue;const g=f.geometry,ps=g.type==="MultiPolygon"?g.coordinates.map(c=>({type:"Polygon",coordinates:c})):[g];let best=null,ba=-1;for(const p of ps){const a=d3.geoArea(p);if(a>ba){ba=a;best=p}}CLB.push({id:f.id,c:d3.geoCentroid(best),a:ba,s:Math.sqrt(ba)})}CLB.sort((x,y)=>y.a-x.a)}
+function flagImg(id,px){const k=id+"|"+px;let o=FLC[k];if(o)return o.ok?o.c:null;const s=WORLD.fl&&WORLD.fl[id];if(!s)return null;o=FLC[k]={ok:false};const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=px;c.getContext("2d").drawImage(im,0,0,px,px);o.c=c;o.ok=true;dirty=true};im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s);return null}
+function ctryLabels(SF){
+ if(!CLB)clbInit();
+ const rr=proj.scale(),cen=[-V.rot[0],-V.rot[1]],placed=[],sel=V.sel;
+ const open=id=>id===TRID||(id===HUID&&!!XU.HU&&HUON());
+ /* x,y merkez; flagOnly: yalnız bayrak; emph: seçili */
+ const draw=(id,xy,size,flagOnly,emph)=>{if(!xy)return false;const fd=size+3,gap=4,fnt=`600 ${size}px "IBM Plex Sans",system-ui,sans-serif`;let tw=0,t="";if(!flagOnly){t=cName(id);const k=size+"|"+t;tw=TWC[k]!==undefined?TWC[k]:(cx.font=fnt,TWC[k]=cx.measureText(t).width)}
+  const tot=flagOnly?fd:fd+gap+tw,hw=tot/2+3,hh=fd/2+2,x=xy[0],y=xy[1];
+  if(x-hw<2||x+hw>W-2||y-hh<2||y+hh>H-2)return false;
+  for(const z of ZN)if(x+hw>z[0]&&x-hw<z[2]&&y+hh>z[1]&&y-hh<z[3])return false;
+  for(const p of placed)if(x+hw>p[0]&&x-hw<p[2]&&y+hh>p[1]&&y-hh<p[3])return false;
+  placed.push([x-hw,y-hh,x+hw,y+hh]);
+  const fx=x-tot/2+fd/2,im=flagImg(id,Math.round(fd*DPRF));
+  cx.save();cx.beginPath();cx.arc(fx,y,fd/2,0,7);cx.closePath();
+  if(im){cx.save();cx.clip();cx.drawImage(im,fx-fd/2,y-fd/2,fd,fd);cx.restore()}else{cx.fillStyle="#2a3a46";cx.fill()}
+  cx.lineWidth=emph?1.6:1.1;cx.strokeStyle=emph?"#2fe0a0":"rgba(10,15,22,.85)";cx.beginPath();cx.arc(fx,y,fd/2,0,7);cx.stroke();cx.restore();
+  if(!flagOnly){cx.font=fnt;cx.textAlign="left";cx.textBaseline="middle";cx.lineJoin="round";cx.lineWidth=3.2;cx.strokeStyle="rgba(10,15,22,.9)";const tx=x-tot/2+fd+gap;cx.strokeText(t,tx,y+.5);cx.fillStyle=emph?"#e9fff6":open(id)?"#c9f7e2":"#cfd6e0";cx.fillText(t,tx,y+.5)}
+  return true};
+ /* 1) seçili ülke her zaman */
+ if(SF&&sel){const sc=selCtr();if(sc&&d3.geoDistance(sc,cen)<1.4)draw(sel,proj(sc),13,false,true)}
+ /* 2) oyuna açık ülkeler, 3) en iriden küçüğe diğerleri */
+ const vis=[],opn=[];
+ for(const c of CLB){if(c.id===sel)continue;if(c.s*rr<20&&!open(c.id))continue;const d=d3.geoDistance(c.c,cen);if(d>1.2)continue;const sz=c.s*rr*Math.max(.2,Math.cos(d));(open(c.id)?opn:vis).push([c,sz])}
+ for(const [c,sz] of opn){if(sz<14)continue;draw(c.id,proj(c.c),11.5,sz<17,false)}
+ let n=0;for(const [c,sz] of vis){if(sz<24)continue;if(draw(c.id,proj(c.c),11,sz<38,false)&&++n>=26)break}window.__clbP=placed}
 function frame(){if(V.mode==="g")frameGlobe();else frameFlat()}
 
 /* ---- animasyon ---- */
