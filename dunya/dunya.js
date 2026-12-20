@@ -133,7 +133,7 @@ function frameFlat(){const g=gclock(),sun=sunPos(g),s=F.s,sel=V.il;
   else for(let i=0;i<FL.ilC.length;i++){const b=GM?ilBoss(i):BCI[i];if(b){const p=sc(FL.ilC[i]);crownAt(p[0],p[1]-11,BCOL(b.k),cz)}}}
  if(sel>=0&&FL.ic[sel]){for(const c of FL.ic[sel]){const w=c.w*s,on=c.d===V.d;if(w>30||on)label(META.il[sel].d[c.d],sc(c.c),on?13:Math.min(12,8+w/40),"#f2f5fa")}}
  else for(let i=0;i<FL.ilC.length;i++){const w=FL.ilW[i]*s;if(w>40)label(META.il[i].n,sc(FL.ilC[i]),Math.min(13,8.5+w/35),"#f2f5fa")}}
-let ZN=[];function zones(){const b=cv.getBoundingClientRect();ZN=[...document.querySelectorAll("#wph,#wmap .zb,#wbc")].map(e=>e.getBoundingClientRect()).filter(r=>r.width).map(r=>[r.left-b.left-4,r.top-b.top-4,r.right-b.left+4,r.bottom-b.top+4])}
+let ZN=[],ZT=0;function zones(){const nw=performance.now();if(MOV&&ZN.length&&nw-ZT<500)return;ZT=nw;const b=cv.getBoundingClientRect();ZN=[...document.querySelectorAll("#wph,#wmap .zb,#wbc")].map(e=>e.getBoundingClientRect()).filter(r=>r.width).map(r=>[r.left-b.left-4,r.top-b.top-4,r.right-b.left+4,r.bottom-b.top+4])}
 function label(t,xy,size,col){if(!xy)return;cx.font=`600 ${size}px "IBM Plex Sans",system-ui,sans-serif`;const hw=cx.measureText(t).width/2+3,hh=size*.6+2;if(xy[0]-hw<2||xy[0]+hw>W-2||xy[1]-hh<2||xy[1]+hh>H-2)return;for(const z of ZN)if(xy[0]+hw>z[0]&&xy[0]-hw<z[2]&&xy[1]+hh>z[1]&&xy[1]-hh<z[3])return;cx.textAlign="center";cx.textBaseline="middle";cx.lineJoin="round";cx.lineWidth=3.2;cx.strokeStyle="rgba(10,15,22,.9)";cx.strokeText(t,xy[0],xy[1]);cx.fillStyle=col;cx.fillText(t,xy[0],xy[1])}
 /* KÜRE ÜLKE ETİKETLERİ (bayrak + ad, 7 dil). En iri ülke önce; ekrandaki boyutu yetmeyen, çakışan, arayüzün altında kalan ya da kenara taşan çizilmez → yakınlaştıkça küçük ülkeler çıkar, karışıklık olmaz.
    Seçili ülke her zaman; oyuna açık ülkeler (Türkiye, Macaristan) önceliklidir. Bayrak: world.json `fl` (SVG, dunya/build_bayrak.js), ad: `nm`. */
@@ -1054,7 +1054,7 @@ let wasMov=false;function loop(now){if(GM&&$("vw").style.display==="none"){last=
  const auto=V.mode==="g"&&V.level==="world"&&!anim&&!drag&&!pinch&&now-lastTouch>2500;if(auto){V.rot=[V.rot[0]+dt*.006,V.rot[1]];if(++skipF%2==0)dirty=true}
  MOV=!!(anim||drag||pinch||auto);if(!MOV&&wasMov){dirty=true}wasMov=MOV;
  const g=gclock(),m=Math.floor(g.hour*15);if(m!==lp){lp=m;dirty=true;if(g.ph!==LPH){LPH=g.ph;if($("wiso")&&ISOV)isoRender()}$("wday").textContent=g.day.toLocaleString(LOC());$("wpn").textContent=PL[g.ph];const i=document.querySelector("#wph i");i.style.background=PHC[g.ph];i.style.boxShadow="0 0 6px "+PHC[g.ph];const dn=document.getElementById("dn");if(dn&&!GM)dn.textContent="Gün "+g.day}
- AUTO=auto;{const want=V.mode==="g"&&MOV?Math.min(DPRF,auto?1.4:1):DPRF;if(want!==DPR&&W){DPR=want;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);dirty=true}}
+ AUTO=auto;{const want=V.mode==="g"?Math.min(DPRF,1.5):DPRF; /* hareket başlayınca/bitince tuval boyutu değişmesin: yeniden ayırma + titreme + takılma yapıyordu */if(want!==DPR&&W){DPR=want;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);dirty=true}}
  if(dirty&&$("vw").style.display!=="none"){dirty=false;const t0=performance.now();zones();frame();if(V.mode==="g"){ema=ema*.9+(performance.now()-t0)*.1;if(!LITE&&ema>28&&++slow>60){LITE=true;LIGHTS=LIGHTS.filter((p,i)=>i%2==0)}}}
  requestAnimationFrame(loop)}
 

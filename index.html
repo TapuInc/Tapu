@@ -8752,7 +8752,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261220013016";let UPD={st:"",v:""};
+const WEBVER="20261220161642";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -11142,7 +11142,7 @@ window.__f1245=1;
    Sahiplik/para YOK: bütün arsalar sahipsiz. Her ilçenin 1. mahallesi = bugünkü ilanlar (parcels), "Burada proje kur" = bugünkü "Seç"
    (su=ldMk; go("ps")). Diğer mahalleler "Yakında". Bot arayüzü window.__dunya (BAGLANTI §10). Test: ol/bots/dunya1.js (+ DUNYA_ON=0). */
 (function(){
-const DV="33be8438"; // build_online.py paket sürümüyle değiştirir (önbellek)
+const DV="ea99ca5e"; // build_online.py paket sürümüyle değiştirir (önbellek)
 const K=(t,f)=>(window.FR&&f)?f:kzL(t);
 let ON=false,dw=false,HOST=null,PARK=null,LOAD=null,SUP=false,FAIL="";const STOP={};
 window.__dunyaOpen=false;
@@ -11433,8 +11433,9 @@ window.__mgArt=A;
 const G=window.__DGAME;if(!G)return;
 const K=(s,f)=>(typeof FR!="undefined"&&FR)?f:kzL(s);
 let TON=false;
-async function tchk(){if(!OL.on||!OL.sb)return;try{const r=await OL.sb.rpc("tapu_on");TON=!!(r&&!r.error&&r.data===true)}catch(e){TON=false}}
-setTimeout(tchk,3500);setInterval(tchk,600000);
+let tgot=false;
+async function tchk(){if(!OL.on||!OL.sb)return;try{const r=await OL.sb.rpc("tapu_on");if(r&&!r.error){tgot=true;TON=r.data===true}}catch(e){}}
+window.__tapuChk=tchk;setTimeout(tchk,3500);setInterval(()=>{if(!tgot)tchk()},3000);setInterval(tchk,600000);
 G.tapu=()=>TON&&!!OL.on&&!!OL.sb;
 window.__tapuOn=v=>{TON=!!v};
 const rpc=async(n,a)=>{const r=await olNet(OL.sb.rpc(n,a||{}),12000);if(!r||r.error)throw new Error("net");return r.data};
@@ -13683,10 +13684,11 @@ const _vs=vShop;vShop=function(v){_vs.apply(this,arguments);mark(v)};
    Dünya (script2) için: __DGAME.hu() anahtar, __DGAME.est(il,d,t) canlı kâr tahmini (Türkiye'deki game_il örnek tablosu yerine calc),
    __DGAME.__huRefresh (script2 kurar) anahtar değişince arama + ekran yenilenir. */
 (function(){if(!window.__ILX)return;let HUN=false,last=null;
- async function hchk(){if(typeof OL=="undefined"||!OL||!OL.on||!OL.sb)return;try{const r=await OL.sb.rpc("hun_on");HUN=!!(r&&!r.error&&r.data===true)}catch(e){HUN=false}
+ let got=false;
+ async function hchk(){if(typeof OL=="undefined"||!OL||!OL.on||!OL.sb)return;try{const r=await OL.sb.rpc("hun_on");if(r&&!r.error){got=true;HUN=r.data===true}}catch(e){}
   if(last!==HUN){last=HUN;try{const D=window.__DGAME;if(D&&D.__huRefresh)D.__huRefresh()}catch(e){}}}
  window.__hunOn=()=>HUN;
- setTimeout(hchk,4000);setInterval(hchk,300000);
+ window.__hunChk=hchk;setTimeout(hchk,4000);setInterval(()=>{if(!got)hchk()},3000);setInterval(hchk,300000); /* giriş 4 sn'den geç bitince "yakında" 5 dk takılıyordu: cevap gelene kadar 3 sn'de bir dene */
  const fmt=m=>(m>=0?"+":"−")+Math.abs(m*100).toFixed(1).replace(".",(LU[LNG]||LU.tr).d)+"%";
  function est(i,d,t){try{if(!window.__isX||!__isX(i))return null;const cc=ldMk({il:i,d:d,i:t,pk:{e:"plain",ar:0}}),c=calc(cc);if(!c||!isFinite(c.m))return null;
   return{da:String(P[t][2]),su:"~"+c.L+" "+(typeof K=="function"?K("gün|days|Tage|días|дн.|дн.","jours"):"gün"),ka:fmt(c.m),kv:c.m*100}}catch(e){return null}}
