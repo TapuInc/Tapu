@@ -1065,5 +1065,5 @@ function focus(sv,i,o){o=o||{};if(!sv||!sv.dataset.vb)return;if(sv.__raf)cancelA
  (function step(now){const t=Math.min(1,(now-t0)/D),e=ez(t);vbApply(sv,A[0]+(T[0]-A[0])*e,A[1]+(T[1]-A[1])*e,A[2]+(T[2]-A[2])*e,A[3]+(T[3]-A[3])*e,F[2]);if(t<1)sv.__raf=requestAnimationFrame(step);else sv.__raf=0})(t0)}
 function view(sv,x,y,w,h){if(!sv||!sv.dataset.vb)return;if(sv.__raf){cancelAnimationFrame(sv.__raf);sv.__raf=0}vbApply(sv,x,y,w,h,+sv.dataset.vb.split(' ')[2])}
 function tags(sv,k){if(!sv)return;sv.querySelectorAll('.tg').forEach(g=>{const a=g.dataset.x,b=g.dataset.y;g.setAttribute('transform','translate('+a+' '+b+') scale('+k.toFixed(4)+') translate('+(-a)+' '+(-b)+')')})}
-window.ISO={DP,draw,district,focus,view,tags,avatar,allowed,REGS:Object.keys(REGS),TYPES,LIM};
+window.ISO={wx:(k,seed)=>wxHtml(k,seed),DP,draw,district,focus,view,tags,avatar,allowed,REGS:Object.keys(REGS),TYPES,LIM};
 })();
