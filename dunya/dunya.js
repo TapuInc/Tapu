@@ -82,7 +82,7 @@ const P2=g=>new Path2D(fpath(g)||"");
 /* kapalı ülkenin (yönetici dışı) illeri düz haritada çizilmez, yazılmaz, dokunulmaz */
 const ilHid=i=>i>80&&!UON(ccOf(i));
 function buildFlat(){
- for(const c of COUNTRIES){if(c.id===TRID)continue;const ce=d3.geoCentroid(c);if(d3.geoDistance(ce,[35,39])>.5&&!WID[c.id])continue;FL.nb.push({p:P2(c),col:cCol(c.id)})}
+ for(const c of COUNTRIES){if(c.id===TRID)continue;const ce=d3.geoCentroid(c);if(d3.geoDistance(ce,[35,39])>.5&&!WID[c.id])continue;FL.nb.push({p:P2(c),id:c.id})}
  FL.nbB=P2(WORLD.borders);FL.ilB=P2(TRB);
  ILS.forEach((f,i)=>{FL.il[i]=P2(f);const b=fpath.bounds(f);FL.ilK[i]=b;FL.ilW[i]=b[1][0]-b[0][0];FL.ilC[i]=FP(META.il[i].c)})}
 function flatIl(i){if(FL.ic[i])return;FL.ic[i]=ILCE_BY[i].map(f=>({d:f.properties.d,p:P2(f),c:FP(f.properties.c),w:(b=>b[1][0]-b[0][0])(fpath.bounds(f))}));FL.icB[i]=P2(ICB[i])}
@@ -114,16 +114,22 @@ function frameGlobe(){const g=gclock(),sun=sunPos(g),anti=[sun[0]+180,-sun[1]];s
 /* düz harita: sabit katman (iller/ilçeler). Hareket halinde bir kez resme çizilir, kaydırma/yakınlaşma o resimle yapılır (telefonda donma yok); durunca tam kalite. */
 function flatBase(D0,s,ox,oy,w,h){cx.setTransform(D0,0,0,D0,0,0);cx.fillStyle="#0e1d25";cx.fillRect(0,0,w,h);
  cx.setTransform(D0*s,0,0,D0*s,D0*ox,D0*oy);const lw=1/s;
- for(const n of FL.nb){cx.fillStyle=n.col;cx.fill(n.p)}cx.strokeStyle="#0a0f16";cx.lineWidth=.8*lw;cx.stroke(FL.nbB);
+ /* 24.12: yalnız gezilen ülkenin illeri; komşular koyu ve sade (Rusya'da dünyanın yarısı görünüyordu) */
+ cx.fillStyle="#16242c";for(const n of FL.nb)if(n.id!==CWID())cx.fill(n.p);if(V.cc!=="TR")cx.fill(FL.trP||(FL.trP=P2(TRC)));cx.globalAlpha=.55;cx.strokeStyle="#0a0f16";cx.lineWidth=.8*lw;cx.stroke(FL.nbB);cx.globalAlpha=1;
  const sel=V.il;
- for(let i=0;i<FL.il.length;i++){if((i===sel&&FL.ic[i])||ilHid(i))continue;{const k=FL.ilK[i];if(k&&(k[1][0]*s+ox<0||k[1][1]*s+oy<0||k[0][0]*s+ox>w||k[0][1]*s+oy>h))continue}cx.globalAlpha=sel>=0?.45:1;cx.fillStyle=PM&&!GM?(i in BCI?(BCI[i]?BCOL(BCI[i].k):"#2a3440"):"#1f2a33"):G.il[i].f;cx.fill(FL.il[i])}cx.globalAlpha=1;
- cx.strokeStyle="#0a0f16";cx.lineWidth=lw*(sel>=0?1:1.1);cx.stroke(FL.ilB);if(FL.ilBH)for(const cc in FL.ilBH)if(UON(cc))cx.stroke(FL.ilBH[cc]);
+ for(let i=0;i<FL.il.length;i++){if((i===sel&&FL.ic[i])||ilHid(i)||ccOf(i)!==(V.cc||"TR"))continue;{const k=FL.ilK[i];if(k&&(k[1][0]*s+ox<0||k[1][1]*s+oy<0||k[0][0]*s+ox>w||k[0][1]*s+oy>h))continue}cx.globalAlpha=sel>=0?.45:1;cx.fillStyle=PM&&!GM?(i in BCI?(BCI[i]?BCOL(BCI[i].k):"#2a3440"):"#1f2a33"):G.il[i].f;cx.fill(FL.il[i])}cx.globalAlpha=1;
+ cx.strokeStyle="#0a0f16";cx.lineWidth=lw*(sel>=0?1:1.1);if(V.cc==="TR"||!V.cc)cx.stroke(FL.ilB);else if(FL.ilBH&&FL.ilBH[V.cc])cx.stroke(FL.ilBH[V.cc]);
  if(sel>=0&&FL.ic[sel]){const D=G.il[sel].d;for(const c of FL.ic[sel]){cx.globalAlpha=c.d===V.d?.95:PM&&!GM?.8:.42;if(PM&&!GM){const b=ilceBoss(sel,c.d);cx.fillStyle=b?BCOL(b.k):"#2a3440"}else cx.fillStyle=CAT[D[c.d][0]]||"#7ccc6c";cx.fill(c.p)}cx.globalAlpha=1;
   cx.strokeStyle="#0a0f16";cx.lineWidth=1.2*lw;cx.stroke(FL.icB[sel]);
   cx.save();cx.shadowColor="#2fe0a0";cx.shadowBlur=8;cx.strokeStyle="#2fe0a0";cx.lineWidth=2*lw;cx.stroke(FL.il[sel]);cx.restore();
   if(V.d>=0){const c=FL.ic[sel].find(c=>c.d===V.d);if(c){cx.strokeStyle="#f2f5fa";cx.lineWidth=2.2*lw;cx.stroke(c.p)}}}
 }
 let FC=null;
+const CWID=()=>V.cc!=="TR"&&XU[V.cc]?XU[V.cc].wid:TRID;
+/* harita dışına kaçma: ekranın ortası ülkenin (il açıksa ilin) çerçevesinde kalır; en uzak görünüm açılış çerçevesinin 0,8'i */
+let CLK="",CLB2=null;function clampF(){if(V.mode!=="f"||anim||!W)return;const k=V.cc+"|"+V.il+"|"+W+"x"+H;if(k!==CLK){CLK=k;const b=V.il>=0&&FL.ilK[V.il]?FL.ilK[V.il]:fpath.bounds(CUn()),mn=fitF(CUn(),.96).s*.8;CLB2={b,mn}}
+ if(F.s<CLB2.mn){const r=CLB2.mn/F.s;F.x=W/2-(W/2-F.x)*r;F.y=H/2-(H/2-F.y)*r;F.s=CLB2.mn}
+ const b=CLB2.b,cxx=(W/2-F.x)/F.s,cyy=(H/2-F.y)/F.s,nx=Math.max(b[0][0],Math.min(b[1][0],cxx)),ny=Math.max(b[0][1],Math.min(b[1][1],cyy));if(nx!==cxx)F.x=W/2-nx*F.s;if(ny!==cyy)F.y=H/2-ny*F.s}
 function frameFlat(){const g=gclock(),sun=sunPos(g),s=F.s,sel=V.il;
  if(MOV){const key=V.il+"|"+V.d+"|"+(PM?1:0)+"|"+W+"x"+H;let kk=FC&&FC.key===key?s/FC.s:0;
   const cov=kk>0&&(()=>{const x0=F.x-(FC.x+W/2)*kk,y0=F.y-(FC.y+H/2)*kk;return x0<=1&&y0<=1&&x0+W*2*kk>=W-1&&y0+H*2*kk>=H-1})();/* önbellek resmi ekranı kapsamıyorsa yeniden çiz: ilçeye yaklaşırken siyah boşluk kalmasın */
@@ -134,14 +140,15 @@ function frameFlat(){const g=gclock(),sun=sunPos(g),s=F.s,sel=V.il;
  // gece: Türkiye küçük, tüm haritaya tek ton
  const el=90-d3.geoDistance(sun,[35,39])*57.2958,dark=Math.max(0,Math.min(1,(4-el)/16));
  if(dark>0){cx.fillStyle=`rgba(4,7,14,${(.5*dark).toFixed(3)})`;cx.fillRect(0,0,W,H);
-  cx.globalCompositeOperation="lighter";const sp=sprite("232,176,74");const pts=sel>=0&&FL.ic[sel]?FL.ic[sel].map(c=>c.c):META.flatL;const sz=Math.min(16,Math.max(2.5,s*2.5)),a=.55*dark;cx.globalAlpha=a;
+  cx.globalCompositeOperation="lighter";const sp=sprite("232,176,74");const pts=sel>=0&&FL.ic[sel]?FL.ic[sel].map(c=>c.c):V.cc==="TR"?META.flatL:FL.ilC.filter((c,i)=>ccOf(i)===V.cc);const sz=Math.min(16,Math.max(2.5,s*2.5)),a=.55*dark;cx.globalAlpha=a;
   for(const p of pts){const x=p[0]*s+F.x,y=p[1]*s+F.y;if(x<-20||y<-20||x>W+20||y>H+20)continue;cx.drawImage(sp,x-sz,y-sz,sz*2,sz*2)}cx.globalAlpha=1;cx.globalCompositeOperation="source-over"}
  // isimler
  const sc=(p)=>[p[0]*s+F.x,p[1]*s+F.y];
  if((PM&&!GM)||(GM&&TP())){const cz=GM?Math.min(15,Math.max(10,s*.7)):Math.min(20,Math.max(11,s*.9));if(sel>=0&&FL.ic[sel]){for(const c of FL.ic[sel]){const b=ilceBoss(sel,c.d);if(b){const p=sc(c.c);crownAt(p[0],p[1]-12,BCOL(b.k),cz)}}}
   else for(let i=0;i<FL.ilC.length;i++){const b=GM?ilBoss(i):BCI[i];if(b&&!ilHid(i)){const p=sc(FL.ilC[i]);crownAt(p[0],p[1]-11,BCOL(b.k),cz)}}}
  if(sel>=0&&FL.ic[sel]){for(const c of FL.ic[sel]){const w=c.w*s,on=c.d===V.d;if(w>30||on)label(META.il[sel].d[c.d],sc(c.c),on?13:Math.min(12,8+w/40),"#f2f5fa")}}
- else for(let i=0;i<FL.ilC.length;i++){const w=FL.ilW[i]*s;if(w>40&&!ilHid(i))label(META.il[i].n,sc(FL.ilC[i]),Math.min(13,8.5+w/35),"#f2f5fa")}}
+ else{const pl=[];for(const i of ilSira()){const w=FL.ilW[i]*s;if(w<=40)continue;const q=sc(FL.ilC[i]),fs=Math.min(13,8.5+w/35),hw=META.il[i].n.length*fs*.31+4,hh=fs*.75;if(pl.some(b=>q[0]+hw>b[0]&&q[0]-hw<b[2]&&q[1]+hh>b[1]&&q[1]-hh<b[3]))continue;pl.push([q[0]-hw,q[1]-hh,q[0]+hw,q[1]+hh]);label(META.il[i].n,q,fs,"#f2f5fa")}}}
+let ILSR={};const ilSira=()=>{const c=V.cc||"TR";return ILSR[c]||(ILSR[c]=FL.ilC.map((x,i)=>i).filter(i=>ccOf(i)===c).sort((a,b)=>FL.ilW[b]-FL.ilW[a]))};
 let ZN=[],ZT=0;function zones(){const nw=performance.now();if(MOV&&ZN.length&&nw-ZT<500)return;ZT=nw;const b=cv.getBoundingClientRect();ZN=[...document.querySelectorAll("#wph,#wmap .zb,#wbc")].map(e=>e.getBoundingClientRect()).filter(r=>r.width).map(r=>[r.left-b.left-4,r.top-b.top-4,r.right-b.left+4,r.bottom-b.top+4])}
 function label(t,xy,size,col){if(!xy)return;cx.font=`600 ${size}px "IBM Plex Sans",system-ui,sans-serif`;const hw=cx.measureText(t).width/2+3,hh=size*.6+2;if(xy[0]-hw<2||xy[0]+hw>W-2||xy[1]-hh<2||xy[1]+hh>H-2)return;for(const z of ZN)if(xy[0]+hw>z[0]&&xy[0]-hw<z[2]&&xy[1]+hh>z[1]&&xy[1]-hh<z[3])return;cx.textAlign="center";cx.textBaseline="middle";cx.lineJoin="round";cx.lineWidth=3.2;cx.strokeStyle="rgba(10,15,22,.9)";cx.strokeText(t,xy[0],xy[1]);cx.fillStyle=col;cx.fillText(t,xy[0],xy[1])}
 /* KÜRE ÜLKE ETİKETLERİ (bayrak + ad, 7 dil). En iri ülke önce; ekrandaki boyutu yetmeyen, çakışan, arayüzün altında kalan ya da kenara taşan çizilmez → yakınlaştıkça küçük ülkeler çıkar, karışıklık olmaz.
@@ -550,8 +557,9 @@ try{document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.dataset&&d.d
 /* 23.12: "Bütçeme uygun" yalnız BOŞ arsa seçer. İlçe açılmadan sahiplik bilinmiyordu, başkasının tapusuna götürüp teklif ekranı açılıyordu → ar_dolu() (sahipli/inşaatlı arsaların listesi) seçimden önce gelir. */
 let DOLU=new Set(),QBZ=0;
 function quickFind(scope){if(!GM||!TP()||!DB.dolu)return quickFind0(scope);if(QBZ)return;QBZ=1;DB.dolu().then(a=>{QBZ=0;DOLU=new Set(a);quickFind0(scope)}).catch(()=>{QBZ=0;toast("Bağlantı yok, sonra tekrar dene.")})}
-function quickFind0(scope){const TOPI={};let SEC=null;if(GM){try{const s=String(DB.slots()).split("/");if(+s[0]>=+s[1]){toast("Proje sıran dolu");return}}catch(e){}}const usable=(i,d,k,t)=>{if(!GM)return true;try{const c=DB.card(i,d,k,t);return !!(c&&!c.own)}catch(e){return false}};const BEX=GM&&window.__scMax&&window.__scMax()>1?.7:.25;if(GM)KASA=DB.cash();if(!KAT){toast("Arsalar yükleniyor…");fetch("katalog.json").then(r=>r.json()).then(k=>{KAT=k;KAT_L=1;quickFind0(scope)});return}const t0=performance.now();let best=null;
- for(const key in KAT.k){const [i,d]=key.split(".").map(Number);if(scope.il!=null&&i!==scope.il)continue;if(scope.il==null&&ccOf(i)!==(V.cc||"TR"))continue;if(scope.d!=null&&d!==scope.d)continue;const e=KAT.k[key];
+let QF0=0;async function quickFind0(scope){if(QF0)return;QF0=1;const qb=document.getElementById("wqb");if(qb)qb.style.opacity=".65";try{await quickFind1(scope)}finally{QF0=0;const q2=document.getElementById("wqb");if(q2)q2.style.opacity=""}}
+async function quickFind1(scope){const TOPI={};let SEC=null;if(GM){try{const s=String(DB.slots()).split("/");if(+s[0]>=+s[1]){toast("Proje sıran dolu");return}}catch(e){}}const usable=(i,d,k,t)=>{if(!GM)return true;try{const c=DB.card(i,d,k,t);return !!(c&&!c.own)}catch(e){return false}};const BEX=GM&&window.__scMax&&window.__scMax()>1?.7:.25;if(GM)KASA=DB.cash();if(!KAT){toast("Arsalar yükleniyor…");fetch("katalog.json").then(r=>r.json()).then(k=>{KAT=k;KAT_L=1;QF0=0;quickFind0(scope)});return}let t0=performance.now();const L0=V.level+V.cc+V.il+V.d;let best=null;
+ for(const key in KAT.k){const [i,d]=key.split(".").map(Number);if(scope.il!=null&&i!==scope.il)continue;if(scope.il==null&&ccOf(i)!==(V.cc||"TR"))continue;if(scope.d!=null&&d!==scope.d)continue;const e=KAT.k[key];if(performance.now()-t0>9){await new Promise(z=>setTimeout(z,0));if(V.level+V.cc+V.il+V.d!==L0||$("vw").style.display==="none")return;t0=performance.now()}
   e[1].forEach(([ni,str],m)=>{if(GM&&m)return;const L=str.split(";"),own=owners(i,d*10+m,L.length);L.forEach((x,k)=>{if(own.O[k].st!==0)return;const v=x.split(",").map(q=>parseInt(q,36)),base=v[3]*1000;if(base>KASA*.35)return;const es=est(i,d,v[0]);const sc=es.kv*Math.pow(base,BEX),qk=i+"."+d+"."+m+"."+k;if(DOLU.has(qk))return;const bt=!best||sc>best[0],it=scope.il==null&&(!TOPI[i]||sc>TOPI[i][0]);if(!bt&&!it&&!(SEC===null||sc>SEC[0]))return;if(!usable(i,d,k,v[0]))return;if(bt){if(best&&best[5]!==LASTQ)SEC=best;best=[sc,i,d,m,k,qk]}else if(qk!==LASTQ&&(!SEC||sc>SEC[0]))SEC=[sc,i,d,m,k,qk];if(it)TOPI[i]=[sc,i,d,m,k,qk]})})}
  if(scope.il==null){const T=Object.values(TOPI).sort((a,b)=>b[0]-a[0]).slice(0,8).filter((x,j,a)=>x[5]!==LASTQ||a.length<2);if(T.length)best=T[Math.floor(Math.random()*T.length)]}
  else if(best&&best[5]===LASTQ&&SEC)best=SEC;
@@ -603,8 +611,10 @@ let AIO=null;function animGuard(){if(!("IntersectionObserver" in window))return;
  document.querySelectorAll("#wiso svg,#wpar svg").forEach(s=>{if(!s.__ag){s.__ag=1;AIO.observe(s)}})}
 document.addEventListener("visibilitychange",()=>document.querySelectorAll("#wiso svg,#wpar svg").forEach(s=>{try{document.hidden?s.pauseAnimations():s.unpauseAnimations()}catch(_){}}));
 function isoRender(from){const D=ISOV;if(!D)return;if(GM)svApply(D,V.il,V.d);const n=isoNow(),M=D.ms[MH],reg=regOf(V.il,D.pf,"plain",V.d);const w=$("wiso");if(!w)return;
- w.innerHTML=ISO.district({reg,sea:n.sea,night:n.night,ph:n.ph,seed:V.il+"."+V.d+"."+MH,pop:(()=>{const p=V.parcel>=0?M.pl[V.parcel]:null;if(GM)return p&&p.onm&&(p.st==="rakip"||p.st==="satilik")?{i:V.parcel,name:[...p.onm].length>16?[...p.onm].slice(0,15).join("")+"…":p.onm,sub:"Profili aç",c:p.own&&p.own.c||"#e0604a",seed:p.onm}:null;return !GM&&p&&p.o&&p.o.o!=null&&(p.st==="rakip"||p.st==="satilik")?{i:V.parcel,name:OWN[p.o.o],sub:"Prestij "+OWNX[p.o.o].pz+" · profili aç",c:OWNC[p.o.o],seed:OWN[p.o.o]}:null})(),name:M.name?mhn(M.name):"",boss:M.boss?{c:OWNC[M.boss.o],n:OWN[M.boss.o]}:null,cols:M.pl.length>12?4:3,k:.36,pxw:(w.clientWidth||360),plots:M.pl.map(p=>({id:p.id,reg:p.reg,feat:p.feat,own:p.own,bld:p.bld,hl:p.k===V.parcel,dim:!pass(p),
+ const dh=ISO.district({reg,sea:n.sea,night:n.night,ph:n.ph,seed:V.il+"."+V.d+"."+MH,pop:(()=>{const p=V.parcel>=0?M.pl[V.parcel]:null;if(GM)return p&&p.onm&&(p.st==="rakip"||p.st==="satilik")?{i:V.parcel,name:[...p.onm].length>16?[...p.onm].slice(0,15).join("")+"…":p.onm,sub:"Profili aç",c:p.own&&p.own.c||"#e0604a",seed:p.onm}:null;return !GM&&p&&p.o&&p.o.o!=null&&(p.st==="rakip"||p.st==="satilik")?{i:V.parcel,name:OWN[p.o.o],sub:"Prestij "+OWNX[p.o.o].pz+" · profili aç",c:OWNC[p.o.o],seed:OWN[p.o.o]}:null})(),name:M.name?mhn(M.name):"",boss:M.boss?{c:OWNC[M.boss.o],n:OWN[M.boss.o]}:null,cols:M.pl.length>12?4:3,k:.36,pxw:(w.clientWidth||360),plots:M.pl.map(p=>({id:p.id,reg:p.reg,feat:p.feat,own:p.own,bld:p.bld,hl:p.k===V.parcel,dim:!pass(p),
   tag:p.st==="bos"?tls(p.base):p.st==="satilik"?tls(p.ask):p.st==="benim"?(p.borc?"Borç":p.kko?"Senin · %"+p.kko:"Senin"):p.kko?"Kat k. %"+p.kko:null,tagb:p.st==="satilik"?"#f2c14e":p.st==="benim"&&p.borc?"#ff6b6b":p.kko?"#c79bff":p.st==="rakip"&&p.own&&p.own.c?p.own.c:"#2fe0a0",tagt:p.st==="satilik"?"#ffe7a3":p.st==="benim"&&p.borc?"#ffe1de":p.kko?"#f1e6ff":p.st==="rakip"&&p.own&&p.own.c?p.own.c:"#e8fff6"}))});
+ /* aynı resim yeniden kurulmasın (ilçeye girerken 3-4 kez çiziliyordu, takılma) */
+ const dsg=dh.replace(/(dg|vg|cs|twp|avc|isk)\d+/g,"#");if(w.__sig===dsg&&w.firstChild){mhHead();return}w.__sig=dsg;w.innerHTML=dh;
  animGuard();rhAuto(1);
  isoPan(w);mhHead();
  w.querySelectorAll("g[data-i]").forEach(g=>g.onclick=()=>{if(w.__mv)return;isoPick(+g.dataset.i,true)});
@@ -1099,14 +1109,14 @@ $("wq").addEventListener("input",search);$("wq").addEventListener("keydown",e=>{
 
 /* ---- dokunma ---- */
 const ptrs=new Map();let drag=null,pinch=null;
-function zoomAt(f,px,py){if(V.mode==="g"){V.k=Math.max(.7,Math.min(6,V.k*f))}else{const s1=Math.max(.15,Math.min(60,F.s*f)),r=s1/F.s;F.x=px-(px-F.x)*r;F.y=py-(py-F.y)*r;F.s=s1}dirty=true}
+function zoomAt(f,px,py){if(V.mode==="g"){V.k=Math.max(.7,Math.min(6,V.k*f))}else{const s1=Math.max(.15,Math.min(60,F.s*f)),r=s1/F.s;F.x=px-(px-F.x)*r;F.y=py-(py-F.y)*r;F.s=s1;clampF()}dirty=true}
 cv.style.touchAction="pan-y";
 cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);lastTouch=performance.now();if(anim)anim.skip();
  if(ptrs.size===1)drag={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,rot:V.rot.slice(),moved:0};else if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),mx:(a[0]+b[0])/2,my:(a[1]+b[1])/2};drag=null}});
 cv.addEventListener("pointermove",e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,[e.clientX,e.clientY]);lastTouch=performance.now();
- if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);const bb=cv.getBoundingClientRect();const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;zoomAt(d/pinch.d,mx-bb.left,my-bb.top);if(V.mode==="f"){F.x+=mx-pinch.mx;F.y+=my-pinch.my}else{const s=112/(R*V.k);V.rot=[V.rot[0]+(mx-pinch.mx)*s,Math.max(-85,Math.min(85,V.rot[1]-(my-pinch.my)*s))]}pinch.d=d;pinch.mx=mx;pinch.my=my;dirty=true;return}
+ if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);const bb=cv.getBoundingClientRect();const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;zoomAt(d/pinch.d,mx-bb.left,my-bb.top);if(V.mode==="f"){F.x+=mx-pinch.mx;F.y+=my-pinch.my;clampF()}else{const s=112/(R*V.k);V.rot=[V.rot[0]+(mx-pinch.mx)*s,Math.max(-85,Math.min(85,V.rot[1]-(my-pinch.my)*s))]}pinch.d=d;pinch.mx=mx;pinch.my=my;dirty=true;return}
  if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved=Math.max(drag.moved,Math.abs(dx)+Math.abs(dy));
-  if(V.mode==="g"){const s=112/(R*V.k);V.rot=[drag.rot[0]+dx*s,Math.max(-85,Math.min(85,drag.rot[1]-dy*s))]}else{F.x+=e.clientX-drag.lx;F.y+=e.clientY-drag.ly}
+  if(V.mode==="g"){const s=112/(R*V.k);V.rot=[drag.rot[0]+dx*s,Math.max(-85,Math.min(85,drag.rot[1]-dy*s))]}else{F.x+=e.clientX-drag.lx;F.y+=e.clientY-drag.ly;clampF()}
   drag.lx=e.clientX;drag.ly=e.clientY;dirty=true}});
 function pu(e){ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(drag&&ptrs.size===0){if(drag.moved<8){const b=cv.getBoundingClientRect();tap(e.clientX-b.left,e.clientY-b.top)}drag=null}}
 cv.addEventListener("pointerup",pu);cv.addEventListener("pointercancel",pu);
@@ -1254,7 +1264,7 @@ const API={ver:1,
  svDone(i,d){if(ISOV&&ISOV.key===i+"."+d&&V.level==="ilce"&&$("wiso"))gmRe()},refresh(){gmRe()},close(){["wars","wntf","wbuy","wkk","wsat","wdeed","wprof"].forEach(i=>{const e=$(i);if(e)e.remove()});if(GM){if(DB.screen()==="ps")DB.back();return}if($("wps"))closePs()}};
 if(GM)DB.api=API;else window.__dunya=API;
 if(GM)setInterval(()=>{const wk=$("wkasa");if(wk&&wk.isConnected){const c=DB.cash();if(c!==KASA){KASA=c;wk.textContent=tls(KASA)}}},2000);
-window.__w={get ISOV(){return ISOV},get MH(){return MH},get V(){return V},scr(x){if(V.mode!=="g"){if(typeof x==="string")return null;const q=FP(x);return{x:q[0]*F.s+F.x,y:q[1]*F.s+F.y}}setProj();let c=x;if(typeof x==="string"){const f=COUNTRIES.find(q=>q.id===x);c=f&&d3.geoCentroid(f)}const r=c&&proj(c);return r?{x:r[0],y:r[1]}:null}}; // test kancası (botlar)
+window.__w={goC,get F(){return F},get ISOV(){return ISOV},get MH(){return MH},get V(){return V},scr(x){if(V.mode!=="g"){if(typeof x==="string")return null;const q=FP(x);return{x:q[0]*F.s+F.x,y:q[1]*F.s+F.y}}setProj();let c=x;if(typeof x==="string"){const f=COUNTRIES.find(q=>q.id===x);c=f&&d3.geoCentroid(f)}const r=c&&proj(c);return r?{x:r[0],y:r[1]}:null}}; // test kancası (botlar)
 }
 
 })();
