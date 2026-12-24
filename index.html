@@ -8855,7 +8855,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261224081900";let UPD={st:"",v:""};
+const WEBVER="20261224082850";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -12522,8 +12522,7 @@ function anOpen(id){try{kzCss()}catch(e){}const[o,b]=kzModal();o.id="anm";
    else{const sw=nt(el("div","row",null,b));sw.style.cssText="gap:6px;margin-top:8px;flex-wrap:wrap";const lb=nt(el("div","mu",t_("ask")+(locked?" · "+t_("lk"):""),sw));lb.style.cssText="width:100%;font-size:12.5px";
     [1,1.5,2,3].forEach(f=>{const x=el("button","sm","×"+f+" · "+F(m.b*f),sw);nt(x);x.style.flex="1";x.disabled=!!locked||!!m.up;x.onclick=async()=>{await act("an_ask",{p_id:id,p_price:Math.round(m.b*f)});if(document.body.contains(o))draw()}})}
    const k="sys";const sx=btn(two(k)?t_("cf")+" · +"+F(m.b*.5):t_("sys"),two(k)?"ancf":"",async()=>{if(!two(k)){anCf={k,id,t:Date.now()};draw();return}anCf=null;await act("an_sell_sys",{p_id:id},r=>toast("+"+F(r.eff)));o.remove()});sx.disabled=!!locked}
-  if(!a){b.insertBefore(n2,st.nextSibling);st.style.display="none";n2.style.marginTop="0";n2.firstChild.remove();n2.insertBefore(rm,n2.firstChild)}/* 24.12: fiyat pencerenin en üstünde */
- const bb=el("div","kzbt",null,b);const cl=el("button","sm",t_("close"),bb);nt(cl);cl.onclick=()=>o.remove()};
+  const bb=el("div","kzbt",null,b);const cl=el("button","sm",t_("close"),bb);nt(cl);cl.onclick=()=>o.remove()};
  draw();anLoad(true).then(()=>{if(document.body.contains(o))draw()})}
 window.anOpen=anOpen;
 
