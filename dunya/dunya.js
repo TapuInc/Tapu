@@ -1150,7 +1150,8 @@ let wasMov=false;function loop(now){if(GM&&$("vw").style.display==="none"){last=
      const wid=(pr&&pr.wid)||Object.keys(WID).find(k=>WID[k]===cc),hc=COUNTRIES.find(c=>c.id===wid);WID[wid]=cc;
      if(hc)XU[cc]={u:cln(topojson.merge(u,GU)),b:topojson.mesh(u,u.objects.ilce,(a,b)=>a!==b&&a.properties.i!==b.properties.i),c:hc,ctr:d3.geoCentroid(hc),wid};{const q=pr&&pr.cerceve;if(q&&XU[cc]){const[a,b,c,d]=q;const N=Math.ceil((c-a)/10),X=k=>a+(c-a)*k/N,A=[];for(let k=0;k<=N;k++)A.push([X(k),b]);for(let k=N;k>=0;k--)A.push([X(k),d]);A.push([a,b]);XU[cc].fr={type:"LineString",coordinates:A};XU[cc].ctr=[(a+c)/2,(b+d)/2]}}}}catch(e){}}}catch(e){}
   buildFlat();META.flatL=META.lights.map(p=>FP(p));{FL.ilBH={};for(const cc in XU)if(XU[cc].b)FL.ilBH[cc]=P2(XU[cc].b)}
-  if(GM)DB.__huRefresh=()=>{try{buildIdx();dirty=true;body()}catch(e){}};
+  if(GM)DB.__isoRe=()=>{try{if($("wiso"))isoRender()}catch(e){}};
+ if(GM)DB.__huRefresh=()=>{try{buildIdx();dirty=true;body()}catch(e){}};
   buildIdx();body();requestAnimationFrame(loop)}
  catch(e){$("wbody").innerHTML='<div class="cd"><b>Harita yüklenemedi</b><div class="mu">'+esc(e.message)+'</div></div>'}})();
 /* ---------- bildirimler (örnek) + Yankı haberleri — 17 Ara ---------- */
