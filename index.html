@@ -4472,7 +4472,11 @@ function olTaken(){if(OL.taken)return;OL.taken=true;OL.on=false;NOSAVE=true;try{
 const T=(tr,en)=>{try{return typeof LT=="function"?LT(tr,en):tr}catch(e){return tr}};
 olShow("<svg width='58' height='58' viewBox='0 0 58 58' style='display:block;margin:0 auto'><rect x='6' y='10' width='22' height='38' rx='5' fill='none' stroke='#2fe0a0' stroke-width='3'/><rect x='30' y='16' width='22' height='32' rx='5' fill='#2fe0a0' fill-opacity='.14' stroke='#e8eef5' stroke-opacity='.5' stroke-width='3'/><path d='M22 30h14m-4-4 4 4-4 4' fill='none' stroke='#2fe0a0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg><h2 style='margin:12px 0 6px;font-size:22px;letter-spacing:0;text-transform:none;color:#fff'>"+T("Hesabın başka cihazda açıldı","Your account was opened on another device")+"</h2><div style='opacity:.72;font-size:14px;line-height:1.45'>"+T("Kayıt karışmasın diye oyun aynı anda tek cihazda oynanır. Burada devam edersen diğer cihaz durur ve en son kayıt buraya yüklenir.","To keep your save safe, the game runs on one device at a time. If you continue here, the other device stops and your latest save loads here.")+"</div><button id='oltk' style='"+olBtn+"'>"+T("Bu cihazda devam et","Continue on this device")+"</button>",g=>{g.querySelector("#oltk").onclick=()=>{sessionStorage.setItem("olf","1");NOSAVE=true;location.reload()}})}
 async function olDevChk(){if(!OL.on||OL.taken||document.hidden)return;try{const r=await olNet(OL.sb.rpc("save_dev"),8000);if(!r.error&&r.data&&r.data!==olDev())olTaken()}catch(e){}}
-async function olUp(force){if(!OL.on||NOSAVE||olBusy)return;olBusy=true;try{const c=Object.assign({},S,{chat:[]}),j=JSON.stringify(c);if(force||j!==olLastJ){const r=await olNet(OL.sb.rpc("save_put",{p_dev:olDev(),p_data:c,p_day:S.day|0}),20000);if(!r.error&&r.data==="taken"){olTaken();olBusy=false;return}if(!r.error)olLastJ=j}
+/* h72: buluta giden kayıt küçültülür (telefondaki S değişmez): sunucudan gelen hisse/coin geçmişi gitmez, proje günlüğü 6 satır, fiyat geçmişi 90 nokta */
+function olKucuk(c){try{const k=(o,sv)=>{const x=Object.assign({},o);if(sv){delete x.hl;x.h=[x.p]}else if(Array.isArray(x.hl)&&x.hl.length>90)x.hl=x.hl.slice(-90);return x};
+if(Array.isArray(c.stk))c.stk=c.stk.map(o=>k(o,!!c.hsSv));if(Array.isArray(c.cn))c.cn=c.cn.map(o=>k(o,!!c.cxSv));["fx","mat"].forEach(n=>{if(c[n]){const y={};for(const i in c[n])y[i]=c[n][i]&&typeof c[n][i]=="object"&&!Array.isArray(c[n][i])?k(c[n][i],0):c[n][i];c[n]=y}});
+if(Array.isArray(c.pr))c.pr=c.pr.map(p=>p&&Array.isArray(p.log)&&p.log.length>6?Object.assign({},p,{log:p.log.slice(0,6)}):p)}catch(e){}return c}
+async function olUp(force){if(!OL.on||NOSAVE||olBusy)return;olBusy=true;try{const c=olKucuk(Object.assign({},S,{chat:[]})),j=JSON.stringify(c);if(force||j!==olLastJ){const r=await olNet(OL.sb.rpc("save_put",{p_dev:olDev(),p_data:c,p_day:S.day|0}),20000);if(!r.error&&r.data==="taken"){olTaken();olBusy=false;return}if(!r.error)olLastJ=j}
 const w=worth();if(isFinite(w)){await OL.sb.rpc("submit_stats",{p_pz:pzN(),p_worth:Math.min(w,9e15),p_lv:S.lv|0});const tt=ttId(),col=olCol(),sn=olSnap(),pj=JSON.stringify([tt,col,sn]);if(pj!==olLastP){const r2=await OL.sb.from("profiles").update({tt:tt,col:col}).eq("id",OL.uid);if(r2.error)OL.err=r2.error.message;else{OL.err="";olLastP=pj;const r3=await OL.sb.from("profiles").update({snap:sn}).eq("id",OL.uid);if(r3.error)OL.err="snap: "+r3.error.message}}}}catch(e){}olBusy=false}
 function olRow(r){if(r.sys)return{n:"Yapımcı",t:r.body,d:new Date(r.created_at).getTime(),me:false,sys:true,cid:r.id};return{n:r.name,t:r.body,d:new Date(r.created_at).getTime(),me:r.user_id==OL.uid,tt:r.tt||"",col:r.col||"",uid:r.user_id,pz:r.pz|0,cid:r.id,ht:r.htag||"",he:r.hemb||null,hc:r.hch|0}}
 function olAdd(r,quiet){if(OL.seen.has(r.id))return;OL.seen.add(r.id);OL.pz[r.name]=r.pz|0;OL.ids[r.name]=r.user_id;if(r.user_id==OL.uid&&!r.sys)return;const m=olRow(r);if(!m.sys&&S.mu&&S.mu[m.n])return;chatPush(m);if(m.sys&&!quiet&&r.user_id!=OL.uid){try{vib([90,50,90,50,160])}catch(e){}pushN({h:"Yapımcı duyurusu",b:m.t,tone:"#ffd400",ic:"z",big:true,lock:true,go:["t"]})}}
@@ -4490,7 +4494,7 @@ let p=await olNet(OL.sb.from("profiles").select("*").eq("id",OL.uid).maybeSingle
 try{const ep=await olNet(OL.sb.rpc("kz_epoch"),8000);const e=ep&&!ep.error&&ep.data?String(ep.data):null;if(e){let le=null;try{le=localStorage.getItem("tapu_ep")}catch(x){}if(le!==e){try{localStorage.setItem("tapu_ep",e)}catch(x){}if(le!==null||(S.day|0)>3){NOSAVE=true;try{localStorage.removeItem(KEY)}catch(x){}location.reload();return}}}}catch(x){}
 const sv=await olNet(OL.sb.rpc("save_claim",{p_dev:olDev()}),20000);if(sv.error)throw sv.error;const sd=sv.data||{};
 if(sd.has&&sd.data&&!olKeep(sd,frc)){sessionStorage.setItem("olr","1");NOSAVE=true;try{localStorage.setItem(KEY,JSON.stringify(sd.data))}catch(e){}location.reload();return}
-OL.on=true;try{gemBoot()}catch(e){}save();await olHist().catch(()=>{});olRT();olUp(true);setInterval(()=>{(window.requestIdleCallback||setTimeout)(()=>olUp(false))},180000);setInterval(olDevChk,15000);if(OL.recov){olNewPw();return}olHide();render();olSpGo();try{ohBoot()}catch(e){}}catch(e){olErr(e&&e.message)}}
+OL.on=true;try{gemBoot()}catch(e){}save();await olHist().catch(()=>{});olRT();olUp(true);setInterval(()=>{(window.requestIdleCallback||setTimeout)(()=>olUp(false))},180000);setInterval(olDevChk,45000);if(OL.recov){olNewPw();return}olHide();render();olSpGo();try{ohBoot()}catch(e){}}catch(e){olErr(e&&e.message)}}
 const olVis=()=>{if(document.hidden)olUp(true)};document.addEventListener("visibilitychange",olVis);
 addEventListener("online",()=>{if(!OL.on)olBoot()});
 /* sohbet */
@@ -5034,7 +5038,7 @@ if(w)its.push({ic:"💎",n:w,f:v=>"+"+v,s:"Haftalık sandık",r:1});if(mo)its.pu
 const e=OH.me?OH.me.emb:null;rbxOpen({box:"hchest",tag:"HOLDİNG ÖDÜLÜ",title:w&&mo?"Sandıkların hazır":mo?"Aylık ödülün hazır":"Haftalık sandığın hazır",sub:"Holdingin geçen sezonda iyi iş çıkardı.",items:its,emb:e?ohEmb(e,46,OH.me.champs):"",cta:"Harika!"})}
 let ohClaiming=0;
 async function ohClaim(){if(!OL.on||ohClaiming)return;ohClaiming=1;try{await olNet(OL.sb.rpc("holding_settle"),15000).catch(()=>{});const r=await olNet(OL.sb.from("hchest").select("*").eq("claimed",false));const rows=(r&&r.data)||[];if(!rows.length)return;const c=await olNet(OL.sb.rpc("claim_chests"),15000);const t=(c&&+c.data)|0;if(t>0){try{await gemSync()}catch(e){}let cc=rows.some(r=>r.kind=="w")?1:0;if(rows.some(r=>r.kind=="m"))cc+=2;try{if(cc&&typeof grChestGain=="function"){grChestGain(cc);rows.__cc=cc}}catch(e){}save();ohChestUI(rows,t)}}catch(e){}finally{ohClaiming=0}}
-let ohNi=0;function ohBoot(){ohLoad(true).then(()=>{ohClaim();ohNotes();ohInviteBoot();if(!ohNi)ohNi=setInterval(()=>{if(!document.hidden)ohNotes()},60000)})}
+let ohNi=0;function ohBoot(){ohLoad(true).then(()=>{ohClaim();ohNotes();ohInviteBoot();if(!ohNi)ohNi=setInterval(()=>{if(!document.hidden)ohNotes()},180000)})}
 
 /* ana ekran şeridi */
 const vHome_oh=vHome;vHome=function(v){vHome_oh.apply(this,arguments);if(!OL.on)return;try{const hl=v.querySelector(".cp.hl"),c=el("div","cd ohStrip",null,v);if(hl)hl.after(c);c.style.marginTop="8px";
@@ -5166,7 +5170,7 @@ const tb=el("div","tabs2",null,v);if(OL.on&&typeof OH!="undefined"&&!OH.mem&&!wi
 [["s","Sohbet"],["p","Pazar"]].concat(OL.on?[["d","Mesajlar"]]:[]).concat(OL.on&&typeof OH!="undefined"&&OH.mem?[["h","Holding"]]:[]).forEach(a=>{const b=el("button",chv==a[0]?"sel":"",a[1],tb);if(a[0]=="d"&&DM.unread>0){const k=el("span",null," · "+DM.unread,b);k.dataset.nt="1"}b.onclick=()=>{if(a[0]=="d"&&chv=="d"&&DM.peer)DM.peer=null;chv=a[0];if(a[0]!="d")DM.peer=null;render();if(chv=="s")scrollTo(0,document.body.scrollHeight)}});
 if(chv=="s")vChatRoom(v);else if(chv=="d"&&OL.on)vDM(v);else if(chv=="h"){if(OL.on&&typeof OH!="undefined"&&OH.mem)ohChatView(v,true);else{chv="s";vChatRoom(v)}}else{if(chv=="d")chv="s";vMarket(v)}};
 const openProf_dm=openProf;openProf=function(n,me){openProf_dm(n,me);if(me||!OL.on)return;let k=0;const iv=setInterval(()=>{if(++k>25){clearInterval(iv);return}const sh=document.querySelector(".pfs");if(!sh||sh.querySelector(".dmGo"))return;if(!sh.querySelector(".cd"))return;clearInterval(iv);const b=el("button","sm go dmGo","💬 Özel mesaj",sh);b.style.cssText="width:100%;margin-top:10px";b.onclick=async()=>{b.disabled=true;try{let id=OL.ids[n];if(!id){const r=await olNet(OL.sb.from("profiles").select("id").eq("name",n).maybeSingle(),10000);id=r&&r.data&&r.data.id}if(!id)throw 0;if(id==OL.uid){toast("Kendine yazamazsın");b.disabled=false;return}pfClose();dmOpen(id,n)}catch(e){toast("Oyuncu bulunamadı");b.disabled=false}}},120)};
-setTimeout(()=>{if(OL.on)dmThreads();setInterval(()=>{if(OL.on&&!document.hidden)dmThreads()},15000)},6000);
+setTimeout(()=>{if(OL.on)dmThreads();setInterval(()=>{if(OL.on&&!document.hidden)dmThreads()},45000)},6000);
 
 /* ===== YENİ ARABA ÇİZİMİ (detaylı, tiplere göre ayrı gövde) ===== */
 const CAR2={
@@ -6304,7 +6308,7 @@ iv=setInterval(async()=>{if(!o.isConnected){clearInterval(iv);return}if(busy)ret
 /* DM basligina buton + biten takaslari isleme */
 const tr_vdm=vDMConv;vDMConv=function(v){tr_vdm(v);try{const hs=v.querySelectorAll(".dmH");const h=hs[hs.length-1];if(!h)return;const peer=DM.peer,nm=DM.name;const tb=el("button","sm","🤝 "+kzL("Takas|Trade|Tausch|Intercambio|Обмен|Обмін"),h);tb.dataset.nt="1";tb.style.cssText="padding:6px 12px;min-height:34px";tb.onclick=()=>trOpen(peer,nm);if(trOn())trRpc("kz_trade_list").then(l=>{if((l||[]).some(x=>x.status=="open"&&x.peer==peer))tb.textContent="🤝 ● "+kzL("Takas|Trade|Tausch|Intercambio|Обмен|Обмін")}).catch(()=>{})}catch(e){}};
 async function trPoll(){if(!trOn()||document.hidden)return;try{const l=await trRpc("kz_trade_list");if(S.trh)Object.keys(S.trh).forEach(id=>{if(!(l||[]).some(x=>x.id==id))trRefund(id)});for(const t of(l||[])){if(t.status=="done"&&!TRD.done.has(t.id))await trFinish(t,true)}}catch(e){}}
-setTimeout(trPoll,7000);setInterval(trPoll,30000);
+setTimeout(trPoll,7000);setInterval(trPoll,60000);
 
 /* mağaza: ◆ yerine oyunun elmas simgesi */
 (function(){const v0=vShop;vShop=function(v){v0(v);try{const g=GMS.replace(/Z/g,15);v.querySelectorAll("button,b.num").forEach(b=>{const t=b.textContent;if(t.indexOf("◆ ")!==0)return;b.dataset.nt="1";const rest=t.slice(2);b.innerHTML='<span style="display:inline-flex;align-items:center;gap:5px;vertical-align:middle">'+g+'<span>'+rest.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</span></span>'});v.querySelectorAll('svg path[fill="#6be6ff"]').forEach(pa=>{const sv=pa.closest("svg");if(sv&&sv.parentNode){const t=document.createElement("span");t.innerHTML=g;t.dataset.nt="1";t.style.cssText="display:inline-flex;vertical-align:middle";sv.replaceWith(t)}})}catch(e){}}})();
@@ -8871,7 +8875,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261225153055";let UPD={st:"",v:""};
+const WEBVER="20261225161607";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -13180,15 +13184,19 @@ function apply(b){if(!b||!Array.isArray(b.coins))return;CX.b=b;CX.at=Date.now();
    else if(i>=0){const P=L[n.u?"p":"n"];t=cnFill(P[hsh(n.id)%P.length],i)}
    return t?{d:S.day,i,u:!!n.u,t}:null}).filter(Boolean)}catch(e){}
  if(selSym&&typeof cs!="undefined"){const j=symIdx(selSym);cs=j}}
+const inG=()=>typeof tab!="undefined"&&tab=="i"&&typeof isub!="undefined"&&(isub=="g"||isub=="v");
+/* h72: coin ekranı kapalıyken hafif cevap (yalnız fiyat + eldeki) */
+function applyL(b){CX.at=Date.now();CX.lt=1;if(!CX.b)return;const M={};(b.mine||[]).forEach(m=>M[m.s]=m);S.cn.forEach((s,i)=>{let y;try{y=cdf(i).sym}catch(e){return}const x=b.p&&b.p[y];if(!x)return;s.p=+x[0];if(!s.nw)s.pp=+x[1];s.q=M[y]?+M[y].q:0;s.c=M[y]?+M[y].c:0});S.cx=S.cx||{m:0,tax:0,fee:0,mk:0};S.cx.m=+b.m||0}
 async function poll(force){if(!live()||!OL||!OL.on||!OL.sb)return;if(CX.busy&&!force)return;
- try{const b=await rpc("cx_board");if(!b)return;const ch=b.seq!==CX.seq;CX.seq=b.seq;apply(b);
+ try{const hf=!!CX.b&&!inG();const b=await rpc("cx_board",hf?{p_seq:-1,p_l:1}:{p_seq:force||CX.lt||!CX.b?-1:CX.seq,p_l:0});if(!b)return;if(b.same){CX.at=Date.now();return}if(b.l){applyL(b);return}CX.lt=0;const ch=b.seq!==CX.seq;CX.seq=b.seq;apply(b);
   if((ch||force)&&typeof tab!="undefined"&&tab=="i"&&typeof isub!="undefined"&&isub=="g"&&!window.__fvDrag&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))&&!(typeof bulk!="undefined"&&bulk))render()}catch(e){}}
 async function boot(){try{if(!OL||!OL.on||!OL.sb)return false;const on=await rpc("coin_on");CX.on=!!on;if(!on)return false;
   if(!CX.ens){const r=await rpc("cx_ensure");CX.ens=!!(r&&r.ok)}
   S.cxSv=1;try{save()}catch(e){}await poll(true);return true}catch(e){return false}}
 window.__cxBoot=boot;window.__cxPoll=poll;
 let bt=0;setInterval(()=>{if(!(OL&&OL.on))return;if(!CX.on&&Date.now()-bt>60000){bt=Date.now();boot();return}
- if(!CX.on)return;const inC=typeof tab!="undefined"&&tab=="i"&&typeof isub!="undefined"&&isub=="g";if(inC||Date.now()-CX.at>30000)poll()},5000);
+ if(!CX.on)return;const inC=typeof tab!="undefined"&&tab=="i"&&typeof isub!="undefined"&&isub=="g";if(inC||(inG()&&CX.lt)||Date.now()-CX.at>(inG()?30000:60000))poll()},5000);
+{const _g=window.render;if(typeof _g=="function")window.render=function(){const x=_g.apply(this,arguments);if(inG()&&CX.lt&&Date.now()-(CX.gt||0)>3000){CX.gt=Date.now();poll()}return x}}
 setTimeout(()=>{bt=Date.now();boot()},4000);
 
 
@@ -15913,15 +15921,15 @@ function haber(L){try{const mx=L.length?+L[0].id:0;if(HS.nid==null){HS.nid=S.hsN
   if(n.sec){t=o+n.sec+" sektörü: "+(n.u?["teşvik paketi açıklandı","talep beklentisi yükseldi"]:["yeni düzenleme sektörü zorladı","maliyet baskısı arttı"])[n.x%2]+".";el_=S.stk.some((s,i)=>s.q>0&&STK[i].sec==n.sec)}
   else{t=o+STK[n.i].n+(n.u?" tavan yaptı: ":" taban oldu: ")+(n.u?["yeni sipariş haberi geldi","bilanço beklentiyi aştı","büyük bir ihale kazandı"]:["bilanço beklentinin altında kaldı","ortaklık anlaşması bozuldu","üretimde aksama yaşandı"])[n.x%3];el_=S.stk[n.i].q>0}
   news(t,"b");if(el_)notify(t,"b")})}catch(e){}}
-function apply(b){if(!b||!Array.isArray(b.stk))return;const M={};(b.mine||[]).forEach(m=>M[m.i]=m);b.stk.forEach(x=>{const s=S.stk[x.i];if(!s)return;const m=M[x.i];yaz(s,{p:+x.p,pp:+x.p24||+x.p,q:m?+m.q:0,c:m?+m.c:0,h:(x.h||[]).map(Number).slice(-60)});HS.v[x.i]=+x.v||0});HS.m=+b.m||0;
+function apply(b){if(!b||!Array.isArray(b.stk))return;const M={};(b.mine||[]).forEach(m=>M[m.i]=m);b.stk.forEach(x=>{const s=S.stk[x.i];if(!s)return;const m=M[x.i];const o={p:+x.p,pp:+x.p24||+x.p,q:m?+m.q:0,c:m?+m.c:0};if(x.h)o.h=x.h.map(Number).slice(-60);yaz(s,o);if(x.v!=null)HS.v[x.i]=+x.v||0});HS.m=+b.m||0;
  HS.kh=b.kh?{x:b.kh.x?{sec:b.kh.x.sec,up:!!b.kh.x.up,t:Date.now()+b.kh.x.sn*1000}:null,son:b.kh.son||null}:null;haber(b.news||[])}
 const yazi=()=>document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
 const ekr=()=>typeof tab!="undefined"&&tab=="i"&&(isub=="b"||isub=="v");
-async function poll(z){if(!live()||!OL||!OL.on||!OL.sb||(HS.busy&&!z))return;try{const no=HS.no=(HS.no||0)+1,b=await rpc("hs_board",{p_seq:z?-1:HS.seq});if(!b||no!==HS.no||HS.busy)return;HS.at=Date.now();if(b.same)return;HS.seq=b.seq;apply(b);if(ekr()&&!window.__fvDrag&&!yazi()&&!(typeof bulk!="undefined"&&bulk))render()}catch(e){}}
+async function poll(z){if(!live()||!OL||!OL.on||!OL.sb||(HS.busy&&!z))return;try{const no=HS.no=(HS.no||0)+1,hf=HS.seq>=0&&!ekr(),b=await rpc("hs_board",hf?{p_seq:-1,p_l:1}:{p_seq:z||HS.lt?-1:HS.seq,p_l:0});if(!b||no!==HS.no||HS.busy)return;HS.at=Date.now();if(b.same)return;if(!hf)HS.seq=b.seq;HS.lt=hf?1:0;apply(b);if(ekr()&&!window.__fvDrag&&!yazi()&&!(typeof bulk!="undefined"&&bulk))render()}catch(e){}}
 window.__hsPoll=poll;
 async function boot(){try{if(!OL||!OL.on||!OL.sb||(window.__cuBusy&&window.__cuBusy()))return;const on=await rpc("hs_on");HS.on=!!on;if(!on)return;gecis();await poll(true)}catch(e){}}
 window.__hsBoot=boot;let bt=0;
-setInterval(()=>{if(!(typeof OL!="undefined"&&OL.on)||(typeof bulk!="undefined"&&bulk))return;if(!HS.on||!live()){if(Date.now()-bt>(HS.on?4000:60000)){bt=Date.now();boot()}return}if(document.hidden)return;if(ekr()||Date.now()-HS.at>30000)poll()},5000);
+setInterval(()=>{if(!(typeof OL!="undefined"&&OL.on)||(typeof bulk!="undefined"&&bulk))return;if(!HS.on||!live()){if(Date.now()-bt>(HS.on?4000:60000)){bt=Date.now();boot()}return}if(document.hidden)return;if(ekr()||Date.now()-HS.at>60000)poll()},5000);
 setTimeout(()=>{bt=Date.now();boot()},4500);
 /* ---- işlemler (sırayla) ---- */
 const enq=f=>HS.q=HS.q.then(f,f);
@@ -15942,7 +15950,7 @@ const FT="1 lot = 10.000 adet. Fiyatı hacme göre alım satım yapan botlar bel
 window.__hsFt=()=>Q(FT);
 function decor(){if(!live()||tab!="i"||isub!="b")return;const v=document.getElementById("v");if(!v)return;const m=[...v.children].filter(e=>e.classList.contains("mu")&&e.tagName=="DIV").pop();if(m&&/^1 lot/.test(m.textContent)){m.dataset.nt="1";m.textContent=Q(FT)}
  if(ss>=0){const r=v.querySelector('.row[data-fk="'+ss+'"][data-ft="s"]');if(!r)return;const d=r.nextElementSibling,l=[...r.children].find(c=>c.tagName=="DIV");if(l&&HS.v[ss]&&!r.querySelector(".cxv")){const x=document.createElement("span");x.className="cxv";x.dataset.nt="1";x.textContent=Q("Hacim 24 sa|Volume 24h|Volumen 24 Std.|Volumen 24 h|Объём 24 ч|Обсяг 24 год|Volume 24 h")+": "+F(HS.v[ss]);l.appendChild(x)}if(d&&!d.classList.contains("row")&&window.__cxFeedBox)__cxFeedBox(d,"h:"+ss)}}
-{const _r=render;render=function(){const x=_r.apply(this,arguments);try{decor()}catch(e){}return x}}
+{const _r=render;render=function(){const x=_r.apply(this,arguments);try{decor();if(live()&&HS.lt&&ekr()&&Date.now()-(HS.gt||0)>3000){HS.gt=Date.now();poll()}}catch(e){}return x}}
 })();
 
 /* yatirim.js (25.12, Bilal: "banka ya da yatırım uygulaması gibi profesyonel"): YATIRIM EKRANI YENİ DÜZEN.
