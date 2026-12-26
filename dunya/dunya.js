@@ -114,7 +114,7 @@ const GR=(()=>{const M={"TR":{"b":[13.2164,25.1031,57.2667,50.6665],"a":[[25.2,3
  let gl=null,gc=null,U={},bad=false,tx={};
  const VS=`#version 300 es
 in vec2 a;out vec2 p;void main(){p=a;gl_Position=vec4(a,0.,1.);}`,FS=`#version 300 es
-precision highp float;in vec2 p;out vec4 o;uniform vec2 sz;uniform float r,t,hz,by;uniform vec3 C,E,N,S;uniform sampler2D d,g,b;
+precision highp float;in vec2 p;out vec4 o;uniform vec2 sz;uniform float r,t,hz,by;uniform vec3 C,E,N,S;uniform sampler2D d,g,b,m;
 float hs(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
 void main(){vec2 q=p*sz/r;float l=dot(q,q);vec3 A=vec3(.30,.62,1.);
  if(l>=1.){float m=sqrt(l)-1.;vec3 e=normalize(q.x*E+q.y*N);float gu=.25+.75*smoothstep(-.35,.5,dot(e,S));float h=exp(-m*15.)*.62*gu+exp(-m*4.5)*.13*gu;vec2 c=floor(gl_FragCoord.xy/3.);float s=hs(c);s=s>.9965?(s-.9965)/.0035*.55:0.;vec3 k=vec3(.020,.032,.055)+s*(1.-min(1.,h*2.));o=vec4(k+A*h,1.);return;}
@@ -124,7 +124,7 @@ void main(){vec2 q=p*sz/r;float l=dot(q,q);vec3 A=vec3(.30,.62,1.);
  float su=smoothstep(.02,.10,c.b-c.r)*smoothstep(.62,.45,c.r);
  vec3 is=c*(.50+.95*pow(max(ndl,0.),.65));is=pow(is,vec3(.86));
  vec3 hv=normalize(S+C);is+=su*vec3(1.,.86,.62)*pow(max(dot(P,hv),0.),90.)*.42;
- float gr=dot(c,vec3(.3,.55,.15));vec3 ge=mix(vec3(gr),c,.5)*vec3(.34,.45,.70)*1.05+vec3(.008,.013,.026);float li=textureGrad(g,u,dx,dy).r;ge+=vec3(1.,.72,.36)*(li*1.25+li*li*.8);
+ float gr=dot(c,vec3(.3,.55,.15));vec3 ge=mix(vec3(gr),c,.5)*vec3(.34,.45,.70)*1.05+vec3(.008,.013,.026);float li=textureGrad(g,u,dx,dy).r;/* 26.12: ışıklar isim ve bayraklarla yarışmasın; açık ülkeler biraz daha parlak (m) */ge+=vec3(1.,.70,.36)*(li*.62+li*li*.30)*mix(.62,1.25,texture(m,u).r);
  vec3 k=mix(ge,is,gun);
  float bl=textureGrad(b,u+vec2(t,0.),dx,dy).r,sh=textureGrad(b,u+vec2(t+.004,.003),dx,dy).r;k*=1.-sh*.28*by*gun;
  k=mix(k,mix(vec3(.10,.13,.20),vec3(1.)*(.55+.55*max(ndl,0.)),gun),bl*mix(.30,.72,gun)*by);
@@ -136,12 +136,15 @@ void main(){vec2 q=p*sz/r;float l=dot(q,q);vec3 A=vec3(.30,.62,1.);
   const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(x));return x};
   const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
   const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(pr,"a");gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
-  ["sz","r","t","by","C","E","N","S","d","g","b"].forEach(n=>U[n]=gl.getUniformLocation(pr,n));gl.uniform1i(U.d,0);gl.uniform1i(U.g,1);gl.uniform1i(U.b,2)}
+  ["sz","r","t","by","C","E","N","S","d","g","b","m"].forEach(n=>U[n]=gl.getUniformLocation(pr,n));gl.uniform1i(U.d,0);gl.uniform1i(U.g,1);gl.uniform1i(U.b,2);gl.uniform1i(U.m,3);MS=null}
+ /* açık ülke maskesi (ülke listesi değişince yeniden) */
+ let MS=null;function maske(){if(MS===OSIG&&tx.m)return;MS=OSIG;const c=document.createElement("canvas");c.width=1024;c.height=512;const g=c.getContext("2d");g.fillStyle="#000";g.fillRect(0,0,1024,512);g.fillStyle="#fff";const p=d3.geoPath(d3.geoEquirectangular().scale(1024/(2*Math.PI)).translate([512,256]).precision(.3),g);g.beginPath();p({type:"FeatureCollection",features:COUNTRIES.filter(x=>wOpen(x.id))});g.fill();
+  if(!tx.m)tx.m=gl.createTexture();gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,tx.m);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR)}
  function doku(k,n,u){if(tx[k])return true;const b=im(n);if(!b)return false;const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,t);const mx=gl.getParameter(gl.MAX_TEXTURE_SIZE);let s=b;if(b.width>mx){s=document.createElement("canvas");s.width=mx;s.height=mx/2;s.getContext("2d").drawImage(b,0,0,mx,mx/2)}
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,s);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
   const an=gl.getExtension("EXT_texture_filter_anisotropic");if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,4);tx[k]=t;try{b.close()}catch(e){}I[n]=null;return true}
  function kure(rr,sun){if(off()||bad)return false;try{if(!gl){kur();if(bad)return false}
-   const a=doku("d","k",0),b=doku("g","kg",1),c=doku("b","kb",2);if(!a||!b||!c)return false;
+   const a=doku("d","k",0),b=doku("g","kg",1),c=doku("b","kb",2);if(!a||!b||!c)return false;maske();
    const z=LITE?.6:1,gw=Math.round(cv.width*z),gh=Math.round(cv.height*z);if(gc.width!==gw||gc.height!==gh){gc.width=gw;gc.height=gh}/* yavaş telefonda küre düşük çözünürlükte */gl.viewport(0,0,gc.width,gc.height);
    const lo=-V.rot[0]*Math.PI/180,la=-V.rot[1]*Math.PI/180,C=[Math.cos(la)*Math.cos(lo),Math.cos(la)*Math.sin(lo),Math.sin(la)],E=[-Math.sin(lo),Math.cos(lo),0],N=[-Math.sin(la)*Math.cos(lo),-Math.sin(la)*Math.sin(lo),Math.cos(la)];
    gl.uniform2f(U.sz,gw/2,gh/2);gl.uniform1f(U.r,rr*DPR*z);gl.uniform1f(U.t,(performance.now()/1.4e6)%1);gl.uniform1f(U.by,Math.max(.12,Math.min(1,1.75-V.k*.5)));gl.uniform3fv(U.C,C);gl.uniform3fv(U.E,E);gl.uniform3fv(U.N,N);gl.uniform3fv(U.S,vec(sun));
@@ -192,7 +195,7 @@ function flatGercek(D0,s,ox,oy,w,h){const lw=1/s,sel=V.il,cc=V.cc||"TR",dk=karan
  cx.globalAlpha=1;
  if(sel>=0&&FL.ic[sel]){const D=G.il[sel].d;for(const c of FL.ic[sel]){cx.globalAlpha=c.d===V.d?.24:.13;cx.fillStyle=PM&&!GM?(b=>b?BCOL(b.k):"#2a3440")(ilceBoss(sel,c.d)):CAT[D[c.d][0]]||"#7ccc6c";cx.fill(c.p)}cx.globalAlpha=1}
  if(dk>0){cx.setTransform(D0,0,0,D0,0,0);cx.globalCompositeOperation="multiply";const q=v=>Math.round(255-(255-v)*dk);cx.fillStyle=`rgb(${q(104)},${q(126)},${q(172)})`;cx.fillRect(0,0,w,h);
-  /* "lighten": üst üste binen üç ışık resmi TOPLANMAZ (25.12: şehirler bembeyaz patlıyordu); yakınlaşınca biraz daha kısık */cx.globalCompositeOperation="lighten";cx.setTransform(D0*s,0,0,D0*s,D0*ox,D0*oy);GR.kat("g",dk*(sel>=0?.72:.92));cx.globalCompositeOperation="source-over"}
+  /* "lighten": üst üste binen üç ışık resmi TOPLANMAZ (25.12: şehirler bembeyaz patlıyordu); yakınlaşınca biraz daha kısık */cx.globalCompositeOperation="lighten";cx.setTransform(D0*s,0,0,D0*s,D0*ox,D0*oy);GR.kat("g",dk*(sel>=0?.66:.75));cx.globalCompositeOperation="source-over"}
  cx.fillStyle="rgba(5,10,18,.46)";cx.fill(K[cc],"evenodd");
  const bo=cc==="TR"?FL.ilB:FL.ilBH&&FL.ilBH[cc];if(bo){cx.lineJoin="round";cx.strokeStyle="rgba(6,12,18,.5)";cx.lineWidth=2.4*lw;cx.stroke(bo);cx.strokeStyle=sel>=0?"rgba(255,255,255,.28)":"rgba(255,255,255,.46)";cx.lineWidth=.8*lw;cx.stroke(bo)}
  const ul=GR.ul||(GR.ul={});ul[cc]||(ul[cc]=P2(CUn()));if(!(MOV&&sel>=0)){cx.strokeStyle="rgba(47,224,160,.22)";cx.lineWidth=5*lw;cx.stroke(ul[cc])}cx.strokeStyle="rgba(110,245,195,.8)";cx.lineWidth=1.1*lw;cx.stroke(ul[cc]);
@@ -258,16 +261,17 @@ function ctryLabels(SF){
  const open=wOpen;
  /* x,y merkez; flagOnly: yalnız bayrak; emph: seçili */
  const draw=(id,xy,size,flagOnly,emph)=>{if(!xy)return false;const fd=size+3,gap=4,fnt=`600 ${size}px "IBM Plex Sans",system-ui,sans-serif`;let tw=0,t="";if(!flagOnly){t=cName(id);const k=size+"|"+t;tw=TWC[k]!==undefined?TWC[k]:(cx.font=fnt,TWC[k]=cx.measureText(t).width)}
-  const tot=flagOnly?fd:fd+gap+tw,hw=tot/2+3,hh=fd/2+2,x=xy[0],y=xy[1];
+  const tot=flagOnly?fd:fd+gap+tw,hw=tot/2+(flagOnly?3:8),hh=fd/2+(flagOnly?2:3),x=xy[0],y=xy[1];
   if(x-hw<2||x+hw>W-2||y-hh<2||y+hh>H-2)return false;
   for(const z of ZN)if(x+hw>z[0]&&x-hw<z[2]&&y+hh>z[1]&&y-hh<z[3])return false;
   for(const p of placed)if(x+hw>p[0]&&x-hw<p[2]&&y+hh>p[1]&&y-hh<p[3])return false;
   placed.push([x-hw,y-hh,x+hw,y+hh]);
   const fx=x-tot/2+fd/2,im=flagImg(id,Math.round(fd*DPRF));
+  if(!flagOnly){/* adın arkasında koyu hap: gece ışıkları okumayı bozmasın */const bh=fd+3,bx=x-tot/2-2,bw=tot+9;cx.beginPath();cx.roundRect?cx.roundRect(bx,y-bh/2,bw,bh,bh/2):cx.rect(bx,y-bh/2,bw,bh);cx.fillStyle=emph?"rgba(8,32,26,.86)":"rgba(8,13,22,.68)";cx.fill();cx.lineWidth=.8;cx.strokeStyle=emph?"rgba(47,224,160,.75)":open(id)?"rgba(47,224,160,.30)":"rgba(255,255,255,.10)";cx.stroke()}
   cx.save();cx.beginPath();cx.arc(fx,y,fd/2,0,7);cx.closePath();
   if(im){cx.save();cx.clip();cx.drawImage(im,fx-fd/2,y-fd/2,fd,fd);cx.restore()}else{cx.fillStyle="#2a3a46";cx.fill()}
   cx.lineWidth=emph?1.6:1.1;cx.strokeStyle=emph?"#2fe0a0":"rgba(10,15,22,.85)";cx.beginPath();cx.arc(fx,y,fd/2,0,7);cx.stroke();cx.restore();
-  if(!flagOnly){cx.font=fnt;cx.textAlign="left";cx.textBaseline="middle";cx.lineJoin="round";cx.lineWidth=3.2;cx.strokeStyle="rgba(10,15,22,.9)";const tx=x-tot/2+fd+gap;cx.strokeText(t,tx,y+.5);cx.fillStyle=emph?"#e9fff6":open(id)?"#c9f7e2":"#cfd6e0";cx.fillText(t,tx,y+.5)}
+  if(!flagOnly){cx.font=fnt;cx.textAlign="left";cx.textBaseline="middle";cx.lineJoin="round";cx.lineWidth=2;cx.strokeStyle="rgba(8,13,22,.7)";const tx=x-tot/2+fd+gap;cx.strokeText(t,tx,y+.5);cx.fillStyle=emph?"#e9fff6":open(id)?"#c9f7e2":"#cfd6e0";cx.fillText(t,tx,y+.5)}
   return true};
  /* 1) seçili ülke her zaman */
  if(SF&&sel){const sc=selCtr();if(sc&&d3.geoDistance(sc,cen)<1.4)draw(sel,proj(sc),13,false,true)}
