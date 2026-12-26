@@ -718,7 +718,7 @@ function farHouse(u,v,Rq,pal){const du=.14+Rq()*.07,dv=.12+Rq()*.07,h=9+Rq()*8,w
  return box(u,v,du,dv,h,sh(wl,.95),sh(wl,.78),sh(wl,1.08))+poly([P(u-.01,v-.01,h),P(u+du+.01,v-.01,h),P(u+du/2+.01,v+dv/2,h+7),P(u+du/2-.01,v+dv/2,h+7)],'#b5523a',0)+
   poly([P(u+du+.01,v-.01,h),P(u+du+.01,v+dv+.01,h),P(u+du/2,v+dv/2,h+7)],'#9a4430')+poly([P(u-.01,v+dv+.01,h),P(u+du+.01,v+dv+.01,h),P(u+du/2,v+dv/2,h+7)],'#c4614a')}
 function ftree(u,v,s,col){const[x,y]=P(u,v,0);return el(x,y,5*s,1.8*s,'#000000',.22)+rc(x-.9*s,y-7*s,1.8*s,7*s,'#6a4a30')+el(x,y-11*s,5.2*s,5.6*s,col)+el(x-1.5*s,y-12.5*s,3*s,3*s,sh(col,1.18),.7)}
-const CITYR={sehir:1,prestij:1,budapest:1,kyiv:1,deustadt:1,escity:1,frcity:1,gbcity:1,rucity:1};
+const CITYR={sehir:1,prestij:1,budapest:1,kyiv:1,deustadt:1,escity:1,frcity:1,gbcity:1,rucity:1,aecity:1,mxcity:1,uscity:1};
 function groundBase(g,reg,rk,seed,lite){const id='igr'+(++SKN),hz=Y0-14,hc=hzC(),city=!!CITYR[rk],N=NATR[rk]||NATR.ic;
  const c0=NIGHT?'#16221a':mix(g,hc,.4),c1=NIGHT?'#0d1710':sh(g,.78);
  const Rq=rng(hash('gb|'+rk+'|'+seed));
@@ -776,7 +776,10 @@ kueste:['kirCA','kirCA','evTG','aptDE',['degir','kir2']],norddt:['kirCA','kirCA'
 escosta:['kirUZ','kirA','evES','aptES',['kirUZ']],esnorte:['kirCA','kir2','evEN','aptES',['kirCA']],esmeseta:['ic1','kirI','evES evPR','aptES',['degir','kirA']],esandal:['ege1','kirA','evES','aptES',['kirAY']],espirin:['kirK','kirK','evEN evAL','aptES',['kirCA']],escity:[0,0,'evES evPR','aptES aptFR'],
 frmanche:['kirCA','kirCA','evFW evSC','aptFR',['kir2']],frprov:['kirLA','kirLA','evPR','aptES aptFR',['kirA']],frvigne:['kirUZ','kirUZ','evPR evSC','aptFR',['kir2']],frplaine:['kirAY','kirI','evTG evPR','aptFR',['kirAY','degir']],fralpes:['kirK','kirK','evAL','aptFR',['kirCA']],frcity:[0,0,'evPR evTG','aptFR'],
 gbcoast:['kirCA','kirCA','evGB evSC','aptGB',['kir2']],gbgreen:['kirCA','kirCA','evGB','aptGB',['kir2']],gbmoor:['kirMO','kirMO','evSC','aptGB',['kirCA']],gbhigh:['kirMO','kirMO','evSC','aptGB',['kirK']],gbcity:[0,0,'evGB','aptGB'],
-rucentral:['kirHU','kirHU','evRU','aptRU aptPN',['kubbe','kir2']],rutaiga:['kirK','kirK','evRU','aptPN',['kirHU']],rusouth:['kirAY','kirAY','evUA evRU','aptRU aptPN',['kirI']],rucauc:['dogu1','kirD','evEN evSC','aptPN',['kirK']],ruarctic:['kirK','kirD','evRU','aptPN',['kirHU']],rucoast:['orman1','kirK','evRU evES','aptRU',['kir2']],rucity:[0,0,'evRU','aptRU aptPN']};
+rucentral:['kirHU','kirHU','evRU','aptRU aptPN',['kubbe','kir2']],rutaiga:['kirK','kirK','evRU','aptPN',['kirHU']],rusouth:['kirAY','kirAY','evUA evRU','aptRU aptPN',['kirI']],rucauc:['dogu1','kirD','evEN evSC','aptPN',['kirK']],ruarctic:['kirK','kirD','evRU','aptPN',['kirHU']],rucoast:['orman1','kirK','evRU evES','aptRU',['kir2']],rucity:[0,0,'evRU','aptRU aptPN'],
+aecity:[0,0,'evAE','aptAE aptCM'],aecol:['kirAE','kirAE','evAE','aptAE',['kirAE']],aesahil:['kirAE','kirAE','evAE','aptAE aptCM',['kirAE']],aedag:['dogu1','kirD','evAE','aptAE',['kirAE']],
+mxcity:[0,0,'evMX','aptMX'],mxcol:['kirMX','kirMX','evMX','aptMX',['kirI']],mxkoloni:['kirMX','kirI','evMX','aptMX',['kirMX','kirA']],mxsahil:['kir1','kirA','evMX evES','aptMX aptES',['kir2']],mxtropik:['orman1','kir2','evMX','aptMX',['kirA']],
+uscity:[0,0,'evUS','aptUS'],usdogu:['kirHU','kir2','evUS','aptUS',['kirHU']],usova:['kirUS','kirUS','evUS','aptUS',['kirI','tarla1']],usguney:['kir1','kir2','evUS','aptUS',['kirUS']],uscol:['kirMX','kirMX','evMX evUS','aptUS',['kirD']],usdag:['kirK','kirK','evKA evUS','aptUS',['kirD']],uscali:['kir1','kirA','evUS evES','aptUS aptES',['kirUZ']],uskuzey:['kirK','kirK','evUS evKA','aptUS',['kir2']]};
 Object.keys(AR3U).forEach(r=>{const q=AR3U[r];q[2]=q[2].split(' ');q[3]=q[3].split(' ');q[4]=(q[4]||[]).filter(x=>x!='kubbe0');if(q[0])AR3B[r]=q});
 const AR3F={park:'park',stadium:'saha1',market:'market',fuel:'yakit',villa:'villa2',port:'kiyi1',sea:'kiyi1',forest:'orman1',hill:'yamac1',slope:'yamac1',old:'harabe1',river:'dere1',road:'yol1',corner:'kose1',ind:'sanayi1',center:'merkez1',field:'tarla1'};
 function ar3Ad(o){const h=hash('a3'+(o.id||'')),b=o.bld,s=L=>L[h%L.length],B=AR3B[o.reg];if(b){const p=b.ph==null?3:b.ph,n=b.nf||5;if(p<3)return'ins'+(p+1);if(b.sk&&(b.t=='villa'||!{kule:1,otel:1,avm:1,ciftlik:1}[b.t]))return ar3Stil(b,h);
@@ -888,6 +891,10 @@ const NATR={
  rucoast:{hl:['#6a8f72','#587d62',44,26,0],tr:[['pine',4],['dec',4],['poplar',2]],dn:14},
  rucity:{sky:1,tr:[['dec',6],['birch',4]],dn:6},
  prestij:{sky:1,tr:[['palm',6],['bush',4]],dn:8}};
+/* 26.12: BAE, Meksika, ABD — 3D parçalar inene kadarki düz çizim; en yakın bölgeden türetilir */
+for(const[n,k,o]of[['aecity','sehir',{snow:0}],['aecol','guneydogu',{snow:0,g:['#d8bd84','#dcc188','#d2b67c','#d6bb84'],side:['#b8935e','#97764a'],sky:['#8cc4e6','#f0e4c8']}],['aesahil','akdeniz',{snow:0,g:['#d6c08c','#dac48e','#cfb880','#d4bf8c']}],['aedag','guneydogu',{snow:0,g:['#b8a07c','#bca47e','#b09874','#b49c78']}],
+ ['mxcity','sehir',{snow:0}],['mxcol','kapadokya',{snow:0,g:['#c8a868','#ccab6a','#c0a060','#c4a566']}],['mxkoloni','esmeseta',{snow:0}],['mxsahil','escosta',{snow:0}],['mxtropik','karadeniz',{snow:0}],
+ ['uscity','sehir',{}],['usdogu','mitteldt',{}],['usova','norddt',{}],['usguney','gbgreen',{snow:0}],['uscol','kapadokya',{snow:0,g:['#c49a68','#c89e6a','#bc9260','#c09666']}],['usdag','espirin',{}],['uscali','escosta',{snow:0}],['uskuzey','rutaiga',{}]]){REGS[n]=Object.assign({},REGS[k],o);if(HS[k])HS[n]=HS[k];if(NATR[k])NATR[n]=NATR[k]}
 /* ---------- mahalle çevresi: aynı ızgarada devam eden komşu sokaklar ---------- */
 const TREEF={palm:(u,v,s)=>palm(u,v,s),citrus:(u,v,s)=>citrus(u,v,s),pine:(u,v,s)=>pine(u,v,s),olive:(u,v,s)=>olive(u,v,s),dec:(u,v,s)=>deciduous(u,v,s),spruce:(u,v,s)=>spruce(u,v,s),poplar:(u,v,s)=>poplar(u,v,s),pist:(u,v,s)=>pistachio(u,v,s),birch:(u,v,s)=>birch(u,v,s)};
 function ringCell(city,NR,Rq,low,snow,kindPick){let s='';const pave=snow?'#e3e8ec':city?'#c3c7ca':'#b9b08f',lawn=snow?'#eef3f7':grassOf(REG.g);
