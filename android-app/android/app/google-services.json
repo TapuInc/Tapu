@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "148904609981",
+    "project_id": "tapu-59544",
+    "storage_bucket": "tapu-59544.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:148904609981:android:f82f9ab7199dd67c3b8fd4",
+        "android_client_info": {
+          "package_name": "com.tapuinc.tapu"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC1t5fxM2sgWPkO6TDTyx34kSHE_-aU9Yc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

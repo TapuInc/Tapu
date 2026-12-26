@@ -27,6 +27,9 @@
     "LocalNotifications": {
       "smallIcon": "ic_stat_tapu",
       "iconColor": "#22C995"
+    },
+    "PushNotifications": {
+      "presentationOptions": []
     }
   },
   "server": {
