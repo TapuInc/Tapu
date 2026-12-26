@@ -35,7 +35,7 @@ const $=id=>document.getElementById(id);
 /* GM: oyunun içinde (fix1246.js window.__DGAME köprüsünü verir). Önizlemede false: hiçbir şey değişmez. */
 const GM=!!window.__DGAME,DB=window.__DGAME||{},TP=()=>GM&&!!DB.tapu&&DB.tapu();
 const cv=$("wcv"),cx0=cv.getContext("2d");let cx=cx0;
-let DPRF=1,AUTO=false,W=0,H=0,DPR=1,R=1,LITE=false,ema=16,slow=0;
+let DPRF=1,AUTO=false,W=0,H=0,DPR=1,R=1,LITE=false,ema=16,slow=0,YAV=0,YG=0,YN=0;/* YAV: yavaş telefon kademesi (0 tam, 1 küçük çözünürlük, 2 en hafif + kendi kendine dönme yok) */
 let WORLD,COUNTRIES=[],TRC,ILS=[],ILCE_BY=[],LIGHTS=[],TRB,ICB=[],META,G,ART={},TRU;
 /* Yabancı ülkeler (20.12 çoklu): XU[cc]={u,b,c,ctr,wid}, PROFU[cc] profil, WID[dünya kimliği]=cc. Ülke adı ve "…'ya git" Türkçe kaynak metin (çeviri: dil/ceviri.txt). */
 const TRID="792",HUID="348",XU={},WID={"348":"HU","804":"UA","276":"DE","724":"ES","250":"FR","826":"GB","643":"RU","784":"AE","484":"MX","840":"US"},CCN={TR:"Türkiye",HU:"Macaristan",UA:"Ukrayna",DE:"Almanya",ES:"İspanya",FR:"Fransa",GB:"İngiltere",RU:"Rusya",AE:"BAE",MX:"Meksika",US:"ABD"},CGO={HU:"Macaristan'a git",UA:"Ukrayna'ya git",DE:"Almanya'ya git",ES:"İspanya'ya git",FR:"Fransa'ya git",GB:"İngiltere'ye git",RU:"Rusya'ya git",AE:"BAE'ye git",MX:"Meksika'ya git",US:"ABD'ye git"};let PROFU={};
@@ -132,6 +132,7 @@ void main(){vec2 q=p*sz/r;float l=dot(q,q);vec3 A=vec3(.30,.62,1.);
  float f=pow(1.-z,2.6);k+=A*f*(.10+.72*gun);
  float ke=smoothstep(1.,1.-3./r,sqrt(l));o=vec4(mix(A*(.18+.5*gun),k,ke),1.);}`;
  function kur(){gc=document.createElement("canvas");gl=gc.getContext("webgl2",{alpha:false,antialias:false,depth:false,powerPreference:"low-power",preserveDrawingBuffer:true});if(!gl){bad=true;return}
+  /* 26.12: ekran kartı olmayan (yazılımla çizen) telefon: küre baştan küçük çözünürlükte, kendi kendine dönmez */try{const d=gl.getExtension('WEBGL_debug_renderer_info');if(!window.__gpuTam&&/swiftshader|llvmpipe|software/i.test(String(gl.getParameter(d?d.UNMASKED_RENDERER_WEBGL:gl.RENDERER))))YAV=2}catch(e){}
   gc.addEventListener("webglcontextlost",e=>{e.preventDefault();gl=null;tx={};bad=true;setTimeout(()=>{bad=false},8000)});
   const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(x));return x};
   const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
@@ -144,8 +145,8 @@ void main(){vec2 q=p*sz/r;float l=dot(q,q);vec3 A=vec3(.30,.62,1.);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,s);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
   const an=gl.getExtension("EXT_texture_filter_anisotropic");if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,4);tx[k]=t;try{b.close()}catch(e){}I[n]=null;return true}
  function kure(rr,sun){if(off()||bad)return false;try{if(!gl){kur();if(bad)return false}
-   const a=doku("d","k",0),b=doku("g","kg",1),c=doku("b","kb",2);if(!a||!b||!c)return false;maske();
-   const z=LITE?.6:1,gw=Math.round(cv.width*z),gh=Math.round(cv.height*z);if(gc.width!==gw||gc.height!==gh){gc.width=gw;gc.height=gh}/* yavaş telefonda küre düşük çözünürlükte */gl.viewport(0,0,gc.width,gc.height);
+   /* karede en çok bir doku yüklenir (üçü birden 1–2 sn donduruyordu) */if(!(tx.d&&tx.g&&tx.b)){const v=[["d","k",0],["g","kg",1],["b","kb",2]].filter(q=>!tx[q[0]]);v.forEach(q=>im(q[1]));for(const q of v)if(doku(...q))break;if(tx.d&&tx.g&&tx.b||v.some(q=>I[q[1]]&&I[q[1]].b))dirty=true;return false}maske();
+   const z=[LITE?.6:1,.6,.4][YAV],gw=Math.round(cv.width*z),gh=Math.round(cv.height*z);if(gc.width!==gw||gc.height!==gh){gc.width=gw;gc.height=gh}/* yavaş telefonda küre düşük çözünürlükte */gl.viewport(0,0,gc.width,gc.height);
    const lo=-V.rot[0]*Math.PI/180,la=-V.rot[1]*Math.PI/180,C=[Math.cos(la)*Math.cos(lo),Math.cos(la)*Math.sin(lo),Math.sin(la)],E=[-Math.sin(lo),Math.cos(lo),0],N=[-Math.sin(la)*Math.cos(lo),-Math.sin(la)*Math.sin(lo),Math.cos(la)];
    gl.uniform2f(U.sz,gw/2,gh/2);gl.uniform1f(U.r,rr*DPR*z);gl.uniform1f(U.t,(performance.now()/1.4e6)%1);gl.uniform1f(U.by,Math.max(.12,Math.min(1,1.75-V.k*.5)));gl.uniform3fv(U.C,C);gl.uniform3fv(U.E,E);gl.uniform3fv(U.N,N);gl.uniform3fv(U.S,vec(sun));
    gl.drawArrays(gl.TRIANGLES,0,3);cx.drawImage(gc,0,0,W,H);R0.ok=1;return true}catch(e){bad=true;window.__grErr=String(e&&e.message||e);return false}}
@@ -1275,9 +1276,10 @@ let POS0=0;function posKal(){const e=document.getElementById("wpos");if(!e||e.da
 let last=performance.now(),lp=-1;
 let wasMov=false;function loop(now){if(GM&&$("vw").style.display==="none"){last=now;setTimeout(()=>requestAnimationFrame(loop),120);return}const dt=now-last;last=now;simT+=dt;
  if(anim){anim.step(now);dirty=true}
- const auto=V.mode==="g"&&V.level==="world"&&!anim&&!drag&&!pinch&&now-lastTouch>2500;if(auto){V.rot=[V.rot[0]+dt*.006,V.rot[1]];if(++skipF%2==0)dirty=true}
+ const auto=V.mode==="g"&&V.level==="world"&&!anim&&!drag&&!pinch&&now-lastTouch>2500&&YAV<2;if(auto){V.rot=[V.rot[0]+dt*.006,V.rot[1]];if(++skipF%2==0)dirty=true}
  MOV=!!(anim||drag||pinch||auto);if(!MOV&&wasMov){dirty=true}wasMov=MOV;
  const g=gclock(),m=Math.floor(g.hour*15);if(m!==lp){lp=m;dirty=true;if(g.ph!==LPH){LPH=g.ph;if($("wiso")&&ISOV)isoRender()}$("wday").textContent=g.day.toLocaleString(LOC());$("wpn").textContent=PL[g.ph];const i=document.querySelector("#wph i");i.style.background=PHC[g.ph];i.style.boxShadow="0 0 6px "+PHC[g.ph];const dn=document.getElementById("dn");if(dn&&!GM)dn.textContent="Gün "+g.day}
+ /* ekrana gerçekten kaç ms'de bir kare geliyor (ekran kartı dahil) */if(V.mode==="g"&&MOV&&dt<1500&&!window.__gpuTam){YG=YG?YG*.9+dt*.1:dt;if(++YN>24&&YG>50&&YAV<2){YAV++;YN=0;YG=0;dirty=true}}else if(!MOV){YN=0;YG=0}
  AUTO=auto;{const want=V.mode==="g"?Math.min(DPRF,1.5):DPRF; /* hareket başlayınca/bitince tuval boyutu değişmesin: yeniden ayırma + titreme + takılma yapıyordu */if(want!==DPR&&W){DPR=want;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);dirty=true}}
  if(dirty&&$("vw").style.display!=="none"){dirty=false;const t0=performance.now();zones();frame();posKal();if(V.mode==="g"){ema=ema*.9+(performance.now()-t0)*.1;if(!LITE&&ema>28&&++slow>60){LITE=true;LIGHTS=LIGHTS.filter((p,i)=>i%2==0)}}}
  requestAnimationFrame(loop)}
