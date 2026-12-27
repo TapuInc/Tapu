@@ -333,7 +333,7 @@ function goWorld(){if(anim)anim.skip();if(V.level!=="world")V.sel=(V.cc!=="TR"&&
 function goTR(){goC("TR")}
 function goC(cc){flatCC(cc);GR.on&&GR.on([(cc||"TR")+"_b",(cc||"TR")+"_a0"]);if(anim)anim.skip();V.cc=cc||"TR";V.level="tr";V.il=-1;V.d=-1;V.parcel=-1;body();toFlat(()=>flyF(fitF(CFr()||CUn(),.96),700))}
 function goIl(i){flatCC(ccOf(i));if(anim)anim.skip();V.cc=ccOf(i);V.level="il";V.il=i;V.d=-1;V.parcel=-1;flatIl(i);body();toFlat(()=>flyF(fitF(ILS[i],.86),1000))}
-function goIlce(i,d){if(anim)anim.skip();V.cc=ccOf(i);try{localStorage.setItem("tapu_wlast",JSON.stringify([i,d]))}catch(e){}V.level="ilce";V.il=i;V.d=d;V.parcel=-1;flatIl(i);body();const f=ILCE_BY[i].find(x=>x.properties.d===d);toFlat(()=>flyF(fitF(f,.6),1100))}
+function goIlce(i,d){if(anim)anim.skip();try{window.__AR3&&__AR3.bek&&__AR3.bek(regOf(i,1,"plain",d))}catch(e){}V.cc=ccOf(i);try{localStorage.setItem("tapu_wlast",JSON.stringify([i,d]))}catch(e){}V.level="ilce";V.il=i;V.d=d;V.parcel=-1;flatIl(i);body();const f=ILCE_BY[i].find(x=>x.properties.d===d);toFlat(()=>flyF(fitF(f,.6),1100))}
 function up(){if(V.level==="ilce")goIl(V.il);else if(V.level==="il")goC(V.cc);else goWorld()}
 
 /* örnek sahiplik (sunucu yok) */
@@ -634,7 +634,7 @@ const ESTC={};function est(i,d,t){if(GM&&ccOf(i)!=="TR"&&DB.est){const xk="x"+i+
 let KASA=60e6;let PEND=null;
 /* ---- patronluk görünürlüğü + mahalle haritası kaydırma (17 Ara) ---- */
 {const st=document.createElement("style");st.textContent=
-"#wiso{position:relative;overflow:auto;touch-action:pan-x pan-y;cursor:grab;user-select:none;-webkit-user-select:none;scrollbar-width:none;overscroll-behavior:contain}#wiso.lk{overflow:hidden;touch-action:pan-y;cursor:default;overscroll-behavior:auto}#wlk.on{border-color:var(--gr);color:var(--gr)}#wiso::-webkit-scrollbar{display:none}#wiso:active{cursor:grabbing}#wiso .isow{transition:none;will-change:transform}"+
+"#wiso{position:relative;overflow:auto;touch-action:pan-x pan-y;cursor:grab;user-select:none;-webkit-user-select:none;scrollbar-width:none;overscroll-behavior:contain}#wiso.lk{overflow:hidden;touch-action:pan-y;cursor:default;overscroll-behavior:auto}#wlk.on{border-color:var(--gr);color:var(--gr)}#wiso::-webkit-scrollbar{display:none}#wiso:active{cursor:grabbing}#wiso .isow{transition:none}#wiso img.isopx{max-width:none;position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}"+
 ".wmo{display:flex;align-items:center;gap:6px;padding:8px}.wmo>button{min-height:36px;height:36px;padding:0 13px;font-size:13px;flex:none}.wmo .wzo{margin-left:auto}.wzo button{width:42px;height:36px;padding:0;min-height:0;flex:none;font-size:19px}"+
 "#wmn{flex:1;min-width:0;text-align:center;font-size:12.5px;font-weight:600;background:#ffffff0a;border:1px solid var(--bd);border-radius:10px;min-height:34px;box-sizing:border-box;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;justify-content:center;gap:5px}#wmn span{overflow:hidden;text-overflow:ellipsis}#wmn span:last-child{flex:none}#wmn svg{width:15px;height:15px;flex:none}#wmn i{width:8px;height:8px;border-radius:50%;flex:none}"+
 ".wzo{display:flex;gap:6px;flex:none}"+
@@ -671,12 +671,27 @@ function lastBtn(){let L=null;try{L=JSON.parse(localStorage.getItem("tapu_wlast"
  return `<button class="sm" data-last="1" style="width:100%;margin-top:8px;display:flex;justify-content:center;gap:6px"><span>Son baktığın yer:</span><b data-nt="1">${esc(n==="Merkez"?META.il[L[0]].n+" Merkez":n+" · "+META.il[L[0]].n)}</b></button>`}
 function trBoss(){if(GM)return gmTr();if(!PM||BQ||Object.keys(BCI).length<META.il.length)return null;const cnt={};Object.values(BCI).forEach(b=>{if(b)cnt[b.k]=(cnt[b.k]||0)+1});const L=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);return L.length&&!(L[1]&&L[1][1]===L[0][1])?{k:L[0][0],o:L[0][0]==="me"?null:+L[0][0],me:L[0][0]==="me",n:L[0][1],of:META.il.length}:null}
 function pmBtns(){return GM?"":`<span class="wpm"><button class="sm${PM?"":" sel"}" data-pm="0">Bölge türü</button><button class="sm${PM?" sel":""}" data-pm="1">Patronlar</button></span>`}
+/* 27.12: MAHALLE HARİTASI TEK RESİM. Harita ~150 parçalı dev SVG idi; telefon kaydırırken yetişemiyor, yarısı boş kalıyordu. Çizim bir kez tuvale pişirilir (#wiso img.isopx), üstte yalnız etiket + seçim çerçevesi kalır.
+   Aynı mahallede yalnız seçim/etiket değişirse pişmiş resim yeniden kullanılır. Olmazsa SVG olduğu gibi kalır. Kapatma window.__bkOff=1 */
+const DUR={};const duri=u=>DUR[u]||(DUR[u]=fetch(u).then(r=>r.blob()).then(b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)})).catch(e=>{delete DUR[u];throw e}));
+const bkImza=s=>s.replace(/(dg|vg|cs|twp|avc|isk|ar3m)\d+/g,"#");
+function pisirAyir(dh){const a=dh.indexOf("<!--b-->"),b=dh.indexOf("<!--/b-->");if(window.__bkOff||a<0||b<0)return null;const body=dh.slice(a+8,b),meta=[...body.matchAll(/<g transform="[^"]*" data-cx="([^"]*)" data-cy="([^"]*)"[^>]*?data-i="(\d+)"/g)].map(m=>`<g data-i="${m[3]}" data-cx="${m[1]}" data-cy="${m[2]}"></g>`).join("");return{body,bos:dh.slice(0,a)+meta+dh.slice(b+9),sg:bkImza(body)}}
+async function pisir(w,X,vb,key){const n=w.__bn=(w.__bn||0)+1,F=vb.split(" ").map(Number),bw=w.clientWidth||360,PW=Math.min(LITE||(navigator.deviceMemory||8)<=4?1500:2100,Math.round(bw*2*Math.min(3,devicePixelRatio||1))),PH=Math.round(PW*F[3]/F[2]);
+ const P={},L=[];let body=X.body.replace(/<image href="([^"]+)" x="([^"]+)" y="([^"]+)" width="([^"]+)" height="([^"]+)"\/>/g,(m,u,x,y,ww,h)=>{const k=u+"|"+ww+"|"+h;if(!P[k]){P[k]="p"+L.length;L.push([u,ww,h])}return`<use href="#${P[k]}" x="${x}" y="${y}"/>`});
+ const U=await Promise.all(L.map(l=>duri(l[0])));const kalan=[...new Set([...body.matchAll(/href="(blob:[^"]+)"/g)].map(m=>m[1]))];for(const u of kalan)body=body.split(u).join(await duri(u));
+ if(w.__bn!==n)return;const s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${PW}" height="${PH}"><defs>${L.map((l,i)=>`<image id="p${i}" href="${U[i]}" width="${l[1]}" height="${l[2]}"/>`).join("")}</defs>${body}</svg>`;
+ const u=URL.createObjectURL(new Blob([s],{type:"image/svg+xml"})),im=new Image();im.src=u;try{await im.decode()}finally{setTimeout(()=>URL.revokeObjectURL(u),4000)}
+ if(w.__bn!==n)return;const cv0=document.createElement("canvas");cv0.width=PW;cv0.height=PH;cv0.getContext("2d").drawImage(im,0,0,PW,PH);
+ /* tuval değil düz resim: telefon kaydırırken hazır döşemeleri kullanır, her karede yeniden karıştırmaz */
+ const bl=await new Promise((ok,no)=>cv0.toBlob(b=>b?ok(b):no(new Error("toBlob")),"image/jpeg",.92)),c=new Image();c.className="isopx";c.alt="";c.draggable=false;c.src=URL.createObjectURL(bl);cv0.width=0;await c.decode();if(w.__bn!==n){URL.revokeObjectURL(c.src);return}
+ if(w.__bk&&w.__bk.c)URL.revokeObjectURL(w.__bk.c.src);
+ w.__bk={sg:X.sg,key,c};const R=w.querySelector(".isow"),sv=R&&R.querySelector("svg.isod");if(!sv)return;R.querySelectorAll("img.isopx").forEach(e=>e.remove());R.insertBefore(c,sv);const t=sv.querySelector("g.isb");if(t)t.remove()}
 /* mahalle haritası: büyük çizilir, kutu içinde KAYDIRILIR (telefonun kendi kaydırması: akıcı, ivmeli). İki parmak / + − / çift dokun: yakınlaştır. */
 const ZS={};
 function isoPan(w){const R0=w.querySelector(".isow"),sv=w.querySelector("svg.isod");if(!R0||!sv)return;const F=sv.dataset.vb.split(" ").map(Number),key=V.il+"."+V.d+"."+MH,ar=F[3]/F[2];
  const st=ZS[key]||(ZS[key]={zf:.62,cx:.5,cy:.5});const BW=()=>w.clientWidth||360;
  const ui=()=>{const z=$("wzm");if(z)z.textContent=st.zf>=.98?"Yakınlaştır":"Tüm mahalle"};
- const apply=()=>{const bw=BW(),RW=bw/st.zf,RH=RW*ar;R0.style.width=RW+"px";w.style.height=Math.round(Math.min(RH,bw*ar*1.3))+"px";ISO.tags(sv,st.zf);
+ const apply=()=>{const bw=BW(),RW=bw/st.zf,RH=RW*ar;R0.style.width=RW+"px";{const h=Math.round(Math.min(RH,bw*ar*1.3)),q=w.querySelector(":scope>.wxo");w.style.height=h+"px";if(q){q.style.width=bw+"px";q.style.height=h+"px";q.style.marginBottom=-h+"px"}}ISO.tags(sv,st.zf);
   w.__lock=1;w.scrollLeft=st.cx*RW-bw/2;w.scrollTop=st.cy*RH-w.clientHeight/2;requestAnimationFrame(()=>{w.__lock=0});ui()};
  const zoomAt=(f,px,py)=>{const r=w.getBoundingClientRect(),bw=BW(),RW=bw/st.zf,RH=RW*ar;if(px==null){px=r.left+bw/2;py=r.top+w.clientHeight/2}
   const ox=px-r.left,oy=py-r.top,fx=(w.scrollLeft+ox)/RW,fy=(w.scrollTop+oy)/RH;st.zf=Math.min(1,Math.max(.3,st.zf*f));const RW2=bw/st.zf,RH2=RW2*ar;
@@ -804,7 +819,13 @@ function isoRender(from){const D=ISOV;if(!D)return;if(GM)svApply(D,V.il,V.d);con
  const dh=ISO.district({reg,sea:n.sea,night:n.night,ph:n.ph,seed:V.il+"."+V.d+"."+MH,pop:(()=>{const p=V.parcel>=0?M.pl[V.parcel]:null;if(GM)return p&&p.onm&&(p.st==="rakip"||p.st==="satilik")?{i:V.parcel,name:[...p.onm].length>16?[...p.onm].slice(0,15).join("")+"…":p.onm,sub:"Profili aç",c:p.own&&p.own.c||"#e0604a",seed:p.onm}:null;return !GM&&p&&p.o&&p.o.o!=null&&(p.st==="rakip"||p.st==="satilik")?{i:V.parcel,name:OWN[p.o.o],sub:"Prestij "+OWNX[p.o.o].pz+" · profili aç",c:OWNC[p.o.o],seed:OWN[p.o.o]}:null})(),name:M.name?mhn(M.name):"",boss:M.boss?{c:OWNC[M.boss.o],n:OWN[M.boss.o]}:null,cols:M.pl.length>12?4:3,k:.36,pxw:(w.clientWidth||360),plots:M.pl.map(p=>({id:p.id,reg:p.reg,feat:p.feat,own:p.own,bld:p.bld,hl:p.k===V.parcel,dim:!pass(p),
   tag:p.st==="bos"?tls(p.base):p.st==="satilik"?tls(p.ask):p.st==="benim"?(p.borc?"Borç":p.kko?"Senin · %"+p.kko:"Senin"):p.kko?"Kat k. %"+p.kko:null,tagb:p.st==="satilik"?"#f2c14e":p.st==="benim"&&p.borc?"#ff6b6b":p.kko?"#c79bff":p.st==="rakip"&&p.own&&p.own.c?p.own.c:"#2fe0a0",tagt:p.st==="satilik"?"#ffe7a3":p.st==="benim"&&p.borc?"#ffe1de":p.kko?"#f1e6ff":p.st==="rakip"&&p.own&&p.own.c?p.own.c:"#e8fff6"}))});
  /* aynı resim yeniden kurulmasın (ilçeye girerken 3-4 kez çiziliyordu, takılma) */
- const dsg=dh.replace(/(dg|vg|cs|twp|avc|isk)\d+/g,"#");if(w.__sig===dsg&&w.firstChild){mhHead();return}w.__sig=dsg;w.innerHTML=dh;
+ const dsg=bkImza(dh);if(w.__sig===dsg&&w.firstChild){mhHead();return}w.__sig=dsg;
+ {const X=pisirAyir(dh);if(!X)w.innerHTML=dh;else{const vb=(/viewBox="([^"]+)"/.exec(dh)||[])[1],key=V.il+"."+V.d+"."+MH+"|"+vb,bk=w.__bk&&w.__bk.key===key?w.__bk:null;
+  /* pişmiş resim aynı mahalleninse o durur (değiştiyse yenisi hazır olunca yerine geçer); yoksa ilk anda SVG görünür */
+  if(bk){w.innerHTML=X.bos;const R=w.querySelector(".isow");R.insertBefore(bk.c,R.firstChild)}else{if(w.__bk)URL.revokeObjectURL(w.__bk.c.src);w.__bk=null;w.innerHTML=X.bos.replace(/(<svg[^>]*class="isod"[^>]*>)/,(m)=>m+'<g class="isb">'+X.body.replace(/ data-i="\d+"/g,"")+"</g>")}
+  if(!bk||bk.sg!==X.sg)pisir(w,X,vb,key).catch(e=>{window.__bkErr=String(e&&e.message||e);if(bk&&w.isConnected){w.__bk=null;w.__sig="";isoRender()}else w.__bk=null})}}
+ /* 27.12: yağmur/kar katmanı bütün harita boyunda değil, yalnız görünen kutu boyunda (telefonun döşeme belleği taşıyor, harita yarım boş kalıyordu) */
+ {const q=w.querySelector(".isow>.wxo");if(q){q.style.cssText="position:sticky;left:0;top:0;z-index:2";w.prepend(q)}}
  animGuard();rhAuto(1);
  isoPan(w);mhHead();
  /* 26.12: dokunulan yer hesapla bulunur. Eskiden 3D resimlerin saydam köşeleri komşu arsanın üstüne biniyor, yanlış arsa açılıyordu. Sıra: fiyat etiketi → öndeki bina → zemindeki kare → en yakın kare */
