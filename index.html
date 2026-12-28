@@ -2295,9 +2295,9 @@ function nmSet(){const e=$("nm"),t=S.cos&&S.cos.tt;e.dataset.nt="1";e.textConten
 async function cosUse(x){const C=S.cos;if(!C.own[x.id]&&!S.dev){if(!await gemPay(x.c,"cos"))return;C.own[x.id]=1;if(x.k=="tt"){C.tt=x.n;chatPush({n:S.name||"Sen",t:"Yeni unvanımı aldım: "+x.n,d:Date.now(),me:true,tt:x.id,col:C.col});save();render();return}}
 const key=x.k=="tt"?"tt":"col",val=x.k=="tt"?x.n:x.v;C[key]=C[key]===val?"":val;save();render()}
 async function buyRap(){if(!await gemPay(10,"rap"))return;ilInit();const o=IL.map((x,i)=>({i:i,n:x.n,h:S.il[i].h,m:x.m})).filter(x=>x.m>=.7).sort((a,b)=>a.h-b.h);S.rap={day:S.day,f:o.slice(0,3).map(x=>x.i),r:o.slice(-3).reverse().map(x=>x.i)};toast("Rapor hazır");render()}
-const IAP=[{id:"g3",n:"1200 Elmas",p:"₺299,99",pv:299.99,g:1200,gr:"e",d:"En avantajlı elmas paketi"},{id:"g2",n:"550 Elmas",p:"₺149,99",pv:149.99,g:550,gr:"e",d:"En çok tercih edilen"},{id:"g1",n:"100 Elmas",p:"₺34,99",pv:34.99,g:100,gr:"e",d:"Başlangıç elmas paketi"},
-{id:"nad",n:"Reklamsız oyun",p:"₺199,99",pv:199.99,gr:"s",d:"Zorunlu reklamlar kalkar. Ödüllü reklamlar isteğe bağlı kalır."},{id:"st",n:"Başlangıç paketi",p:"₺49,99",pv:49.99,gr:"s",d:"150 elmas ve 5 M ₺ nakit, tek seferlik"},
-{id:"n3",n:"Büyük nakit paketi",p:"₺299,99",pv:299.99,gr:"n",pc:.08,mn:25e6},{id:"n2",n:"Orta nakit paketi",p:"₺149,99",pv:149.99,gr:"n",pc:.035,mn:10e6},{id:"n1",n:"Küçük nakit paketi",p:"₺69,99",pv:69.99,gr:"n",pc:.012,mn:3e6}];
+const IAP=[{id:"g3",n:"1200 Elmas",p:"₺359,99",pv:359.99,g:1200,gr:"e",d:"En avantajlı elmas paketi"},{id:"g2",n:"550 Elmas",p:"₺179,99",pv:179.99,g:550,gr:"e",d:"En çok tercih edilen"},{id:"g1",n:"100 Elmas",p:"₺41,99",pv:41.99,g:100,gr:"e",d:"Başlangıç elmas paketi"},
+{id:"nad",n:"Reklamsız oyun",p:"₺109,99",pv:109.99,gr:"s",d:"Zorunlu reklamlar kalkar. Ödüllü reklamlar isteğe bağlı kalır."},{id:"st",n:"Başlangıç paketi",p:"₺59,99",pv:59.99,gr:"s",d:"150 elmas ve 5 M ₺ nakit, tek seferlik"},
+{id:"n3",n:"Büyük nakit paketi",p:"₺179,99",pv:179.99,gr:"n",pc:.08,mn:25e6},{id:"n2",n:"Orta nakit paketi",p:"₺83,99",pv:83.99,gr:"n",pc:.035,mn:10e6},{id:"n1",n:"Küçük nakit paketi",p:"₺35,99",pv:35.99,gr:"n",pc:.012,mn:3e6}];
 function iapCash(x){return Math.round(Math.max(x.mn,worth()*x.pc)/1e4)*1e4}
 const BOX=[{n:"Büyük şans kutusu",c:80},{n:"Küçük şans kutusu",c:20}];
 const BUFS=[{id:"sat",n:"Satış rüzgârı",d:"Daire satış geliri +%3",c:15,min:30,v:.03},{id:"mal",n:"Ucuz inşaat",d:"Yeni proje maliyeti -%3",c:15,min:30,v:.03},{id:"bz",n:"Verimli işletme",d:"İşletme geliri +%5",c:15,min:30,v:.05},{id:"ihl",n:"Şanslı ihale",d:"İhale kazanma şansı +5 puan",c:20,min:30,v:.05}];
@@ -7116,7 +7116,7 @@ try{const st=document.createElement("style");st.textContent="div.kzm{z-index:910
 /* gerçek para fiyatı: "₺49,99" yazılırsa fix1217 simgeyi oyuncunun diline çevirip "€49,99" gösteriyordu (yanlış fiyat). "49,99 TL" yazılınca dokunulmaz; Google Play gerçek yerel fiyatı getirince o görünür */
 window.__tlP=p=>String(p).replace(/^\s*₺\s*([\d.,]+)\s*$/,"$1 TL").replace(/^\s*([\d.,]+)\s*₺\s*$/,"$1 TL");
 try{IAP.forEach(x=>{if(x.p)x.p=__tlP(x.p)})}catch(e){}
-const spP=()=>{try{const x=IAP.find(y=>y.id=="pack"||/Başlangıç paketi/.test(y.n));return x&&x.p||"49,99 TL"}catch(e){return"49,99 TL"}};
+const spP=()=>{try{const x=IAP.find(y=>y.id=="pack"||/Başlangıç paketi/.test(y.n));return x&&x.p||"59,99 TL"}catch(e){return"59,99 TL"}};
 /* maskot kapatma */
 const _mc=mascot;mascot=function(p,cls){if(S.set&&S.set.mc===false){const d=document.createElement("div");d.style.display="none";return d}return _mc.apply(this,arguments)};
 const _vs=vSet;vSet=function(v){_vs.apply(this,arguments);try{const hs=[...v.querySelectorAll("h2")].find(h=>/^(Maskot|Mascot|Maskottchen|Mascota|Талисман|Талісман)/.test(h.textContent));if(!hs)return;const c=card();tog(c,T("Maskotu göster|Show mascot|Maskottchen zeigen|Mostrar mascota|Показывать талисман|Показувати талісман"),"mc");hs.after(c)}catch(e){}};
@@ -8896,7 +8896,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261228143828";let UPD={st:"",v:""};
+const WEBVER="20261228174503";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
