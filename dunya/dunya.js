@@ -175,7 +175,7 @@ void main(){vec2 q=p*sz/r;float l=dot(q,q);vec3 A=vec3(.30,.62,1.);
   return KR[t]=c}
  const isin=()=>{let i=0;const f=()=>{const k=['s','k','g'][i++];if(!k||off())return;try{KR['p'+k]||(KR['p'+k]=cx.createPattern(karo(k),'repeat'))}catch(e){}setTimeout(f,400)};setTimeout(f,1500)};/* dokular boş zamanda hazırlanır: ilk yakınlaştırmada takılmasın */
  function doku2(L,gece,dk,s,D0){const t=Math.max(0,Math.min(1,(s*D0-22)/34));if(t<=0||off()||!window.DOMMatrix)return;try{const q=Math.pow(2,-Math.round(Math.log2(s*D0)));for(const[tip,yol] of L){if(gece&&tip!=="s")continue;const k=gece?"g":tip,o=KR["p"+k]||(KR["p"+k]=cx.createPattern(karo(k),"repeat"));o.setTransform(new DOMMatrix([q,0,0,q,0,0]).rotate(tip==="s"?0:24));cx.globalAlpha=gece?dk*t:t*(tip==="s"?.56:.42);cx.fillStyle=o;cx.fill(yol)}cx.globalAlpha=1}catch(e){cx.globalAlpha=1}}
- const R0={gizle,on1,get gc(){return gc},im,isin,doku2,kat,hazir,kure,sade,off,I,on,bekle,ok:0};return R0})();
+ const mes=()=>act>0||Q.length>0;/* inen resim var mı */const R0={mes,gizle,on1,get gc(){return gc},im,isin,doku2,kat,hazir,kure,sade,off,I,on,bekle,ok:0};return R0})();
 
 /* hareket hâlinde sade sınır (3 noktadan 1): telefonda küre dönerken çizim hafif */
 const sadeG=fc=>{const dz=r=>r.length<24?r:r.filter((p,i)=>i%3===0||i===r.length-1);return{type:"FeatureCollection",features:fc.features.map(f=>({type:"Feature",geometry:f.geometry.type==="Polygon"?{type:"Polygon",coordinates:f.geometry.coordinates.map(dz)}:f.geometry.type==="MultiPolygon"?{type:"MultiPolygon",coordinates:f.geometry.coordinates.map(p=>p.map(dz))}:f.geometry}))}};
@@ -211,11 +211,13 @@ function frameGlobe(){const g=gclock(),sun=sunPos(g),anti=[sun[0]+180,-sun[1]];s
  if(V.level==="world"&&WORLD.nm&&WORLD.fl&&!window.__noClb)ctryLabels(SF);else if(V.k>.6&&SF){const sc=selCtr();if(sc&&d3.geoDistance(sc,[-V.rot[0],-V.rot[1]])<1.4)label(selName(),proj(sc),12,"#e9fff6")}}
 
 /* düz harita: sabit katman (iller/ilçeler). Hareket halinde bir kez resme çizilir, kaydırma/yakınlaşma o resimle yapılır (telefonda donma yok); durunca tam kalite. */
-const karanlik=()=>{const el=90-d3.geoDistance(sunPos(gclock()),[35,39])*57.2958;return Math.round(Math.max(0,Math.min(1,(4-el)/16))*20)/20};
+const karanlik=()=>{const el=90-d3.geoDistance(sunPos(gclock()),[35,39])*57.2958;return Math.round(Math.max(0,Math.min(1,(4-el)/16))*10)/10};
 /* kabartmalı harita: resim + il rengi (hafif) + gece + sınırlar */
+/* büyük harita resmi 6 yatay şeritte çizilir, aralarda ekran nefes alır (tek seferde 100–200 ms takılıyordu) */
+function* serit(D0,s,ox,oy,w,h,f){const K=w*D0>900?6:3,e=Math.ceil(h/K);for(let i=0;i<K;i++){const y=i*e;cx.save();cx.setTransform(D0,0,0,D0,0,0);cx.beginPath();cx.rect(0,Math.round(y*D0)/D0,w,Math.round((y+e)*D0)/D0-Math.round(y*D0)/D0);cx.clip();cx.setTransform(D0*s,0,0,D0*s,D0*ox,D0*oy);GR.ekr=[-ox/s,(y-oy)/s,(w-ox)/s,(y+e-oy)/s];f();cx.restore();yield}GR.ekr=[-ox/s,-oy/s,(w-ox)/s,(h-oy)/s]}
 function* flatGercek(D0,s,ox,oy,w,h){const lw=1/s,sel=V.il,cc=V.cc||"TR",dk=karanlik();
  cx.setTransform(D0,0,0,D0,0,0);cx.globalAlpha=1;cx.fillStyle="#0c2234";cx.fillRect(0,0,w,h);cx.imageSmoothingQuality="high";GR.ekr=[-ox/s,-oy/s,(w-ox)/s,(h-oy)/s];
- cx.setTransform(D0*s,0,0,D0*s,D0*ox,D0*oy);GR.kat("");
+ cx.setTransform(D0*s,0,0,D0*s,D0*ox,D0*oy);yield* serit(D0,s,ox,oy,w,h,()=>GR.kat(""));
  const YD=sel>=0&&FL.ic[sel]?FL.ic[sel].map(c=>[/^(Şehir|Prestij)$/.test(G.il[sel].d[c.d][0])?"s":"k",c.p]):null;yield;if(YD)GR.doku2(YD,0,0,s,D0);
  yield;const un=CUn();
  const gor=i=>{const k=FL.ilK[i];return!(k&&(k[1][0]*s+ox<0||k[1][1]*s+oy<0||k[0][0]*s+ox>w||k[0][1]*s+oy>h))};
@@ -223,8 +225,8 @@ function* flatGercek(D0,s,ox,oy,w,h){const lw=1/s,sel=V.il,cc=V.cc||"TR",dk=kara
  for(let i=0;i<FL.il.length;i++){if(ilHid(i)||ccOf(i)!==cc||(i===sel&&FL.ic[i])||!gor(i))continue;cx.globalAlpha=sel>=0?.08:.20;cx.fillStyle=PM&&!GM?(i in BCI?(BCI[i]?BCOL(BCI[i].k):"#2a3440"):"#1f2a33"):G.il[i].f;cx.fill(sel>=0?FL.il[i]:sadeYol("i"+i,()=>ILS[i],s));if(++YN0%8===0)yield}
  cx.globalAlpha=1;
  if(sel>=0&&FL.ic[sel]){const D=G.il[sel].d;for(const c of FL.ic[sel]){cx.globalAlpha=c.d===V.d?.24:.13;cx.fillStyle=PM&&!GM?(b=>b?BCOL(b.k):"#2a3440")(ilceBoss(sel,c.d)):CAT[D[c.d][0]]||"#7ccc6c";cx.fill(c.p)}cx.globalAlpha=1}
- yield;if(dk>0){GR.ekr=[-ox/s,-oy/s,(w-ox)/s,(h-oy)/s];cx.setTransform(D0,0,0,D0,0,0);cx.globalCompositeOperation="multiply";const q=v=>Math.round(255-(255-v)*dk);cx.fillStyle=`rgb(${q(104)},${q(126)},${q(172)})`;cx.fillRect(0,0,w,h);
-  /* "lighten": üst üste binen üç ışık resmi TOPLANMAZ (25.12: şehirler bembeyaz patlıyordu); yakınlaşınca biraz daha kısık */cx.globalCompositeOperation="lighten";cx.setTransform(D0*s,0,0,D0*s,D0*ox,D0*oy);{const yk=Math.max(0,Math.min(1,(s*D0-22)/34));GR.kat("g",dk*(sel>=0?.5:.75)*(1-.72*yk))}if(YD)GR.doku2(YD,1,dk,s,D0);cx.globalCompositeOperation="source-over"}
+ yield;if(dk>0){GR.ekr=[-ox/s,-oy/s,(w-ox)/s,(h-oy)/s];cx.setTransform(D0,0,0,D0,0,0);cx.globalCompositeOperation="multiply";const q=v=>Math.round(255-(255-v)*dk);cx.fillStyle=`rgb(${q(104)},${q(126)},${q(172)})`;cx.fillRect(0,0,w,h);cx.globalCompositeOperation="source-over";yield;
+  /* "lighten": üst üste binen üç ışık resmi TOPLANMAZ (25.12: şehirler bembeyaz patlıyordu); yakınlaşınca biraz daha kısık */cx.globalCompositeOperation="lighten";cx.setTransform(D0*s,0,0,D0*s,D0*ox,D0*oy);{const yk=Math.max(0,Math.min(1,(s*D0-22)/34));yield* serit(D0,s,ox,oy,w,h,()=>{cx.globalCompositeOperation="lighten";GR.kat("g",dk*(sel>=0?.5:.75)*(1-.72*yk));cx.globalCompositeOperation="source-over"});cx.globalCompositeOperation="lighten"}if(YD)GR.doku2(YD,1,dk,s,D0);cx.globalCompositeOperation="source-over"}
  yield;cx.fillStyle="rgba(5,10,18,.46)";cx.fill(sadeYol("d"+cc,()=>un,s,1),"evenodd");yield;
  const bg=cc==="TR"?TRB:XU[cc]&&XU[cc].b,bo=bg&&sadeYol("b"+cc,()=>bg,s);if(bo){cx.lineJoin="round";cx.strokeStyle="rgba(6,12,18,.5)";cx.lineWidth=2.4*lw;cx.stroke(bo);yield;cx.strokeStyle=sel>=0?"rgba(255,255,255,.28)":"rgba(255,255,255,.46)";cx.lineWidth=.8*lw;cx.stroke(bo)}
  yield;const ul=sadeYol("u"+cc,()=>un,s);{cx.strokeStyle="rgba(47,224,160,.22)";cx.lineWidth=5*lw;cx.stroke(ul)}yield;cx.strokeStyle="rgba(110,245,195,.8)";cx.lineWidth=1.1*lw;cx.stroke(ul);
@@ -252,55 +254,69 @@ function* flatBase(D0,s,ox,oy,w,h){if(GRK=GR.hazir())return yield* flatGercek(D0
   cx.save();cx.shadowColor="#2fe0a0";cx.shadowBlur=8;cx.strokeStyle="#2fe0a0";cx.lineWidth=2*lw;cx.stroke(FL.il[sel]);cx.restore();
   if(V.d>=0){const c=FL.ic[sel].find(c=>c.d===V.d);if(c){cx.strokeStyle="#f2f5fa";cx.lineWidth=2.2*lw;cx.stroke(c.p)}}}
 }
-let FC=null;
 const CWID=()=>V.cc!=="TR"&&XU[V.cc]?XU[V.cc].wid:TRID;
 /* harita dışına kaçma: ekranın ortası ülkenin (il açıksa ilin) çerçevesinde kalır; en uzak görünüm açılış çerçevesinin 0,8'i */
 let CLK="",CLB2=null;function clampF(){if(V.mode!=="f"||anim||!W)return;const k=V.cc+"|"+V.il+"|"+W+"x"+H;if(k!==CLK){CLK=k;const b=V.il>=0&&FL.ilK[V.il]?FL.ilK[V.il]:fpath.bounds(CUn()),mn=fitF(CUn(),.96).s*.8;CLB2={b,mn}}
  if(F.s<CLB2.mn){const r=CLB2.mn/F.s;F.x=W/2-(W/2-F.x)*r;F.y=H/2-(H/2-F.y)*r;F.s=CLB2.mn}
  const b=CLB2.b,cxx=(W/2-F.x)/F.s,cyy=(H/2-F.y)/F.s,nx=Math.max(b[0][0],Math.min(b[1][0],cxx)),ny=Math.max(b[0][1],Math.min(b[1][1],cyy));if(nx!==cxx)F.x=W/2-nx*F.s;if(ny!==cyy)F.y=H/2-ny*F.s}
-const fcKey=()=>V.il+"|"+V.d+"|"+V.cc+"|"+(GRK?karanlik():0)+"|"+(PM?1:0)+"|"+W+"x"+H;
-/* 28.12 DONMA: harita artık TEK KAREDE çizilmez. İki resim arka planda parça parça (karede ~5 ms) hazırlanır: TV = ekranın keskin hâli, FC = çevresiyle birlikte geniş hâl.
-   Ekrana her karede yalnız hazır resimler kopyalanır; parmak kalkınca, saat ilerleyince ya da resim inince takılma olmaz. JOB = süren çizim; harita kayarsa keskin çizim bırakılır. Ölçüm: bots/dwduz.js */
-let TV=null,JOB=null;const tamKey=()=>fcKey()+"|"+GREV,yer=o=>{const kk=F.s/o.s,m=o.m;return[F.x-(o.x+W*m)*kk,F.y-(o.y+H*m)*kk,W*(1+2*m)*kk,H*(1+2*m)*kk]};
-const uygun=o=>o&&o.cc===V.cc&&o.wh===W+"x"+H,ayni=o=>o.s===F.s&&o.x===F.x&&o.y===F.y,kapsar=o=>{const r=yer(o);return r[0]<=1&&r[1]<=1&&r[0]+r[2]>=W-1&&r[1]+r[3]>=H-1};
-const cz={t:[],f:[]};
-function isBaslat(t){const m=t==="f"?.75:0,d=t==="f"?1:DPR,on=t==="f"?FC:TV;let c=cz[t].find(c=>!on||c!==on.c);if(!c){c=document.createElement("canvas");cz[t].push(c)}const w=Math.round(W*(1+2*m)*d),h=Math.round(H*(1+2*m)*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}
- JOB={t,key:tamKey(),o:{c,s:F.s,x:F.x,y:F.y,m,cc:V.cc,wh:W+"x"+H,key:""},g:flatBase(d,F.s,F.x+W*m,F.y+H*m,W*(1+2*m),H*(1+2*m)),cx:c.getContext("2d")}}
-function isAdim(ms){const t0=performance.now(),b=cx;let r;
- /* tarayıcı çizim komutlarını biriktirip sonda topluca işler: her adımdan sonra 1 piksel kopyalatılıp o adım hemen işletilir */const is=()=>{if(KT&&KT.on){KT.q.globalAlpha=.01;KT.q.drawImage(JOB.o.c,0,0,1,1,0,0,1,1);return}b.save();b.setTransform(1,0,0,1,0,0);b.globalAlpha=.004;b.drawImage(JOB.o.c,0,0,1,1,0,0,1,1);b.restore()};
- try{do{const t1=performance.now();cx=JOB.cx;try{r=JOB.g.next()}finally{cx=b}is();if(window.__isT)__isT.push([JOB.t+(V.il>=0?"i":"u"),JOB.n=(JOB.n|0)+1,Math.round(performance.now()-t1)])}while(!r.done&&performance.now()-t0<ms)}catch(e){r={done:true,er:1};window.__dzErr=String(e&&e.stack||e)}
- if(r.done){const J=JOB;JOB=null;J.o.key=J.key;if(!r.er){if(J.t==="f")FC=J.o;else TV=J.o;dirty=true}}}
-/* her karede bir kez (loop): gereken çizimi seç, biraz ilerlet */
-function isYap(){if(V.mode!=="f"||!W||!cv.isConnected||!cv.offsetParent){JOB=null;return}const k=tamKey();if(JOB&&(JOB.key!==k||JOB.o.wh!==W+"x"+H||(JOB.t==="t"&&(MOV||!ayni(JOB.o)))))JOB=null;
- if(!JOB){const fs=FC?F.s/FC.s:0,ok=uygun(FC)&&FC.key===k&&(MOV?fs>.4&&fs<2.6:fs>.6&&fs<1.8),q=ok&&yer(FC);if(!MOV&&FC&&KT&&KT.on&&performance.now()-lastTouch<260)return;/* art arda kaydırırken aralarda ağır çizim başlamasın */
-  if(!MOV&&!(uygun(TV)&&TV.key===k&&ayni(TV)))isBaslat("t");
-  else if(!anim&&!(ok&&(MOV?kapsar(FC):Math.abs(q[0]+W*FC.m*fs)<W*.45&&Math.abs(q[1]+H*FC.m*fs)<H*.45)))isBaslat("f");else return}
- isAdim(MOV?3:5)}
-/* ==== 28.12 KALICI ÇÖZÜM: düz harita artık her karede yeniden KOPYALANMAZ. Hazır resimler (FC geniş, TV keskin) ve isimler sayfada ayrı birer katmandır (#wfl); parmakla kayarken yalnız transform değişir, işi telefonun ekran kartı yapar.
-   İsimler (LB) kaydırırken aynı resim olarak kayar; ölçek %18'den çok değişince ya da hareket bitince yeniden yazılır. Resim ekranı örtmüyorsa / harita resimleri inmediyse eski yol. Kapatma window.__fkOff=1 ==== */
-let KT=null,LB=null,CVB=false;const ktGizle=()=>{if(KT&&KT.on){KT.on=false;KT.d.style.display="none"}CVB=false};
-function ktKur(){if(KT&&KT.d.isConnected)return KT;const d=document.createElement("div");d.id="wfl";d.style.cssText="position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;display:none;pointer-events:none";cv.before(d);if(getComputedStyle(cv).position==="static")cv.style.position="relative";const l=document.createElement("canvas"),q=document.createElement("canvas");l.style.cssText="position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;z-index:3";q.width=q.height=2;q.style.cssText="position:absolute;left:0;top:0;width:1px;height:1px;z-index:0";d.append(q,l);KT={d,l,q:q.getContext("2d"),on:false,s:new Set()};LB=null;return KT}
-function ktKoy(o,z){const K=KT,c=o.c,r=yer(o),st=c.style;if(!c.__kt||c.parentNode!==K.d){c.__kt=1;st.position="absolute";st.left=st.top="0";st.transformOrigin="0 0";st.willChange="transform";K.d.appendChild(c)}const w=W*(1+2*o.m),wh=w+"x"+H*(1+2*o.m);if(c.__wh!==wh){c.__wh=wh;st.width=w+"px";st.height=H*(1+2*o.m)+"px"}if(c.__z!==z){c.__z=z;st.zIndex=z}st.visibility="visible";st.transform="translate3d("+r[0].toFixed(2)+"px,"+r[1].toFixed(2)+"px,0) scale("+(F.s/o.s).toFixed(5)+")"}
-function ktIsim(){const K=KT,m=.3;if(anim){K.l.style.visibility="hidden";LB=null;return}const k=tamKey()+"|"+(TP()&&G.bossMap?G.bossMap.length||1:0),q=LB&&LB.wh===W+"x"+H&&LB.k===k?F.s/LB.s:0,kp=q&&kapsar(LB),n=performance.now();
- if(!(q===1&&LB.x===F.x&&LB.y===F.y)&&!(kp&&MOV&&q>.85&&q<1.18)&&!(q&&MOV&&n-LB.t<110)){const w=Math.round(W*(1+2*m)*DPR),h=Math.round(H*(1+2*m)*DPR);if(K.l.width!==w||K.l.height!==h){K.l.width=w;K.l.height=h;K.l.style.width=W*(1+2*m)+"px";K.l.style.height=H*(1+2*m)+"px"}const b=cx,X=F.x,Y=F.y;cx=K.l.getContext("2d");cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W*2,H*2);try{F.x=X+W*m;F.y=Y+H*m;isimler()}finally{F.x=X;F.y=Y;cx=b}LB={c:K.l,m,s:F.s,x:X,y:Y,k,wh:W+"x"+H,t:n}}
- const r=yer(LB);K.l.style.visibility="visible";K.l.style.transform="translate3d("+r[0].toFixed(2)+"px,"+r[1].toFixed(2)+"px,0) scale("+(F.s/LB.s).toFixed(5)+")"}
-function ktCiz(){if(window.__fkOff||!GR.hazir()||!W)return false;const az=o=>o&&uygun(o)&&F.s/o.s<2.6&&o,f=az(FC),t0=az(TV),t=t0&&(!f||t0.key===f.key||t0.key===tamKey())?t0:null;if(!(f&&kapsar(f))&&!(t&&kapsar(t)))return false;
- ktKur();if(!KT.on){KT.on=true;KT.d.style.display="block"}for(const p of [cz.t,cz.f])for(const c of p)if(c.__kt&&!(f&&f.c===c)&&!(t&&t.c===c))c.style.visibility="hidden";if(f)ktKoy(f,1);if(t)ktKoy(t,2);if(!CVB){CVB=true;cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height)}ktIsim();return true}
-function frameFlat(){if(ktCiz())return;ktGizle();const g=gclock(),sun=sunPos(g),s=F.s,sel=V.il;
- cx.setTransform(DPR,0,0,DPR,0,0);cx.globalAlpha=1;
- if(uygun(TV)&&ayni(TV)&&TV.key===tamKey()){cx.setTransform(1,0,0,1,0,0);cx.drawImage(TV.c,0,0)}
- else{/* 28.12: ile uçarken ülke resmi 50 kat büyüyüp yeşil lekeye dönüyordu → 2,6 kattan fazla büyüyen resim çizilmez, sade zemin + il çizgisi */const az=o=>o&&uygun(o)&&s/o.s<2.6&&o,f=az(FC),t=az(TV);
-  if(!(f&&kapsar(f))&&!(t&&kapsar(t))){GRK=GR.hazir();cx.fillStyle=GRK?"#0c2234":"#0e1d25";cx.fillRect(0,0,W,H);if(GRK){GR.ekr=[-F.x/s,-F.y/s,(W-F.x)/s,(H-F.y)/s];cx.setTransform(DPR*s,0,0,DPR*s,DPR*F.x,DPR*F.y);GR.kat("");cx.setTransform(DPR,0,0,DPR,0,0);const dk=karanlik();if(dk>0){cx.fillStyle="rgba(6,12,28,"+(.55*dk).toFixed(2)+")";cx.fillRect(0,0,W,H)}}
-   if(sel>=0&&FL.ic[sel]){const lw=1/s;cx.setTransform(DPR*s,0,0,DPR*s,DPR*F.x,DPR*F.y);cx.strokeStyle="rgba(255,255,255,.5)";cx.lineWidth=lw;cx.stroke(FL.icB[sel]);cx.strokeStyle="#3fe8ab";cx.lineWidth=2*lw;cx.stroke(FL.il[sel]);cx.setTransform(DPR,0,0,DPR,0,0)}}
-  if(f){const r=yer(f);cx.drawImage(f.c,r[0],r[1],r[2],r[3])}if(t&&(!f||t.key===f.key||t.key===tamKey())){const r=yer(t);cx.drawImage(t.c,r[0],r[1],r[2],r[3])}}
- cx.setTransform(DPR,0,0,DPR,0,0);
- // gece: Türkiye küçük, tüm haritaya tek ton
- const el=90-d3.geoDistance(sun,[35,39])*57.2958,dark=Math.max(0,Math.min(1,(4-el)/16));
- if(dark>0&&!GRK){cx.fillStyle=`rgba(4,7,14,${(.5*dark).toFixed(3)})`;cx.fillRect(0,0,W,H);
-  cx.globalCompositeOperation="lighter";const sp=sprite("232,176,74");const pts=sel>=0&&FL.ic[sel]?FL.ic[sel].map(c=>c.c):V.cc==="TR"?META.flatL:FL.ilC.filter((c,i)=>ccOf(i)===V.cc);const sz=Math.min(16,Math.max(2.5,s*2.5)),a=.55*dark;cx.globalAlpha=a;
-  for(const p of pts){const x=p[0]*s+F.x,y=p[1]*s+F.y;if(x<-20||y<-20||x>W+20||y>H+20)continue;cx.drawImage(sp,x-sz,y-sz,sz*2,sz*2)}cx.globalAlpha=1;cx.globalCompositeOperation="source-over"}
- // isimler
- if(anim)return;isimler()}
+/* ==== 28.12 (akşam) HARİTA YENİDEN: "yazılar kayboluyor, harita parça parça geliyor". KURAL: ekrana yalnız BİTMİŞ, tam işlenmiş resim çıkar; yeni resim eskisinin üstüne yumuşak geçer.
+   PIC = ekrandaki resimler: "u" ülkenin tamamı (her zaman altta durur, hiçbir yer boş/başka renkte kalmaz), "f" bakılan yer (ekranın 2 katı genişlikte, kenarları yumuşak; küçülünce kendiliğinden söner).
+   JOB = arka planda parça parça (karede birkaç ms) süren çizim, ekranda görünmez. HED = gidilen yer: resmi uçuş başlarken hazırlanır, resim yetişmezse uçuş bekler. BK = resim hazır olunca yapılacak geçiş (küre→ülke, ülke→başka ülke).
+   GRS = inen resimlerin "oturmuş" sayısı: resimler tek tek geldikçe harita tekrar tekrar değişmez, hepsi inince (en çok 1,5 sn) bir kez yenilenir.
+   #wfl kendi katman bağlamıdır (isolation): içindeki z-index dışarıdaki yazı ve düğmelerin ÜSTÜNE ÇIKAMAZ. Yazı/düğmeyi haritanın üstüne KOYMA (#wnv satırı). Test: bots/haritabak.js */
+let PIC=[],JOB=null,HED=null,BK=null,GRS=0,GRT=0,FRZ=false,KT=null,LB=null,CVB=false,GF=0,ERK="",UB=null,LW=0,LH=0;
+const kUl=()=>(V.cc||"TR")+"|"+(GRK?karanlik():0)+"|"+(PM?1:0)+"|"+W+"x"+H+"|"+GRS,kFr=()=>kUl()+"|"+V.il+"|"+V.d;
+const son=t=>{for(let i=PIC.length-1;i>=0;i--)if(PIC[i].t===t&&!PIC[i].don&&!PIC[i].olu)return PIC[i];return null};
+const yer=(o,T)=>{T=T||F;const k=T.s/o.s;return[T.x-o.ox*k,T.y-o.oy*k,o.w*k,o.h*k]};
+/* bakılan yerin resmi: doğru anahtarlı ve yeten varsa o, yoksa en yenisi */const enIyi=(f,T)=>{for(let i=PIC.length-1;i>=0;i--){const o=PIC[i];if(o.t==="f"&&!o.don&&!o.olu&&!o.hz&&o.key===f&&yeter(o,T))return o}return son("f")};
+const kapsar=(o,T,p)=>{const r=yer(o,T);p=p||0;return r[0]<=1-p&&r[1]<=1-p&&r[0]+r[2]>=W-1+p&&r[1]+r[3]>=H-1+p};
+const yeter=(o,T)=>{const k=T.s/o.s;return k>.84&&k<1.22&&kapsar(o,T,W*.06)};
+const hedU=()=>{const k=V.cc+"|"+W+"x"+H;if(!UB||UB.k!==k)UB=Object.assign(fitF(CUn(),.96),{k});return UB};
+/* ülkeye daha "git" denmeden, seçilince resmi hazırlanır: iş o ülke açıkmış gibi yürür */let HZ=null;const ile=(cc,f)=>{const a=V.cc;V.cc=cc;try{return f()}finally{V.cc=a}};
+const ucu=()=>!!(anim||BK);
+/* ülke görünümünde ülke resmi yeter; yakınlaşınca ayrı resim gerekir */
+const gerF=T=>{const k=T.s/hedU().s;return V.level!=="tr"||k>1.35||k<.74};
+/* hz = parmak haritadayken gereken acele resim: yarı çözünürlük; parmak kalkınca keskini gelir */function isBaslat(t,T,hz){const m=t==="u"?.65:.5,d=hz?Math.max(1,DPRF*.5):(navigator.deviceMemory||8)<=3?Math.min(1.5,DPRF):DPRF,c=document.createElement("canvas"),w=W*(1+2*m),h=H*(1+2*m),ox=T.x+W*m,oy=T.y+H*m;c.width=Math.round(w*d);c.height=Math.round(h*d);
+ JOB={o:{t,hz,c,s:T.s,ox,oy,w,h,cc:V.cc,key:t==="u"?kUl():kFr(),born:0},g:flatBase(d,T.s,ox,oy,w,h),cx:c.getContext("2d")}}
+function isAdim(ms){const t0=performance.now(),b=cx,u=JOB.o.t==="u",vi=V.il,vd=V.d,vc=V.cc;let r;ktKur();
+ /* tarayıcı çizim komutlarını biriktirip sonda topluca işler: her adımdan sonra 1 piksel kopyalatılıp o adım hemen işletilir */const is=()=>{KT.q.globalAlpha=.01;KT.q.drawImage(JOB.o.c,0,0,1,1,0,0,1,1)};
+ try{do{const t1=performance.now();cx=JOB.cx;if(u)V.il=V.d=-1;V.cc=JOB.o.cc;try{r=JOB.g.next()}finally{cx=b;V.il=vi;V.d=vd;V.cc=vc}is();if(window.__isT)__isT.push([JOB.o.t,JOB.n=(JOB.n|0)+1,Math.round(performance.now()-t1)])}while(!r.done&&performance.now()-t0<ms)}catch(e){r={done:true,er:1};window.__dzErr=String(e&&e.stack||e)}
+ if(r.done){const o=JOB.o,g=JOB.cx;JOB=null;if(r.er){ERK=o.key;return}
+  if(o.t==="f"){/* kenarlar yumuşar: alttaki ülke resmiyle arada çizgi kalmaz */g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation="destination-in";const w=o.c.width,h=o.c.height;for(const y of[0,1]){const q=y?g.createLinearGradient(0,0,0,h):g.createLinearGradient(0,0,w,0);q.addColorStop(0,"rgba(0,0,0,0)");q.addColorStop(.09,"#000");q.addColorStop(.91,"#000");q.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=q;g.fillRect(0,0,w,h)}g.globalCompositeOperation="source-over"}
+  PIC.push(o);dirty=true}}
+/* her karede bir kez (loop): gereken resmi seç, biraz ilerlet */
+function isYap(){if(!W||!cv.isConnected||!cv.offsetParent){JOB=null;return}const n=performance.now();
+ if(V.mode!=="f"&&!HED){if(!HZ||V.level!=="world"||drag||pinch||n-lastTouch<500||!FL["_"+HZ]){if(!HZ)JOB=null;return}ile(HZ,()=>{if(GREV===GRS)GRT=n;else if(!GR.mes()||n-GRT>1500){GRS=GREV;GRT=n}GRK=GR.hazir();if(GR.mes())return;const u=kUl(),U=son("u");if(JOB&&JOB.o.key!==u)JOB=null;if(!JOB){if(U&&U.key===u||ERK===u)return;PIC.filter(o=>o.t==="f").forEach(picSil);isBaslat("u",hedU())}});if(JOB)isAdim(3);return}
+ if(GREV===GRS)GRT=n;else if(!GR.mes()||n-GRT>1500){GRS=GREV;GRT=n}
+ GRK=GR.hazir();const u=kUl(),f=kFr(),T=HED||F;if(JOB&&(JOB.o.key!==(JOB.o.t==="u"?u:f)||JOB.o.hz&&!MOV))JOB=null;
+ if(!JOB){if(HED&&GR.mes()&&n-HED.t<350)return;/* telefonda kayıtlı resim ~30 ms'de açılır: onu bekle */const U=son("u"),Q=enIyi(f,T),ok=Q&&Q.key===f&&yeter(Q,T)&&(!Q.hz||MOV&&!HED);let t=null;
+  if(!U||U.cc!==V.cc)t="u";else if(gerF(T)&&!ok)t="f";else if(U.key!==u)t="u";if(!t||ERK===(t==="u"?u:f))return;
+  if(U&&U.cc===V.cc&&!HED){if(MOV&&(t==="u"||Q&&Q.key===f&&F.s/Q.s>.6&&F.s/Q.s<2.2&&kapsar(Q,F,W*.04)))return;if(!MOV&&n-lastTouch<160)return}/* art arda kaydırırken gereksiz çizim başlamasın */
+  isBaslat(t,t==="u"?hedU():T,MOV&&!HED)}
+ isAdim(MOV&&!HED?4:8)}
+const ktGizle=()=>{if(!KT||!KT.on)return;KT.on=false;CVB=false;GF=0;const d=KT.d;d.style.transition="opacity .3s";d.style.opacity=0;setTimeout(()=>{if(KT&&!KT.on){d.style.display="none";PIC.filter(o=>o.t==="f"||o.don).forEach(picSil)}},320)};
+function picSil(o){PIC=PIC.filter(x=>x!==o);o.c.remove();o.c.width=o.c.height=0}
+function ktKur(){if(KT&&KT.d.isConnected)return KT;const d=document.createElement("div");d.id="wfl";d.style.cssText="position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;display:none;pointer-events:none;isolation:isolate;z-index:0;contain:strict;";cv.before(d);if(getComputedStyle(cv).position==="static")cv.style.position="relative";const l=document.createElement("canvas"),q=document.createElement("canvas");l.style.cssText="position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;z-index:3;opacity:0;transition:opacity .2s";q.width=q.height=2;q.style.cssText="position:absolute;left:0;top:0;width:1px;height:1px;z-index:0";d.append(q,l);KT={d,l,q:q.getContext("2d"),on:false};LB=null;return KT}
+function ktIsim(){const K=KT,m=.3;if(ucu()||FRZ){K.l.style.opacity=0;LB=null;return}const k=kFr()+"|"+(TP()&&G.bossMap?G.bossMap.length||1:0),q=LB&&LB.wh===W+"x"+H&&LB.k===k?F.s/LB.s:0,kp=q&&kapsar(LB),n=performance.now();
+ if(!(q===1&&LB.x===F.x&&LB.y===F.y&&!LB.mv)&&!(kp&&MOV&&q>.85&&q<1.18)&&!(q&&MOV&&n-LB.t<110)){const w=Math.round(W*(1+2*m)*DPRF),h=Math.round(H*(1+2*m)*DPRF);if(K.l.width!==w||K.l.height!==h){K.l.width=w;K.l.height=h;K.l.style.width=W*(1+2*m)+"px";K.l.style.height=H*(1+2*m)+"px"}const b=cx,X=F.x,Y=F.y;cx=K.l.getContext("2d");cx.setTransform(DPRF,0,0,DPRF,0,0);cx.globalAlpha=1;cx.clearRect(0,0,W*2,H*2);try{F.x=X+W*m;F.y=Y+H*m;LW=W*(1+2*m);LH=H*(1+2*m);isimler()}finally{F.x=X;F.y=Y;LW=LH=0;cx=b}LB={s:F.s,x:X,y:Y,ox:X+W*m,oy:Y+H*m,w:W*(1+2*m),h:H*(1+2*m),k,wh:W+"x"+H,t:n,mv:MOV}}
+ const r=yer(LB);K.l.style.opacity=1;K.l.style.transform="translate3d("+r[0].toFixed(2)+"px,"+r[1].toFixed(2)+"px,0) scale("+(F.s/LB.s).toFixed(5)+")"}
+function frameFlat(){const K=ktKur(),n=performance.now();if(!K.on){K.on=true;K.d.style.transition="none";K.d.style.display="block";K.d.style.opacity=1;K.bg=0;K.d.style.background="";PIC.forEach(o=>o.born=0)}
+ if(!CVB){CVB=true;cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height)}
+ const U=son("u"),Q=enIyi(kFr(),F),U1=U&&U.cc===V.cc;
+ if(V.level==="tr"&&!ucu()&&U1&&U.key===kUl()&&!gerF(F))PIC.forEach(o=>{if(o.t==="f"&&!o.olu)o.olu=n});/* ülkeye dönünce il resmi söner */
+ for(const o of PIC.slice()){const c=o.c,st=c.style;if(c.parentNode!==K.d){st.cssText="position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,opacity;opacity:0;width:"+o.w+"px;height:"+o.h+"px;z-index:"+(o.t==="u"?1:2);K.d.insertBefore(c,K.l)}if(!o.born)o.born=n;
+  if(!o.don&&!(o.dz>n)){const r=yer(o);st.transform="translate3d("+r[0].toFixed(2)+"px,"+r[1].toFixed(2)+"px,0) scale("+(F.s/o.s).toFixed(5)+")"}
+  let a=Math.min(1,(n-o.born)/260);if(o.olu){const z=(n-o.olu)/260;if(z>=1){picSil(o);continue}a*=1-z}if(a<1)dirty=true;o.a=a;if(o.t==="f"&&!o.don)a*=Math.max(0,Math.min(1,(F.s/o.s-.3)/.35));const s=a.toFixed(3);if(o.op!==s){o.op=s;st.opacity=s}}
+ /* üstteki resim ekranı tamamen örtüyorsa alttakiler çizdirilmez (ekran kartı aynı yeri 3 kez boyamasın) */{const X=PIC.filter(o=>o.t==="f"&&!o.don&&!o.olu&&o.op==="1.000"&&kapsar(o,F,o.w*F.s/o.s*.1)),x=X[X.length-1],i=x?PIC.indexOf(x):-1;PIC.forEach((o,j)=>{const v=x&&o!==x&&(o.t==="u"||j<i||o.don)?"hidden":"visible";if(o.vis!==v){o.vis=v;o.c.style.visibility=v}})}
+ /* yenisi tam göründüyse eskiler bırakılır */
+ if(U&&U.a===1&&U1){PIC.filter(o=>o!==U&&(o.don||o.t==="u")).forEach(picSil);if(!K.bg){K.bg=1;K.d.style.background="#0a1a28"}}
+ /* bir önceki, daha uzaktan bakan resim (il) altta kalır: uzaklaşınca bulanıklık olmaz, geri dönünce hazırdır */
+ if(Q&&Q.a===1&&!ucu()&&(kapsar(Q)||Q.key!==kFr())){const A=PIC.filter(o=>o.t==="f"&&o!==Q&&!o.olu),il=o=>o.key.split("|").slice(-2)[0]+o.cc,U3=A.filter(o=>o.s<Q.s*.62&&il(o)===il(Q)).sort((x,y)=>y.s-x.s),sak=[U3[0]],e=U3[U3.length-1];if(e&&e.s<U3[0].s*.62&&(navigator.deviceMemory||8)>4)sak.push(e);A.forEach(o=>{if(sak.includes(o))return;if(o.s>Q.s*1.2)o.olu=n,dirty=true;else picSil(o)})}
+ {const f=PIC.filter(o=>o.t==="f");if(f.length>5)picSil(f[0])}
+ ktIsim()}
+/* başka ülkeye geçerken eldeki görüntü olduğu gibi durur, yenisi hazır olunca üstüne gelir */
+function dondur(){if(V.mode!=="f")return;FRZ=true;for(const o of PIC){if(o.don)continue;o.don=1;o.c.style.zIndex=0}}
+const hazirMi=()=>{if(HED&&V.mode==="f"&&gerF(HED)){const q=enIyi(kFr(),HED);if(q&&q.key===kFr()&&yeter(q,HED))return true}const U=son("u");if(!(U&&U.cc===V.cc&&U.key.split("|",4).join()===kUl().split("|",4).join()))return false;if(V.mode==="g"||!HED||!gerF(HED))return true;const Q=enIyi(kFr(),HED);return!!(Q&&Q.key===kFr()&&yeter(Q,HED))};
 function isimler(){const s=F.s,sel=V.il;
  const sc=(p)=>[p[0]*s+F.x,p[1]*s+F.y];
  if((PM&&!GM)||(GM&&TP())){const cz=GM?Math.min(15,Math.max(10,s*.7)):Math.min(20,Math.max(11,s*.9));if(sel>=0&&FL.ic[sel]){for(const c of FL.ic[sel]){const b=ilceBoss(sel,c.d);if(b){const p=sc(c.c);crownAt(p[0],p[1]-12,BCOL(b.k),cz)}}}
@@ -309,7 +325,7 @@ function isimler(){const s=F.s,sel=V.il;
  else{const pl=[];for(const i of ilSira()){const w=FL.ilW[i]*s;if(w<=40)continue;const q=sc(FL.ilC[i]),fs=Math.min(13,8.5+w/35),hw=META.il[i].n.length*fs*.31+4,hh=fs*.75;if(pl.some(b=>q[0]+hw>b[0]&&q[0]-hw<b[2]&&q[1]+hh>b[1]&&q[1]-hh<b[3]))continue;pl.push([q[0]-hw,q[1]-hh,q[0]+hw,q[1]+hh]);label(META.il[i].n,q,fs,"#f2f5fa")}}}
 let ILSR={};const ilSira=()=>{const c=V.cc||"TR";return ILSR[c]||(ILSR[c]=FL.ilC.map((x,i)=>i).filter(i=>ccOf(i)===c).sort((a,b)=>FL.ilW[b]-FL.ilW[a]))};
 let ZN=[],ZT=0;function zones(){const nw=performance.now();if(MOV&&ZN.length&&nw-ZT<500)return;ZT=nw;const b=cv.getBoundingClientRect();ZN=[...document.querySelectorAll("#wph,#wmap .zb,#wbc")].map(e=>e.getBoundingClientRect()).filter(r=>r.width).map(r=>[r.left-b.left-4,r.top-b.top-4,r.right-b.left+4,r.bottom-b.top+4])}
-/* 28.12: yazı genişliği bir kez ölçülür (yakınlaştırırken her karede ölçmek en ağır işti) */const LBW={};function label(t,xy,size,col){if(!xy)return;size=Math.round(size*2)/2;if(xy[0]<-60||xy[1]<-20||xy[0]>W+60||xy[1]>H+20)return;const fk=size+"|"+t,fn=`600 ${size}px "IBM Plex Sans",system-ui,sans-serif`;cx.font=fn;const hw=(LBW[fk]||(LBW[fk]=cx.measureText(t).width))/2+3,hh=size*.6+2;if(xy[0]-hw<2||xy[0]+hw>W-2||xy[1]-hh<2||xy[1]+hh>H-2)return;for(const z of ZN)if(xy[0]+hw>z[0]&&xy[0]-hw<z[2]&&xy[1]+hh>z[1]&&xy[1]-hh<z[3])return;cx.textAlign="center";cx.textBaseline="middle";cx.lineJoin="round";cx.lineWidth=3.2;cx.strokeStyle="rgba(10,15,22,.9)";cx.strokeText(t,xy[0],xy[1]);cx.fillStyle=col;cx.fillText(t,xy[0],xy[1])}
+/* 28.12: yazı genişliği bir kez ölçülür (yakınlaştırırken her karede ölçmek en ağır işti) */const LBW={};function label(t,xy,size,col){if(!xy)return;size=Math.round(size*2)/2;const LX=LW||W,LY=LH||H;if(xy[0]<-60||xy[1]<-20||xy[0]>LX+60||xy[1]>LY+20)return;const fk=size+"|"+t,fn=`600 ${size}px "IBM Plex Sans",system-ui,sans-serif`;cx.font=fn;const hw=(LBW[fk]||(LBW[fk]=cx.measureText(t).width))/2+3,hh=size*.6+2;if(xy[0]-hw<2||xy[0]+hw>LX-2||xy[1]-hh<2||xy[1]+hh>LY-2)return;if(LW){/* dururken ekran kenarında yarım kalan isim yazılmaz */if(!MOV){const a=(LX-W)/2,b=(LY-H)/2,x0=xy[0]-hw-a,x1=xy[0]+hw-a,y0=xy[1]-hh-b,y1=xy[1]+hh-b;if(x1>0&&x0<W&&y1>0&&y0<H&&(x0<2||x1>W-2||y0<2||y1>H-2))return}}else for(const z of ZN)if(xy[0]+hw>z[0]&&xy[0]-hw<z[2]&&xy[1]+hh>z[1]&&xy[1]-hh<z[3])return;cx.textAlign="center";cx.textBaseline="middle";cx.lineJoin="round";cx.lineWidth=3.2;cx.strokeStyle="rgba(10,15,22,.9)";cx.strokeText(t,xy[0],xy[1]);cx.fillStyle=col;cx.fillText(t,xy[0],xy[1])}
 /* KÜRE ÜLKE ETİKETLERİ (bayrak + ad, 7 dil). En iri ülke önce; ekrandaki boyutu yetmeyen, çakışan, arayüzün altında kalan ya da kenara taşan çizilmez → yakınlaştıkça küçük ülkeler çıkar, karışıklık olmaz.
    Seçili ülke her zaman; oyuna açık ülkeler (Türkiye, Macaristan) önceliklidir. Bayrak: world.json `fl` (SVG, dunya/build_bayrak.js), ad: `nm`. */
 const LNI=["tr","en","de","es","ru","uk","fr"],FLC={},TWC={};let CLB=null;
@@ -346,7 +362,7 @@ let ETK={},ETN=0;function ctryLabels(SF){
  for(const c of CLB){if(c.id===sel)continue;if(c.s*rr<20&&!open(c.id))continue;const d=d3.geoDistance(c.c,cen);if(d>1.2)continue;const sz=c.s*rr*Math.max(.2,Math.cos(d));(open(c.id)?opn:vis).push([c,sz])}
  for(const [c,sz] of opn){if(sz<14)continue;draw(c.id,proj(c.c),11.5,sz<17,false)}
  let n=0;for(const [c,sz] of vis){if(sz<24)continue;if(draw(c.id,proj(c.c),11,sz<38,false)&&++n>=26)break}window.__clbP=placed}
-function frame(){if(V.mode==="g"){ktGizle();frameGlobe()}else{GR.gizle();flatCC(V.cc);frameFlat()}}
+function frame(){if(V.mode==="g"){ktGizle();frameGlobe()}else{const n=performance.now();if(!GF)GF=n;const U=son("u");if(n-GF>400&&U)GR.gizle();else dirty=true;flatCC(V.cc);frameFlat()}}
 
 /* ---- animasyon ---- */
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
@@ -354,20 +370,23 @@ const reduce=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
 function flyG(center,k1,ms,done){const c0=[-V.rot[0],-V.rot[1]],k0=V.k,ip=d3.geoInterpolate(c0,center),dist=d3.geoDistance(c0,center)*57.3,kmid=dist>25?Math.min(k0,k1,1.1):null,T=ms*(dist>25?1.2:1),t0=performance.now();
  const end=()=>{V.rot=[-center[0],-center[1]];V.k=k1;anim=null;dirty=true;done&&done()};if(reduce())return end();
  anim={step(now){const t=Math.min(1,(now-t0)/T),e=ease(t),c=ip(e);V.rot=[-c[0],-c[1]];let lk;if(kmid!=null){const a=Math.log(k0),m=Math.log(kmid),b=Math.log(k1);lk=e<.5?a+(m-a)*ease(e*2):m+(b-m)*ease((e-.5)*2)}else lk=Math.log(k0)+(Math.log(k1)-Math.log(k0))*e;V.k=Math.exp(lk);if(t>=1)end()},skip:end}}
-function flyF(to,ms,done){const a={...F},t0=performance.now();const wc0=[(W/2-a.x)/a.s,(H/2-a.y)/a.s],wc1=[(W/2-to.x)/to.s,(H/2-to.y)/to.s];
+function flyF(to,ms,done){const a={...F};let t0=performance.now();const wc0=[(W/2-a.x)/a.s,(H/2-a.y)/a.s],wc1=[(W/2-to.x)/to.s,(H/2-to.y)/to.s];
  const end=()=>{Object.assign(F,to);anim=null;dirty=true;done&&done()};if(reduce())return end();
- anim={step(now){const t=Math.min(1,(now-t0)/ms),e=ease(t);const s=Math.exp(Math.log(a.s)+(Math.log(to.s)-Math.log(a.s))*e);const wx=wc0[0]+(wc1[0]-wc0[0])*e,wy=wc0[1]+(wc1[1]-wc0[1])*e;F.s=s;F.x=W/2-wx*s;F.y=H/2-wy*s;if(t>=1)end()},skip:end}}
+ let o0=t0,bs=t0;anim={step(now){/* gidilen yerin resmi hazır değilken bulanık/boş yere uçma: bekle (en çok 2,5 sn) */if(HED&&now-bs<2500&&(now-t0)/ms>.12&&!hazirMi()&&!PIC.some(o=>!o.don&&F.s/o.s<1.9&&kapsar(o)))t0+=now-o0;o0=now;/* çok küçük ilçe (Manhattan): 9 kattan fazla büyütülecekse resim lekeye dönmeden, yeni resme yumuşak geçilir */if(HED&&to.s/a.s>9&&F.s/a.s>1.5&&hazirMi()){const Q=enIyi(kFr(),HED);PIC.forEach(o=>{if(o!==Q)o.dz=now+330});if(Q)Q.born=now;end();return}const t=Math.min(1,(now-t0)/ms),e=ease(t);const s=Math.exp(Math.log(a.s)+(Math.log(to.s)-Math.log(a.s))*e);const wx=wc0[0]+(wc1[0]-wc0[0])*e,wy=wc0[1]+(wc1[1]-wc0[1])*e;F.s=s;F.x=W/2-wx*s;F.y=H/2-wy*s;if(t>=1)end()},skip:end}}
 function fitK(f,fr){const c=d3.geoCentroid(f);const p=d3.geoOrthographic().rotate([-c[0],-c[1]]).scale(R).translate([0,0]);const b=d3.geoPath(p).bounds(f);return{c,k:Math.min(W*fr/(b[1][0]-b[0][0]),H*fr/(b[1][1]-b[0][1]))}}
 /* küreden düz haritaya: Türkiye ekranda aynı yerdeyken geçiş */
-function toFlat(then){if(V.mode==="f")return then();const f=fitK(CFr()||CFe(),.96);flyG(f.c,f.k,1200,()=>{V.mode="f";Object.assign(F,fitF(CFr()||CUn(),.96));dirty=true;then()})}
-function toGlobe(then){if(V.mode==="g")return then();const f=fitK(CFr()||CFe(),.96);V.rot=[-f.c[0],-f.c[1]];V.k=f.k;V.mode="g";dirty=true;then()}
+/* to = gidilecek çerçeve; resmi uçuş sürerken hazırlanır */
+function toFlat(to,ms){const bit=()=>{HED=null;dirty=true};HED={...to,t:performance.now()};BK=null;if(V.il>=0){GR.im("i"+V.il);GR.im("i"+V.il+"g")}
+ if(V.mode==="f"){if(!FRZ)return flyF(to,ms,bit);BK={t:performance.now(),f(){FRZ=false;Object.assign(F,to);bit()}};return}
+ const f=fitK(CFr()||CFe(),.96);flyG(f.c,f.k,1100,()=>{BK={t:performance.now(),f(){V.mode="f";GF=0;Object.assign(F,fitF(CFr()||CUn(),.96));dirty=true;if(V.level==="tr")bit();else flyF(to,ms,bit)}}})}
+function toGlobe(then){HED=BK=null;FRZ=false;if(V.mode==="g")return then();const f=fitK(CFr()||CFe(),.96);V.rot=[-f.c[0],-f.c[1]];V.k=f.k;V.mode="g";dirty=true;then()}
 
 function goWorld(){if(anim)anim.skip();if(V.level!=="world")V.sel=(V.cc!=="TR"&&XU[V.cc])?XU[V.cc].wid:TRID;V.level="world";V.il=-1;V.d=-1;V.parcel=-1;body();toGlobe(()=>flyG([35,30],1,1000))}
 function goTR(){goC("TR")}
-function goC(cc){flatCC(cc);GR.on&&GR.on([(cc||"TR")+"_b",(cc||"TR")+"_a0"]);if(anim)anim.skip();V.cc=cc||"TR";V.level="tr";V.il=-1;V.d=-1;V.parcel=-1;body();toFlat(()=>flyF(fitF(CFr()||CUn(),.96),700))}
+function goC(cc){flatCC(cc);GR.on&&GR.on([(cc||"TR")+"_b",(cc||"TR")+"_a0"]);if(anim)anim.skip();if((cc||"TR")!==V.cc)dondur();V.cc=cc||"TR";V.level="tr";V.il=-1;V.d=-1;V.parcel=-1;body();toFlat(fitF(CFr()||CUn(),.96),700)}
 /* mahalle parçaları (gece/kar takımı dahil) haritaya bakarken önceden iner */function arHaz(rg){try{const A=window.__AR3;if(!A||!A.bek)return;A.bek(rg);const n=isoNow();if(n.night||n.sea===3)A.sfx(n.night?1:0,n.sea===3?1:0,rg)}catch(e){}}
-function goIl(i){try{arHaz(regOf(i,1,"plain",0))}catch(e){}flatCC(ccOf(i));if(anim)anim.skip();V.cc=ccOf(i);V.level="il";V.il=i;V.d=-1;V.parcel=-1;flatIl(i);body();toFlat(()=>flyF(fitF(ILS[i],.86),800))}
-function goIlce(i,d){if(anim)anim.skip();arHaz(regOf(i,1,"plain",d));V.cc=ccOf(i);try{localStorage.setItem("tapu_wlast",JSON.stringify([i,d]))}catch(e){}V.level="ilce";V.il=i;V.d=d;V.parcel=-1;flatIl(i);body();const f=ILCE_BY[i].find(x=>x.properties.d===d);toFlat(()=>flyF(fitF(f,.6),850))}
+function goIl(i){try{arHaz(regOf(i,1,"plain",0))}catch(e){}flatCC(ccOf(i));if(anim)anim.skip();if(ccOf(i)!==V.cc)dondur();V.cc=ccOf(i);V.level="il";V.il=i;V.d=-1;V.parcel=-1;flatIl(i);body();toFlat(fitF(ILS[i],.86),800)}
+function goIlce(i,d){if(anim)anim.skip();arHaz(regOf(i,1,"plain",d));flatCC(ccOf(i));if(ccOf(i)!==V.cc)dondur();V.cc=ccOf(i);try{localStorage.setItem("tapu_wlast",JSON.stringify([i,d]))}catch(e){}V.level="ilce";V.il=i;V.d=d;V.parcel=-1;flatIl(i);body();const f=ILCE_BY[i].find(x=>x.properties.d===d);toFlat(fitF(f,.6),850)}
 function up(){if(V.level==="ilce")goIl(V.il);else if(V.level==="il")goC(V.cc);else goWorld()}
 
 /* örnek sahiplik (sunucu yok) */
@@ -432,11 +451,11 @@ function ilGrid(cc){if(!META||!G)return"";const ids=META.il.map((x,i)=>i).filter
  const fy=i=>{try{return IL[i].m||1}catch(e){return 1}},hep=ILH===cc||ids.length<=15,L=ids.slice();if(ILO!=="a")L.sort((a,b)=>(fy(b)-fy(a))*(ILO==="u"?-1:1));const mn=Math.min(...ids.map(fy)),mx=Math.max(...ids.map(fy)),kd=i=>mx>mn?1+Math.round(Math.sqrt((fy(i)-mn)/(mx-mn))*3):2;
  return `<div class="wilh"><h2>İller</h2><span class="mu">${ids.length}</span><div class="wils">${[["p","En pahalı"],["u","En ucuz"],["a","A–Z"]].map(([k,t])=>`<button data-ilo="${k}" class="${ILO===k?"sel":""}">${t}</button>`).join("")}</div></div><div class="wilg">${(hep?L:L.slice(0,12)).map(i=>`<button data-gil="${i}"><canvas data-ilc="${i}" width="104" height="72"></canvas><span data-nt="1">${esc(META.il[i].n)}</span><em class="k${kd(i)}"><i></i><i></i><i></i><i></i></em></button>`).join("")}</div>${hep?"":`<button class="sm wilt" data-ilh="${cc}"><span>Tüm iller</span> <span data-nt="1">(${ids.length})</span></button>`}`}
 const ilKap=cc=>`<div class="wilk" data-cc="${cc}">${ilGrid(cc)}</div>`;/* ülke seçilince girişten önce harita resmi + il şekilleri boş zamanda hazırlanır */
-function hazCC(c){GR.on1(c);const f=()=>{if(V.level==="world"&&!drag&&!pinch)try{flatCC(c)}catch(e){}};if(!hazCC.i){hazCC.i=1;GR.isin&&GR.isin()}window.requestIdleCallback?requestIdleCallback(f,{timeout:2500}):setTimeout(f,600)}
+function hazCC(c){GR.on1(c);HZ=c;const f=()=>{if(V.level==="world"&&!drag&&!pinch)try{flatCC(c)}catch(e){}};if(!hazCC.i){hazCC.i=1;GR.isin&&GR.isin()}window.requestIdleCallback?requestIdleCallback(f,{timeout:2500}):setTimeout(f,600)}
 let ILO="p",ILH="",ILCT=0;const ILCC={};
 /* il şekilleri: her il bir kez çizilir, boş zamanda parça parça */
 function ilCiz(){clearTimeout(ILCT);const E=[...document.querySelectorAll("#wbody canvas[data-ilc]:not([data-ok])")];if(!E.length)return;const t0=performance.now();for(const c of E){if(performance.now()-t0>7)break;c.dataset.ok=1;const i=+c.dataset.ilc;let o=ILCC[i];if(!o)try{const f=ILS[i],b=fpath.bounds(f),w=b[1][0]-b[0][0],h=b[1][1]-b[0][1],k=Math.min(92/w,62/h);o=ILCC[i]=document.createElement("canvas");o.width=104;o.height=72;const g=o.getContext("2d");g.translate(52-(b[0][0]+w/2)*k,36-(b[0][1]+h/2)*k);g.scale(k,k);const p=FL.il[i]||P2(f);g.shadowColor="rgba(0,0,0,.55)";g.shadowBlur=5;g.shadowOffsetY=3;g.fillStyle=G.il[i].f;g.fill(p);g.shadowColor="transparent";g.lineJoin="round";g.lineWidth=1.6/k;g.strokeStyle="rgba(255,255,255,.5)";g.stroke(p)}catch(e){continue}c.getContext("2d").drawImage(o,0,0)}ILCT=setTimeout(ilCiz,16)}
-function ilBag(b){ilCiz();b.querySelectorAll("[data-gil]").forEach(x=>{x.onclick=()=>{goIl(+x.dataset.gil);$("wmap").scrollIntoView({behavior:"smooth",block:"start"})}});const ye=()=>{const k=b.querySelector(".wilk");if(!k)return;k.innerHTML=ilGrid(k.dataset.cc);ilBag(b)};b.querySelectorAll("[data-ilo]").forEach(x=>x.onclick=()=>{ILO=x.dataset.ilo;ye()});b.querySelectorAll("[data-ilh]").forEach(x=>x.onclick=()=>{ILH=x.dataset.ilh;ye()})}
+function ilBag(b){ilCiz();b.querySelectorAll("[data-gil]").forEach(x=>{x.onclick=()=>{goIl(+x.dataset.gil);($("wnv")||$("wmap")).scrollIntoView({behavior:"smooth",block:"start"})}});const ye=()=>{const k=b.querySelector(".wilk");if(!k)return;k.innerHTML=ilGrid(k.dataset.cc);ilBag(b)};b.querySelectorAll("[data-ilo]").forEach(x=>x.onclick=()=>{ILO=x.dataset.ilo;ye()});b.querySelectorAll("[data-ilh]").forEach(x=>x.onclick=()=>{ILH=x.dataset.ilh;ye()})}
 /* İspanya, Fransa, İngiltere, Rusya bina karakteri (22.12): bölge → [olasılık, tip, en az kat, en çok kat, renkler, çatılar, en az kademe]; ilk tutan satır uygulanır, tutmazsa sonuncusu. */
 const XBK={
  aecity:[[.42,"kule",16,40,["gri","bm","ant","krem"],["flat"]],[.5,"otel",8,18,["bm","krem"],["flat"]],[.7,"konut",6,12,["krem","bm","sicak"],["flat"]],[1,"villa",1,2,["bm","krem"],["flat"]]],
@@ -862,7 +881,7 @@ function isoVur(sv,X,Y,M){const F=sv.dataset.vb.split(" ").map(Number),r=sv.getB
 function isoRender(from){const D=ISOV;if(!D)return;if(GM)svApply(D,V.il,V.d);const n=isoNow(),M=D.ms[MH],reg=regOf(V.il,D.pf,"plain",V.d);const w=$("wiso");if(!w)return;
  /* 28.12: harita uçarken mahalle çizilmez (ikisi birden telefonu yoruyordu); uçuş bitince bir kez. O ana kadar bulanık arazi durur */
  const yer=()=>{w.classList.add("bkl");const c=n.night?"#0a142499,#0a142499":"#0b111a22,#0b111a22";w.style.background=`linear-gradient(${c}),url("${MHLQ}") center/180% auto no-repeat #2b3317`};
- if(anim){if(!w.firstChild){yer();if(!w.style.height)w.style.height=Math.round((w.clientWidth||360)*.87)+"px"}clearTimeout(isoRender.t);const bk0=()=>{if(anim)isoRender.t=setTimeout(bk0,50);else if(performance.now()-KAY<140&&performance.now()-bk0.t<1500)isoRender.t=setTimeout(bk0,80);else if(w.isConnected)isoRender(from)};bk0.t=performance.now();isoRender.t=setTimeout(bk0,50);return}
+ if(ucu()){if(!w.firstChild){yer();if(!w.style.height)w.style.height=Math.round((w.clientWidth||360)*.87)+"px"}clearTimeout(isoRender.t);const bk0=()=>{if(ucu())isoRender.t=setTimeout(bk0,50);else if(performance.now()-KAY<140&&performance.now()-bk0.t<1500)isoRender.t=setTimeout(bk0,80);else if(w.isConnected)isoRender(from)};bk0.t=performance.now();isoRender.t=setTimeout(bk0,50);return}
  const dh=ISO.district({reg,sea:n.sea,night:n.night,ph:n.ph,seed:V.il+"."+V.d+"."+MH,pop:(()=>{const p=V.parcel>=0?M.pl[V.parcel]:null;if(GM)return p&&p.onm&&(p.st==="rakip"||p.st==="satilik")?{i:V.parcel,name:[...p.onm].length>16?[...p.onm].slice(0,15).join("")+"…":p.onm,sub:p.bot?"Piyasa şirketi":"Profili aç",c:p.own&&p.own.c||"#e0604a",seed:p.onm}:null;return !GM&&p&&p.o&&p.o.o!=null&&(p.st==="rakip"||p.st==="satilik")?{i:V.parcel,name:OWN[p.o.o],sub:"Prestij "+OWNX[p.o.o].pz+" · profili aç",c:OWNC[p.o.o],seed:OWN[p.o.o]}:null})(),name:M.name?mhn(M.name):"",boss:M.boss?{c:OWNC[M.boss.o],n:OWN[M.boss.o]}:null,cols:M.pl.length>12?4:3,k:.36,pxw:(w.clientWidth||360),plots:M.pl.map(p=>({id:p.id,reg:p.reg,feat:p.feat,own:p.own,bld:p.bld,hl:p.k===V.parcel,dim:!pass(p),
   tag:p.st==="bos"?tls(p.base):p.st==="satilik"?tls(p.ask):p.st==="benim"?(p.borc?"Borç":p.kko?"Senin · %"+p.kko:"Senin"):p.kko?"Kat k. %"+p.kko:null,tagb:p.st==="satilik"?"#f2c14e":p.st==="benim"&&p.borc?"#ff6b6b":p.kko?"#c79bff":p.st==="rakip"&&p.own&&p.own.c?p.own.c:"#2fe0a0",tagt:p.st==="satilik"?"#ffe7a3":p.st==="benim"&&p.borc?"#ffe1de":p.kko?"#f1e6ff":p.st==="rakip"&&p.own&&p.own.c?p.own.c:"#e8fff6"}))});
  /* aynı resim yeniden kurulmasın (ilçeye girerken 3-4 kez çiziliyordu, takılma) */
@@ -1319,7 +1338,7 @@ function drawPlan(){const c=$("wplan");if(!c||!PLN)return;const w=c.clientWidth,
 function planTap(e){if(!PLN||!PLN.cells)return;const b=$("wplan").getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;const h=PLN.cells.find(c=>!c.park&&x>=c.x&&x<=c.x+c.w&&y>=c.y&&y<=c.y+c.h);if(!h)return;V.parcel=h.i;drawPlan();document.querySelectorAll(".wpc").forEach(c=>c.classList.toggle("wsel",+c.dataset.i===h.i));const el=document.querySelector(`.wpc[data-i="${h.i}"]`);if(el)el.scrollIntoView({behavior:"smooth",block:"center"})}
 
 function crumbs(){const a=[["Dünya",goWorld]];if(V.level!=="world")a.push([ccName(V.cc),()=>goC(V.cc)]);if(V.il>=0)a.push([META.il[V.il].n,()=>goIl(V.il)]);if(V.d>=0)a.push([META.il[V.il].d[V.d],null]);
- const bc=$("wbc");bc.innerHTML=a.map((x,i)=>`<a data-i="${i}">${esc(x[0])}</a>`).join("");bc.querySelectorAll("a").forEach(el=>{const f=a[+el.dataset.i][1];el.onclick=()=>{f&&f()}})}
+ const bc=$("wbc");bc.innerHTML=a.map((x,i)=>(i?'<i data-nt="1">›</i>':"")+`<a data-i="${i}">${esc(x[0])}</a>`).join("");bc.querySelectorAll("a").forEach(el=>{const f=a[+el.dataset.i][1];el.onclick=()=>{f&&f()}});const z=$("zup");if(z)z.disabled=V.level==="world"}
 function openStrip(){if(!WORLD)return"";return `<div class="cd wopn"><div class="mu" style="margin-bottom:8px">Açık ülkeler</div><div class="wopr">`+openIds().map(id=>{const cc=id===TRID?"TR":WID[id],fl=WORLD.fl&&WORLD.fl[id];return `<button class="sm wopb${V.sel===id?" on":""}" data-cc="${cc}">${fl?`<img alt="" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(fl)}">`:""}<span data-nt="1">${esc(cName(id))}</span></button>`}).join("")+`</div></div>`}
 function body(){crumbs();const b=$("wbody");let h="";const lg=$("wlg");
  if(V.level==="world"){lg.textContent=V.sel&&selOpen()?"Girmek için düğmeye bas":"Küreyi çevir, bir ülkeye dokun · yeşil ülkeler açık";
@@ -1351,8 +1370,8 @@ function body(){crumbs();const b=$("wbody");let h="";const lg=$("wlg");
  const gt=$("gotr");if(gt)gt.onclick=goTR;ilBag(b);document.querySelectorAll("button[data-cc]").forEach(x=>{x.onclick=()=>goC(x.dataset.cc)});
  if(GM&&DB.extra)try{window.__wcc=V.cc||"TR";DB.extra(V.level,V.il,V.d,b)}catch(e){}
  document.querySelectorAll("#wlg [data-pm]").forEach(x=>x.onclick=()=>{PM=x.dataset.pm==="1";try{localStorage.setItem("tapu_wpm",PM?"1":"0")}catch(e){}body()});
- b.querySelectorAll("[data-last]").forEach(x=>x.onclick=()=>{const L=LSJ0("tapu_wlast",null);if(L&&META.il[L[0]]&&META.il[L[0]].d[L[1]]!=null){goIlce(L[0],L[1]);$("wmap").scrollIntoView({behavior:"smooth",block:"start"})}});
- b.querySelectorAll("[data-d]").forEach(x=>x.onclick=()=>{goIlce(V.il,+x.dataset.d);$("wmap").scrollIntoView({behavior:"smooth",block:"start"})});
+ b.querySelectorAll("[data-last]").forEach(x=>x.onclick=()=>{const L=LSJ0("tapu_wlast",null);if(L&&META.il[L[0]]&&META.il[L[0]].d[L[1]]!=null){goIlce(L[0],L[1]);($("wnv")||$("wmap")).scrollIntoView({behavior:"smooth",block:"start"})}});
+ b.querySelectorAll("[data-d]").forEach(x=>x.onclick=()=>{goIlce(V.il,+x.dataset.d);($("wnv")||$("wmap")).scrollIntoView({behavior:"smooth",block:"start"})});
  if(GM&&DB.ccUi)try{DB.ccUi(b,V)}catch(e){}
  if($("wiso")){isoTabs();isoRender();ykBox();if(V.parcel>=0){const pk=!!PEND;isoPick(V.parcel,pk?true:null);PEND=null}}
  const wz=$("wpz");if(wz)wz.querySelectorAll("[data-z]").forEach(x=>x.onclick=()=>{PZ=+x.dataset.z;LSS0("tapu_wpz",PZ);KASA=Math.round(EK.Q(PZ)*.3);OYB=0;body()});{const g=$("wgars");if(g)g.onclick=()=>gmArs();const gp=$("wgpat");if(gp)gp.onclick=()=>gmPat();if(GM&&TP())gmBCbind()}const wa=$("warsb");if(wa)wa.onclick=arsalarim;
@@ -1367,7 +1386,7 @@ function search(){const q=norm($("wq").value.trim()),box=$("wres");if(!q){box.st
  cur=IDX.filter(x=>x.k.includes(q)).sort((a,b)=>(b.k.startsWith(q)-a.k.startsWith(q))||(a.y||0)-(b.y||0)||a.k.length-b.k.length).slice(0,7);sel=0;
  box.innerHTML=cur.length?cur.map((x,i)=>`<button data-i="${i}"><span class="wdot" style="background:${x.c}"></span><b>${esc(x.t)}</b><small class="${x.y?"yk":""}">${esc(x.s)}</small></button>`).join(""):'<div class="mu" style="padding:8px 4px">Sonuç yok</div>';box.style.display="block";
  box.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>pick(+b.dataset.i))}
-function pick(i){const x=cur[i];if(!x)return;$("wq").value="";$("wres").style.display="none";$("wq").blur();x.go();$("wmap").scrollIntoView({behavior:"smooth",block:"start"})}
+function pick(i){const x=cur[i];if(!x)return;$("wq").value="";$("wres").style.display="none";$("wq").blur();x.go();($("wnv")||$("wmap")).scrollIntoView({behavior:"smooth",block:"start"})}
 $("wq").addEventListener("input",search);$("wq").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();pick(sel)}});
 
 /* ---- dokunma ---- */
@@ -1399,9 +1418,10 @@ let last=performance.now(),lp=-1;
 let wasMov=false,GOR=true,SCZ=0,YVS=0,YVT=0,YVN=0;try{new IntersectionObserver(l=>{GOR=l[l.length-1].isIntersecting;if(GOR)dirty=true}).observe(cv)}catch(e){}/* 27.12: harita ekranda değilken küre çizilmez, dönmez */
 function loop(now){if(GM&&$("vw").style.display==="none"){last=now;setTimeout(()=>requestAnimationFrame(loop),120);return}const dt=now-last;last=now;simT+=dt;
  if(anim){anim.step(now);dirty=true}
+ if(BK&&!anim&&(hazirMi()||now-BK.t>4000)){const b=BK;BK=null;b.f();dirty=true}
  const auto=GOR&&V.mode==="g"&&V.level==="world"&&!anim&&!drag&&!pinch&&now-lastTouch>2500&&YAV<2;if(auto){if(YVS<2&&dt<400){YVT+=dt;if(++YVN>=45){YVS=YVT/YVN>23?YVS+1:0;YVT=YVN=0}}/* 60 kareyi kaldıramayan telefonda küre 30 kareyle döner (iki ölçüm üst üste) */V.rot=[V.rot[0]+dt*.006,V.rot[1]];if(now-SCZ>=(LITE||YAV||YVS>1?30:14)){SCZ=now;dirty=true}}
  MOV=!!(anim||drag||pinch||auto);if(!MOV&&wasMov){dirty=true}wasMov=MOV;
- const g=gclock(),m=Math.floor(g.hour*15);if(m!==lp){lp=m;if(V.mode==="g"||!TV||TV.key!==tamKey())dirty=true;if(g.ph!==LPH){LPH=g.ph;if($("wiso")&&ISOV)isoRender()}$("wday").textContent=g.day.toLocaleString(LOC());$("wpn").textContent=PL[g.ph];const i=document.querySelector("#wph i");i.style.background=PHC[g.ph];i.style.boxShadow="0 0 6px "+PHC[g.ph];const dn=document.getElementById("dn");if(dn&&!GM)dn.textContent="Gün "+g.day}
+ const g=gclock(),m=Math.floor(g.hour*15);if(m!==lp){lp=m;dirty=true;if(g.ph!==LPH){LPH=g.ph;if($("wiso")&&ISOV)isoRender()}$("wday").textContent=g.day.toLocaleString(LOC());$("wpn").textContent=PL[g.ph];const i=document.querySelector("#wph i");i.style.background=PHC[g.ph];i.style.boxShadow="0 0 6px "+PHC[g.ph];const dn=document.getElementById("dn");if(dn&&!GM)dn.textContent="Gün "+g.day}
  /* ekrana gerçekten kaç ms'de bir kare geliyor (ekran kartı dahil) */if(V.mode==="g"&&MOV&&dt<1500&&!window.__gpuTam){YG=YG?YG*.9+dt*.1:dt;if(++YN>24&&YG>50&&YAV<2){YAV++;YN=0;YG=0;dirty=true}}else if(!MOV){YN=0;YG=0}
  AUTO=auto;{const want=V.mode==="g"?Math.min(DPRF,1.5):DPRF; /* hareket başlayınca/bitince tuval boyutu değişmesin: yeniden ayırma + titreme + takılma yapıyordu */if(want!==DPR&&W){DPR=want;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);dirty=true}}
  if(dirty&&(GOR||!GR.ok)&&$("vw").style.display!=="none"){dirty=false;const t0=performance.now();zones();frame();posKal();if(V.mode==="g"){ema=ema*.9+(performance.now()-t0)*.1;if(!LITE&&ema>28&&++slow>60){LITE=true;LIGHTS=LIGHTS.filter((p,i)=>i%2==0)}}}
