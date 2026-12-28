@@ -8896,7 +8896,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20261228132013";let UPD={st:"",v:""};
+const WEBVER="20261228132837";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
@@ -10778,7 +10778,7 @@ let pjBusy=false;
 if(typeof cwSync=="function"){const _cs=cwSync;cwSync=async function(force){
  if(OL.on&&OL.sb&&!pjBusy&&!S.pzc&&(S.pr||[]).some(p=>p.pk2&&!p.pjL&&(!p.pjs||cwLast!=null))){
   if(cwBusy)return false;cwBusy=true;pjBusy=true;let ok=true;
-  try{const nw=(S.pr||[]).some(p=>p.pk2&&!p.pjs&&!p.pjL);if(nw)await pjBook(1);/* h59: önce biten projelerin geliri, sonra yeni maliyetler */ok=await pjStarts();if(ok)await pjBook(nw||pjBig());/* beklerken yeni gelir düştüyse bir tur daha */for(let i=0;ok&&i<3&&pjBig()&&!pjEr;i++)await pjBook(1);if(ok&&pjBig()&&pjEr>0&&pjEr<6)ok=false}catch(e){ok=false}finally{cwBusy=false;pjBusy=false}
+  try{const nw=(S.pr||[]).some(p=>p.pk2&&!p.pjs&&!p.pjL);if(nw)await pjBook(1);/* h59: önce biten projelerin geliri, sonra yeni maliyetler */ok=await pjStarts();if(ok&&window.__golge)try{await __golge.yolla()}catch(e){}/* h92: sunucu projenin değerini bilsin, sonra gelir yazılsın */if(ok)await pjBook(nw||pjBig());/* beklerken yeni gelir düştüyse bir tur daha */for(let i=0;ok&&i<3&&pjBig()&&!pjEr;i++)await pjBook(1);if(ok&&pjBig()&&pjEr>0&&pjEr<6)ok=false}catch(e){ok=false}finally{cwBusy=false;pjBusy=false}
   if(!ok)return false}
  return _cs.apply(this,arguments)};
  try{if(window.CWX)CWX.sync=function(f){return cwSync(f)}}catch(e){}}
@@ -17542,8 +17542,8 @@ const degis=()=>{if(!ON)return;const Y=ykS();Y.posts.forEach(p=>{if(p.sv&&(p.ul?
 {const _f=ykFollow;ykFollow=function(id){const r=_f.apply(this,arguments);if(ON&&/^u:/.test(id)){const u=id.slice(2);rpc("yk_takip",{p_u:u,p_on:ykS().fol.includes(id)}).then(n=>{if(UA[id])UA[id].fo=n;if(PF[u])PF[u].fl=n;if(tab=="yk"&&ykm=="prof")render()}).catch(()=>{})}return r}}
 window.__yk2={al,on:()=>ON,metin,git,tik,TX,_:()=>({MX,DEN})}})();
 
-/* ===== golge.js (28.12, h91): SUNUCUYA GEÇİŞ 1. ADIM — GİZLİ KARŞILAŞTIRMA. Proje kurulunca özelliklerini (tip, il/ilçe, ölçek, daire, çarpanlar) sunucuya bildirir;
-   sunucu beklenen satış/maliyeti KENDİSİ hesaplar (pj_gol), gerçek gelirle (pj_led) karşılaştırılır. Paraya, ekrana, oyuna etkisi YOK. Kapatma: app_flag k='golge' on_=false.
+/* ===== golge.js (28.12, h91): SUNUCUYA GEÇİŞ 1. ADIM — PROJE ÖZELLİKLERİ. Proje kurulunca özelliklerini (tip, il/ilçe, ölçek, daire, çarpanlar) sunucuya bildirir;
+   sunucu beklenen satış/maliyeti KENDİSİ hesaplar (pj_gol), gerçek gelirle (pj_led) karşılaştırılır. h92'den beri pj_book satış tavanı da buna bakar (yalnız eski tavanın ÜSTÜNE çıkarır; app_flag 'pj_sunucu'). cwSync her turda çağırır, yazmadan önce gider. Kapatma: app_flag k='golge' on_=false.
    Sonraki adım: pj_book tavanı bu hesaba geçer. uprice/calc/mkProj'a yeni çarpan eklersen _pj_hesap'ı (h91) da güncelle. ===== */
 (function(){if(typeof mkProj!="function")return;const TRY=(f,d)=>{try{return f()}catch(e){return d}};
 const smx=q=>TRY(()=>ecm(q)*S.dm.m*repB()*(1+rsB("sal"))*(1+tbuf()+bfv("sat")+ofb()),1);
@@ -17551,7 +17551,7 @@ const _m=mkProj;mkProj=function(){const n=S.pr.length,r=_m.apply(this,arguments)
 const r3=x=>Math.round((+x||0)*1e4)/1e4;
 const oz=p=>({k:p.pk2,i:p.i,il:p.il,d:p.d,q:p.q,mx:p.mx,pf:p.pf,rf:p.rf,sc:p.sc||1,bt:p.bt||null,nf:p.nf||null,e:p.pk&&p.pk.e||null,n:p.n,ps:r3(p.ps||1),pm:r3(p.pm||1),L:p.L,kk:p.kk?1:0,ar:p.ar2?(p.ar2k?2:1):0,b:p.g0[0],s:p.g0[1],v:p.g0[2],h:r3(p.il==null?1:ilSf(p.il)),dv:TRY(()=>dvl(p.il,p.d),0)|0,rk:r3(TRY(()=>rentK(p),0)*(p.btr?1:1)),g:S.day-(p.sdy||S.day)});
 let kapali=0,mes=0;async function yolla(){if(mes||kapali>Date.now()||document.hidden||bulk||window.__cuBusy&&__cuBusy()||S.pzc||typeof OL=="undefined"||!OL.on||!OL.sb)return;const L=S.pr.filter(p=>p.g0&&p.pk2&&p.pjs&&!p.pjL).slice(0,40);S.pr.forEach(p=>{if(p.g0&&p.pjL)delete p.g0});if(!L.length)return;mes=1;
- try{const r=await OL.sb.rpc("pj_golge",{p_l:L.map(oz)});if(r&&!r.error){if(r.data===false)kapali=Date.now()+36e5;L.forEach(p=>{delete p.g0})}else kapali=Date.now()+3e5}catch(e){kapali=Date.now()+3e5}finally{mes=0}}
+ try{const r=await Promise.race([OL.sb.rpc("pj_golge",{p_l:L.map(oz)}),new Promise(z=>setTimeout(()=>z({error:1}),6000))]);if(r&&!r.error){if(r.data===false)kapali=Date.now()+36e5;L.forEach(p=>{delete p.g0})}else kapali=Date.now()+3e5}catch(e){kapali=Date.now()+3e5}finally{mes=0}}
 setInterval(yolla,25000);window.__golge={oz,yolla};
 })();
 
