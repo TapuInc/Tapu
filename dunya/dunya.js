@@ -818,7 +818,7 @@ let QF0=0;async function quickFind(scope){if(QF0)return;QF0=1;const op=v=>{const
 async function quickFind1(scope,tur){if(GM){try{const s=String(DB.slots()).split("/");if(+s[0]>=+s[1]){toast("Proje sıran dolu");return}}catch(e){}KASA=DB.cash()}
  if(!KAT){toast("Arsalar yükleniyor…");KAT=await fetch("katalog.json").then(r=>r.json());KAT_L=1}
  const eski=DOLUT>0,taze=doluGet();if(eski)taze.catch(()=>{});else await taze;
- const cc=scope.il!=null?ccOf(scope.il):(V.cc||"TR"),L0=V.level+V.cc+V.il+V.d,A=await qxBuild(cc);if(V.level+V.cc+V.il+V.d!==L0||$("vw").style.display==="none")return;
+ const cc=scope.il!=null?ccOf(scope.il):(scope.cc||V.cc||"TR"),L0=V.level+V.cc+V.il+V.d,A=await qxBuild(cc);if(V.level+V.cc+V.il+V.d!==L0||$("vw").style.display==="none")return;
  const usable=x=>{if(!GM)return true;try{const c=DB.card(x.i,x.d,x.k,x.t);x.g=c&&c.kv!=null?+c.kv:x.kv;return !!(c&&!c.own&&!c.lack)}catch(e){return false}};
  const BEX=GM&&window.__scMax&&window.__scMax()>1?.7:.25,mx=KASA*.35,C=[];
  for(const x of A){if(x.b>mx||(scope.il!=null&&x.i!==scope.il)||(scope.d!=null&&x.d!==scope.d)||DOLU.has(x.q))continue;x.s=x.kv*Math.pow(x.b,BEX);C.push(x)}
@@ -1345,7 +1345,7 @@ function body(){crumbs();const b=$("wbody");let h="";const lg=$("wlg");
   if(V.sel===TRID)h=`<div class="cd">${MZ("TR")}<div class="row"><div><b style="font-size:19px">Türkiye</b><div class="mu">81 il · ${META.nIlce.toLocaleString(LOC())} ilçe</div></div><div style="text-align:right"><div class="mu">Arsa</div><b class="num" style="font-size:19px">${trN()}</b></div></div><button class="go" id="gotr" style="width:100%;margin-top:10px">Türkiye'ye git</button></div>`+lastBtn()+ilKap("TR");
   else if(V.sel&&selOpen()){const cc=WID[V.sel],c0=ccCard(cc);h=c0.slice(0,-6)+`<button class="go" id="${cc==="HU"?"gohu":"go"+cc.toLowerCase()}" data-cc="${cc}" style="width:100%;margin-top:10px">${esc(CGO[cc]||ccName(cc))}</button></div>`+lastBtn()+ilKap(cc)}
   else if(V.sel)h=`<div class="cd"><b style="font-size:19px">${esc(selName())}</b><div class="mu">Bu ülke yakında açılacak</div></div>`;
-  else h=`<div class="cd"><div class="row"><div><b style="font-size:19px">Dünya</b><div class="mu">${COUNTRIES.length-1-Object.keys(XU).filter(UON).length} ülke yakında açılacak</div></div><div style="text-align:right"><div class="mu">Açık ülke</div><b class="num" style="font-size:19px;color:var(--gr)">${1+Object.keys(XU).filter(UON).length}</b></div></div>${lastBtn()}</div>`}
+  else h=(GM?qbtn("wqb"):"")+`<div class="cd"><div class="row"><div><b style="font-size:19px">Dünya</b><div class="mu">${COUNTRIES.length-1-Object.keys(XU).filter(UON).length} ülke yakında açılacak</div></div><div style="text-align:right"><div class="mu">Açık ülke</div><b class="num" style="font-size:19px;color:var(--gr)">${1+Object.keys(XU).filter(UON).length}</b></div></div>${lastBtn()}</div>`}
  else if(V.level==="tr"){if(PM&&!GM){needKat();bossQueue();lg.innerHTML=`<span>Renk: il patronu · taç: patron</span>${pmBtns()}`+pmLegend()}else{lg.innerHTML=`<span>Koyu: ucuz il · Sarı: pahalı il · bir ile dokun</span>${pmBtns()}`}
   if(V.cc!=="TR"&&XU[V.cc])h=qbtn("wqb")+ccCard(V.cc)+lastBtn()+ilKap(V.cc);else h=qbtn("wqb")+`<div class="cd">${MZ("TR")}<div class="row"><div><b style="font-size:19px">Türkiye</b><div class="mu">81 il · ${META.nIlce.toLocaleString(LOC())} ilçe</div></div><div style="text-align:right"><div class="mu">Arsa</div><b class="num" style="font-size:19px">${trN()}</b></div></div></div>`+bossCard("Türkiye lideri",trBoss(),"En çok il patronluğuna sahip oyuncu · yalnız unvan")+lastBtn()+ilKap("TR")}
  else if(V.level==="il"){const D=G.il[V.il].d;needKat();lg.innerHTML=PM&&!GM?`<span>Renk: ilçe patronu · taç: patron</span>${pmBtns()}`+pmLegend():Object.entries(CAT).map(([k,c])=>`<span class="own" style="margin-right:10px"><i style="background:${c}"></i>${k}</span>`).join("")+pmBtns();
@@ -1375,7 +1375,7 @@ function body(){crumbs();const b=$("wbody");let h="";const lg=$("wlg");
  if(GM&&DB.ccUi)try{DB.ccUi(b,V)}catch(e){}
  if($("wiso")){isoTabs();isoRender();ykBox();if(V.parcel>=0){const pk=!!PEND;isoPick(V.parcel,pk?true:null);PEND=null}}
  const wz=$("wpz");if(wz)wz.querySelectorAll("[data-z]").forEach(x=>x.onclick=()=>{PZ=+x.dataset.z;LSS0("tapu_wpz",PZ);KASA=Math.round(EK.Q(PZ)*.3);OYB=0;body()});{const g=$("wgars");if(g)g.onclick=()=>gmArs();const gp=$("wgpat");if(gp)gp.onclick=()=>gmPat();if(GM&&TP())gmBCbind()}const wa=$("warsb");if(wa)wa.onclick=arsalarim;
- const qb=$("wqb");if(qb)qfWarm();if(qb)qb.onclick=()=>quickFind(V.level==="ilce"?{il:V.il,d:V.d}:V.level==="il"?{il:V.il}:{});
+ const qb=$("wqb");if(qb)qfWarm();if(qb)qb.onclick=()=>quickFind(V.level==="ilce"?{il:V.il,d:V.d}:V.level==="il"?{il:V.il}:V.level==="world"?{cc:(window.__homeCC&&__homeCC())||"TR"}:{});
  dirty=true}
 
 let IDX=[],cur=[],sel=0;
