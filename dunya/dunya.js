@@ -1338,7 +1338,7 @@ function drawPlan(){const c=$("wplan");if(!c||!PLN)return;const w=c.clientWidth,
 function planTap(e){if(!PLN||!PLN.cells)return;const b=$("wplan").getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;const h=PLN.cells.find(c=>!c.park&&x>=c.x&&x<=c.x+c.w&&y>=c.y&&y<=c.y+c.h);if(!h)return;V.parcel=h.i;drawPlan();document.querySelectorAll(".wpc").forEach(c=>c.classList.toggle("wsel",+c.dataset.i===h.i));const el=document.querySelector(`.wpc[data-i="${h.i}"]`);if(el)el.scrollIntoView({behavior:"smooth",block:"center"})}
 
 function crumbs(){const a=[["Dünya",goWorld]];if(V.level!=="world")a.push([ccName(V.cc),()=>goC(V.cc)]);if(V.il>=0)a.push([META.il[V.il].n,()=>goIl(V.il)]);if(V.d>=0)a.push([META.il[V.il].d[V.d],null]);
- const bc=$("wbc");bc.innerHTML=a.map((x,i)=>(i?'<i data-nt="1">›</i>':"")+`<a data-i="${i}">${esc(x[0])}</a>`).join("");bc.querySelectorAll("a").forEach(el=>{const f=a[+el.dataset.i][1];el.onclick=()=>{f&&f()}});const z=$("zup");if(z)z.disabled=V.level==="world"}
+ const bc=$("wbc");/* 30.12: düğme gibi görünen tek parça yol çubuğu; il/ilçede Dünya = küre simgesi, ülke = bayrak (yer il ve ilçe adına kalır) */const kis=a.length>2,fid=V.cc==="TR"?TRID:Object.keys(WID).find(k=>WID[k]===V.cc),fl=WORLD&&WORLD.fl&&WORLD.fl[fid],KU='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.6 4 5.6 4 9s-1 6.4-4 9c-3-2.6-4-5.6-4-9s1-6.4 4-9z"/></svg>';bc.innerHTML=a.map((x,i)=>{const s=i===a.length-1,ik=i===0?KU:i===1&&fl?`<img alt="" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(fl)}">`:"",g=kis&&ik;return`<a role="button" data-i="${i}" class="${s?"on":""}${g?" ik":""}"${g?` title="${esc(x[0])}"`:""}>${ik}${g?"":`<span>${esc(x[0])}</span>`}</a>`}).join("");bc.querySelectorAll("a").forEach(el=>{const f=a[+el.dataset.i][1];el.onclick=()=>{f&&f()}});const z=$("zup");if(z)z.disabled=V.level==="world"}
 function openStrip(){if(!WORLD)return"";return `<div class="cd wopn"><div class="mu" style="margin-bottom:8px">Açık ülkeler</div><div class="wopr">`+openIds().map(id=>{const cc=id===TRID?"TR":WID[id],fl=WORLD.fl&&WORLD.fl[id];return `<button class="sm wopb${V.sel===id?" on":""}" data-cc="${cc}">${fl?`<img alt="" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(fl)}">`:""}<span data-nt="1">${esc(cName(id))}</span></button>`}).join("")+`</div></div>`}
 function body(){crumbs();const b=$("wbody");let h="";const lg=$("wlg");
  if(V.level==="world"){lg.textContent=V.sel&&selOpen()?"Girmek için düğmeye bas":"Küreyi çevir, bir ülkeye dokun · yeşil ülkeler açık";
@@ -1391,8 +1391,13 @@ $("wq").addEventListener("input",search);$("wq").addEventListener("keydown",e=>{
 
 /* ---- dokunma ---- */
 const ptrs=new Map();let drag=null,pinch=null;
-function zoomAt(f,px,py){if(V.mode==="g"){V.k=Math.max(.7,Math.min(6,V.k*f))}else{const s1=Math.max(.15,Math.min(60,F.s*f)),r=s1/F.s;F.x=px-(px-F.x)*r;F.y=py-(py-F.y)*r;F.s=s1;clampF()}dirty=true}
+let TUS=null;function tusK(){const k=V.cc+"|"+V.il+"|"+V.d;if(!TUS||TUS.k!==k)TUS={k,s:F.s}}/* görünümün ilk ölçeği */
+function zoomAt(f,px,py){if(V.mode!=="g"&&!anim)tusK();if(V.mode==="g"){V.k=Math.max(.7,Math.min(6,V.k*f))}else{const s1=Math.max(.15,Math.min(60,F.s*f)),r=s1/F.s;F.x=px-(px-F.x)*r;F.y=py-(py-F.y)*r;F.s=s1;clampF()}dirty=true}
 cv.style.touchAction="pan-y";
+/* 30.12: parmak kürenin (ya da kaydırılabilen haritanın) üstündeyken sayfa kaymaz, dünya döner; kürenin dışındaki köşelerden ve düz harita yakınlaştırılmamışken sayfa kayar */
+let TUT=false;const tutar=t=>{const b=cv.getBoundingClientRect(),x=t.clientX-b.left,y=t.clientY-b.top;if(V.mode==="g")return Math.hypot(x-W/2,y-H/2)<=R*V.k*1.04;tusK();return F.s>TUS.s*1.1};
+cv.addEventListener("touchstart",e=>{TUT=e.touches.length>1||tutar(e.touches[0])},{passive:true});
+cv.addEventListener("touchmove",e=>{if((TUT||e.touches.length>1)&&e.cancelable)e.preventDefault()},{passive:false});
 cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);lastTouch=performance.now();if(anim)anim.skip();
  if(ptrs.size===1)drag={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,rot:V.rot.slice(),moved:0};else if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),mx:(a[0]+b[0])/2,my:(a[1]+b[1])/2};drag=null}});
 cv.addEventListener("pointermove",e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,[e.clientX,e.clientY]);lastTouch=performance.now();
