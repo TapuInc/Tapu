@@ -822,8 +822,9 @@ const qyield=()=>new Promise(z=>{const c=new MessageChannel();c.port1.onmessage=
 function qxBuild(cc,lazy){if(QX[cc])return Promise.resolve(QX[cc]);const st=QXP[cc];if(st){if(!lazy)st.lazy=false;return st.p}const me=QXP[cc]={lazy:!!lazy};
  return me.p=(async()=>{const R=[];let t0=performance.now();for(const key in KAT.k){const [i,d]=key.split(".").map(Number);if(ccOf(i)!==cc)continue;
   if(performance.now()-t0>(me.lazy?8:14)){if(me.lazy)await new Promise(z=>setTimeout(z,14));else await qyield();t0=performance.now()}
-  KAT.k[key][1].forEach(([ni,str],m)=>{if(GM&&m)return;const L=str.split(";"),own=GM?null:owners(i,d*10+m,L.length);L.forEach((x,k)=>{if(own&&own.O[k].st!==0)return;const v=x.split(","),t=parseInt(v[0],36),kv=est(i,d,t).kv;if(!(kv>0))return;R.push({i,d,m,k,t,b:parseInt(v[3],36)*1000,kv,q:i+"."+d+"."+m+"."+k})})})}
+  KAT.k[key][1].forEach(([ni,str],m)=>{if(GM&&m)return;const L=str.split(";"),own=GM?null:owners(i,d*10+m,L.length);L.forEach((x,k)=>{if(own&&own.O[k].st!==0)return;const v=x.split(","),t=parseInt(v[0],36),kv=est(i,d,t).kv+qCift(i,d,t);if(!(kv>0))return;R.push({i,d,m,k,t,b:parseInt(v[3],36)*1000,kv,q:i+"."+d+"."+m+"."+k})})})}
   QX[cc]=R;delete QXP[cc];return R})()}
+/* kırsal/kasabada çiftlik kurulabilen arsa tipleri: hasat payı sıralamaya girer (hasat.js) */function qCift(i,d,t){try{return GM&&window.__btEk&&(t<3||t===6)&&dprof(i,d)<2?(dprof(i,d)?9:14):0}catch(e){return 0}}
 function qfWarm(){try{if(!KAT)return;const cc=V.cc||"TR";if(!QX[cc]&&!QXP[cc])setTimeout(()=>{if(KAT&&!QX[cc])qxBuild(cc,true)},350);doluGet().catch(()=>{})}catch(e){}}
 let QF0=0;const SONT=[];async function quickFind(scope){if(QF0)return;QF0=1;const op=v=>{const q=document.getElementById("wqb");if(!q)return;q.classList.toggle("wqara",!!v);const t=q.querySelector("span");if(t)t.textContent=v?"Aranıyor…":"Bütçeme uygun arsa bul"};op(1);await new Promise(z=>{let b=0;const f=()=>{if(!b){b=1;z()}};requestAnimationFrame(()=>setTimeout(f,0));setTimeout(f,60)});try{await quickFind1(scope,0)}catch(e){toast("Bağlantı yok, sonra tekrar dene.")}finally{QF0=0;op("")}}
 async function quickFind1(scope,tur){if(GM){try{const s=String(DB.slots()).split("/");if(+s[0]>=+s[1]){toast("Proje sıran dolu");return}}catch(e){}KASA=DB.cash()}
@@ -831,11 +832,11 @@ async function quickFind1(scope,tur){if(GM){try{const s=String(DB.slots()).split
  const eski=DOLUT>0,taze=doluGet();if(eski)taze.catch(()=>{});else await taze;
  const cc=scope.il!=null?ccOf(scope.il):(scope.cc||V.cc||"TR"),L0=V.level+V.cc+V.il+V.d,A=await qxBuild(cc);if(V.level+V.cc+V.il+V.d!==L0||$("vw").style.display==="none")return;
  const usable=x=>{if(!GM)return true;try{const c=DB.card(x.i,x.d,x.k,x.t);x.g=c&&c.kv!=null?+c.kv:x.kv;return !!(c&&!c.own&&!c.lack)}catch(e){return false}};
- const BEX=GM&&window.__scMax&&window.__scMax()>1?.7:.25,mx=KASA*.35,C=[];
+ const BEX=GM&&window.__scMax&&window.__scMax()>1?.15:.25,mx=KASA*.35,C=[];
  for(const x of A){if(x.b>mx||(scope.il!=null&&x.i!==scope.il)||(scope.d!=null&&x.d!==scope.d)||DOLU.has(x.q))continue;x.s=x.kv*Math.pow(x.b,BEX);C.push(x)}
  C.sort((a,b)=>b.s-a.s);let best=null;
  /* 31.12 (Bilal: "hep gökdelen arsasına götürmesin"): arsa tipleri sırayla önerilir. Her tipin en iyileri alınır, son 5 öneride çıkan tip en sona kalır; kârsız arsa yine önerilmez */
- if(GM&&!scope.gen2){const T={};for(const x of C){const L=T[x.t]||(T[x.t]=[]);if(L.length<12)L.push(x)}const tn=Object.keys(T).map(t=>[t,SONT.lastIndexOf(+t),Math.random()]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]);for(const [t] of tn){const u=T[t].filter(x=>x.q!==LASTQ&&usable(x)&&x.g>.02);if(u.length){best=u[Math.floor(Math.random()*Math.min(5,u.length))];break}}if(best){SONT.push(best.t);if(SONT.length>5)SONT.shift()}}
+ if(GM&&!scope.gen2){const T={};for(const x of C){const L=T[x.t]||(T[x.t]=[]);if(L.length<12)L.push(x)}const tn=Object.keys(T).map(t=>[t,SONT.lastIndexOf(+t),Math.random()]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]);for(const [t] of tn){const u=T[t].filter(x=>x.q!==LASTQ&&usable(x)&&x.g>5);if(u.length){best=u[Math.floor(Math.random()*Math.min(5,u.length))];break}}if(best){SONT.push(best.t);if(SONT.length>5)SONT.shift()}}
  if(best);else
  if(scope.il==null){const T=[],G_={};for(const x of C){if(T.length>=8)break;if(G_[x.i])continue;if(!usable(x)||!(x.g>0))continue;G_[x.i]=1;T.push(x)}const U=T.filter(x=>x.q!==LASTQ||T.length<2);if(U.length)best=U[Math.floor(Math.random()*U.length)]}
  /* 28.12: ilçede liste tahminine göre değil CANLI kâra göre seçilir; kârlı arsa yoksa zararlıyı "en kârlı" diye göstermez, bütün ülkeye bakar */
