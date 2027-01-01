@@ -1331,7 +1331,7 @@ function isoPick(k,fromMap){V.parcel=k;if(GM)KASA=DB.cash();{const wk=$("wkasa")
   ${kc}<div style="display:flex;gap:6px">${acts}</div>${tpr}
   <div class="mu" style="margin-top:10px"><span>${esc(ttl)}</span> · <span>Yapılabilir:</span></div><div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px">${al}</div></div></div>`;
  nerCiz(k);
- if(TP()&&p.sv)setTimeout(pzRehber,400);if(GM&&DB.ccPar)try{DB.ccPar($("wpar"),p,V.cc)}catch(e){}
+ if(GM&&DB.ccPar)try{DB.ccPar($("wpar"),p,V.cc)}catch(e){}
  $("wpar").querySelectorAll("[data-nv]").forEach(b=>b.onclick=()=>{const L=D.ms[MH].pl,n=L.length;isoPick((k+ +b.dataset.nv+n)%n,true)});
  $("wpar").querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{const a=b.dataset.act;if(TP()&&p.sv&&/^(buy|own|kko|kkb|ars|ask|unask|bask|off|lock|fix|pgo|kkpl)$/.test(a)){gmAct(a,p);return}if(GM){if(a==="proj")DB.proj(V.il,V.d,p.k,p.t);else toast(a==="lack"?"Kasa yetersiz":a==="full"?"Proje sırası dolu":a==="own"?"Bu arsa zaten sende":"Yakında açılacak");return}if(a==="proj")openPs(p);else if(a==="buy")tapuAl(p);else if(a==="kko")openPs(p,{kko:p.kko});else if(a==="adv")dzAdv(p);else if(a==="ars")arsalarim();else if(a==="sell")satisAc(p);else if(a==="unask"){p.myAsk=0;toast("İlan kaldırıldı");isoPick(p.k,null)}else if(a==="pay"){const c=vergiTab().per[p.id]*p.borc;if(KASA<c){toast("Kasan yetmiyor");return}KASA-=c;p.borc=0;toast("Vergi borcu ödendi");isoRender();isoPick(p.k,null)}else if(a==="fix"){KASA-=EK.tamir(kiraGun(),p.bk);p.bk=100;toast("Tamir edildi");isoPick(p.k,null)}else toast("Önizleme: oyuna eklenince çalışacak")});
  {const t=$("wtd");if(t)t.onclick=()=>{const x=$("wtdb"),o=x.style.display==="none";x.style.display=o?"":"none";t.lastChild.textContent=o?"▴":"▾"}}
