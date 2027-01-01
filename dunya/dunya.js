@@ -697,6 +697,9 @@ const ESTC={};function est(i,d,t){if(GM&&ccOf(i)!=="TR"&&DB.est){const xk="x"+i+
  r=look(G.il[i].d[d][3]);if(!r)for(const dd of G.il[i].d){r=look(dd[3]);if(r)break}if(!r)for(const il of G.il){for(const dd of il.d){r=look(dd[3]);if(r)break}if(r)break}
  return ESTC[key]=r||{da:"-",su:"-",ka:"-",kv:0}}
 let KASA=60e6;let PEND=null;
+/* "Haritada gör": harita ekranda kalsın. Sayfa kurulurken yer değiştirdiği için birkaç kez düzeltilir; oyuncu parmağını değdirirse bırakılır */
+let HRGT=0;addEventListener("pointerdown",()=>{HRGT=0},true);addEventListener("wheel",()=>{HRGT=0},{capture:true,passive:true});
+function hrgtKay(){if(!HRGT)return;const t0=HRGT;let n=0;const f=()=>{if(HRGT!==t0||performance.now()-t0>3500)return;const w=$("wiso");if(w&&w.isConnected){const y=w.getBoundingClientRect().top-118;if(Math.abs(y)>6)scrollTo({top:scrollY+y,behavior:n?"auto":"auto"})}n++;setTimeout(f,120)};f()}
 /* ---- patronluk görünürlüğü + mahalle haritası kaydırma (17 Ara) ---- */
 {const st=document.createElement("style");st.textContent=
 ".wgt{padding-bottom:0!important;overflow:hidden}.wgt>.row{gap:12px;margin-bottom:12px}.wgt .go{flex:none;min-height:44px;padding:10px 18px}.wgt .wmz{margin:0 -14px;aspect-ratio:720/170;border-radius:0}.wgt .wmz:after{display:none}.wner{display:flex;align-items:center;gap:12px;width:100%;padding:7px 12px 7px 7px;margin:0 0 8px;text-align:left;border-radius:16px;transform:none!important}.wner canvas{flex:none;width:106px;height:60px;border-radius:11px;background:#1a2a2a}.wner .wno{flex:1;min-width:0}.wner .wno b,.wner .wno span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wner .wno b{font-size:14.5px}.wner .wno span{font-size:12.5px;margin-top:2px}.wner i{flex:none;font-style:normal;font-size:12.5px;font-weight:600;color:var(--gr)}"+
@@ -827,7 +830,7 @@ function qxBuild(cc,lazy){if(QX[cc])return Promise.resolve(QX[cc]);const st=QXP[
   QX[cc]=R;delete QXP[cc];return R})()}
 /* kırsal/kasabada çiftlik kurulabilen arsa tipleri: hasat payı sıralamaya girer (hasat.js) */function qCift(i,d,t){try{return GM&&window.__btEk&&(t<3||t===6)&&dprof(i,d)<2?(dprof(i,d)?9:14):0}catch(e){return 0}}
 function qfWarm(){try{if(!KAT)return;const cc=V.cc||"TR";if(!QX[cc]&&!QXP[cc])setTimeout(()=>{if(KAT&&!QX[cc])qxBuild(cc,true)},350);doluGet().catch(()=>{})}catch(e){}}
-let QF0=0;const SONT=[];async function quickFind(scope){if(QF0)return;QF0=1;const op=v=>{const q=document.getElementById("wqb");if(!q)return;q.classList.toggle("wqara",!!v);const t=q.querySelector("span");if(t)t.textContent=v?"Aranıyor…":"Bütçeme uygun arsa bul"};op(1);await new Promise(z=>{let b=0;const f=()=>{if(!b){b=1;z()}};requestAnimationFrame(()=>setTimeout(f,0));setTimeout(f,60)});try{await quickFind1(scope,0)}catch(e){toast("Bağlantı yok, sonra tekrar dene.")}finally{QF0=0;op("")}}
+let QF0=0;const SONT=[];async function quickFind(scope){if(QF0)return;QF0=1;const op=v=>{const q=document.getElementById("wqb");if(!q)return;q.classList.toggle("wqara",!!v);const t=q.querySelector("span");if(t)t.textContent=v?"Aranıyor…":"Bütçeme uygun arsa bul"};op(1);await new Promise(z=>{let b=0;const f=()=>{if(!b){b=1;z()}};requestAnimationFrame(()=>setTimeout(f,0));setTimeout(f,60)});try{await quickFind1(scope,0)}catch(e){window.__qfErr=String(e&&e.stack||e);/* liste gelmediyse gerçekten ağ sorunu; başka bir hata "bağlantı" diye gösterilmez, bir kez daha denenir */if(/^Error: net/.test(window.__qfErr))toast("Bağlantı yok, sonra tekrar dene.");else try{await quickFind1(scope,0)}catch(e2){toast("Arsalar yükleniyor…")}}finally{QF0=0;op("")}}
 async function quickFind1(scope,tur){if(GM){try{const s=String(DB.slots()).split("/");if(+s[0]>=+s[1]){toast("Proje sıran dolu");return}}catch(e){}KASA=DB.cash()}
  if(!KAT){toast("Arsalar yükleniyor…");KAT=await fetch("katalog.json").then(r=>r.json());KAT_L=1}
  const eski=DOLUT>0,taze=doluGet();if(eski)taze.catch(()=>{});else await taze;
@@ -1346,7 +1349,7 @@ function isoPick(k,fromMap){V.parcel=k;if(GM)KASA=DB.cash();{const wk=$("wkasa")
  animGuard();
  $("wpar").querySelectorAll("[data-prof]").forEach(b=>b.onclick=()=>showProf(+b.dataset.prof));
  ISOFOC=-1;isoRender();{const W2=$("wiso");if(W2&&W2.__z&&fromMap!==true)W2.__z.focus(k)}
- if(fromMap)setTimeout(()=>$("wpar").scrollIntoView({behavior:"smooth",block:"start"}),60);else if(fromMap===false)$("wmh").scrollIntoView({behavior:"smooth",block:"start"})}
+ if(fromMap&&!HRGT)setTimeout(()=>$("wpar").scrollIntoView({behavior:"smooth",block:"start"}),60);else if(fromMap===false)$("wmh").scrollIntoView({behavior:"smooth",block:"start"})}
 
 let PLN=null;
 function drawPlan(){const c=$("wplan");if(!c||!PLN)return;const w=c.clientWidth,h=Math.round(w*.62),dp=Math.min(2,devicePixelRatio||1);c.width=w*dp;c.height=h*dp;c.style.height=h+"px";const g=c.getContext("2d");g.setTransform(dp,0,0,dp,0,0);
@@ -1588,7 +1591,7 @@ const API={ver:1,
  price(){const P=ISOV.ms[MH].pl[V.parcel];return tapuF(P).v},
  refit(){resize();if(V.mode==="f"&&!anim&&(!(F.s>1e-6)||!isFinite(F.x)||!isFinite(F.y))){const f=V.level==="tr"?(CFr()||CUn()):V.level==="il"?ILS[V.il]:V.level==="ilce"?ILCE_BY[V.il].find(x=>x.properties.d===V.d):null;if(f)Object.assign(F,fitF(f,V.level==="tr"?.96:V.level==="il"?.86:.6))}dirty=true},
  svDone(i,d){if(ISOV&&ISOV.key===i+"."+d&&V.level==="ilce"&&$("wiso"))gmRe()},refresh(){gmRe()},close(){["wars","wntf","wbuy","wkk","wsat","wdeed","wprof"].forEach(i=>{const e=$(i);if(e)e.remove()});if(GM){if(DB.screen()==="ps")DB.back();return}if($("wps"))closePs()}};
-if(GM){API.arsa=(i,d,m,k)=>{PEND={i,d,m,k};goIlce(i,d)};DB.api=API;DB.__haz=HAZ}else window.__dunya=API;
+if(GM){API.arsa=(i,d,m,k,h)=>{/* 1.1: aynı ilçe zaten açıksa baştan kurma, yalnız arsayı seç */const ayni=V.level==="ilce"&&V.il===i&&V.d===d&&ISOV&&ISOV.key===i+"."+d&&$("wiso");HRGT=h?performance.now():0;if(ayni){if(MH!==(m||0)){MH=m||0;isoTabs()}FLT="all";isoPick(k,true);isoRender()}else{PEND={i,d,m,k};goIlce(i,d);if(h&&anim)try{anim.skip()}catch(e){}}hrgtKay()};DB.api=API;DB.__haz=HAZ}else window.__dunya=API;
 if(GM)setInterval(()=>{const wk=$("wkasa");if(wk&&wk.isConnected){const c=DB.cash();if(c!==KASA){KASA=c;wk.textContent=tls(KASA)}}const ws=$("wslot");if(ws&&ws.isConnected){const x=String(DB.slots());if(ws.textContent!==x)ws.textContent=x}},2000);
 window.__w={goC,get F(){return F},get ISOV(){return ISOV},get MH(){return MH},get V(){return V},scr(x){if(V.mode!=="g"){if(typeof x==="string")return null;const q=FP(x);return{x:q[0]*F.s+F.x,y:q[1]*F.s+F.y}}setProj();let c=x;if(typeof x==="string"){const f=COUNTRIES.find(q=>q.id===x);c=f&&d3.geoCentroid(f)}const r=c&&proj(c);return r?{x:r[0],y:r[1]}:null}}; // test kancası (botlar)
 }
