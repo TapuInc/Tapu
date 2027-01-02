@@ -4504,9 +4504,15 @@ function olAdd(r,quiet){if(OL.seen.has(r.id))return;OL.seen.add(r.id);OL.pz[r.na
 async function olHist(){const r=await olNet(OL.sb.from("chat").select("*").order("created_at",{ascending:false}).limit(50));if(r.error)throw r.error;const a=(r.data||[]).reverse(),cut=Date.now()-20*60e3;S.chat.length=0;a.forEach(x=>{OL.seen.add(x.id);OL.pz[x.name]=x.pz|0;OL.ids[x.name]=x.user_id;if(new Date(x.created_at).getTime()>=cut)S.chat.push(olRow(x))});OL.last=a.length?a[a.length-1].id:0;if(R.cl)chatFill()}
 OL.fail=0;OL.off=false;
 function olOffUI(){olShow("<div style='font-size:44px'>📡</div><h2 style='margin:12px 0 6px;font-size:24px;letter-spacing:0;text-transform:none;color:#fff'>Bağlantı koptu</h2><div style='opacity:.7;font-size:14px;line-height:1.4'>TAPU çevrimiçi bir oyundur. Bağlantı gelince oyun otomatik devam eder.</div><button id='olr' style='"+olBtn+"'>Tekrar dene</button>",g=>{g.querySelector("#olr").onclick=()=>olPoll()})}
-async function olPoll(){if(!OL.on)return;try{if(navigator.onLine===false)throw new Error("offline");const r=await olNet(OL.sb.from("chat").select("*").gt("id",OL.last).order("id").limit(50),8000);if(r.error)throw r.error;OL.fail=0;if(OL.off){OL.off=false;olHide();olUp(true)}if(r.data&&r.data.length){r.data.forEach(x=>{OL.last=Math.max(OL.last,x.id);olAdd(x)})}}catch(e){if(++OL.fail>=3&&!OL.off){OL.off=true;olOffUI()}}}
+async function olPoll(ger){if(!OL.on)return;try{if(navigator.onLine===false)throw new Error("offline");const r=await olNet(OL.sb.from("chat").select("*").gt("id",OL.last-(+ger||0)).order("id").limit(50),8000);if(r.error)throw r.error;OL.fail=0;if(OL.off){OL.off=false;olHide();olUp(true)}if(r.data&&r.data.length){r.data.forEach(x=>{OL.last=Math.max(OL.last,x.id);olAdd(x)})}}catch(e){if(++OL.fail>=3&&!OL.off){OL.off=true;olOffUI()}}}
 let olOT=0;addEventListener("offline",()=>{clearTimeout(olOT);olOT=setTimeout(()=>{if(navigator.onLine&&!window.__offT)return;if(OL.on&&!OL.off){OL.fail=3;OL.off=true;olOffUI()}},4000)});addEventListener("online",()=>clearTimeout(olOT));/* 29.12: Wi-Fi → mobil geçişinde 1-2 sn kopuş ekranı kapatmasın */addEventListener("online",()=>{if(OL.on&&OL.off)olPoll()});
-function olRT(){OL.sb.channel("chat-rt").on("postgres_changes",{event:"INSERT",schema:"public",table:"chat"},p=>{const x=p.new;OL.last=Math.max(OL.last,x.id);olAdd(x)}).subscribe(z=>{OL.rt=z==="SUBSCRIBED"});let n=0;setInterval(()=>{if(document.hidden)return;if(!OL.rt||OL.fail||++n%4===0)olPoll()},10000)}
+/* 2.1.2027: canlı sohbet bağlantısı yalnız sohbet ekranı açıkken kurulur (sunucuda eşzamanlı bağlantı sınırı 500). Kapalıyken yeni mesaj 30 sn'de bir sorulur. Çıkınca 20 sn bekler (gir çık yapınca kopmasın). Test bots/sohbetbag.js */
+function olRT(){let ch=null,son=0,n=0;const ac=()=>!document.hidden&&tab=="t"&&!OL.off;
+const kur=()=>{const c=ch=OL.sb.channel("chat-rt");OL.rt=false;c.on("postgres_changes",{event:"INSERT",schema:"public",table:"chat"},p=>{const x=p.new;OL.last=Math.max(OL.last,x.id);olAdd(x)}).subscribe(z=>{if(c!==ch)return;const o=z==="SUBSCRIBED";if(o&&!OL.rt){olPoll(20);setTimeout(()=>{if(c===ch)olPoll(20)},5000)}OL.rt=o})};
+const kapat=()=>{const c=ch;ch=null;OL.rt=false;try{OL.sb.removeChannel(c)}catch(e){}};
+const bak=()=>{if(ac()){son=Date.now();if(!ch){olPoll();kur()}}else if(ch&&Date.now()-son>(window.__chBek||20000))kapat()};
+setInterval(bak,1000);document.addEventListener("visibilitychange",bak);
+setInterval(()=>{if(document.hidden)return;n++;if(OL.fail||(ch?(!OL.rt||n%4===0):n%3===0))olPoll()},10000)}
 async function olBoot(){if(OL.on||OL.booting)return;OL.booting=true;try{await olBoot2()}finally{OL.booting=false}}
 function olSpGo(){window.__spGo=1;if(window.__spRdy&&window.__spOut)window.__spOut()}
 /* 29.12: e-postadaki onay/şifre linki tarayıcıda açılır. Orada oyun BAŞLAMAZ (yoksa hesap tarayıcıya geçer, telefondaki oyun "başka cihazda" derdi): yalnız sonucu söyleyen sayfa. */
@@ -8926,7 +8932,7 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20270102055536";let UPD={st:"",v:""};
+const WEBVER="20270102060521";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
