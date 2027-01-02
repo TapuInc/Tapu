@@ -4450,6 +4450,22 @@ const vSet_pn=vSet;vSet=function(v){vSet_pn(v);const c=card(),b=el("button","sm"
  document.addEventListener("visibilitychange",()=>{vis=Date.now();if(!document.hidden)ping=Date.now()});
 }catch(e){}})();
 
+/* ===== Dosya adresi (2.1.2027) =====
+   Resimler ve güncelleme önce Cloudflare'den (playtapu.pages.dev) iner; ulaşılamazsa ya da 7 sn cevap gelmezse kendiliğinden GitHub'dan.
+   Modüllerde adres ESKİSİ GİBİ tapuinc.github.io/Tapu/... yazılır: telefondaki Cache anahtarları aynı kalır, kimse baştan indirmez.
+   Kapatma: window.__cfOff=1 */
+(function(){try{
+ const GH="https://tapuinc.github.io/Tapu/",CF="https://playtapu.pages.dev/",_f=window.fetch.bind(window);let kotu=0,n=0;
+ const ok=()=>!window.__cfOff&&Date.now()>kotu;
+ async function cf(y,o,ms){const a=new AbortController(),s=o&&o.signal,k=()=>a.abort();if(s){if(s.aborted)a.abort();else s.addEventListener("abort",k,{once:true})}
+  const z=setTimeout(k,ms||7000);try{const r=await _f(CF+y,Object.assign({},o,{signal:a.signal,mode:"cors"}));if(!r.ok||/text\/html/.test(r.headers.get("content-type")||"")&&!/\.html/.test(y))throw 0;n=0;return r}finally{clearTimeout(z)}}
+ window.fetch=async function(u,o){const a=typeof u=="string"?u:"";if(!a.startsWith(GH)||!ok())return _f(u,o);
+  try{return await cf(a.slice(GH.length),o)}catch(e){if(o&&o.signal&&o.signal.aborted)throw e;if(++n>=3){kotu=Date.now()+6e5;n=0}return _f(u,o)}};
+ window.__adr={GH,CF,ok,/* güncelleme: sürüm dosyası ile paket aynı yerden gelsin */surum:async()=>{const q="app/surum.json?t="+Date.now();
+  if(ok())try{const r=await cf(q,{cache:"no-store"});const j=await r.json();if(/^\d{14}$/.test(String(j.v||""))&&j.url)return Object.assign(j,{url:String(j.url).replace(GH,CF)})}catch(e){}
+  const r=await _f(GH+q,{cache:"no-store"});if(!r.ok)throw new Error("surum.json "+r.status);return r.json()}};
+}catch(e){}})();
+
 /* ===== TAPU ONLINE (V111) ===== */
 const OLU="https://ufhwzejjxkthnfwdbstr.supabase.co",OLK="sb_publishable_R8DAOb3J6QRUjdws5_tlnQ_JiKF6J7G";
 window.OLON=true;const OL={on:false,sb:null,uid:null,prof:null,pz:{},ids:{},snap:{},seen:new Set(),last:0};
@@ -8910,17 +8926,17 @@ if(APP){(function(){const _d=iapDone;iapDone=function(x){if(!x)return;if(iapOwne
 
 /* Anında güncelleme (Android uygulaması): açılışta sitedeki sürüme bakar, yeniyse indirip geçer.
    Bozuk bir sürüm 15 sn içinde hazır olmazsa uygulama kendiliğinden eski sürüme döner. */
-const WEBVER="20270102052343";let UPD={st:"",v:""};
+const WEBVER="20270102055536";let UPD={st:"",v:""};
 function updLog(m){UPD.st=m;try{localStorage.setItem("tapu_upd_log",new Date().toISOString().slice(5,16)+" "+m)}catch(e){}}
 async function updCheck(manual){if(!APP){if(manual)toast(kzL("Sitede her zaman en yeni sürüm açılır|The website always runs the latest version|Die Website ist immer aktuell|La web siempre está actualizada|Сайт всегда обновлён|Сайт завжди оновлений"));return}
  const U=Capacitor.Plugins.CapacitorUpdater;if(!U){updLog("eklenti yok");if(manual)toast(kzL("Bu uygulama sürümü otomatik güncellemeyi desteklemiyor, yeni APK kur|This app version can't self-update, install the new APK|Diese App-Version kann sich nicht selbst aktualisieren|Esta versión no se actualiza sola, instala el APK nuevo|Эта версия не обновляется сама, установите новый APK|Ця версія не оновлюється сама, встановіть новий APK"));return}
  const t0=Date.now();
- try{const r=await fetch(SITE_URL+"app/surum.json?t="+Date.now(),{cache:"no-store"});if(!r.ok){updLog("surum.json "+r.status);return}const j=await r.json();const v=String(j&&j.v||"");UPD.v=v;
+ try{const j=await(window.__adr?__adr.surum():fetch(SITE_URL+"app/surum.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()));const v=String(j&&j.v||"");UPD.v=v;
   if(!/^\d{14}$/.test(v)||!j.url){updLog("gecersiz surum");return}
   if(v<=WEBVER){updLog("guncel "+WEBVER);if(manual)toast(kzL("Oyun güncel ✓|The game is up to date ✓|Spiel ist aktuell ✓|El juego está al día ✓|Игра обновлена ✓|Гра оновлена ✓"));return}
   try{const l=await U.list();if((l.bundles||[]).some(b=>b.version==v&&b.status=="error")){updLog("onceki deneme hatali "+v);return}}catch(e){}
   updLog("indiriliyor "+v);if(manual)toast(kzL("Yeni sürüm indiriliyor…|Downloading the new version…|Neue Version wird geladen…|Descargando la nueva versión…|Загрузка новой версии…|Завантаження нової версії…"));
-  if(!j.sha){updLog("sha yok");return}const b=await U.download({url:j.url,version:v,checksum:String(j.sha).toLowerCase()});updLog("indirildi "+v);
+  if(!j.sha){updLog("sha yok");return}const ind=u=>U.download({url:u,version:v,checksum:String(j.sha).toLowerCase()});let b;try{b=await ind(j.url)}catch(e){/* Cloudflare'den inmezse eski yerden */const g=window.__adr&&j.url.startsWith(__adr.CF)?__adr.GH+j.url.slice(__adr.CF.length):"";if(!g)throw e;updLog("ikinci adres "+v);b=await ind(g)}updLog("indirildi "+v);
   if(manual||(Date.now()-t0<20000&&!(typeof OL!="undefined"&&OL.on&&S&&S.day>1&&Date.now()-t0>8000))){
    const o=document.createElement("div");o.dataset.nt="1";o.style.cssText="position:fixed;inset:0;z-index:2147483600;background:#0b1018;color:#e8f2ff;display:flex;align-items:center;justify-content:center;font:600 16px system-ui";o.textContent="🔄 "+kzL("Güncelleniyor…|Updating…|Wird aktualisiert…|Actualizando…|Обновление…|Оновлення…");document.body.appendChild(o);
    try{if(typeof save=="function")save()}catch(e){}updLog("geciliyor "+v);await U.set({id:b.id})}
